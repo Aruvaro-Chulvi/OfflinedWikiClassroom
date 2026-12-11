@@ -21,6 +21,7 @@ Object.assign(S, {
   exp_s: (k, eq, t1, t2, te, sols) => `Como ${k}<sup>2x</sup> = (${k}<sup>x</sup>)², con t = ${k}<sup>x</sup> queda ${eq} → t = ${t1 < 0 ? "−" + -t1 : t1} o t = ${t2}. Entonces ${te.map(([t, e]) => e === null ? `${k}<sup>x</sup> = −${-t} no tiene solución (una potencia de base positiva nunca es negativa)` : `${k}<sup>x</sup> = ${t} (x = ${e})`).join(" o ")}: <b>${sols}</b>.`,
   sis_q: e => `Resuelve el sistema. Tiene dos soluciones (x₁, y₁) y (x₂, y₂): escribe primero la de x menor. ${e}`,
   sis_f: ["x₁", "y₁", "x₂", "y₂"],
+  sis_and: " y ",
   sis_s: (y, sub, quad, xs, ys, pairs) => `De la primera, y = ${y}. Sustituyendo en la segunda: ${sub} → ${quad} → x = ${xs}. Cada x tiene su y: ${ys}. Las soluciones son <b>${pairs}</b>.`,
   sis_cr: (y, r2, q2, q1, ys, pairs) => `Despejamos y en la ecuación de la recta: y = ${y}. Sustituimos en la de la circunferencia: x² + (${y})² = ${r2} → ${q2} → (dividiendo entre 2) ${q1}. Cada x tiene su y: ${ys}. Son los dos puntos de corte de la recta y la circunferencia: <b>${pairs}</b>.`,
   in_q: e => `Resuelve la inecuación: <b>${e}</b>`,

@@ -1,0 +1,209 @@
+# Offlined WikiAula — textes généraux du ZIM en français de France (fr-FR).
+# (Les textes de l'interface utilisés par le moteur sont dans engine/i18n/fr.js)
+# Traduit de content/es/site.yaml : mêmes clés, même structure. Typographie française :
+# espace fine insécable (U+202F) avant ; : ! ? et %, espace insécable (U+00A0) avant les unités.
+
+zim:
+  title: Offlined WikiAula
+  description: Cours interactifs de l’école au lycée (du CP à la Terminale), hors ligne
+  long_description: |
+    Offlined WikiAula est une classe libre : des cours complets de l’école élémentaire,
+    du collège et du lycée (du CP à la Terminale) avec des leçons dans le style d’une
+    encyclopédie et des exercices interactifs qui changent à chaque fois. Chaque leçon a
+    son niveau de maîtrise, et il y a des tests par unité, des révisions espacées, de
+    l’expérience, des séries et des succès. Fonctionne dans n’importe quel lecteur Kiwix ;
+    dans Offlined, la progression est enregistrée pour chaque utilisateur et Michael Knowledge,
+    l’IA d’Offlined, aide à faire les exercices.
+  creator: Offlined
+  publisher: Offlined
+  tags: _category:other;education;mathematics;_pictures:yes;_videos:no;_details:yes;_ftindex:yes
+  source: https://www.offlined.org/
+  license: CC BY-SA 4.0
+
+pages_titles:
+  home: Accueil
+  review: Révision
+  progress: Ma progression
+  about: À propos d’Offlined WikiAula
+
+# Matières incluses dans le ZIM (dossiers de content/fr, mêmes noms que dans content/es). Seuls les
+# cours déjà traduits (ceux qui ont un curso.yaml dans content/fr) sont compilés.
+asignaturas_activas: [matematicas, fisica-quimica, fisica, quimica]
+
+# Leçons dont les figures ont la légende EN HAUT, comme un titre : liste d'id de leçons, ou «todas» (toutes).
+pies_en_figura: todas
+
+# Cycles (niveaux internationaux 1–12 avec leur nom en France). «cursos» : le nom de chaque classe,
+# dans l'ordre, à partir de «desde» (build.py). Le même nom sert d'étiquette après un titre de leçon
+# répété dans plusieurs cours : «Titre (CM2)», «Titre (4e)», «Titre (Terminale)» (etiqueta_grado).
+etapas:
+  - nombre: École élémentaire
+    desde: 1
+    hasta: 5
+    cursos: [CP, CE1, CE2, CM1, CM2]
+  - nombre: Collège
+    desde: 6
+    hasta: 9
+    cursos: [6e, 5e, 4e, 3e]
+  - nombre: Lycée
+    desde: 10
+    hasta: 12
+    cursos: [2de, 1re, Terminale]
+
+# Étiquette d'un niveau à côté d'un titre et sur l'accueil : {c} = nom de la classe (CM2), {g} = niveau 1–12
+etiqueta_grado: "{c}"
+
+# Titres de section qui ne disent rien d'une figure à eux seuls (build.py y ajoute le titre de la leçon)
+encabezados_genericos: [définition, définitions, la méthode, méthode, la formule, formule, applications,
+  exemple, exemples, exemples résolus, exemples corrigés, l’idée, idée, propriétés, procédure, comment faire,
+  comment on fait, pas à pas, les quatre étapes, dans la vie courante, dans la vie quotidienne,
+  à quoi ça sert, "à quoi ça sert ?", à quoi cela sert, révision, l’essentiel]
+# Début sans contenu du titre d'une boîte «::: ejemplo» («Exemple résolu : …»), en expression régulière
+prefijo_ejemplo: '^(?:Exemple|Exercice)(?:\s+(?:résolu|corrigé|\d+))?\s*[:.—–-]?\s*'
+# Questions fixes dont les options gardent leur ordre : Oui/Non, Vrai/Faux, ou une option comme «Aucune»/«Toutes»
+orden_opciones:
+  si_no: [oui, non, vrai, faux]
+  primeras: [aucune, aucun, toutes, tous, les deux, ni l’un ni l’autre, ça dépend, cela dépend, on ne peut pas,
+    impossible de, il n’y a pas, il n’y en a pas]
+
+# Textes utilisés seulement par build.py
+ui_build:
+  course: Cours
+  stage: Niveau
+  unit: Unité
+  lesson: Leçon
+  time: Durée
+  minutes: "environ {n} minutes"
+  needs: Il est utile de savoir
+  mastery: Ta maîtrise
+  seeAnswer: Voir la réponse
+  seeSolution: Voir la solution
+  figure: Figure
+  tryIt: À toi de jouer
+  summary: L’essentiel
+  worked: Exemples d’exercices corrigés
+  seeAlso: Voir aussi
+  inWikipedia: sur Wikipédia
+  contents: Sommaire
+  siteSub: Une page d’Offlined WikiAula, la classe libre
+  subject: Matière
+  kind: Type
+  extension: Approfondissement
+  extNote: "**Leçon d’approfondissement.** Elle va au-delà de l’essentiel du programme : tu peux la sauter sans perdre le fil, ou l’étudier si tu veux aller plus loin."
+  grade: Classe
+  units: Unités
+  lessons: Leçons
+  path: Ton parcours
+  subjectStats: "{u} unités · {l} leçons"
+  photo: Photo
+  photos: Photos
+  commons: Wikimedia Commons
+  # Cours de la communauté (build.py --curso=…)
+  communityBar: WikiAula · Communauté
+  communitySub: Un cours de la communauté WikiAula
+  communityAbout: À propos de ce cours
+  communityAuthor: Auteur
+  communityLicense: Licence
+  communitySources: Sources
+  communityBy: "**Cours de la communauté WikiAula**, écrit par {autor} et relu avant sa publication. Tu as vu une erreur ou quelque chose qui ne devrait pas être là ? [Signale-le-nous](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/issues/new?template=community-report.yml)."
+  communityShare: "Tu veux publier ton propre cours ? Découvre comment sur [WikiClassroom](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/blob/main/CONTRIBUTING.md)."
+  photoCredits: Crédits photographiques
+  photoCreditsIntro: |
+    Beaucoup d’illustrations sont faites à partir de photos libres de Wikimedia Commons,
+    transformées en aquarelles. Voici leurs autrices et auteurs et leurs licences (domaine
+    public, CC0, CC BY ou CC BY-SA). Les illustrations tirées d’une photo sous CC BY-SA
+    sont partagées sous la même licence.
+
+portada:
+  lema: Mathématiques, physique et chimie à ton rythme, hors ligne et gratuitement. Du CP à la Terminale.
+  que_es_titulo: "Qu’est-ce qu’Offlined WikiAula ?"
+  que_es: |
+    **Offlined WikiAula** est une classe complète qui tient dans un seul fichier et fonctionne **sans
+    internet**. On y trouve les **mathématiques du CP à la Terminale** et la **physique-chimie de la
+    4e à la Terminale**, rédigées comme des articles d’encyclopédie : des explications claires, des
+    exemples résolus pas à pas, des illustrations et des liens vers Wikipédia pour en savoir plus.
+    Après chaque leçon, il y a des exercices qui **changent à chaque fois** : on peut donc s’entraîner
+    sans apprendre les réponses par cœur.
+  rasgos:
+    - icono: wifi-off
+      titulo: Hors ligne et gratuit
+      texto: Tout est dans le fichier. Pas besoin d’internet, ni de compte, ni de publicité, et on peut le copier et le partager.
+    - icono: book
+      titulo: De l’école au lycée
+      texto: Des centaines de leçons de mathématiques, de physique et de chimie, classées par niveau, avec des dessins, des formules et des exemples résolus pas à pas.
+    - icono: target
+      titulo: Des exercices qui changent
+      texto: Chaque entraînement crée de nouveaux exercices et, si tu te trompes, te montre la solution pas à pas. À la fin de chaque unité, un test avec une médaille.
+    - icono: lock
+      titulo: Ta progression t’appartient
+      texto: Ton niveau, tes séries et tes révisions sont enregistrés uniquement sur ton appareil. Personne d’autre ne les voit et ils ne sont envoyés nulle part.
+  como_titulo: Comment on apprend
+  pasos:
+    - titulo: Lis la leçon
+      texto: Chaque leçon se lit en 20 à 60 minutes. Elle part d’une idée simple et la développe avec des exemples, des dessins et de petits exercices pour vérifier que tu as compris.
+    - titulo: Entraîne-toi
+      texto: Huit exercices à chaque fois, toujours différents. Si tu te trompes, tu vois pourquoi et comment on le résout. Chaque bonne réponse rapporte de l’expérience (XP).
+    - titulo: Monte de niveau
+      texto: "Chaque leçon passe par quatre niveaux : Essayé, Familiarisé (50 %), Compétent (80 %) et Maîtrisé. Pour la maîtriser, il faut aussi réussir un autre jour : c’est ainsi que ce qu’on apprend reste."
+    - titulo: Révise et gagne des médailles
+      texto: Les leçons que tu connais déjà reviennent sur la page Révision quelques jours plus tard, juste au moment où on commence à les oublier. Réussis le test de chaque unité pour gagner sa médaille.
+  cursos: Cours
+  cursos_intro: "Choisis le cycle, puis ta classe. Chaque carte est une matière ; la barre montre combien de leçons tu maîtrises."
+  familias_titulo: Pour les familles et les enseignants
+  familias: |
+    - **À la maison** : le mieux est que les plus petits lisent les leçons avec un adulte et fassent
+      les petites expériences proposées. À partir du CE2 ou du CM1, ils peuvent avancer seuls.
+    - **En classe** : chaque leçon sert de guide pour la séance, et son entraînement, de devoir. La page
+      [[Ma progression]] résume l’avancement de chaque élève sur son appareil et permet d’en enregistrer une copie.
+    - **Contenus libres** : les textes sont sous licence CC BY-SA 4.0 et les photos viennent de
+      Wikimedia Commons, avec leur auteur et leur licence en légende (voir [[À propos d’Offlined WikiAula]]).
+      Tu peux les copier, les adapter et les partager en citant la source.
+
+offlined: >-
+  **Offlined WikiAula prend tout son sens dans [Offlined](https://www.offlined.org/)**,
+  l’application de connaissances hors ligne : ta progression y est enregistrée dans ton
+  profil (chaque personne de la maison a le sien), chaque leçon est une carte de *Mon WikiAlbum*
+  et Michael Knowledge, son IA, t’explique les exercices que tu rates sans te donner la réponse.
+
+textos:
+  review: |
+    Ce qu’on ne pratique qu’une fois s’oublie. Ici reviennent les leçons que tu as déjà
+    travaillées, de plus en plus espacées dans le temps : le lendemain, trois jours plus
+    tard, une semaine plus tard… Si tu réussis, la révision suivante arrivera plus tard ;
+    si tu te trompes, elle reviendra vite.
+  progress: |
+    Ton expérience, ta série, tes cours et tes succès.
+  about: |
+    **Offlined WikiAula** est un projet éducatif libre : des cours de l’école élémentaire, du
+    collège et du lycée écrits pour étudier sans connexion à Internet.
+
+    ## Contenu
+
+    Les leçons sont originales et suivent les contenus habituels de chaque niveau en Europe
+    et en Amérique (niveaux internationaux 1 à 12, du CP à la Terminale). Les exercices sont
+    générés sur le moment : ils ne se répètent donc jamais à l’identique. Tu trouveras plus
+    d’informations dans les liens vers Wikipédia de chaque leçon.
+
+    ## Ta progression
+
+    Dans un lecteur Kiwix, ta progression est enregistrée dans le navigateur ou l’application
+    que tu utilises. Si tu changes d’appareil ou si tu effaces les données du navigateur, elle
+    est perdue : utilise les boutons de la page [[Ma progression]] pour en enregistrer une copie
+    et la recharger plus tard. Dans Offlined, elle est enregistrée dans ton profil d’utilisateur.
+
+    ## Licence
+
+    Les textes, les exercices et les images d’Offlined WikiAula sont disponibles sous la
+    licence [Creative Commons Attribution – Partage dans les mêmes conditions 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+    Tu peux les copier, les adapter et les partager, y compris à des fins commerciales, à
+    condition de citer Offlined WikiAula et de partager tes modifications sous la même licence.
+    Offlined WikiAula n’est liée ni à la Wikimedia Foundation ni à Wikipédia.
+
+    Les formules sont affichées avec [KaTeX](https://katex.org/) (licence MIT,
+    © Khan Academy et contributeurs), inclus dans ce fichier avec sa
+    licence (`_aula/katex/LICENSE.txt`).
+
+pie: >-
+  Les textes d’Offlined WikiAula sont disponibles sous la licence
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+  Un projet d’[Offlined](https://www.offlined.org/) · [[À propos d’Offlined WikiAula]]

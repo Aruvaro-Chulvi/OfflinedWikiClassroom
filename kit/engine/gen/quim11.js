@@ -24,12 +24,15 @@ const nearR = (a, b) => a === b || Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a
 // científica (4,33 · 10⁶). Los resultados exactos no se redondean (45 000).
 const GRANDE = 1e4, CIENTIFICA = 1e6;
 const cifP = (x, n) => Math.abs(x) >= GRANDE ? n : Math.min(21, Math.max(n, Math.floor(Math.log10(Math.abs(x))) + 1));
-const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +(+x).toPrecision(cifP(x, n));
+// tp: como toPrecision, pero redondeando en decimal (2,925 → «2,93», no «2,92» por la coma flotante); como en fis11.js,
+// con el medio lejos del cero también en los negativos (−2,025 → «−2,03», como toPrecision)
+const tp = (v, n) => { v = +v; if (!v || !isFinite(v)) return v.toPrecision(n); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-12); return (Math.sign(v) * Math.round(Math.abs(+(v * 10 ** d).toPrecision(12))) / 10 ** d).toPrecision(n); };
+const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +tp(x, cifP(x, n));
 // x escrito con n cifras significativas: 22,03 → «22,0»; 0,06071 → «0,0607»; 0,004 → «0,004» (sin ceros que no
 // son medidos); estricto = exactamente n (las de sig y cs: 43 312 → «43 300»)
 const conCifras = (H, x, n = 3, estricto) => {
   if (!x || !isFinite(x)) return H.dec(x);
-  let s = Math.abs(x).toPrecision(estricto ? n : cifP(x, n));
+  let s = tp(Math.abs(x), estricto ? n : cifP(x, n));
   if (+s >= CIENTIFICA) {   // 4,33 · 10⁶
     const e = Math.floor(Math.log10(+s) + 1e-12), m = (+s / 10 ** e).toPrecision(n);   // con sus ceros: 4,00 · 10⁶
     return (x < 0 ? "−" : "") + m.replace(".", H.dec(0.5).replace(/\d/g, "")) + WA.H.sx(true) + "10<sup>" + e + "</sup>";
@@ -45,7 +48,7 @@ const igual = (a, u, v) => (a.estricto ? nearR : near)(u, v);
 const cifrasDe = r => { if (!r) return 0; const s = Math.abs(r).toPrecision(15).replace(/e.*$/, "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Number.isInteger(r) && Math.abs(r) >= 10 ? Math.max(2, s.length) : s.length; };
 const grande = a => !a.estricto && Math.abs(a.x) >= GRANDE;   // redondeado y de 5 cifras enteras o más: en la respuesta, 3 cifras significativas
 const paso = (H, a) => a.estricto ? conCifras(H, a.x, a.n, true) : !a.n || cifrasDe(a.r) >= 3 ? H.dec(a.r, 12) : conCifras(H, a.x, 3);   // un paso intermedio
-const pasoV = a => a.estricto ? +(+a.x).toPrecision(a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
+const pasoV = a => a.estricto ? +tp(a.x, a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
 // Un número grande redondeado que cierra una cuenta sin ser la respuesta ni usarse después (unos 16 500 kg; −151 000 J = −151 kJ):
 // como la respuesta, con 3 cifras significativas. Exacto o pequeño, como H.n.
 const cierra = (H, r) => { const a = typeof r === "number" ? AP.get(r) : null; return a && grande(a) ? marca(conCifras(H.raw || H, a.x, 3)) : H.n(r); };
@@ -53,8 +56,9 @@ const sale = r => { const a = typeof r === "number" ? AP.get(r) : null; return a
 // Signo para las plantillas con «=»/«≈» escrito a mano: x es el valor de verdad y r lo que se escribe (con dc, H.raw
 // o a mano; lo que se escribe con H.dec/H.n ya pone «≈» solo, con «=» en la plantilla): «=» si es exacto, «≈» si se redondeó
 const eq = (x, r) => Math.abs(x - r) <= 1e-9 * Math.max(Math.abs(x), Math.abs(r)) + 1e-12 ? "=" : "≈";
-const rd = (x, k = 2) => { const r = Math.round(x * 10 ** k) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
-const rdD = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
+// rd y rdD: toPrecision(12) quita el ruido de coma flotante antes de redondear (2,925 → 2,93; 0,03375 → 0,0338)
+const rd = (x, k = 2) => { const r = Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
+const rdD = (x, k = 2) => Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k;
 const escribe = (H, x, f) => { const a = typeof x === "number" ? AP.get(x) : null; return a ? (igual(a, pasoV(a), a.x) ? paso(H, a) : marca(paso(H, a))) : f(); };
 const HS = H => Object.assign(Object.create(H), {
   dec: (x, dp) => escribe(H, x, () => typeof x === "number" && isFinite(x) && !near(x, rdD(x, dp == null ? 6 : dp))
@@ -70,7 +74,7 @@ function fin(it, H) {
   const ajusta = (o, todo) => {   // la respuesta: cifras significativas y, si hace falta, más cifras para la tolerancia
     if (o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
     const a = AP.get(o.ans);
-    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +(+b).toPrecision(e ? n : cifP(b, n));   // el valor que escribe conCifras
+    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +tp(b, e ? n : cifP(b, n));   // el valor que escribe conCifras
     if (a && !a.n && !grande(a)) return;
     if (a) {
       let n = a.n || 3;
@@ -136,14 +140,15 @@ def("quim11.tiporeac", (R, S) => B.mixed(S.quim11.tiporeac, R));
 
 /* ── U1 · Estructura ── */
 // Familias (banco), triadas de Döbereiner y las «inversiones» de la tabla, que es lo que enseña la lección
-const TRIADA = [["litio", 6.9, "sodio", 23.0, "potasio", 39.1], ["calcio", 40.1, "estroncio", 87.6, "bario", 137.3], ["azufre", 32.1, "selenio", 79.0, "teluro", 127.6]];
-const INV = [["cobalto", 58.9, 27, "níquel", 58.7, 28], ["teluro", 127.6, 52, "yodo", 126.9, 53], ["torio", 232.0, 90, "protactinio", 231.0, 91], ["uranio", 238.0, 92, "neptunio", 237.0, 93]];
+// Los elementos van por su símbolo; el nombre, en S.quim11.el
+const TRIADA = [["Li", 6.9, "Na", 23.0, "K", 39.1], ["Ca", 40.1, "Sr", 87.6, "Ba", 137.3], ["S", 32.1, "Se", 79.0, "Te", 127.6]];
+const INV = [["Co", 58.9, 27, "Ni", 58.7, 28], ["Te", 127.6, 52, "I", 126.9, 53], ["Th", 232.0, 90, "Pa", 231.0, 91], ["U", 238.0, 92, "Np", 237.0, 93]];
 def("quim11.tabla", (R, S, H) => {
   const T = S.quim11, r = R.r();
   if (r < 0.4) return B.mixed(T.familia, R);
-  if (r < 0.7) { const [a, ma, b, mb, c, mc] = R.pick(TRIADA), x = rd((ma + mc) / 2, 2);
+  if (r < 0.7) { const [a0, ma, b0, mb, c0, mc] = R.pick(TRIADA), x = rd((ma + mc) / 2, 2), [a, b, c] = [a0, b0, c0].map(e => T.el[e]);
     return num(T.tb_q(a, H.dec(ma), b, c, H.dec(mc)), x, T.tb_s(H.dec(ma), H.dec(mc), H.dec(x), b, H.dec(mb)), Math.max(0.2, x * 0.01)); }
-  const [a, ma, za, b, mb, zb] = R.pick(INV);
+  const [a0, ma, za, b0, mb, zb] = R.pick(INV), a = T.el[a0], b = T.el[b0];
   return choice(R, T.tb_q2(a, H.dec(ma), b, H.dec(mb)), T.tb_o(a)[0], T.tb_o(a).slice(1), T.tb_s2(a, za, b, zb));
 });
 
@@ -158,61 +163,63 @@ const trap = Z => {
   if (Z >= 21 && Z <= 30) { const d = Z - 18; return cstr(conf(18)) + " 3d" + SUPN(Math.min(10, d)) + (d > 10 ? " 4p" + SUPN(d - 10) : ""); }
   const c = conf(Z).map(x => x.slice()), n = c.length; c[n - 1][2] += 1; c[n - 2][2] -= 1; if (c[n - 2][2] === 0) c.splice(n - 2, 1); return cstr(c);
 };
-const ELS = [["carbono", 6], ["nitrógeno", 7], ["oxígeno", 8], ["flúor", 9], ["sodio", 11], ["fósforo", 15], ["azufre", 16], ["cloro", 17], ["potasio", 19], ["calcio", 20], ["titanio", 22], ["manganeso", 25], ["hierro", 26], ["níquel", 28], ["cinc", 30], ["arsénico", 33], ["bromo", 35], ["estroncio", 38]];
+const ELS = [["C", 6], ["N", 7], ["O", 8], ["F", 9], ["Na", 11], ["P", 15], ["S", 16], ["Cl", 17], ["K", 19], ["Ca", 20], ["Ti", 22], ["Mn", 25], ["Fe", 26], ["Ni", 28], ["Zn", 30], ["As", 33], ["Br", 35], ["Sr", 38]];
 def("quim11.config", (R, S, H) => {
   const T = S.quim11, k = R.int(0, 2);
-  if (k === 0) { const [n, Z] = R.pick(ELS), cc = conf(Z), c = cstr(cc), alts = [cstr(conf(Z - 1)), cstr(conf(Z + 1)), trap(Z)];
+  if (k === 0) { const [n0, Z] = R.pick(ELS), n = T.el[n0], cc = conf(Z), c = cstr(cc), alts = [cstr(conf(Z - 1)), cstr(conf(Z + 1)), trap(Z)];
     // pasos: seguir Moeller restando los electrones que se colocan
     let rem = Z; const steps = cc.map(([nn, l, e], i) => { rem -= e; return `${nn}${l}${SUPN(e)} (${i === 0 ? T.co_left(rem) : rem})`; }).join(" → ");
     return choice(R, T.co_q(`${n} (Z = ${Z})`), c, alts, T.co_s(c, steps, cc.map(x => x[2]).join(" + "), Z)); }
-  if (k === 1) { const [n, Z] = R.pick(ELS.filter(e => ![26, 28, 22, 25].includes(e[1]))), c = conf(Z), r = unp(c);
+  if (k === 1) { const [n0, Z] = R.pick(ELS.filter(e => ![26, 28, 22, 25].includes(e[1]))), n = T.el[n0], c = conf(Z), r = unp(c);
     // casillas del último subnivel: una por orbital, primero una flecha ↑ en cada una y luego se emparejan (Hund)
     const [ln, ll, le] = c[c.length - 1], no = CAP[ll] / 2, box = Array.from({ length: no }, (_, i) => "[" + (i < le ? "↑" : " ") + (i + no < le ? "↓" : " ") + "]").join(" ");
     return { q: T.co_q2(n, Z), kind: "int", ans: r, sol: T.co_s2(cstr(c), r, `${ln}${ll}${SUPN(le)}`, box) }; }
-  const cases = [["2, 1, 0, +½", true, "n = 2 vale; l = 1 está entre 0 y n − 1 = 1; mₗ = 0 está entre −1 y +1; mₛ = +½ vale."], ["3, 2, −2, −½", true, "l = 2 (un orbital d) está entre 0 y 2; mₗ va de −2 a +2; mₛ = −½ vale."], ["2, 2, 0, +½", false, "con n = 2, l solo puede ser 0 o 1."],
-    ["1, 0, 1, +½", false, "con l = 0, mₗ solo puede ser 0."], ["4, 3, −3, +½", true, "l = 3 (un orbital 4f) está entre 0 y 3; mₗ = −3 está entre −3 y +3; mₛ = +½ vale."], ["3, 1, 2, −½", false, "con l = 1, mₗ va de −1 a +1."], ["0, 0, 0, +½", false, "n empieza en 1."]];
+  // [números cuánticos, ¿posible?, explicación en S.quim11.co_why]
+  const cases = [["2, 1, 0, +½", true, 0], ["3, 2, −2, −½", true, 1], ["2, 2, 0, +½", false, 2],
+    ["1, 0, 1, +½", false, 3], ["4, 3, −3, +½", true, 4], ["3, 1, 2, −½", false, 5], ["0, 0, 0, +½", false, 6]];
   const [q, ok, why] = R.pick(cases);
-  return { q: T.co_q3(q), kind: "choice", opts: T.co_o, correct: ok ? 0 : 1, shuffle: false, sol: T.co_s3(ok, why) };
+  return { q: T.co_q3(q), kind: "choice", opts: T.co_o, correct: ok ? 0 : 1, shuffle: false, sol: T.co_s3(ok, T.co_why[why]) };
 });
-const POS = { litio: [2, 1], sodio: [3, 1], potasio: [4, 1], rubidio: [5, 1], berilio: [2, 2], magnesio: [3, 2], calcio: [4, 2], aluminio: [3, 13], carbono: [2, 14], silicio: [3, 14],
-  nitrógeno: [2, 15], fósforo: [3, 15], oxígeno: [2, 16], azufre: [3, 16], flúor: [2, 17], cloro: [3, 17], bromo: [4, 17], yodo: [5, 17] };
+const POS = { Li: [2, 1], Na: [3, 1], K: [4, 1], Rb: [5, 1], Be: [2, 2], Mg: [3, 2], Ca: [4, 2], Al: [3, 13], C: [2, 14], Si: [3, 14],
+  N: [2, 15], P: [3, 15], O: [2, 16], S: [3, 16], F: [2, 17], Cl: [3, 17], Br: [4, 17], I: [5, 17] };
 def("quim11.periodica", (R, S) => {
   const T = S.quim11;
   if (R.r() < 0.75) { const names = Object.keys(POS); let a, b;
     do { [a, b] = R.shuffle(names.slice()).slice(0, 2); } while (!(POS[a][0] === POS[b][0] || POS[a][1] === POS[b][1]));
-    const prop = R.pick(["radio atómico", "energía de ionización", "electronegatividad"]);
+    const prop = R.pick([0, 1, 2]);   // radio atómico, energía de ionización, electronegatividad (S.quim11.pe_prop)
     const downLeft = (x, y) => POS[x][0] > POS[y][0] || (POS[x][0] === POS[y][0] && POS[x][1] < POS[y][1]);
-    let w = (prop === "radio atómico") === downLeft(a, b) ? a : b, why = T.pe_why[prop];
+    let w = (prop === 0) === downLeft(a, b) ? a : b, why = T.pe_why[prop];
     // Excepciones reales de la energía de ionización que enseña la lección (Mg > Al, N > O, P > S)
-    const an = prop === "energía de ionización" && T.pe_anom[[a, b].sort().join("|")];
+    const an = prop === 1 && T.pe_anom[[a, b].sort().join("|")];
     if (an) [w, why] = an;
-    const c1 = s => s.charAt(0).toUpperCase() + s.slice(1);
-    const where = POS[a][0] === POS[b][0] ? T.pe_per(POS[a][0], c1(downLeft(a, b) ? b : a)) : T.pe_gru(c1(downLeft(a, b) ? b : a));
-    return { q: T.pe_q(prop, a, b), kind: "choice", opts: [c1(a), c1(b)], correct: w === a ? 0 : 1, shuffle: false, sol: T.pe_s(c1(w), (an ? "" : where + " ") + why) }; }
+    const c1 = s => s.charAt(0).toUpperCase() + s.slice(1), nm = e => c1(T.el[e]);
+    const where = POS[a][0] === POS[b][0] ? T.pe_per(POS[a][0], nm(downLeft(a, b) ? b : a)) : T.pe_gru(nm(downLeft(a, b) ? b : a));
+    return { q: T.pe_q(T.pe_prop[prop], T.el[a], T.el[b]), kind: "choice", opts: [nm(a), nm(b)], correct: w === a ? 0 : 1, shuffle: false, sol: T.pe_s(nm(w), (an ? "" : where + " ") + why) }; }
   const [ei, k] = R.pick([["496, 4562, 6912, 9543", 1], ["738, 1451, 7733, 10 543", 2], ["578, 1817, 2745, 11 577", 3], ["787, 1577, 3232, 4356, 16 091", 4], ["520, 7298, 11 815", 1], ["590, 1145, 4912, 6491", 2]]);
   const vals = ei.split(", ");
   return { q: T.pe_q2(WA.H.esn(ei)), kind: "int", ans: k, sol: T.pe_s2(k, WA.H.esn(vals[k - 1]), WA.H.esn(vals[k])) };
 });
 
 /* ── U2 · Enlace ── */
-const CAT = [["litio", "Li", 1], ["sodio", "Na", 1], ["potasio", "K", 1], ["magnesio", "Mg", 2], ["calcio", "Ca", 2], ["aluminio", "Al", 3], ["bario", "Ba", 2]];
-const AN = [["cloro", "Cl", 1], ["bromo", "Br", 1], ["oxígeno", "O", 2], ["azufre", "S", 2], ["flúor", "F", 1], ["nitrógeno", "N", 3]];
-const NITR = ["litio", "magnesio", "calcio", "aluminio"];   // nitruros iónicos que existen (Na₃N y K₃N casi no)
+const CAT = [["Li", 1], ["Na", 1], ["K", 1], ["Mg", 2], ["Ca", 2], ["Al", 3], ["Ba", 2]];
+const AN = [["Cl", 1], ["Br", 1], ["O", 2], ["S", 2], ["F", 1], ["N", 3]];
+const NITR = ["Li", "Mg", "Ca", "Al"];   // nitruros iónicos que existen (Na₃N y K₃N casi no)
 const GRP = { c: { 1: 1, 2: 2, 3: 13 }, a: { 1: 17, 2: 16, 3: 15 } };
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const ionSup = (s, q, sign) => s + (q > 1 ? SUPN(q) : "") + sign;
 def("quim11.ionico", (R, S) => {
   const T = S.quim11;
-  if (R.r() < 0.6) { const a = R.pick(AN), c = R.pick(a[1] === "N" ? CAT.filter(x => NITR.includes(x[0])) : CAT);
-    const [, cs, qc] = c, [, as, qa] = a, g = gcd(qc, qa), nc = qa / g, na = qc / g;
+  if (R.r() < 0.6) { const a = R.pick(AN), c = R.pick(a[0] === "N" ? CAT.filter(x => NITR.includes(x[0])) : CAT);
+    const [cs, qc] = c, [as, qa] = a, cn = T.el[cs], an = T.el[as], g = gcd(qc, qa), nc = qa / g, na = qc / g;
     const plain = cs + (nc > 1 ? nc : "") + as + (na > 1 ? na : ""), ok = sub(plain);
-    const sol = T.io_s(c[0], GRP.c[qc], ionSup(cs, qc, "⁺"), a[0], GRP.a[qa], ionSup(as, qa, "⁻"), nc, na, nc * qc, ok, g > 1 ? sub(cs + qa + as + qc) : null);
-    if (R.r() < 0.35) return { q: T.io_w(c[0], a[0]), kind: "text", ans: [plain, uni(plain)], sol };
+    const sol = T.io_s(cn, GRP.c[qc], ionSup(cs, qc, "⁺"), an, GRP.a[qa], ionSup(as, qa, "⁻"), nc, na, nc * qc, ok, g > 1 ? sub(cs + qa + as + qc) : null);
+    if (R.r() < 0.35) return { q: T.io_w(cn, an), kind: "text", ans: [plain, uni(plain)], sol };
     const alts = new Set(); if (g > 1) alts.add(sub(cs + qa + as + qc));   // cruzar sin simplificar
     for (const [x, y] of R.shuffle([[1, 1], [1, 2], [2, 1], [2, 3], [3, 2], [1, 3], [3, 1]])) { const f = sub(cs + (x > 1 ? x : "") + as + (y > 1 ? y : "")); if (f !== ok) alts.add(f); }
-    return choice(R, T.io_q(c[0], a[0]), ok, [...alts].slice(0, 3), sol); }
-  const [a, b, w, why] = R.pick([["NaF", "NaI", "NaF", "el F⁻ es más pequeño que el I⁻."], ["MgO", "NaCl", "MgO", "sus iones tienen carga doble."], ["CaO", "KCl", "CaO", "cargas 2+ y 2− frente a 1+ y 1−."], ["LiF", "CsF", "LiF", "el Li⁺ es mucho más pequeño que el Cs⁺."], ["Al₂O₃", "Na₂O", "Al₂O₃", "el Al³⁺ tiene más carga y menor radio."]]);
-  return { q: T.io_q2(a, b), kind: "choice", opts: [a, b], correct: w === a ? 0 : 1, shuffle: false, sol: T.io_s2(w, why) };
+    return choice(R, T.io_q(cn, an), ok, [...alts].slice(0, 3), sol); }
+  // [compuesto, compuesto, el de mayor energía reticular, explicación en S.quim11.io_why]
+  const [a, b, w, why] = R.pick([["NaF", "NaI", "NaF", 0], ["MgO", "NaCl", "MgO", 1], ["CaO", "KCl", "CaO", 2], ["LiF", "CsF", "LiF", 3], ["Al₂O₃", "Na₂O", "Al₂O₃", 4]]);
+  return { q: T.io_q2(a, b), kind: "choice", opts: [a, b], correct: w === a ? 0 : 1, shuffle: false, sol: T.io_s2(w, T.io_why[why]) };
 });
 
 /* ── U3 · Formulación ── */
@@ -230,21 +237,20 @@ def("quim11.ternario", (R, S) => formulate(R, S, S.quim11.ter));
 /* ── U4 · Cantidades ── */
 def("quim11.leyes", (R, S, H) => {
   const T = S.quim11;
-  if (R.r() < 0.6) { const [a, b, A, Bn] = R.pick([[3, 2, "magnesio", "oxígeno"], [5, 2, "calcio", "oxígeno"], [1, 8, "hidrógeno", "oxígeno"], [3, 8, "carbono", "oxígeno"], [23, 35.5, "sodio", "cloro"]]), m = a * R.int(2, 10), r = rd(m * b / a);
+  if (R.r() < 0.6) { const [a, b, A0, B0] = R.pick([[3, 2, "Mg", "O"], [5, 2, "Ca", "O"], [1, 8, "H", "O"], [3, 8, "C", "O"], [23, 35.5, "Na", "Cl"]]), A = T.el[A0], Bn = T.el[B0], m = a * R.int(2, 10), r = rd(m * b / a);
     return num(T.le_q[0](a, H.dec(b), A, Bn, m), r, T.le_s[0](m, H.dec(b), a, A, Bn, H.dec(r))); }
-  const [eq, ca, cb, A, Bn] = R.pick([["N₂ + 3 H₂ → 2 NH₃", 3, 2, "H₂", "NH₃"], ["2 H₂ + O₂ → 2 H₂O (vapor)", 1, 2, "O₂", "H₂O"], ["H₂ + Cl₂ → 2 HCl", 1, 2, "Cl₂", "HCl"], ["2 CO + O₂ → 2 CO₂", 2, 2, "CO", "CO₂"]]), v = R.pick([3, 6, 9, 12]);
+  const [eq, ca, cb, A, Bn] = R.pick([["N₂ + 3 H₂ → 2 NH₃", 3, 2, "H₂", "NH₃"], [T.le_vap("2 H₂ + O₂ → 2 H₂O"), 1, 2, "O₂", "H₂O"], ["H₂ + Cl₂ → 2 HCl", 1, 2, "Cl₂", "HCl"], ["2 CO + O₂ → 2 CO₂", 2, 2, "CO", "CO₂"]]), v = R.pick([3, 6, 9, 12]);
   return num(T.le_q[1](eq, v, A, Bn), rd(v * cb / ca), T.le_s[1](v, ca, cb, A, Bn, H.dec(rd(v * cb / ca))));
 });
 const SUBS = [["H2O", 18, [["H", 2, 1], ["O", 1, 16]]], ["CO2", 44, [["C", 1, 12], ["O", 2, 16]]], ["NH3", 17, [["N", 1, 14], ["H", 3, 1]]], ["CH4", 16, [["C", 1, 12], ["H", 4, 1]]],
   ["H2SO4", 98, [["H", 2, 1], ["S", 1, 32], ["O", 4, 16]]], ["CaCO3", 100, [["Ca", 1, 40], ["C", 1, 12], ["O", 3, 16]]], ["C6H12O6", 180, [["C", 6, 12], ["H", 12, 1], ["O", 6, 16]]], ["NaCl", 58.5, [["Na", 1, 23], ["Cl", 1, 35.5]]]];
-const EN = { H: "hidrógeno", O: "oxígeno", C: "carbono", N: "nitrógeno", S: "azufre", Ca: "calcio", Na: "sodio", Cl: "cloro" };
 def("quim11.mol", (R, S, H) => {
   const T = S.quim11, [f, M, els] = R.pick(SUBS), k = R.int(0, 2), n = R.pick([0.5, 1, 2, 3]), m = rd(n * M);
   if (k === 0) return num(T.mo_q[0](H.dec(m), sub(f), H.dec(M)), n, T.mo_s[0](H.dec(n)));
   const [el, cnt, ma] = R.pick(els);
   // En las sustancias iónicas (NaCl, CaCO₃) el Na, el Cl y el Ca están como iones, no como átomos
-  if (k === 1) { const r = rd(n * cnt * 6.022, 3), ion = ["Na", "Cl", "Ca"].includes(el); return num(T.mo_q[1](H.dec(m), sub(f), H.dec(M), EN[el], cnt, ion), r, T.mo_s[1](H.dec(m), H.dec(M), H.dec(n), cnt, H.dec(r), ion)); }
-  const part = rd(cnt * ma, 1), r = rd(part / M * 100, 1); return num(T.mo_q[2](sub(f), H.dec(M), EN[el], part), r, T.mo_s[2](H.raw.dec(part), H.raw.dec(M), H.dec(r)), 0.2);
+  if (k === 1) { const r = rd(n * cnt * 6.022, 3), ion = ["Na", "Cl", "Ca"].includes(el); return num(T.mo_q[1](H.dec(m), sub(f), H.dec(M), T.el[el], cnt, ion), r, T.mo_s[1](H.dec(m), H.dec(M), H.dec(n), cnt, H.dec(r), ion)); }
+  const part = rd(cnt * ma, 1), r = rd(part / M * 100, 1); return num(T.mo_q[2](sub(f), H.dec(M), T.el[el], part), r, T.mo_s[2](H.raw.dec(part), H.raw.dec(M), H.dec(r)), 0.2);
 });
 // Fórmula empírica desde los porcentajes: [fórmula, [[elemento, %, masa atómica]…], factor para tener enteros, distractores]
 const EMP = [["CH₂O", [["C", 40, 12], ["H", 6.7, 1], ["O", 53.3, 16]], 1, ["CHO", "CH₂O₂", "C₂HO"]], ["CH₂", [["C", 85.7, 12], ["H", 14.3, 1]], 1, ["CH", "CH₃", "C₂H"]],
@@ -258,11 +264,12 @@ def("quim11.empirica", (R, S, H) => {
     const rows = mol.map(([e, p, A, n]) => [e, H.raw.dec(p), H.raw.dec(A), H.dec(rd(n, 2)), H.dec(rd(n / mn, 2)), Math.round(n / mn * mult)]);
     return choice(R, T.em_q(T.em_pc(els.map(([e, p]) => [e, H.raw.dec(p)]))), f, alts, T.em_s(rows, H.dec(rd(mn, 2)), mult, f)); }
   // Solo múltiplos que dan moléculas que existen (un hidrocarburo CnHm tiene m par y m ≤ 2n + 2)
-  const [fe, Me, mols] = R.pick([["CH₂O", 30, [[2, "C₂H₄O₂", "ácido etanoico"], [3, "C₃H₆O₃", "ácido láctico"], [6, "C₆H₁₂O₆", "glucosa"]]],
-    ["CH₂", 14, [[2, "C₂H₄", "eteno"], [3, "C₃H₆", "propeno"], [4, "C₄H₈", "buteno"], [5, "C₅H₁₀", "penteno"], [6, "C₆H₁₂", "ciclohexano"]]],
-    ["CH", 13, [[2, "C₂H₂", "etino"], [6, "C₆H₆", "benceno"], [8, "C₈H₈", "estireno"]]], ["C₂H₅", 29, [[2, "C₄H₁₀", "butano"]]],
-    ["NO₂", 46, [[2, "N₂O₄", "tetraóxido de dinitrógeno"]]], ["C₂H₄O", 44, [[2, "C₄H₈O₂", "ácido butanoico"]]]]), [k, fm, name] = R.pick(mols);
-  return { q: T.em_q2(fe, Me, Me * k), kind: "int", ans: k, sol: T.em_s2(k, Me * k, Me, fe, fm, name) };
+  // el nombre de cada fórmula molecular, en S.quim11.em_nm
+  const [fe, Me, mols] = R.pick([["CH₂O", 30, [[2, "C₂H₄O₂"], [3, "C₃H₆O₃"], [6, "C₆H₁₂O₆"]]],
+    ["CH₂", 14, [[2, "C₂H₄"], [3, "C₃H₆"], [4, "C₄H₈"], [5, "C₅H₁₀"], [6, "C₆H₁₂"]]],
+    ["CH", 13, [[2, "C₂H₂"], [6, "C₆H₆"], [8, "C₈H₈"]]], ["C₂H₅", 29, [[2, "C₄H₁₀"]]],
+    ["NO₂", 46, [[2, "N₂O₄"]]], ["C₂H₄O", 44, [[2, "C₄H₈O₂"]]]]), [k, fm] = R.pick(mols);
+  return { q: T.em_q2(fe, Me, Me * k), kind: "int", ans: k, sol: T.em_s2(k, Me * k, Me, fe, fm, T.em_nm[fm]) };
 });
 
 /* ── U5 · Gases y disoluciones ── */
@@ -272,21 +279,23 @@ def("quim11.gas", (R, S, H) => {
     return num(T.ga_q[0](H.dec(rd(n * M)), f, M, t, H.dec(P)), r, T.ga_s[0](H.dec(n), H.dec(r))); }
   if (k === 1) { const [d, M] = R.pick([[1.25, 28], [1.43, 32], [1.96, 44], [0.714, 16], [0.759, 17]]), r = rd(d * 0.082 * 273, 1); return num(T.ga_q[1](H.dec(d)), r, T.ga_s[1](H.dec(r)), 0.4); }
   if (k === 2) { const M = R.pick([16, 28, 32, 44, 64]), t = R.pick([0, 25, 100]), P = R.pick([1, 2]), r = rd(P * M / (0.082 * (t + 273)), 3); return num(T.ga_q[2](M, t, P), r, T.ga_s[2](H.dec(r)), Math.max(0.005, r * 0.01)); }
-  const na = R.pick([0.2, 0.4, 0.6]), nb = R.pick([0.1, 0.2, 0.4]), V = R.pick([5, 10, 20]), Tk = R.pick([273, 300, 400]), pt = rd((na + nb) * 0.082 * Tk / V, 3), x = rd(nb / (na + nb), 3), r = rd(pt * nb / (na + nb), 3);
+  const na = R.pick([0.2, 0.4, 0.6]), nb = R.pick([0.1, 0.2, 0.4]), V = R.pick([5, 10, 20]), Tk = R.pick([273, 300, 400]), pt = rd((na + nb) * 0.082 * Tk / V, 3), x = rd(nb / (na + nb), 3), r = rd(nb * 0.082 * Tk / V, 3);
   return num(T.ga_q[3](H.dec(na), H.dec(nb), V, Tk), r, T.ga_s[3](H.dec(pt), H.dec(x), H.dec(r)), Math.max(0.005, r * 0.01));
 });
+// Sustancias por su fórmula o una clave (glc, urea, eg); el nombre, en S.quim11.sus (las fórmulas sin nombre se escriben tal cual)
+const nm = (T, k) => T.sus[k] || k;
 def("quim11.concentracion", (R, S, H) => {
   const T = S.quim11, k = R.int(0, 3);
-  if (k === 0) { const [f, M, p, d] = R.pick([["ácido sulfúrico", 98, 96, 1.84], ["ácido clorhídrico", 36.5, 37, 1.19], ["ácido nítrico", 63, 65, 1.4], ["amoniaco", 17, 28, 0.9]]), g = rd(1000 * d * p / 100, 1), r = rd(g / M, 2);
-    return num(T.cn_q[0](p, H.dec(d), f, H.dec(M)), r, T.cn_s[0](H.dec(d), H.dec(rd(1000 * d, 1)), p, H.dec(g), H.dec(M), H.dec(r))); }
-  if (k === 1) { const [f, M] = R.pick([["NaOH", 40], ["NaCl", 58.5], ["KCl", 74.5], ["glucosa", 180]]), V = R.pick([100, 250, 500]), c = R.pick([0.1, 0.2, 0.5, 1]), n = rd(c * V / 1000, 4), r = rd(n * M, 3);
-    return num(T.cn_q[1](V, H.dec(c), f, H.dec(M)), r, T.cn_s[1](V, H.dec(V / 1000), H.dec(c), H.dec(n), H.dec(M), H.dec(r))); }
+  if (k === 0) { const [f, M, p, d] = R.pick([["H2SO4", 98, 96, 1.84], ["HCl", 36.5, 37, 1.19], ["HNO3", 63, 65, 1.4], ["NH3", 17, 28, 0.9]]), g = rd(1000 * d * p / 100, 1), r = rd(g / M, 2);
+    return num(T.cn_q[0](p, H.dec(d), nm(T, f), H.dec(M)), r, T.cn_s[0](H.dec(d), H.dec(rd(1000 * d, 1)), p, H.dec(g), H.dec(M), H.dec(r))); }
+  if (k === 1) { const [f, M] = R.pick([["NaOH", 40], ["NaCl", 58.5], ["KCl", 74.5], ["glc", 180]]), V = R.pick([100, 250, 500]), c = R.pick([0.1, 0.2, 0.5, 1]), n = rd(c * V / 1000, 4), r = rd(n * M, 3);
+    return num(T.cn_q[1](V, H.dec(c), nm(T, f), H.dec(M)), r, T.cn_s[1](V, H.dec(V / 1000), H.dec(c), H.dec(n), H.dec(M), H.dec(r))); }
   if (k === 2) { const c1 = R.pick([2, 6, 12, 18]), c2 = R.pick([0.1, 0.5, 1]), V2 = R.pick([250, 500, 1000]), r = rd(c2 * V2 / c1, 2); return num(T.cn_q[2](c1, H.dec(c2), V2), r, T.cn_s[2](c1, H.dec(c2), V2, H.dec(rd(c2 * V2, 2)), H.dec(r))); }
   // sin pasar de la solubilidad: el NaCl y la glucosa no llegan a 8 mol/kg (la urea sí)
-  const [f, M] = R.pick([["NaCl", 58.5], ["glucosa", 180], ["urea", 60]]), n = R.pick([0.5, 1, 2]), kg = R.pick([0.25, 0.5, 1].filter(x => f === "urea" || n / x <= 4)), r = rd(n / kg, 3); return num(T.cn_q[3](H.dec(rd(n * M)), f, H.dec(M), H.dec(kg)), r, T.cn_s[3](H.dec(rd(n * M)), H.dec(M), H.dec(n), H.dec(kg), H.dec(r)));
+  const [f, M] = R.pick([["NaCl", 58.5], ["glc", 180], ["urea", 60]]), n = R.pick([0.5, 1, 2]), kg = R.pick([0.25, 0.5, 1].filter(x => f === "urea" || n / x <= 4)), r = rd(n / kg, 3); return num(T.cn_q[3](H.dec(rd(n * M)), nm(T, f), H.dec(M), H.dec(kg)), r, T.cn_s[3](H.dec(rd(n * M)), H.dec(M), H.dec(n), H.dec(kg), H.dec(r)));
 });
 def("quim11.coligativa", (R, S, H) => {
-  const T = S.quim11, k = R.int(0, 2), [f, i] = R.pick([["glucosa", 1], ["urea", 1], ["NaCl", 2], ["CaCl₂", 3], ["etilenglicol", 1]]), m = R.pick([0.5, 1, 2, 3]);
+  const T = S.quim11, k = R.int(0, 2), [f0, i] = R.pick([["glc", 1], ["urea", 1], ["NaCl", 2], ["CaCl₂", 3], ["eg", 1]]), f = nm(T, f0), m = R.pick([0.5, 1, 2, 3]);
   if (k === 0) { const dt = rd(1.86 * m * i, 3), r = rd(-dt, 2); return num(T.cl_q[0](H.dec(m), f, i), r, T.cl_s[0](H.dec(m), i, H.dec(dt), H.dec(r)), 0.02); }
   if (k === 1) { const dt = rd(0.52 * m * i, 3), r = rd(100 + dt, 2); return num(T.cl_q[1](H.dec(m), f, i), r, T.cl_s[1](H.dec(m), i, H.dec(dt), H.dec(r)), 0.02); }
   const c = R.pick([0.1, 0.2, 0.3, 0.5]), t = R.pick([25, 37]), r = rd(c * 0.082 * (t + 273), 2); return num(T.cl_q[2](H.dec(c), t), r, T.cl_s[2](H.dec(c), t + 273, H.dec(r)));
@@ -335,8 +344,8 @@ def("quim11.industria", (R, S, H) => {
   const T = S.quim11, k = R.int(0, 2);
   if (k === 0) { const m = R.pick([100, 500, 1000, 2000]), p = R.pick([60, 70, 80, 90]), mox = rd(m * p / 100, 1), r = rd(m * p / 100 * 112 / 160, 1); return num(T.in_q[0](H.n(m), p), r, T.in_s[0](H.n(m), p, H.dec(mox), H.dec(r))); }
   if (k === 1) { const m = R.pick([28, 56, 140, 280]), n = m * 1000 / 28, r = rd(m / 28 * 2 * 17, 1); return num(T.in_q[1](m), r, T.in_s[1](m, H.n(m * 1000), H.n(n), H.n(2 * n), H.n(2 * n * 17), H.dec(r))); }
-  const [desc, mp, mr] = R.pick([["En CaCO₃ → CaO + CO₂ solo interesa la cal (CaO).", 56, 100], ["En N₂ + 3 H₂ → 2 NH₃ todo acaba en amoniaco.", 34, 34], ["En C₂H₄ + H₂O → C₂H₅OH se obtiene etanol.", 46, 46], ["En 2 NaCl + 2 H₂O → 2 NaOH + H₂ + Cl₂ interesa el NaOH.", 80, 153]]);
-  const r = rd(mp / mr * 100, 1); return num(T.in_q[2](desc, mp, mr), r, T.in_s[2](H.dec(r)), 0.3);
+  const [desc, mp, mr] = R.pick([[0, 56, 100], [1, 34, 34], [2, 46, 46], [3, 80, 153]]);   // desc: frase de S.quim11.in_desc
+  const r = rd(mp / mr * 100, 1); return num(T.in_q[2](T.in_desc[desc], mp, mr), r, T.in_s[2](H.dec(r)), 0.3);
 });
 
 /* ── U7 · Orgánica ── */

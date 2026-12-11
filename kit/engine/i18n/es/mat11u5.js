@@ -10,6 +10,7 @@ Object.assign(S, {
   ve_mod_q: v => `Calcula el módulo del vector <b>v = ${v}</b> (redondea a las centésimas si hace falta).`,
   ve_mod_s: (a, b, r) => `|v| = √(${a}² + ${b}²) = <b>${r}</b>.`,
   ve_comb_q: e => `Con u y v dados, calcula <b>${e}</b>.`,
+  ve_comb_d: (e, u, v) => `${e}, con u = ${u} y v = ${v}`,
   ve_comb_s: (mul, sum) => `${mul ? `Multiplicamos cada vector por su número: ${mul}. ` : ""}Sumamos componente a componente: ${sum}.`,
   ve_pm_q: (A, B) => `Calcula el punto medio del segmento de extremos A${A} y B${B}.`,
   ve_pm_s: (e, r) => `Se hace la media de las coordenadas: M = ${e} = <b>${r}</b>.`,

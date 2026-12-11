@@ -365,7 +365,7 @@ class Renderer:
                         paper += " sky"
                     sky = f";--sky:{sky}" if sky else ""
                     return (f'<figure class="wa-fig cap-top{side}" id="fig-{nfig[0]}"><div class="wa-sheet{paper}" style="--w:{w}{sky}">'
-                            f'<div class="wa-fig-band"><div class="wa-fig-cap">{caps_safe(pie)}</div></div>'
+                            f'<div class="wa-fig-band"><div class="wa-fig-cap">{caps_safe(pie, self.site["lang"])}</div></div>'
                             f'<img src="{img[0]}" width="{w}" height="{h}" alt="{lab}. {esc(re.sub("<[^>]+>", "", pie))}" loading="lazy">'
                             f'</div>{capt}</figure>')
                 return (f'<figure class="wa-fig{side}"><img src="{img[0]}" width="{w}" height="{h}" alt="{esc(re.sub("<[^>]+>", "", cap))}" loading="lazy">'
@@ -712,7 +712,10 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
     stage = site["etapas"]
 
     def stage_course(e, g):
-        """Nombre local del curso: {n} = año dentro de la etapa (es: «3.º de ESO»), {g} = grado (en: «Grade 9»)."""
+        """Nombre local del curso: {n} = año dentro de la etapa (es: «3.º de ESO»), {g} = grado (en: «Grade 9»).
+        Si la etapa trae «cursos» (lista, uno por grado desde «desde»), el nombre es el de la lista (fr: CP, CE1…)."""
+        if e.get("cursos"):
+            return str(e["cursos"][g - e["desde"]])
         return e["curso"].replace("{n}", str(g - e["desde"] + 1)).replace("{g}", str(g))
 
     def grade_label(g):
@@ -721,8 +724,13 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
                 return stage_course(e, g)
         return ""
 
+    def grade_tag(g):
+        """Cómo se nombra un grado al lado de un título («Título (Grado 5)») y en la portada: ui.grade del motor
+        o, si está, site.yaml → etiqueta_grado, con {g} = grado y {c} = nombre del curso (fr: «{c}» → «CM2»)."""
+        return (site.get("etiqueta_grado") or ui["grade"]).replace("{g}", str(g)).replace("{c}", grade_label(g))
+
     def grade_full(g):
-        gr, lb = ui['grade'].replace('{g}', str(g)), grade_label(g)
+        gr, lb = grade_tag(g), grade_label(g)
         return gr if lb == gr else f"{gr} ({lb})"   # «Grado 9 (3.º de ESO)»; en inglés, solo «Grade 9»
 
     # Títulos (para los enlaces internos). Una lección cuyo título se repite en
@@ -778,7 +786,7 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
         count[m["titulo"]] = count.get(m["titulo"], 0) + 1
     for m in lessons_meta.values():
         c = m["_course"]
-        tagged = f"{m['titulo']} ({ui['grade'].replace('{g}', str(c['grado']))})"
+        tagged = f"{m['titulo']} ({grade_tag(c['grado'])})"
         dup = count[m["titulo"]] > 1 or m["titulo"] in titles
         m["search"] = tagged if dup else m["titulo"]
         m["path"] = reg(m["search"], c["id"])
@@ -1080,7 +1088,7 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
         for g in range(e["desde"], e["hasta"] + 1):
             cs = by_grade.get(g, [])
             cards = "".join(subject_card(c) for c in cs) or f'<p class="wa-muted">{esc(ui["soon"])}</p>'
-            lb, gr = stage_course(e, g), ui["grade"].replace("{g}", str(g))
+            lb, gr = stage_course(e, g), grade_tag(g)
             grades += (f'<div class="wa-grade" data-grade="{g}"><h4>{esc(lb)}'
                        + (f' <small>{esc(gr)}</small>' if gr != lb else "") + f'</h4><div class="wa-scs">{cards}</div></div>')
         panels.append(f'<section class="wa-stagepanel" role="tabpanel" data-stage="{si}" data-from="{e["desde"]}" data-to="{e["hasta"]}">'

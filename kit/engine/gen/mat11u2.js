@@ -80,7 +80,7 @@ def("m11.cx.div", (R, S, H) => {
   const p = R.int(-5, 5), q = rnz(R, -5, 5), c = rnz(R, -4, 4), d = rnz(R, -4, 4);   // c, d ≠ 0: denominador c² + d² ≥ 2
   const a = p * c - q * d, b = p * d + q * c, den = c * c + d * d;
   const num = [a * c + b * d, b * c - a * d];
-  const pr = `${pc(a, b)}${pc(c, -d)} = ${terms([[a * c, ""], [-a * d, "i"], [b * c, "i"], [-b * d, "i²"]])} = ${cx(num[0], num[1])}`;
+  const ex = terms([[a * c, ""], [-a * d, "i"], [b * c, "i"], [-b * d, "i²"]]), pr = `${pc(a, b)}${pc(c, -d)} = ${ex}${ex === cx(num[0], num[1]) ? "" : ` = ${cx(num[0], num[1])}`}`;   // sin «−40 − 20i = −40 − 20i» cuando no hay nada que agrupar
   const dn = `${c < 0 ? `(${neg(c)})` : c}² + ${d < 0 ? `(${neg(d)})` : d}² = ${den}`;
   const sp = `${H.frac(neg(num[0]), den)} ${num[1] < 0 ? "−" : "+"} ${H.frac(Math.abs(num[1]), den)}i`;
   return { q: S.m11.cx_q(`${H.frac(cx(a, b), cx(c, d))}`), kind: "fields", fields: fields(S, p, q),

@@ -197,7 +197,7 @@ def("m2.prueba", (R, S) => {
 def("m2.prob", (R, S) => {
   const T = S.m2.PB, k = R.int(0, 4), big = R.r() < 0.5, [N, fN] = R.pick(T.nombres);
   let M, fM; do [M, fM] = R.pick(T.nombres); while (M === N);
-  const [obj, fo, hi] = R.pick(k === 1 || k === 3 ? T.objs.slice(0, 3) : T.objs);   // los puntos no se regalan ni se pegan
+  const [obj, fo, hi] = R.pick(k === 3 ? T.objs.slice(0, 2) : k === 1 ? T.objs.slice(0, 3) : T.objs);   // los puntos no se regalan; en el álbum, solo cromos y pegatinas
   let a, b;
   for (;;) {   // a > b; casi siempre se lleva
     a = big ? R.int(120, hi) : R.int(25, 99); b = big ? R.int(15, a - 10) : R.int(11, a - 5);

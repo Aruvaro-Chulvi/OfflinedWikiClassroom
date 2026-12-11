@@ -32,11 +32,14 @@ function t(key, vars) {
   return s;
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Rótulo de una casilla: texto del generador; se escapa todo salvo <sub> y <sup> (O<sub>2</sub>).
+const escLabel = s => esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g, "<$1$2>");
 
 // ── Formato matemático ──────────────────────────────────────────────────
 // Lo que cambia con el idioma lo fija i18n/<lang>.js (ver auditoria/wikiaula/traduccion/MOTOR.md):
 //   L.num = { group, decimal, groupMin }   separadores: 12 500,75 (es) · 12,500.75 (en); groupMin = cifras
-//                                          desde las que se agrupa (es 5: 2026 y 46 378; en 4: 1,000)
+//                                          desde las que se agrupa (es 5: 2026 y 46 378; en 4: 1,000); list (opcional):
+//                                          separador de las listas de la respuesta (fr «1 ; 2 ; 4»)
 //   L.sym = { mul, times, div, sci,        · del álgebra · × de Primaria · «:» o «÷» · «·» o «×» en 6,02·10²³
 //             sciSpace }                   (sciSpace: siempre con espacios alrededor del signo científico)
 //   L.ordAbbr(n, fem)                      3.º / 3.ª · 3rd
@@ -45,8 +48,19 @@ const NUM = Object.assign({ group: " ", decimal: ",", groupMin: 5 }, L.num || 
 const NUM_ES = NUM.decimal === "," && /^[ \u00a0\u202f]$/.test(NUM.group);   // ¿números como en español?
 const SYM = Object.assign({ mul: "·", times: "×", div: ":", sci: "·" }, L.ops || {}, L.sym || {});
 //   L.money = { code, sym, before, cent, coins, bills }   moneda: «2,50 €» (es) · «$2.50» (en); monedas y billetes
-//                                          que existen, en céntimos (los usan SVG.money y los generadores de dinero)
+//                                          que existen, en céntimos (los usan SVG.money y los generadores de dinero);
+//                                          space (opcional): espacio entre la cifra y el símbolo (fr: inseparable)
 //   L.time(h, m)                           hora del reloj: 19:05 (es) · 7:05 p.m. (en)
+//   L.fields = { colon, sep }              respuesta de casillas: «x: 3 · y: 6» (es, en) · «x : 3 ; y : 6» (fr);
+//                                          si el rótulo acaba en «=», va sin colon («x = 3»)
+const FIELDS = Object.assign({ colon: ": ", sep: " · " }, L.fields || {});
+const fieldsHtml = (fields, vals) => fields.map((f, i) => {
+  const lab = escLabel(f.label), v = vals(f, i);
+  return /=\s*$/.test(String(f.label)) ? `${lab.replace(/\s*$/, "")} ${v}` : `${lab}${FIELDS.colon}${v}`;
+}).join(FIELDS.sep);
+const FRAC_GROUP = !/^[ \u00a0\u202f]$/.test(NUM.group);   // ¿agrupar los miles en las fracciones? (en sí; es no)
+const fracTerm = v => FRAC_GROUP && /^[-−]?\d+$/.test(String(v))
+  ? String(v).replace(/\d+/, d => d.length < NUM.groupMin ? d : d.replace(/\B(?=(\d{3})+(?!\d))/g, NUM.group)) : v;
 const MONEY = Object.assign({ code: "EUR", sym: "€", before: false, cent: " c", coins: [1, 2, 5, 10, 20, 50, 100, 200], bills: [500, 1000, 2000, 5000, 10000, 20000, 50000] }, L.money || {});
 const H = {
   mul: SYM.mul, times: SYM.times, div: SYM.div, sci: SYM.sci,
@@ -70,15 +84,17 @@ const H = {
   jsn: s => String(s).replace(".", NUM.decimal),
   // Números escritos a la española en los datos de un generador («0,301», «−393,5», «10 000», «4562»)
   // → formato del idioma («0.301», «10,000», «4,562» en inglés). Con el formato español (coma decimal y
-  // espacio de miles: es, fr, pt, ru) devuelve el texto tal cual.
-  esn: s => NUM_ES ? String(s) : String(s).replace(/\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g, m => {
+  // espacio de miles desde 5 cifras: es, pt, ru) devuelve el texto tal cual; fr (espacio desde 4 cifras): «4 562».
+  esn: s => NUM_ES && NUM.groupMin >= 5 ? String(s) : String(s).replace(/\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g, m => {
     const [i, d] = m.replace(/[ \u00a0\u202f]/g, "").split(",");
     return (i.length > 1 && i[0] === "0" ? i : H.n(+i)) + (d ? NUM.decimal + d : "");
   }),
   // Ordinal abreviado: 3.º, 3.ª (es) · 3rd (en)
   ord: (n, fem) => L.ordAbbr ? L.ordAbbr(n, fem) : `${n}.${fem ? "ª" : "º"}`,
   pow: (b, e) => `${b}<sup>${e}</sup>`,
-  frac: (a, b) => `<span class="wa-fr"><span>${a}</span><span class="wa-frs">/</span><span>${b}</span></span>`,
+  // Fracción a/b. Si el idioma agrupa los miles con un signo (en «,»; no con espacio, como es), un término
+  // que sea un entero sin formato de NUM.groupMin cifras o más lleva el separador: 1,378/1,000 (en) · 1378/1000 (es)
+  frac: (a, b) => `<span class="wa-fr"><span>${fracTerm(a)}</span><span class="wa-frs">/</span><span>${fracTerm(b)}</span></span>`,
   // Raíz escrita con símbolos: la página la convierte en fórmula (KaTeX)
   sqrt: x => /</.test(String(x)) ? `<span class="wa-sqrt">√<span>${x}</span></span>` : /^[\w.,]+$/.test(String(x)) ? `√${x}` : `√(${x})`,
   // Dinero según L.money: H.money(2.5, true) → «2,50 €» (es) · «$2.50» (en); sin always, las cantidades
@@ -86,7 +102,7 @@ const H = {
   moneyCfg: MONEY,
   money(x, always) {
     const s = WA.MATH.eur(x, H, always), neg = s[0] === "−", a = neg ? s.slice(1) : s;
-    return (neg ? "−" : "") + (MONEY.before ? MONEY.sym + a : a + " " + MONEY.sym);
+    return (neg ? "−" : "") + (MONEY.before ? MONEY.sym + a : a + (MONEY.space != null ? MONEY.space : " ") + MONEY.sym);
   },
   cents: c => `${c}${MONEY.cent}`,
   // Hora del reloj según L.time: 19:05 (es) · 7:05 p.m. (en)
@@ -505,6 +521,7 @@ function parseDec(s) {
 function gcdI(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }
 function parseFrac(s) {   // → [n, d] con d > 0, o null
   s = String(s || "").trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/^\+(?=\d)/, "");
+  if (GROUPED) s = s.replace(/-?[\d.,]+/g, p => GROUPED.test(p) ? p.split(OTH).join("") : p);   // en: «1,378/1,000» = 1378/1000
   let m = /^(-?\d+)\/(-?\d+)$/.exec(s);
   if (m) { let n = +m[1], d = +m[2]; if (!d) return null; if (d < 0) { n = -n; d = -d; } return [n, d]; }
   m = /^-?\d+$/.exec(s);
@@ -613,7 +630,7 @@ function exprEqual(a, b, vars, upToConst) {
   }
   return n >= 3;
 }
-const normText = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.¡!¿?]/g, "").replace(/\s+/g, " ").trim();
+const normText = s => String(s || "").toLowerCase().replace(/[’‘ʼ´`]/g, "'").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[.¡!¿?]/g, "").replace(/\s+/g, " ").trim();
 const near = (a, b, tol) => Math.abs(a - b) <= (tol != null ? tol : 1e-9 * Math.max(1, Math.abs(b)));
 
 const INT_DEC = new RegExp(`^\\s*[−–+-]?\\d+\\${OTH}\\d{1,2}\\s*$`);
@@ -664,10 +681,10 @@ function answerHtml(item) {
     case "frac": return item.ans[1] === 1 ? H.n(item.ans[0]) : (item.ans[0] < 0 ? "−" : "") + H.frac(Math.abs(item.ans[0]), item.ans[1]);
     case "expr": return esc(item.ans);
     case "text": return esc([].concat(item.ans)[0]);
-    case "fields": return item.fields.map(f => `${esc(f.label)}: ${answerHtml(Object.assign({ kind: "int" }, f))}`).join(" · ");
+    case "fields": return fieldsHtml(item.fields, f => answerHtml(Object.assign({ kind: "int" }, f)));
     case "choice": return item.opts[item.correct];
     case "multi": return item.correct.length ? item.correct.map(i => item.opts[i]).join(", ") : "—";
-    case "set": return item.ans.length ? item.ans.map(x => Number.isInteger(x) ? H.n(x) : H.dec(x)).join(item.sep === ";" ? "; " : ", ") : "—";
+    case "set": return item.ans.length ? item.ans.map(x => Number.isInteger(x) ? H.n(x) : H.dec(x)).join(NUM.list || (item.sep === ";" ? "; " : ", ")) : "—";
     case "factors": { const f = WA.MATH.factorize(item.ans); return Object.keys(f).map(Number).sort((a, b) => a - b).map(p => f[p] > 1 ? H.pow(p, f[p]) : p).join(" " + H.mul + " "); }
   }
   return "";
@@ -675,7 +692,7 @@ function answerHtml(item) {
 function userHtml(item, val) {
   if (item.kind === "choice") return val == null ? "—" : item.opts[val];
   if (item.kind === "multi") return (val || []).length ? val.map(i => item.opts[i]).join(", ") : "—";
-  if (item.kind === "fields") return item.fields.map((f, i) => `${esc(f.label)}: ${esc(val[i] || "—")}`).join(" · ");
+  if (item.kind === "fields") return fieldsHtml(item.fields, (f, i) => esc(val[i] || "—"));
   return esc(val || "—");
 }
 WA.check = check; WA.answerHtml = answerHtml; WA.parseExpr = parseExpr; WA.parseNum = parseNum;
@@ -843,7 +860,7 @@ function mountPractice(el) {
       case "frac": return `<input class="wa-in" autocomplete="off" aria-label="${esc(t("empty"))}">${hint(it, "hintFrac")}`;
       case "expr": return `<input class="wa-in wide" autocomplete="off" spellcheck="false" aria-label="${esc(t("empty"))}">${hint(it, "hintExpr")}`;
       case "text": return `<input class="wa-in wide" autocomplete="off" aria-label="${esc(t("empty"))}">${hint(it)}`;
-      case "fields": return `<div class="wa-fields">${it.fields.map(f => `<label><span>${esc(f.label)}</span><input class="wa-in${f.kind === "expr" ? " wide" : ""}" ${!f.kind || f.kind === "int" ? 'inputmode="numeric"' : f.kind === "num" ? 'inputmode="decimal"' : ""} autocomplete="off"></label>`).join("")}</div>${hint(it)}`;
+      case "fields": return `<div class="wa-fields">${it.fields.map(f => `<label><span>${escLabel(f.label)}</span><input class="wa-in${f.kind === "expr" ? " wide" : ""}" ${!f.kind || f.kind === "int" ? 'inputmode="numeric"' : f.kind === "num" ? 'inputmode="decimal"' : ""} autocomplete="off"></label>`).join("")}</div>${hint(it)}`;
       case "choice": return `<div class="wa-opts">${it.opts.map((o, k) => `<button type="button" class="wa-opt" data-k="${k}">${o}</button>`).join("")}</div>`;
       case "multi": return `<div class="wa-opts multi">${it.opts.map((o, k) => `<button type="button" class="wa-opt" data-k="${k}" aria-pressed="false">${o}</button>`).join("")}</div><div class="wa-hint">${esc(t("hintMulti"))}</div>`;
       case "set": return `<input class="wa-in wide" autocomplete="off">${hint(it, it.sep === ";" ? "hintListSemi" : "hintList")}`;

@@ -2,7 +2,9 @@
    Complete since 2026-11-11 (Grade 3 translation); the Grade 5 pilot had translated m3.simetria and m3.circulo.
    Adaptations: dollars and US coins (m3.dinero counts change up to the next quarter, then to the dollar),
    12-hour clock with a.m./p.m. (except the 24-hour clock exercise, kept with its a.m./p.m. pair),
-   calendar weeks starting on Sunday and dates written month/day/year, names from nombres.json. */
+   calendar weeks starting on Sunday and dates written month/day/year, names from nombres.json.
+   US adaptation 2026-11-17: cents under $1 (cents1), no "Hours: 0" box (minSolo), regrouping across zeros
+   explained at once (rs_col z/lend), circle / region inside a circle, "best name" for quadrilaterals. */
 "use strict";
 (function () {
 const G = window.WA.I18N.en.gen;
@@ -26,8 +28,8 @@ function jumps(h, m, d) {
   const out = [];
   let H = h, M = m, left = d;
   while (left >= 60) { H++; left -= 60; out.push(`Add 1 hour: ${end(t12(H, M))}`); }
-  if (left && M + left >= 60 && M) { const a = 60 - M; H++; M = 0; left -= a; out.push(`Add ${a} minutes: ${end(t12(H, M))}`); }
-  if (left) { M += left; out.push(`Add ${left === d ? left : `the ${left}`} minutes${left === d ? "" : " that are left"}: ${end(t12(H, M))}`); }
+  if (left && M + left >= 60 && M) { const a = 60 - M; H++; M = 0; left -= a; out.push(`Add ${a} ${pl(a, "minute", "minutes")}: ${end(t12(H, M))}`); }
+  if (left) { M += left; out.push(`Add ${left === d ? left : `the ${left}`} ${pl(left, "minute", "minutes")}${left === d ? "" : left === 1 ? " that is left" : " that are left"}: ${end(t12(H, M))}`); }
   return out.join(" ");
 }
 const ctxT = ["A cartoon episode", "Soccer practice", "The movie"];   // 0 short, 1 a while, 2 long
@@ -92,22 +94,30 @@ Object.assign(S, {
   // column subtraction with US regrouping (the lesson in English): when the top digit is smaller, take 1 from the
   // next place on top (one less there) and add 10 to this digit. Same answer as the Spanish method: the generator
   // passes `carry` = 1 when this column gave 1 to the column on its right, so the top digit is now top − 1.
-  rs_col: (p, top, b0, has, carry, borrow, r, lead) => {
+  // z: how many 0s there are on top just to the left when this column regroups; lend: the digit that lends
+  // (regrouping across zeros is explained all at once: "There are 0 tens, so regroup 1 hundred")
+  rs_col: (p, top, b0, has, carry, borrow, r, lead, z, lend) => {
     const col = COL[p], now = top - carry;
     if (!has && !carry) return `${col}: there is nothing on the bottom. Bring down the <b>${top}</b>.`;
-    if (carry && top === 0) {   // regrouping across a zero: 0 → 10 → 9
+    if (carry && top === 0) {   // regrouping across a zero: 0 → 10 → 9, already explained in the column that regrouped
       const rest = has ? `9 − ${b0} = <b>${r}</b>.` : `Nothing on the bottom: bring down the <b>${r}</b>.`;
-      return `${col}: the top digit is 0, so it first gets 1 from the next place on top: the 0 becomes 10. After giving 1 to the right, it is 9. ${rest}`;
+      return `${col}: this 0 on top became 9 when you regrouped. ${rest}`;
     }
     const pre = carry ? `the ${top} on top gave 1 to the right, so it is now ${now}. ` : "", up = s => pre ? s[0].toUpperCase() + s.slice(1) : s;
     if (lead) return `${col}: ${pre}${has ? `${now} − ${b0} = 0` : "0 is left"} (a 0 on the left is not written).`;
     if (!has) return `${col}: ${pre}${up("nothing")} on the bottom: bring down the <b>${r}</b>.`;
+    if (borrow && z) {
+      const one = ["one", "ten", "hundred", "thousand", "ten thousand"], ps = COL.slice(p + 1, p + 1 + z).map(c => c.toLowerCase());
+      const and = xs => xs.length === 1 ? xs[0] : xs.length === 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`;
+      const zeros = and(ps.map(c => `0 ${c}`)), nines = and(ps.slice().reverse().map(c => `the ${c}`));
+      return `${col}: ${pre}${up("you")} can't take ${b0} from ${now}. There are ${zeros} on top, so regroup 1 ${one[p + 1 + z]}: the ${lend} becomes ${lend - 1}, ${nines} become 9, and the ${col.toLowerCase()} become ${now + 10}. ${now + 10} − ${b0} = <b>${r}</b>.`;
+    }
     if (borrow) return `${col}: ${pre}${up("you")} can't take ${b0} from ${now}, so regroup: take 1 from the next place on top, and the ${now} becomes ${now + 10}. ${now + 10} − ${b0} = <b>${r}</b>.`;
     return `${col}: ${pre}${now} − ${b0} = <b>${r}</b>.`;
   },
   resta_s: (steps, a, b, r) => `Subtract in columns, starting with the ones. When the top digit is smaller, regroup: take 1 from the next place on top (cross it out and write one less), and add 10 to the top digit.<br>${steps.join("<br>")}<br>${a} − ${b} = <b>${r}</b>. Check: ${r} + ${b} = ${a}.`,
   est_q: (e, p) => `Estimate <b>${e}</b> by rounding each number to ${p}.`,
-  est_s: (a, b, add, e, exact) => `Round: ${a} ${add ? "+" : "−"} ${b} = <b>${e}</b>. (The exact answer is ${exact}: the estimate is close.)`,
+  est_s: (a, b, add, e, exact) => `Round: ${a} ${add ? "+" : "−"} ${b} = <b>${e}</b>. (The exact answer is ${exact}: ${e === exact ? "the estimate is exactly right!" : "the estimate is close."})`,
   pb_q: [
     (N, a, b, c) => `A library has ${a} books. It lends out ${b} on Monday and ${c} on Tuesday. How many books are left on the shelves?`,
     (N, n, p, pay) => `${N} buys ${n} movie tickets for $${p} each and pays with a $${pay} bill. How many dollars does ${N} get back?`,
@@ -231,13 +241,15 @@ Object.assign(S, {
   // what lasts: 0 a short while (an episode), 1 a while (practice), 2 a long time (the movie)
   dur_q: (h, m, d, c) => `${ctxT[c ?? 2]} starts at ${t12(h, m)} and lasts ${durT(d)}. What time does it end?`,
   dur_s: (h, m, d, H2, M2) => `Count forward in jumps (60 minutes = 1 hour). ${jumps(h, m, d)} It ends at <b>${t12(H2, M2)}</b>${/\.$/.test(t12(H2, M2)) ? "" : "."}`,
-  cuanto_q: (h, m, H2, M2, c) => `${ctxT[c]} starts at ${t12(h, m)} and ends at ${end(t12(H2, M2))} How long does it last? Write the hours and the minutes.`,
+  minSolo: true,   // m3.tiempo: if it lasts less than an hour, only the Minutes box (no "Hours: 0")
+  cuanto_q: (h, m, H2, M2, c) => `${ctxT[c]} starts at ${t12(h, m)} and ends at ${end(t12(H2, M2))} How long does it last? ${H2 * 60 + M2 - h * 60 - m < 60 ? "Write the minutes." : "Write the hours and the minutes."}`,
   cuanto_s: (h, m, H2, M2, d) => `Count forward from ${t12(h, m)} to ${end(t12(H2, M2))} ${jumps(h, m, d)} In all, <b>${d < 60 ? `${d} min` : d % 60 ? `${Math.floor(d / 60)} h ${d % 60} min` : `${d / 60} h`}</b>.`,
   // [thing, lowest and highest price in cents]
   papeleria: [["a notebook", 120, 450], ["a pen", 50, 250], ["an eraser", 30, 120], ["a pencil", 40, 150], ["a pencil case", 300, 900],
     ["a folder", 150, 400], ["a marker", 80, 250], ["a ruler", 80, 300], ["a pencil sharpener", 50, 200], ["a glue stick", 100, 300]],
   juguetes: [["A yo-yo", 150, 450], ["A ball", 300, 900], ["A puzzle", 500, 1500], ["A comic book", 300, 900], ["A kite", 600, 1600], ["A storybook", 800, 1900], ["A card game", 300, 800]],
   din_q: (x, a, y, b) => `You buy ${x} for ${a} and ${y} for ${b}. How much do you pay in all?`,
+  cents1: true,   // m3.dinero: amounts under $1 are written in cents (35¢), with only the Cents box
   eur_f: "Dollars",
   cent: "Cents",
   din_s: (a, b, s, t) => `Add the cents and the dollars separately (100 cents = $1): in all, <b>${t}</b>.`,
@@ -253,13 +265,13 @@ Object.assign(S, {
   ang_s: ["It is smaller than the corner of a sheet of paper: <b>acute</b>.", "It is like the corner of a sheet of paper (the little square shows it): <b>right</b>.", "It is wider than the corner of a sheet of paper: <b>obtuse</b>."],
   rec_q: "What kind of lines are these?",
   rec_o: ["Parallel", "Perpendicular", "Intersecting (not perpendicular)"],
-  rec_s: ["They never meet, even if we make them longer: they are <b>parallel</b>.", "They cross and make right angles: they are <b>perpendicular</b>.", "They cross, but they do not make right angles: they are <b>intersecting</b>."],
+  rec_s: ["They never meet, even if you make them longer: they are <b>parallel</b>.", "They cross and make right angles: they are <b>perpendicular</b>.", "They cross, but they do not make right angles: they are <b>intersecting</b>."],
   el_w: ["sides", "vertices", "angles"],
   el_q: w => `How many <b>${w}</b> does this polygon have?`,
   el_s: (n, w) => `It has <b>${n}</b> ${w}. A polygon has as many sides as vertices and as angles.`,
-  cu_q: "What kind of quadrilateral is this?",
+  cu_q: "What is the best name for this quadrilateral?",
   cu_o: ["Square", "Rectangle", "Rhombus", "Trapezoid", "Quadrilateral with no parallel sides"],
-  cu_s: ["4 equal sides and 4 right angles (the little squares): <b>square</b>. Even if it is turned, it is still a square.", "4 right angles (the little squares), and the opposite sides are the same length: <b>rectangle</b>.", "4 equal sides but no right angles: <b>rhombus</b>.", "Only two sides are parallel: <b>trapezoid</b>.", "No side is parallel to another: <b>quadrilateral with no parallel sides</b>."],
+  cu_s: ["4 equal sides and 4 right angles (the little squares): <b>square</b>. Even if it is turned, it is still a square. (A square is also a rectangle and a rhombus, but “square” tells you the most.)", "4 right angles (the little squares), and the opposite sides are the same length: <b>rectangle</b>.", "4 equal sides but no right angles: <b>rhombus</b>.", "Only two sides are parallel: <b>trapezoid</b>.", "No side is parallel to another: <b>quadrilateral with no parallel sides</b>."],
   tr_q: s => `A triangle has sides of ${s.replace(/, ([^,]*)$/, ", and $1")}. What kind of triangle is it?`,
   tr_o: ["Equilateral", "Isosceles", "Scalene"],
   tr_s: ["All three sides are equal: <b>equilateral</b>.", "It has two equal sides: <b>isosceles</b>.", "All three sides are different: <b>scalene</b>."],
@@ -273,8 +285,8 @@ Object.assign(S, {
   rad_q: d => `A circle has a diameter of ${d} cm. What is its radius?`,
   rad_s: (d, r) => `The radius is half the diameter: ${d} ÷ 2 = <b>${r} cm</b>.`,
   cc_q: ["What do you call the closed curved line that forms the edge of a wheel?", "What do you call the flat surface inside a circle, like a coin?"],
-  cc_o: ["Circle", "Disk"],
-  cc_s: ["It is only the edge, a line: a <b>circle</b>.", "It is the surface inside: a <b>disk</b>."],
+  cc_o: ["A circle", "The region inside a circle"],
+  cc_s: ["It is only the edge, a line: a <b>circle</b>.", "It is the surface inside: <b>the region inside a circle</b> (its interior)."],
   cats: ["dogs", "cats", "fish", "birds", "rabbits"],
   gb_q: c => `The bar graph shows the pets that the children at a school have. How many <b>${c}</b> are there? (Look at the scale.)`,
   gb_s: (step, c, v) => v % step ? `The scale counts by ${step}s. The bar for ${c} ends exactly halfway between ${v - v % step} and ${v - v % step + step}: it is <b>${v}</b>.` : `The scale counts by ${step}s. The bar for ${c} goes up to <b>${v}</b>.`,
@@ -311,7 +323,7 @@ S.SR = {
   doble2_s: (t, r) => `Each number is double the one before: ${t[0]} + ${t[0]} = ${t[1]}, ${t[1]} + ${t[1]} = ${t[2]}, ${t[2]} + ${t[2]} = ${t[3]}. The next one is double ${t[3]}: ${t[3]} + ${t[3]} = <b>${r}</b>.`,
   cols: ["red", "blue", "green", "yellow"],
   pulsera_q: n => `Your sister is making a bracelet by repeating the same little part over and over. What color will bead number <b>${n}</b> be?`,
-  pulsera_s: (core, L, ends, n, r, c) => `The core of the pattern has ${L} beads (${core}), and it repeats. ${ends ? `The cores end at beads ${ends}. ` : ""}Bead ${n} is the ${ord(r)} bead of a core: it is <b>${c}</b>.`,
+  pulsera_s: (core, L, ends, n, r, c) => `The core of the pattern has ${L} beads (${core}), and it repeats. ${ends ? `The cores end at beads ${ends}. ` : ""}Bead ${n} is the ${ord(r)}${r === L ? " (last)" : ""} bead of a core: it is <b>${c}</b>.`,
   torre_q: k => `Look at how the towers grow. If they keep growing the same way, how many cubes will tower number ${k} have?`,
   torre_s: (d, list, k, r) => `Each tower has ${d} more ${pl(d, "cube", "cubes")} than the one before: ${list}. Tower ${k} has <b>${r}</b> cubes.`,
   esc_q: e => `What number goes in the box? <b>${e}</b>`,
@@ -460,7 +472,7 @@ S.EM = {
     ["the weight of a third grader", ["About 30 kg", "About 3 kg", "About 300 kg"], "A newborn baby weighs 3 kg, and a big motorcycle weighs 300 kg. An 8- or 9-year-old child weighs <b>about 30 kg</b>."],
     ["the weight of a pencil", ["About 5 g", "About 5 kg", "About 500 g"], "A pencil weighs about as much as a few paper clips: <b>about 5 g</b>. 5 kg would be five 1 kg bags of rice."],
     ["the weight of a big bag of rice", ["About 1 kg", "About 1 g", "About 100 kg"], "A big bag of rice weighs <b>about 1 kg</b>: it is one of our benchmarks."],
-    ["the water in a mop bucket", ["About 10 L", "About 10 mL", "About 1,000 L"], "10 mL is a couple of teaspoons, and 1,000 L fills a huge tank. A bucket holds <b>about 10 L</b>, like 10 cartons of milk."],
+    ["the water in a mop bucket", ["About 10 L", "About 10 mL", "About 1,000 L"], "10 mL is a couple of teaspoons, and 1,000 L fills a huge tank. A bucket holds <b>about 10 L</b>, like 10 big bottles of water."],
     ["the water in a glass", ["About 250 mL", "About 250 L", "About 25 mL"], "A glass is a quarter of a liter: <b>about 250 mL</b>. 250 L would not even fit in a bathtub."],
     ["the water in a teaspoon", ["About 5 mL", "About 5 L", "About 500 mL"], "A teaspoon is very small: <b>about 5 mL</b>. 500 mL is two glasses."],
     ["the water in a bathtub", ["About 200 L", "About 200 mL", "About 2 L"], "2 L is two big bottles. A bathtub holds <b>about 200 L</b>."],

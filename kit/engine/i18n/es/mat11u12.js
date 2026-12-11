@@ -5,11 +5,12 @@ const G = window.WA.I18N.es.gen;
 const S = G.m11 = G.m11 || {};
 Object.assign(S, {
   es_rg_q: (xb, yb, sx2, sxy) => `De una variable bidimensional se sabe que x̄ = ${xb}, ȳ = ${yb}, la varianza de x es s<sub>x</sub>² = ${sx2} y la covarianza es s<sub>xy</sub> = ${sxy}. Calcula la recta de regresión de y sobre x, y = mx + n.`,
+  es_rg_f: ["m", "n"],   // casillas de la pendiente y la ordenada en el origen
   es_rg_s: (sxy, sx2, m, sub, n) => `Pendiente: m = s<sub>xy</sub>/s<sub>x</sub>² = ${sxy}/${sx2} = <b>${m}</b>. La recta pasa por (x̄, ȳ): n = ȳ − m·x̄ = ${sub} = <b>${n}</b>.`,
   es_est_q: (xb, yb, sx2, sxy, x0) => `De una variable bidimensional se sabe que x̄ = ${xb}, ȳ = ${yb}, s<sub>x</sub>² = ${sx2} y s<sub>xy</sub> = ${sxy}. Usa la recta de regresión de y sobre x para estimar el valor de y cuando x = ${x0}.`,
   es_est_s: (m, yb, xb, x0, y0, sub) => `m = s<sub>xy</sub>/s<sub>x</sub>² = ${m}. La recta es y − ${yb} = ${m}(x − ${xb}); para x = ${x0}: y = ${sub} = <b>${y0}</b>.`,
   es_cov_q: (xs, ys) => `Calcula la covarianza de los datos x: ${xs}; y: ${ys} (cada x con la y que ocupa su misma posición). Redondea a las centésimas.`,
-  es_cov_s: (mx, my, mxy, c, sg, sub, ex) => `x̄ ${ex ? "=" : "≈"} ${mx}, ȳ ${ex ? "=" : "≈"} ${my} y la media de los productos x·y ${ex ? "es" : "es ≈"} ${mxy}. s<sub>xy</sub> = (media de x·y) − x̄·ȳ ${ex ? "=" : "≈"} ${sub} ≈ <b>${c}</b>. ${sg > 0 ? "Es positiva: cuando x aumenta, y tiende a aumentar." : sg < 0 ? "Es negativa: cuando x aumenta, y tiende a disminuir." : "Es 0: no hay tendencia lineal."}`,
+  es_cov_s: (mx, my, mxy, c, sg, sub, ex, exc) => `x̄ ${ex ? "=" : "≈"} ${mx}, ȳ ${ex ? "=" : "≈"} ${my} y la media de los productos x·y ${ex ? "es" : "es ≈"} ${mxy}. s<sub>xy</sub> = (media de x·y) − x̄·ȳ ${ex ? "=" : "≈"} ${sub} ${exc ? "=" : "≈"} <b>${c}</b>. ${sg > 0 ? "Es positiva: cuando x aumenta, y tiende a aumentar." : sg < 0 ? "Es negativa: cuando x aumenta, y tiende a disminuir." : "Es 0: no hay tendencia lineal."}`,
   es_co_q: r => `El coeficiente de correlación lineal de dos variables es r = ${r}. ¿Cómo es la relación entre ellas?`,
   es_co_o: ["Fuerte y positiva", "Débil y positiva", "Prácticamente no hay relación lineal", "Débil y negativa", "Fuerte y negativa"],
   es_co_s: [
@@ -39,7 +40,7 @@ Object.assign(S, {
   CR2: {
     f: ["fuerte", "débil", "prácticamente nula"],
     q0: (sxy, sx, sy) => `En una variable bidimensional, la covarianza es s<sub>xy</sub> = ${sxy} y las desviaciones típicas son s<sub>x</sub> = ${sx} y s<sub>y</sub> = ${sy}. Calcula el coeficiente de correlación r y el de determinación R² (redondea a las centésimas).`,
-    s0: (sxy, sx, sy, pr, r, f, pos, r2, pc) => `r = s<sub>xy</sub>/(s<sub>x</sub>·s<sub>y</sub>) = ${sxy}/(${sx} · ${sy}) = ${sxy}/${pr} ≈ <b>${r}</b>: correlación ${f}${f === "prácticamente nula" ? "" : pos ? " y positiva" : " y negativa"}. R² = r² ≈ <b>${r2}</b>: la recta explica alrededor de un ${pc} % de la variación de y.`,
+    s0: (sxy, sx, sy, pr, r, f, pos, r2, pc, exr, exr2) => `r = s<sub>xy</sub>/(s<sub>x</sub>·s<sub>y</sub>) = ${sxy}/(${sx} · ${sy}) = ${sxy}/${pr} ${exr ? "=" : "≈"} <b>${r}</b>: correlación ${f}${f === "prácticamente nula" ? "" : pos ? " y positiva" : " y negativa"}. R² = r² ${exr2 ? "=" : "≈"} <b>${r2}</b>: la recta explica alrededor de un ${pc} % de la variación de y.`,
     q1: (xs, ys) => `Calcula el coeficiente de correlación r de los datos x: ${xs}; y: ${ys} (cada x con la y de su misma posición). Redondea a las centésimas.`,
     s1: (mx, my, mx2, vx, my2, vy, mxy, c, pmx, pmy, r, f, pos) => `Medias: x̄ = ${mx}, ȳ = ${my}. Varianzas: s<sub>x</sub>² = (media de x²) − x̄² = ${mx2} − ${pmx}² = ${vx}; s<sub>y</sub>² = ${my2} − ${pmy}² = ${vy}. Covarianza: s<sub>xy</sub> = (media de x·y) − x̄·ȳ = ${mxy} − ${pmx} · ${pmy} = ${c}. r = s<sub>xy</sub>/(s<sub>x</sub>·s<sub>y</sub>) = ${c}/√(${vx} · ${vy}) ≈ <b>${r}</b>: correlación ${f}${f === "prácticamente nula" ? "" : pos ? " y positiva" : " y negativa"}.`,
   },

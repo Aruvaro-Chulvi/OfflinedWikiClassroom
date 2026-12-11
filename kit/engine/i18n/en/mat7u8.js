@@ -80,7 +80,7 @@ Object.assign(S, {
   gr_seg_q: (n, recta) => recta
     ? `There are ${n} points on a plane, and no three of them are on the same line. How many different lines pass through two of these points?`
     : `You mark <b>${n} points</b> on a line. How many different line segments have two of these points as endpoints?`,
-  gr_seg_s: (n, recta, sum, r) => `From the first point, you can draw ${n - 1} ${recta ? "lines" : "segments"} (one to each of the other points). From the second point, ${n - 2} new ones (the one that joins it to the first point is already counted), and so on up to the next-to-last point, which adds only one.<br>Total: ${sum} = <b>${r}</b>.`,
+  gr_seg_s: (n, recta, sum, r) => `From the first point, you can draw ${n - 1} ${recta ? "lines" : "segments"} (one to each of the other points). From the second point, ${n - 2} new ones (the one that connects it to the first point is already counted), and so on up to the next-to-last point, which adds only one.<br>Total: ${sum} = <b>${r}</b>.`,
   gr_fig_q: t => `Which figure ${t}?`,
   gr_figs: ["Line", "Ray", "Line segment"],
   // [description, index of the answer, why]

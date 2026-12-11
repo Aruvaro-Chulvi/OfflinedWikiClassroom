@@ -87,6 +87,8 @@ Object.assign(S, {
     (k, T, r) => `Cada semivida queda la mitad: ${["1", "1/2", "1/4", "1/8", "1/16"].slice(0, k + 1).join(" → ")}. Para que quede 1/${2 ** k} hacen falta ${k} ${k === 1 ? "semivida" : "semividas"}: ${k} · ${T} = <b>${r} años</b>`],
 
   // ── Unidad 4 ──
+  // nombres de los elementos de Z = 1 a 20, en orden (fq9.capas)
+  els_n: ["hidrógeno", "helio", "litio", "berilio", "boro", "carbono", "nitrógeno", "oxígeno", "flúor", "neón", "sodio", "magnesio", "aluminio", "silicio", "fósforo", "azufre", "cloro", "argón", "potasio", "calcio"],
   ca_q: (n, Z) => `¿Cuántos electrones tiene en su última capa el ${n} (Z = ${Z})?`,
   ca_s: (dist, r) => `Distribución: ${dist}. En la última capa hay <b>${r}</b>.`,
   ca_gp_q: (n, Z) => `El ${n} tiene Z = ${Z}. ¿En qué grupo y en qué periodo de la tabla está?`,
@@ -157,6 +159,8 @@ Object.assign(S, {
     [["Ca", "O2"], ["CaO"], [2, 1, 2], "O: 2 a la izquierda → 2 CaO. Ca: 2 a la derecha → 2 Ca.", ""],
     [["SO2", "O2"], ["SO3"], [2, 1, 2], "S: 1 = 1. O: 4 a la izquierda y 3 a la derecha. Con 2 SO₂ y 2 SO₃: S, 2 = 2; O, 4 + 2 = 6 → 1 O₂.", "lluvia ácida"],
   ],
+  // [elemento A, elemento B, compuesto] de las 6 parejas de fq9.proust (1:8, 7:4, 3:2, 3:8, 23:35,5, 2:1; las proporciones van en el código)
+  pr_n: [["hidrógeno", "oxígeno", "el agua"], ["hierro", "azufre", "el sulfuro de hierro"], ["magnesio", "oxígeno", "el óxido de magnesio"], ["carbono", "oxígeno", "el dióxido de carbono"], ["sodio", "cloro", "el cloruro de sodio"], ["cobre", "azufre", "el sulfuro de cobre(II)"]],
   pr_q: [(a, b, A, B, m, C) => `En ${C}, ${a} g de ${A} se ${a === 1 ? "combina" : "combinan"} con ${b} g de ${B}. ¿Cuántos gramos de ${B} reaccionan con ${m} g de ${A}?`,
     (a, b, A, B, m, C) => `En ${C}, ${a} g de ${A} se ${a === 1 ? "combina" : "combinan"} con ${b} g de ${B}. ¿Cuántos gramos de ${C.replace(/^el /, "")} se forman con ${m} g de ${A}?`,
     (mA, A, mB, B, C, a, b) => `Mezclas ${mA} g de ${A} con ${mB} g de ${B}. En ${C}, ${a} g de ${A} se ${a === 1 ? "combina" : "combinan"} con ${b} g de ${B}. ¿Sobra algo?`],
@@ -262,6 +266,8 @@ Object.assign(S, {
     (W, kW, t, h, mins, d, r) => `Pasamos a kW: ${W} W = ${kW} kW.${mins ? ` Pasamos a horas: ${t} min = ${h} h.` : ""} E = P · t = ${kW} · ${h} · ${d} = <b>${r} kWh</b>`,
     (k, p, r) => `${k} · ${p} = <b>${r} €</b>`, (R0, I, r) => `Ley de Ohm: I = V / R = 230 / ${R0} = ${I} A. Potencia: P = V · I = 230 · ${I} = <b>${r} W</b> (o, con el efecto Joule, P = I² · R = ${I}² · ${R0}, que da lo mismo).`,
     (I, R0, r) => `Efecto Joule: P = I² · R = ${I}² · ${R0} = <b>${r} W</b>`],
+  po_red: 230,   // tensión de la red de casa (V): fq9.potencia
+  po_R0: [23, 46, 92, 115, 230],   // calefactores conectados a la red (Ω): la intensidad sale exacta
   aparatos: [["un televisor", 100], ["un secador", 1800], ["una bombilla LED", 10], ["un ordenador", 200], ["un horno", 2000], ["una consola", 150], ["un calefactor", 1500], ["una plancha", 2300], ["un cargador de móvil", 5]],
 
   // ── Unidad 8 ──
@@ -272,6 +278,7 @@ Object.assign(S, {
   me_s: [(m, v, r) => `E<sub>c</sub> = ½ · ${m} · ${v}² = <b>${r} J</b>`, (m, h, r) => `E<sub>p</sub> = ${m} · 9,8 · ${h} = <b>${r} J</b>`, (h, r, v2, exact) => `Se conserva la energía: arriba toda es potencial y abajo toda es cinética, m · g · h = ½ · m · v². La masa está en los dos lados y se tacha: ½ · v² = 9,8 · ${h}, es decir, v² = 2 · 9,8 · ${h} = ${v2}. Para quitar el cuadrado hacemos la raíz: v = √${v2} ${exact ? "=" : "≈"} <b>${r} m/s</b>`,
     (h1, h2, dh, half, v2, r, exact) => `Se conserva la energía mecánica: m · g · ${h1} = ½ · m · v² + m · g · ${h2}. La masa está en todos los términos y se tacha: ½ · v² = 9,8 · ${h1} − 9,8 · ${h2} = 9,8 · ${dh} = ${half}. Así, v² = 2 · ${half} = ${v2}. Para quitar el cuadrado hacemos la raíz: v = √${v2} ${exact ? "=" : "≈"} <b>${r} m/s</b>`,
     (v, hv, r, exact) => `Abajo toda la energía es cinética y arriba, potencial: ½ · m · ${v}² = m · 9,8 · h. La masa se tacha: ${hv} = 9,8 · h, y h = ${hv} / 9,8 ${exact ? "=" : "≈"} <b>${r} m</b>`],
+  cl_sus: ["agua", "aceite", "aluminio", "hierro", "cobre"],   // calores específicos 4180, 2000, 900, 450, 385 (en el código; el primero, el agua)
   cl_q: [(m, sus, c, t1, t2) => `¿Qué energía (J) hace falta para calentar ${m} kg de ${sus} (c = ${c} J/(kg·°C)) de ${t1} °C a ${t2} °C?`, (m1, t1, m2, t2) => `Se mezclan ${m1} kg de agua a ${t1} °C con ${m2} kg de agua a ${t2} °C. ¿Cuál es la temperatura final (°C)?`],
   cl_s: [(m, c, d, r) => `Q = m · c · ΔT = ${m} · ${c} · ${d} = <b>${r} J</b>`, (m1, t1, m2, t2, r, exact) => `Llamamos t<sub>f</sub> a la temperatura final. Calor cedido = calor absorbido: ${m2} · 4180 · (${t2} − t<sub>f</sub>) = ${m1} · 4180 · (t<sub>f</sub> − ${t1}). Tachamos 4180 y quitamos los paréntesis: ${m2 * t2} − ${m2 === 1 ? "" : m2 + " "}t<sub>f</sub> = ${m1 === 1 ? "" : m1 + " "}t<sub>f</sub> − ${m1 * t1}. Pasamos las t<sub>f</sub> a un lado y los números al otro: ${m2 * t2} + ${m1 * t1} = ${m1 + m2} t<sub>f</sub>, es decir, ${m1 * t1 + m2 * t2} = ${m1 + m2} t<sub>f</sub>. Así, t<sub>f</sub> = ${m1 * t1 + m2 * t2} / ${m1 + m2} ${exact ? "=" : "≈"} <b>${r} °C</b>`],
   re_q: (u, c) => `Una máquina consume ${c} J y produce ${u} J de energía útil. ¿Cuál es su rendimiento (%)?`,

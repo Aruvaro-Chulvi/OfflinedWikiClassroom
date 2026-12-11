@@ -40,7 +40,7 @@ def("m9.cota", (R, S, H) => {
     const T = Math.floor(X / 10 ** (4 - k)), dig = Math.floor(X / 10 ** (3 - k)) % 10, t = rd(T / 10 ** k, k), r = rd((T + (dig >= 5 ? 1 : 0)) / 10 ** k, k);
     if (X % 10 ** (4 - k) === 0 || X % 10 === 0) return null;
     return { q: S.m9.tr0_q(H.dec(x), k), kind: "fields", fields: [{ label: S.m9.tr0_f[0], kind: "num", ans: t, tol: 1e-9 }, { label: S.m9.tr0_f[1], kind: "num", ans: r, tol: 1e-9 }],
-      sol: S.m9.tr0_s(H.dec(x), k, H.dec(t), dig, r > x ? H.dec(r) : null, H.dec(r)) };
+      sol: S.m9.tr0_s(H.dec(x), k, t.toFixed(k).replace(".", WA.H.ds), dig, r > x ? r.toFixed(k).replace(".", WA.H.ds) : null, r.toFixed(k).replace(".", WA.H.ds)) };   // con sus k cifras: 7,40, no 7,4
   }
   // cifras significativas de un decimal (sin enteros acabados en cero, que son ambiguos)
   const z = R.int(0, 3), n = z ? R.int(2, 4) : R.int(3, 4);
@@ -190,7 +190,7 @@ def("m9.rad.suma", (R, S) => {
 
 // Notación científica: sumar con distinta potencia, elevar y hacer raíces (lo nuevo de 3.º; multiplicar y dividir ya está en m8.cientops).
 const P10 = e => `10<sup>${neg(e)}</sup>`;
-const SCI = (m, e, H) => `${H.dec(m)} · ${P10(e)}`;
+const SCI = (m, e, H) => `${H.dec(m)}${H.sx(true)}${P10(e)}`;
 const norm10 = (M, e) => {   // M entero positivo × 10^e → [mantisa, exponente]
   const L = String(M).length - 1;
   return [rd(M / 10 ** L, 6), e + L];
@@ -240,7 +240,7 @@ def("m9.suc.arit", (R, S) => {
   const a1 = R.int(-10, 15), d = rnz(R, -5, 6), k = R.int(0, 1);
   if (k === 0) { const n = R.int(8, 40); return { q: S.m9.pa_q(neg(a1), neg(d), n), kind: "int", ans: a1 + (n - 1) * d, sol: S.m9.pa_s(n, neg(a1), n - 1, neg(d), neg(a1 + (n - 1) * d)) }; }
   const i = R.int(2, 5), j = i + R.int(2, 6), ai = a1 + (i - 1) * d, aj = a1 + (j - 1) * d;
-  return { q: S.m9.pa2_q(i, neg(ai), j, neg(aj)), kind: "fields", fields: [{ label: "d", ans: d }, { label: "a₁", ans: a1 }], sol: S.m9.pa2_s(neg(aj), neg(ai), j - i, neg(d), neg(a1), i, (i - 1) * d) };
+  return { q: S.m9.pa2_q(i, neg(ai), j, neg(aj)), kind: "fields", fields: [{ label: S.m9.lb_d || "d", ans: d }, { label: S.m9.lb_a1 || "a₁", ans: a1 }], sol: S.m9.pa2_s(neg(aj), neg(ai), j - i, neg(d), neg(a1), i, (i - 1) * d) };
 });
 def("m9.suc.geom", (R, S, H) => {
   const a1 = rnz(R, -5, 6), r = R.pick([2, 3, -2, -3, 2]), k = R.r();
@@ -252,7 +252,7 @@ def("m9.suc.geom", (R, S, H) => {
     const n = R.int(4, r === 2 || r === -2 ? 8 : 6); return { q: S.m9.pg_q(neg(a1), neg(r), n), kind: "int", ans: a1 * r ** (n - 1), sol: S.m9.pg_s(n, neg(a1), neg(r), n - 1, neg(a1 * r ** (n - 1))) };
   }
   if (k < 0.55) { const seq = [0, 1, 2].map(i => a1 * r ** i);
-    return { q: S.m9.pg2_q(seq.map(neg).join(", ")), kind: "fields", fields: [{ label: "r", ans: r }, { label: S.m9.next, ans: a1 * r ** 3 }], sol: S.m9.pg2_s(neg(seq[1]), neg(seq[0]), neg(r), neg(a1 * r ** 3)) }; }
+    return { q: S.m9.pg2_q(seq.map(neg).join(", ")), kind: "fields", fields: [{ label: S.m9.lb_r || "r", ans: r }, { label: S.m9.next, ans: a1 * r ** 3 }], sol: S.m9.pg2_s(neg(seq[1]), neg(seq[0]), neg(r), neg(a1 * r ** 3)) }; }
   if (k < 0.75) {   // la razón a partir de dos términos (tres saltos: r³)
     const i = R.int(1, 4), ai = a1 * r ** (i - 1), aj = ai * r ** 3;
     return { q: S.m9.pg3_q(i, neg(ai), i + 3, neg(aj)), kind: "int", ans: r, sol: S.m9.pg3_s(neg(aj), neg(ai), neg(r ** 3), neg(r)) };
@@ -501,8 +501,7 @@ def("m9.sis.problema", (R, S, H) => {
   const c = R.int(10, 25) / 10, t = R.int(15, 40) / 10, p = R.int(2, 4), q = R.int(1, 3), u = R.int(1, 3), v = R.int(2, 4);
   if (p * v === q * u) return null;
   const E = x => WA.MATH.eur(x, H), E2 = x => x.toFixed(2).replace(".", WA.H.ds);   // precios con dos decimales: 1,40 €; 3,00 €
-  return { q: S.m9.sp_q[2](p, q, E(rd(p * c + q * t)), u, v, E(rd(u * c + v * t))), kind: "fields", fields: [{ label: S.m9.sp_f[2][0], kind: "num", ans: c, tol: 0.011 }, { label: S.m9.sp_f[2][1], kind: "num", ans: t, tol: 0.011 }],
-    ansHtml: `${S.m9.sp_f[2][0]}: ${E2(c)} · ${S.m9.sp_f[2][1]}: ${E2(t)}`,
+  return { q: S.m9.sp_q[2](p, q, E(rd(p * c + q * t)), u, v, E(rd(u * c + v * t))), kind: "fields", fields: [{ label: S.m9.sp_f[2][0], kind: "num", ans: c, tol: 0.011, ansHtml: E2(c) }, { label: S.m9.sp_f[2][1], kind: "num", ans: t, tol: 0.011, ansHtml: E2(t) }],   // precios con dos decimales; «rótulo: valor» y separador, los del idioma (L.fields)
     sol: S.m9.sp_s[2](E2(c), E2(t), p, q, E2(rd(p * c + q * t)), u, v, E2(rd(u * c + v * t)), E2(rd(u * (p * c + q * t))), E2(rd(p * (u * c + v * t))), u * q, p * v, p * v - u * q, E2(rd(p * (u * c + v * t) - u * (p * c + q * t))), E2(rd(q * t)), E2(rd(p * c))) };
 });
 const H_ = x => String(x).replace(".", WA.H.ds);
@@ -555,7 +554,8 @@ def("m9.recta", (R, S) => {
 def("m9.fn.estudio", (R, S) => {
   const up = R.r() < 0.5, xs = [R.int(-5, -2)]; for (let i = 0; i < 3; i++) xs.push(xs[i] + R.int(1, 3));
   let ys; do { ys = [R.int(-3, 3)]; for (let i = 0; i < 3; i++) ys.push(ys[i] + ((i % 2 === 0) === up ? 1 : -1) * R.int(1, 4)); } while (Math.max(...ys) > 6 || Math.min(...ys) < -6);
-  const ymin = Math.min(...ys), ymax = Math.max(...ys), I = (a, b, o) => o ? `(${neg(a)}, ${neg(b)})` : `[${neg(a)}, ${neg(b)}]`;
+  const ivf = S.m9.iv || ((a, b, o) => o ? `(${a}, ${b})` : `[${a}, ${b}]`);   // fr: ]a ; b[ y [a ; b]
+  const ymin = Math.min(...ys), ymax = Math.max(...ys), I = (a, b, o) => ivf(neg(a), neg(b), o);
   const A = WA.SVG.axes(Math.min(xs[0] - 1, 0), Math.max(xs[3] + 1, 0), Math.min(ymin - 1, 0), Math.max(ymax + 1, 0), { w: 300, h: 260 });
   const body = `<polyline points="${xs.map((x, i) => `${A.X(x)},${A.Y(ys[i])}`).join(" ")}" fill="none" stroke="${WA.SVG.C.blue}" stroke-width="2.5"/>` + [0, 3].map(i => `<circle cx="${A.X(xs[i])}" cy="${A.Y(ys[i])}" r="4" fill="${WA.SVG.C.blue}"/>`).join("");
   const pic = "<br>" + A.svg(body), k = R.int(0, 3);
@@ -695,7 +695,7 @@ def("m9.geo", (R, S) => {
   if (k === 1) { const a = R.int(0, 60), b = R.int(0, 60), na = R.r() < 0.5, nb = R.r() < 0.6, d = Math.abs((na ? a : -a) - (nb ? b : -b)); if (!d) return null; const L = (l, n) => l ? `${l}° ${n ? "N" : "S"}` : "0°"; return { q: S.m9.ge_q[1](L(a, na), L(b, nb)), kind: "int", ans: d * 111, sol: how(a, b, na, nb, 1) + S.m9.ge_s[1](d, d * 111) }; }
   if (k === 3) {   // ¿qué hora solar es?
     const n = R.int(1, 11), e = R.r() < 0.5, h0 = R.pick([12, 12, 9, 15, 18]), h = (h0 + (e ? n : -n) + 24) % 24;
-    return { q: S.m9.ge_q[3](h0, `${15 * n}° ${e ? "E" : S.m9.O}`), kind: "int", ans: h, sol: S.m9.ge_s[3](15 * n, n, e, h0, h) };
+    return Object.assign({ q: S.m9.ge_q[3](h0, `${15 * n}° ${e ? "E" : S.m9.O}`), sol: S.m9.ge_s[3](15 * n, n, e, h0, h) }, S.m9.ge_ans ? S.m9.ge_ans(h) : { kind: "int", ans: h });   // en: hora de 12 h con a.m./p.m.
   }
   const la = R.int(1, 70), lo = R.int(1, 170), n = R.r() < 0.5, e = R.r() < 0.5;
   const ok = S.m9.ge_o[(n ? 0 : 2) + (e ? 1 : 0)];
@@ -707,15 +707,15 @@ def("m9.poliedro", (R, S, H) => {
   const v = R.r();
   if (v < 0.4) {
     const [fs, kv, name] = R.pick(S.m9.ph_sol), lados = fs.reduce((s, [c, n]) => s + c * n, 0), C = fs.reduce((s, [c]) => s + c, 0), A = lados / 2, V = lados / kv;
-    return { q: S.m9.ph_q(fs.map(([c, n]) => S.m9.ph_c(c, n)).join(" y "), kv), kind: "fields", fields: [{ label: S.m9.ph_f[0], ans: A }, { label: S.m9.ph_f[1], ans: V }],
+    return { q: S.m9.ph_q(S.m9.ph_and(fs.map(([c, n]) => S.m9.ph_c(c, n))), kv), kind: "fields", fields: [{ label: S.m9.ph_f[0], ans: A }, { label: S.m9.ph_f[1], ans: V }],
       sol: S.m9.ph_s(fs.map(([c, n]) => `${c} · ${n}`).join(" + "), lados, A, kv, V, C, name) };
   }
   if (v < 0.7) {   // Euler despejando, sin decir el nombre en el enunciado
-    const n = R.int(3, 10), [C, V, A, name] = R.pick([[n + 2, 2 * n, 3 * n, S.m9.ph_pr(n)], [n + 1, n + 1, 2 * n, S.m9.ph_py(n)], [4, 4, 6, "un tetraedro"], [8, 6, 12, "un octaedro"], [12, 20, 30, "un dodecaedro"], [20, 12, 30, "un icosaedro"]]);
+    const n = R.int(3, 10), [C, V, A, name] = R.pick([[n + 2, 2 * n, 3 * n, S.m9.ph_pr(n)], [n + 1, n + 1, 2 * n, S.m9.ph_py(n)], [4, 4, 6, S.m9.pe_n[0]], [8, 6, 12, S.m9.pe_n[1]], [12, 20, 30, S.m9.pe_n[2]], [20, 12, 30, S.m9.pe_n[3]]]);
     const t = R.int(0, 2);
     return { q: S.m9.pe_q[t](C, V, A), kind: "int", ans: [C, V, A][t], sol: S.m9.pe_s[t](C, V, A, name) };
   }
-  const [n, name] = R.pick([[4, "tetraedro"], [8, "octaedro"], [20, "icosaedro"]]), L = R.int(2, 12), h = Math.sqrt(L * L - L * L / 4), a1 = L * h / 2, At = n * a1;
+  const [n, name] = R.pick([[4, S.m9.pa_n[0]], [8, S.m9.pa_n[1]], [20, S.m9.pa_n[2]]]), L = R.int(2, 12), h = Math.sqrt(L * L - L * L / 4), a1 = L * h / 2, At = n * a1;
   return { q: S.m9.pa_q3(name, L), kind: "num", ans: rd(At, 1), tol: Math.max(0.15, At / 200),
     sol: S.m9.pa_s3(L, H.dec(L / 2), H.dec(rd(h, 2)), H.dec(rd(a1, 2)), n, H.dec(rd(At, 1))) };
 });
@@ -771,9 +771,9 @@ def("m9.es.cuartiles", (R, S, H) => {
   const Q = p => { const pos = n * p; return Number.isInteger(pos) ? [(xs[pos - 1] + xs[pos]) / 2, pos, true] : [xs[Math.ceil(pos) - 1], Math.ceil(pos), false]; };
   const [q1, p1, e1] = Q(1 / 4), [me, p2, e2] = Q(1 / 2), [q3, p3, e3] = Q(3 / 4);
   const ex = (name, num, f, pos, ent, v) => S.m9.cq_pos(name, num, n, H.dec(rd(n * f, 2)), pos, ent, H.dec(v));
-  const steps = [ex("Q<sub>1</sub>", "1/4", 1 / 4, p1, e1, q1), ex("Me", "1/2", 1 / 2, p2, e2, me), ex("Q<sub>3</sub>", "3/4", 3 / 4, p3, e3, q3)].join(" ");
+  const steps = [ex("Q<sub>1</sub>", "1/4", 1 / 4, p1, e1, q1), ex(S.m9.cu_me, "1/2", 1 / 2, p2, e2, me), ex("Q<sub>3</sub>", "3/4", 3 / 4, p3, e3, q3)].join(" ");
   const shown = R.shuffle(xs.slice());
-  if (k < 0.45) return { q: S.m9.cu_q(shown.join(", ")), kind: "fields", fields: [{ label: "Q₁", kind: "num", ans: q1, tol: 1e-9 }, { label: "Me", kind: "num", ans: me, tol: 1e-9 }, { label: "Q₃", kind: "num", ans: q3, tol: 1e-9 }], sol: S.m9.cu_s(xs.join(", "), n, steps) };
+  if (k < 0.45) return { q: S.m9.cu_q(shown.join(", ")), kind: "fields", fields: [{ label: "Q₁", kind: "num", ans: q1, tol: 1e-9 }, { label: S.m9.cu_me, kind: "num", ans: me, tol: 1e-9 }, { label: "Q₃", kind: "num", ans: q3, tol: 1e-9 }], sol: S.m9.cu_s(xs.join(", "), n, steps) };
   const ric = q3 - q1;
   if (k < 0.6) return { q: S.m9.ri_q2(shown.join(", ")), kind: "num", ans: ric, tol: 1e-9, sol: S.m9.ri_s2(xs.join(", "), n, steps, H.dec(q1), H.dec(q3), H.dec(ric)) };
   const lo = q1 - 1.5 * ric, hi = q3 + 1.5 * ric, out = xs.filter(x => x < lo || x > hi);
@@ -787,7 +787,8 @@ def("m9.es.agrupados", (R, S, H) => {
     const w = R.pick([2, 5, 10]), a0 = R.pick([0, 0, w, 2 * w]), c = R.int(4, 5);
     let fs; do fs = Array.from({ length: c }, () => R.int(2, 12)); while (fs.filter(f => f === Math.max(...fs)).length > 1);
     const marks = fs.map((_, i) => a0 + w * i + w / 2), N = fs.reduce((a, b) => a + b, 0), sx = marks.reduce((a, m, i) => a + m * fs[i], 0);
-    const cls = fs.map((_, i) => `[${a0 + w * i}, ${a0 + w * (i + 1)}${i === c - 1 ? "]" : ")"}`);
+    const clf = S.m9.cls || ((a, b, last) => `[${a}, ${b}${last ? "]" : ")"}`);   // fr: [150 ; 155[
+    const cls = fs.map((_, i) => clf(a0 + w * i, a0 + w * (i + 1), i === c - 1));
     const tbl = S.m9.ag_table(cls, fs);
     if (v < 0.35) return { q: S.m9.ag_q[0](tbl), kind: "num", ans: rd(sx / N), tol: 0.011, sol: S.m9.ag_s[0](marks.map(m => H.dec(m)).join(", "), marks.map((m, i) => `${H.dec(m)} · ${fs[i]}`).join(" + "), H.dec(sx), N, H.dec(rd(sx / N))) };
     if (v < 0.52) { const im = fs.indexOf(Math.max(...fs)); return Object.assign({ q: S.m9.ag_q[1](tbl), sol: S.m9.ag_s[1](cls[im], fs[im]) }, choice(R, cls[im], cls.filter((_, i) => i !== im))); }
@@ -858,8 +859,8 @@ def("m9.pb.union", (R, S, H) => {
     const nA = Math.floor(N / a), nB = Math.floor(N / b), both = Array.from({ length: Math.floor(N / l) }, (_, i) => l * (i + 1)), ans = fr(nA + nB - both.length, N);
     return { q: S.m9.un_q(N, a, b), kind: "frac", ans, sol: S.m9.un_s(N, a, b, nA, nB, both, l, `${nA + nB - both.length}/${N}`, F.html(ans, H)) };
   }
-  const [x, nx, y, ny, nxy] = R.pick(S.m9.un_bar), ans = fr(nx + ny - nxy, 40);
-  return { q: S.m9.ub_q(x, y), kind: "frac", ans, sol: S.m9.ub_s(x, nx, y, ny, nxy, `${nx + ny - nxy}/40`, F.html(ans, H)) };
+  const N = S.m9.un_deck || 40, [x, nx, y, ny, nxy] = R.pick(S.m9.un_bar), ans = fr(nx + ny - nxy, N);   // cartas de la baraja del idioma (es: española de 40; en: de 52)
+  return { q: S.m9.ub_q(x, y), kind: "frac", ans, sol: S.m9.ub_s(x, nx, y, ny, nxy, `${nx + ny - nxy}/${N}`, F.html(ans, H)) };
 });
 def("m9.pb.condicionada", (R, S, H) => {
   const a = R.int(5, 40), b = R.int(5, 40), c = R.int(5, 40), d = R.int(5, 40), k = R.int(0, 2);

@@ -12,7 +12,7 @@ Object.assign(S, {
   es_vars: ["Categorical", "Discrete quantitative", "Continuous quantitative"],
   es_var_items: [
     ["hair color", 0], ["favorite sport", 0], ["cell phone brand", 0], ["country of birth", 0], ["blood type", 0],
-    ["number of siblings", 1], ["number of books read in a year", 1], ["score on a multiple-choice test (from 0 to 10, whole numbers only)", 1], ["number of pets", 1], ["number of goals in a game", 1],
+    ["number of siblings", 1], ["number of books read in a year", 1], ["number of correct answers on a 10-question quiz", 1], ["number of pets", 1], ["number of goals in a game", 1],
     ["height", 2], ["weight", 2], ["time it takes to get to school", 2], ["high temperature of the day", 2], ["length of a jump", 2],
     ["ZIP code", 0, "It is a number, but it is a label, not an amount: it makes no sense to add ZIP codes or find their mean. It is <b>categorical</b>."],
     ["a player's jersey number", 0, "It is a number, but it only tells the players apart: it makes no sense to add jersey numbers. It is <b>categorical</b>."],
@@ -48,8 +48,8 @@ Object.assign(S, {
     pct_q: (tab, c) => `In this frequency table:${tab}What percent of the data values are “${c}”?`,
     pct_s: (n, N, d, p) => `Relative frequency: ${n} ÷ ${N} = ${d}. To write it as a percent, multiply by 100: <b>${p}%</b>.`,
     encuestas: [["prefer to go to the beach on vacation", "people"], ["have a pet", "people"], ["read at least one book a month", "people"], ["walk to school", "students"]],
-    // "walk to school" goes with "students" (the solution says "students" too)
-    inv_q: (N, p, que) => { const who = /school/.test(que) ? "students" : "people"; return `In a survey of ${N} ${who}, ${p}% ${que}. How many ${who} is that?`; },
+    // who: "people" or "students" (the same word as in the solution)
+    inv_q: (N, p, que, who) => `In a survey of ${N} ${who}, ${p}% ${que}. How many ${who} is that?`,
     inv_s: (N, p, r, cosa) => `As in the unit on percents: ${p}% of ${N} is ${N} · ${p} ÷ 100 = ${window.WA.H.n(N * p)} ÷ 100 = <b>${r}</b> ${r === 1 ? (cosa === "students" ? "student" : "person") : cosa}.`
       + (p % 10 === 0 ? ` (Mental math: 10% of ${N} is ${N / 10}${p === 10 ? "" : `, and ${p}% is ${p / 10} times as much`}.)` : ""),
   },
@@ -100,7 +100,7 @@ Object.assign(S, {
     fiable_s: (w, nmax, nmin) => `The more times you repeat the experiment, the closer the relative frequency gets to the probability. <b>${w}</b>'s estimate (${N(nmax)} tosses) is more reliable than the one from only ${N(nmin)}.`,
   },
   pb_urna_s: (sum, tot, fav, col) => `Possible outcomes: all the balls, ${sum} = ${tot}. Favorable outcomes: the ${col} ${fav === 1 ? "one" : "ones"}, ${fav}.`,
-  pb_s: (fav, tot, f0, r) => `Laplace's rule: favorable outcomes ÷ possible outcomes (${fav} out of ${tot}) = ${f0 === r ? `<b>${r}</b>` : `${f0} = <b>${r}</b>`}.`,
+  pb_s: (fav, tot, f0, r) => `Theoretical probability: favorable outcomes ÷ possible outcomes (${fav} out of ${tot}) = ${f0 === r ? `<b>${r}</b>` : `${f0} = <b>${r}</b>`}.`,
   pb_tipo_q: s => `What kind of event is this? <i>${s}</i>`,
   pb_tipos: ["Certain", "Neither certain nor impossible", "Impossible"],
   pb_tipo_items: [

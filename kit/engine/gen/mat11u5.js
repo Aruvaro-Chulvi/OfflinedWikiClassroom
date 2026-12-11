@@ -3,12 +3,13 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: (x ; y)), fijada al empezar cada generador
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;
 const { rnz, F } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
-const vec = (a, b) => `(${neg(a)}, ${neg(b)})`;
-const vF = (H, a, b) => `(${H.dec(a)}; ${H.dec(b)})`;
+const vec = (a, b) => P2(neg(a), neg(b));
+const vF = (H, a, b) => `(${H.dec(a)}${H.ds === "," ? ";" : ","} ${H.dec(b)})`;   // con coma decimal, «;» entre coordenadas
 const fields2 = (S, a, b, kind) => [{ label: S.m11.ve_f[0], kind: kind || "int", ans: a }, { label: S.m11.ve_f[1], kind: kind || "int", ans: b }];
 const sq = (a, b) => { const m2 = a * a + b * b, r = Math.sqrt(m2); return Number.isInteger(r) ? String(r) : `√${m2}`; };
 const f2 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(2).replace(".", WA.H.ds);   // siempre dos decimales: 5,10
@@ -18,14 +19,14 @@ const add = (a, b) => `${neg(a)} ${b < 0 ? "−" : "+"} ${Math.abs(b)}`;        
 def("m11.ve.componentes", (R, S, H) => {
   const A = [R.int(-6, 6), R.int(-6, 6)], B = [R.int(-6, 6), R.int(-6, 6)];
   const v = [B[0] - A[0], B[1] - A[1]];
-  return { q: S.m11.ve_comp_q(vec(...A), vec(...B)), kind: "fields", fields: fields2(S, ...v), sol: S.m11.ve_comp_s(`(${neg(B[0])} − ${pn(A[0])}, ${neg(B[1])} − ${pn(A[1])}) = ${vec(...v)}`) };
+  return { q: S.m11.ve_comp_q(vec(...A), vec(...B)), kind: "fields", fields: fields2(S, ...v), sol: S.m11.ve_comp_s(`${P2(`${neg(B[0])} − ${pn(A[0])}`, `${neg(B[1])} − ${pn(A[1])}`)} = ${vec(...v)}`) };
 });
 def("m11.ve.modulo", (R, S, H) => {
   if (R.r() < 0.25) {   // vector unitario en la dirección de v (módulo entero)
     const [p, q, h] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [12, 5, 13], [9, 12, 15]]);
     const a = R.r() < 0.5 ? -p : p, b = R.r() < 0.5 ? -q : q, ua = rd(a / h, 2), ub = rd(b / h, 2);
     return { q: S.m11.ve_un_q(vec(a, b)), kind: "fields", fields: fields2(S, ua, ub, "num").map(f => Object.assign(f, { tol: 0.006 })),
-      sol: S.m11.ve_un_s(pn(a), pn(b), h, `(${neg(a)}/${h}, ${neg(b)}/${h})`, vF(H, rd(a / h, 2), rd(b / h, 2))) };
+      sol: S.m11.ve_un_s(pn(a), pn(b), h, P2(`${neg(a)}/${h}`, `${neg(b)}/${h}`), vF(H, rd(a / h, 2), rd(b / h, 2))) };
   }
   let a = R.int(-9, 9), b = R.int(-9, 9);
   if (!a && !b) a = 3;
@@ -40,8 +41,8 @@ def("m11.ve.combinacion", (R, S, H) => {
   const e = `${p === 1 ? "" : p === -1 ? "−" : neg(p)}u ${q < 0 ? "−" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}v`;
   const mul = (c, n, w) => c === 1 ? null : c === -1 ? `−${n} = ${vec(-w[0], -w[1])}` : `${neg(c)}${n} = ${neg(c)} · ${vec(...w)} = ${vec(c * w[0], c * w[1])}`;
   const steps = [mul(p, "u", u), mul(q, "v", v)].filter(Boolean);
-  return { q: S.m11.ve_comb_q(`${e}, con u = ${vec(...u)} y v = ${vec(...v)}`), kind: "fields", fields: fields2(S, ...r),
-    sol: S.m11.ve_comb_s(steps.join("; "), `${vec(...pu)} + ${vec(...qv)} = (${add(pu[0], qv[0])}, ${add(pu[1], qv[1])}) = <b>${vec(...r)}</b>`) };
+  return { q: S.m11.ve_comb_q(S.m11.ve_comb_d(e, vec(...u), vec(...v))), kind: "fields", fields: fields2(S, ...r),
+    sol: S.m11.ve_comb_s(steps.join("; "), `${vec(...pu)} + ${vec(...qv)} = ${P2(add(pu[0], qv[0]), add(pu[1], qv[1]))} = <b>${vec(...r)}</b>`) };
 });
 def("m11.ve.puntomedio", (R, S, H) => {
   const fP = (x, y, kind) => [{ label: S.m11.ve_pf[0], kind: kind || "int", ans: x }, { label: S.m11.ve_pf[1], kind: kind || "int", ans: y }];   // un punto: coordenadas, no componentes
@@ -54,7 +55,7 @@ def("m11.ve.puntomedio", (R, S, H) => {
   const A = [R.int(-8, 8), R.int(-8, 8)], B = [R.int(-8, 8), R.int(-8, 8)], M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
   const dec = !Number.isInteger(M[0]) || !Number.isInteger(M[1]);   // punto y coma solo si hay decimales
   return { q: S.m11.ve_pm_q(vec(...A), vec(...B)), kind: "fields", fields: fP(M[0], M[1], "num"),
-    sol: S.m11.ve_pm_s(`((${add(A[0], B[0])})/2, (${add(A[1], B[1])})/2)`, dec ? vF(H, ...M) : vec(...M)) };
+    sol: S.m11.ve_pm_s(P2(`(${add(A[0], B[0])})/2`, `(${add(A[1], B[1])})/2`), dec ? vF(H, ...M) : vec(...M)) };
 });
 def("m11.ve.escalar", (R, S, H) => {
   let u, v;   // sin el vector nulo
@@ -80,7 +81,7 @@ def("m11.ve.angulo", (R, S, H) => {
 def("m11.ve.perpendicular", (R, S, H) => {
   // u = (a, k), v = (b, c): a·b + k·c = 0 → k = −ab/c
   const a = rnz(R, -6, 6), b = rnz(R, -6, 6), c = rnz(R, -6, 6), k = F.make(-a * b, c);
-  return { q: S.m11.ve_perp_q(`(${neg(a)}, k)`, vec(b, c)), kind: "frac", ans: k, hint: S.m11.ve_hint, sol: S.m11.ve_perp_s(`${neg(a * b)} ${c < 0 ? "−" : "+"} ${Math.abs(c) === 1 ? "" : Math.abs(c)}k = 0`, F.html(k, H)) };
+  return { q: S.m11.ve_perp_q(P2(neg(a), "k"), vec(b, c)), kind: "frac", ans: k, hint: S.m11.ve_hint, sol: S.m11.ve_perp_s(`${neg(a * b)} ${c < 0 ? "−" : "+"} ${Math.abs(c) === 1 ? "" : Math.abs(c)}k = 0`, F.html(k, H)) };
 });
 def("m11.ve.paralelo", (R, S, H) => {
   if (R.r() < 0.3) {   // ¿están alineados A, B y C?
@@ -94,7 +95,7 @@ def("m11.ve.paralelo", (R, S, H) => {
   // u = (a, b), v = (c, k): a/c = b/k → k = bc/a
   const a = rnz(R, -6, 6), b = rnz(R, -6, 6), c = rnz(R, -6, 6), k = F.make(b * c, a);
   const ak = a === 1 ? "k" : a === -1 ? "−k" : `${neg(a)}k`;
-  return { q: S.m11.ve_par_q(vec(a, b), `(${neg(c)}, k)`), kind: "frac", ans: k, hint: S.m11.ve_hint, sol: S.m11.ve_par_s(`${neg(a)}/${pn(c)} = ${neg(b)}/k → ${a === 1 ? `k = ${neg(b)} · ${pn(c)}` : `${ak} = ${neg(b * c)}`}`, F.html(k, H)) };
+  return { q: S.m11.ve_par_q(vec(a, b), P2(neg(c), "k")), kind: "frac", ans: k, hint: S.m11.ve_hint, sol: S.m11.ve_par_s(`${neg(a)}/${pn(c)} = ${neg(b)}/k → ${a === 1 ? `k = ${neg(b)} · ${pn(c)}` : `${ak} = ${neg(b * c)}`}`, F.html(k, H)) };
 });
 def("m11.ve.proyeccion", (R, S, H) => {
   if (R.r() < 0.3) {   // el vector proyección, con |v| entero

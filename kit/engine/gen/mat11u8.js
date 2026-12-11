@@ -3,7 +3,9 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: ]a ; +∞[, ℝ \ {a}), fijada al empezar cada generador
+const IV = (l, lc, r, rc) => NT && NT.iv ? NT.iv(l, lc, r, rc) : `${lc ? "[" : "("}${l}, ${r}${rc ? "]" : ")"}`;
+const RM = (...v) => NT && NT.rm ? NT.rm(...v) : `ℝ − {${v.join(", ")}}`;
 const { rnz, lin, polyHtml, polyText } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const xm = a => a === 0 ? "x" : a > 0 ? `x − ${a}` : `x + ${-a}`;   // x − a
@@ -13,32 +15,34 @@ const sg = (c, t) => c ? (c < 0 ? " − " : " + ") + (Math.abs(c) === 1 && t ? "
 const pick4 = (R, ok, alts) => { const opts = R.shuffle([ok, ...[...new Set(alts)].filter(x => x !== ok).slice(0, 3)]); return { opts, correct: opts.indexOf(ok) }; };
 
 def("m11.fu.dominio", (R, S, H) => {
-  const a = R.int(-6, 6), k = R.int(0, 6), A = neg(a);
-  const I = { menos: `ℝ − {${A}}`, cerr: `[${A}, +∞)`, ab: `(${A}, +∞)`, izq: `(−∞, ${A}]`, izqab: `(−∞, ${A})`, R: "ℝ" };
+  const a = R.int(-6, 6), k = R.int(0, 6), A = neg(a), N = S.m11.nota || {};   // notación del idioma (opcional; fr: ]a ; +∞[, ℝ \ {a})
+  const iv = (l, lc, r, rc) => N.iv ? N.iv(l, lc, r, rc) : `${lc ? "[" : "("}${l}, ${r}${rc ? "]" : ")"}`, rm = (...v) => N.rm ? N.rm(...v) : `ℝ − {${v.join(", ")}}`;
+  const I = { menos: rm(A), cerr: iv(A, true, "+∞", false), ab: iv(A, false, "+∞", false), izq: iv("−∞", false, A, true), izqab: iv("−∞", false, A, false), R: "ℝ" };
   let f, ok, alts;
   if (k === 0) { f = `${R.int(1, 9)}/${pw(xm(a))}`; ok = I.menos; alts = [I.ab, I.cerr, I.R]; }
   else if (k === 1) { f = `√${pw(xm(a))}`; ok = I.cerr; alts = [I.ab, I.izq, I.menos]; }
   else if (k === 2) { f = `√(${am(a)})`; ok = I.izq; alts = [I.cerr, I.izqab, I.menos]; }
   else if (k === 3) { f = `ln(${xm(a)})`; ok = I.ab; alts = [I.cerr, I.menos, I.R]; }
-  else if (k === 4) { const b = R.int(1, 6); f = `${pw(lin(1, R.int(-5, 5)))}/(x² − ${b * b})`; ok = `ℝ − {−${b}, ${b}}`; alts = [`ℝ − {${b}}`, `(${b}, +∞)`, "ℝ", `ℝ − {${b * b}}`]; }
-  else if (k === 5) { const b = R.int(1, 6); f = `${R.int(1, 9)}/(x² + ${b * b})`; ok = "ℝ"; alts = [`ℝ − {−${b}, ${b}}`, `ℝ − {${b}}`, `(${b * b}, +∞)`]; }
-  else { f = polyHtml([rnz(R, -4, 4), R.int(-6, 6), R.int(-9, 9), R.int(-9, 9)]); ok = "ℝ"; alts = ["[0, +∞)", "ℝ − {0}", "(0, +∞)"]; }
+  else if (k === 4) { const b = R.int(1, 6); f = `${pw(lin(1, R.int(-5, 5)))}/(x² − ${b * b})`; ok = rm(`−${b}`, b); alts = [rm(b), iv(b, false, "+∞", false), "ℝ", rm(b * b)]; }
+  else if (k === 5) { const b = R.int(1, 6); f = `${R.int(1, 9)}/(x² + ${b * b})`; ok = "ℝ"; alts = [rm(`−${b}`, b), rm(b), iv(b * b, false, "+∞", false)]; }
+  else { f = polyHtml([rnz(R, -4, 4), R.int(-6, 6), R.int(-9, 9), R.int(-9, 9)]); ok = "ℝ"; alts = [iv(0, true, "+∞", false), rm(0), iv(0, false, "+∞", false)]; }
   return { q: S.m11.fu_dom_q(f), kind: "choice", ...pick4(R, ok, alts), sol: S.m11.fu_dom_s(k, A, ok) };
 });
 
 // Dominios de 1.º (Mates 10 usa m11.fu.dominio, que no se toca): varias condiciones, inecuaciones de 2.º grado y racionales.
 def("m11.fu.dominio2", (R, S, H) => {
-  const T = S.m11.fd_t, k = R.int(0, 3), ivN = (a, ca, b, cb) => `${a === -Infinity ? "(−∞" : (ca ? "[" : "(") + neg(a)}, ${b === Infinity ? "+∞)" : neg(b) + (cb ? "]" : ")")}`;
+  const T = S.m11.fd_t, k = R.int(0, 3), ivN = (a, ca, b, cb) => NT && NT.iv ? NT.iv(a === -Infinity ? "−∞" : neg(a), a !== -Infinity && ca, b === Infinity ? "+∞" : neg(b), b !== Infinity && cb)
+    : `${a === -Infinity ? "(−∞" : (ca ? "[" : "(") + neg(a)}, ${b === Infinity ? "+∞)" : neg(b) + (cb ? "]" : ")")}`;
   if (k === 0) {   // √((x − a)/(x − b)): cociente ≥ 0, el cero del denominador nunca entra
     let a, b; do { a = R.int(-5, 5); b = R.int(-5, 5); } while (a === b);
     const lo = Math.min(a, b), hi = Math.max(a, b), ca = lo === a, cb = hi === a;   // el cero del numerador entra
     const ok = `${ivN(-Infinity, false, lo, ca)} ∪ ${ivN(hi, cb, Infinity, false)}`;
-    const alts = [`${ivN(-Infinity, false, lo, true)} ∪ ${ivN(hi, true, Infinity, false)}`, ivN(lo, ca, hi, cb), `${ivN(-Infinity, false, lo, false)} ∪ ${ivN(hi, false, Infinity, false)}`, `ℝ − {${neg(b)}}`];
+    const alts = [`${ivN(-Infinity, false, lo, true)} ∪ ${ivN(hi, true, Infinity, false)}`, ivN(lo, ca, hi, cb), `${ivN(-Infinity, false, lo, false)} ∪ ${ivN(hi, false, Infinity, false)}`, RM(neg(b))];
     return { q: S.m11.fu_dom_q(`√((${xm(a)})/(${xm(b)}))`), kind: "choice", ...pick4(R, ok, alts), sol: T.s0(`(${xm(a)})/(${xm(b)})`, neg(a), neg(b), neg(lo), neg(hi), ok) };
   }
   if (k === 1) {   // ln(x² − b²): x² > b²
     const b = R.int(1, 6), ok = `${ivN(-Infinity, false, -b, false)} ∪ ${ivN(b, false, Infinity, false)}`;
-    const alts = [ivN(-b, false, b, false), `${ivN(-Infinity, false, -b, true)} ∪ ${ivN(b, true, Infinity, false)}`, ivN(b, false, Infinity, false), `ℝ − {${neg(-b)}, ${b}}`];
+    const alts = [ivN(-b, false, b, false), `${ivN(-Infinity, false, -b, true)} ∪ ${ivN(b, true, Infinity, false)}`, ivN(b, false, Infinity, false), RM(neg(-b), b)];
     return { q: S.m11.fu_dom_q(`ln(x² − ${b * b})`), kind: "choice", ...pick4(R, ok, alts), sol: T.s1(b * b, b, ok) };
   }
   if (k === 2) {   // √(x² − px) = √(x(x − p)): fuera de las raíces, con ellas
@@ -50,14 +54,14 @@ def("m11.fu.dominio2", (R, S, H) => {
   // √(x − a)/(x − b): radicando ≥ 0 y denominador ≠ 0 (intersección)
   const a = R.int(-5, 3), b = a + R.int(1, 6);
   const ok = `${ivN(a, true, b, false)} ∪ ${ivN(b, false, Infinity, false)}`;
-  const alts = [ivN(a, true, Infinity, false), `ℝ − {${neg(b)}}`, `${ivN(a, false, b, false)} ∪ ${ivN(b, false, Infinity, false)}`, ivN(b, false, Infinity, false)];
+  const alts = [ivN(a, true, Infinity, false), RM(neg(b)), `${ivN(a, false, b, false)} ∪ ${ivN(b, false, Infinity, false)}`, ivN(b, false, Infinity, false)];
   return { q: S.m11.fu_dom_q(`√${pw(xm(a))}/(${xm(b)})`), kind: "choice", ...pick4(R, ok, alts), sol: T.s3(neg(a), neg(b), ok) };
 });
 
 def("m11.fu.recorrido", (R, S, H) => {
   if (R.r() < 0.3) {   // despejando x: y = (ax + b)/(x − c) → x = (cy + b)/(y − a): todo salvo y = a
     let a, b, c; do { a = rnz(R, -4, 4); b = R.int(-6, 6); c = R.int(-4, 4); } while (a * c + b === 0);
-    const ok = `ℝ − {${neg(a)}}`, alts = [`ℝ − {${neg(c)}}`, "ℝ", `(${neg(a)}, +∞)`, `ℝ − {${neg(-b)}}`];
+    const ok = RM(neg(a)), alts = [RM(neg(c)), "ℝ", IV(neg(a), false, "+∞", false), RM(neg(-b))];
     const ax = a === 1 ? "x" : a === -1 ? "−x" : `${neg(a)}x`, ay = a === 1 ? "x" : a === -1 ? "−x" : `${neg(a)}x`;
     const yc = c === 0 ? "xy" : `y(${xm(c)})`, cy = c === 1 ? "y" : c === -1 ? "−y" : c ? `${neg(c)}y` : "";
     const num = `${cy}${b ? (cy ? sg(b, "") : neg(b)) : (cy ? "" : "0")}`;
@@ -65,13 +69,13 @@ def("m11.fu.recorrido", (R, S, H) => {
       sol: S.m11.fu_rec_d(`y = ${H.frac(`${ax}${sg(b, "")}`, xm(c))}`, `${yc} = ${ay}${sg(b, "")}`, `x(y ${a < 0 ? "+" : "−"} ${Math.abs(a)}) = ${num}`, `x = ${H.frac(num, `y ${a < 0 ? "+" : "−"} ${Math.abs(a)}`)}`, neg(a), ok) };
   }
   const h = R.int(-5, 5), v = R.int(-6, 6), k = R.int(0, 4), V = neg(v);
-  const I = { sube: `[${V}, +∞)`, baja: `(−∞, ${V}]`, ab: `(${V}, +∞)`, menos: `ℝ − {${V}}`, R: "ℝ" };
+  const I = { sube: IV(V, true, "+∞", false), baja: IV("−∞", false, V, true), ab: IV(V, false, "+∞", false), menos: RM(V), R: "ℝ" };
   let f, ok, alts;
   if (k === 0) { f = `${pw(xm(h))}²${sg(v, "")}`; ok = I.sube; alts = [I.baja, I.ab, I.R]; }
   else if (k === 1) { f = `−${pw(xm(h))}²${sg(v, "")}`; ok = I.baja; alts = [I.sube, I.menos, I.R]; }
-  else if (k === 2) { f = `√${pw(xm(h))}${sg(v, "")}`; ok = I.sube; alts = [`[${neg(h)}, +∞)`, I.ab, I.R]; }
-  else if (k === 3) { f = `e<sup>x</sup>${sg(v, "")}`; ok = I.ab; alts = [I.sube, I.R, "(0, +∞)"]; }
-  else { f = `1/${pw(xm(h))}${sg(v, "")}`; ok = I.menos; alts = [`ℝ − {${neg(h)}}`, I.ab, I.R]; }
+  else if (k === 2) { f = `√${pw(xm(h))}${sg(v, "")}`; ok = I.sube; alts = [IV(neg(h), true, "+∞", false), I.ab, I.R]; }
+  else if (k === 3) { f = `e<sup>x</sup>${sg(v, "")}`; ok = I.ab; alts = [I.sube, I.R, IV("0", false, "+∞", false)]; }
+  else { f = `1/${pw(xm(h))}${sg(v, "")}`; ok = I.menos; alts = [RM(neg(h)), I.ab, I.R]; }
   const z = v ? `0 ${v < 0 ? "−" : "+"} ${Math.abs(v)} = ${V}` : "0";   // «0 + 4 = 4», no «0 + (4)»
   return { q: S.m11.fu_rec_q(f), kind: "choice", ...pick4(R, ok, alts), sol: S.m11.fu_rec_s(k, V, z, pw(xm(h))) };
 });
@@ -108,7 +112,7 @@ def("m11.fu.comp", (R, S, H) => {
     return { q: T.q0(`(${inn})<sup>${n}</sup>`), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s0(inn, n) };
   }
   if (t0 < 0.35) {   // dominio de g ∘ f con f(x) = x − a y g(x) = √x
-    const a = R.int(-6, 6), ok = `[${neg(a)}, +∞)`, opts = R.shuffle([ok, "[0, +∞)", `(${neg(a)}, +∞)`, "ℝ"].filter((v, i, A) => A.indexOf(v) === i));
+    const a = R.int(-6, 6), ok = IV(neg(a), true, "+∞", false), opts = R.shuffle([ok, IV("0", true, "+∞", false), IV(neg(a), false, "+∞", false), "ℝ"].filter((v, i, A) => A.indexOf(v) === i));
     return { q: T.q1(xm(a)), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s1(xm(a), neg(a), ok) };
   }
   const a = rnz(R, -4, 4), b = R.int(-6, 6), c = R.int(-5, 5), k = R.int(0, 3);

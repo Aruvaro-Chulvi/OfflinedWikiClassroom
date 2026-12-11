@@ -308,7 +308,8 @@ WA.SVG = SVG;
 // explicación propia opcional], …], find: [enunciado «¿Cuál de estos…?» de cada
 // categoría, o null] }.
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const bankSol = (b, it) => `${cap(it[0])}: <b>${b.cats[it[1]]}</b>. ${it[2] || (b.why ? b.why[it[1]] : "")}`;
+// b.sol (opcional; fr: « : » con espacio fino) escribe la solución con las mismas piezas
+const bankSol = (b, it) => b.sol ? b.sol(cap(it[0]), b.cats[it[1]], it[2] || (b.why ? b.why[it[1]] : "")) : `${cap(it[0])}: <b>${b.cats[it[1]]}</b>. ${it[2] || (b.why ? b.why[it[1]] : "")}`;
 WA.BANK = {
   // ¿A qué categoría pertenece esta cosa?
   classify(b, R) {

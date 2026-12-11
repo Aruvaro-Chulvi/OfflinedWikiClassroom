@@ -1,0 +1,2141 @@
+# Ejercicios generados (fis11.*), hasta 30 distintos por generador (de 400 intentos)
+
+## fis11.balance
+
+- **P:** Una grúa sube 200 kg a 12 m en 30 s consumiendo 1100 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 71,3
+  **Sol.:** Útil: mgh = 200 · 9,8 · 12 = 23 520 J. Consumida: P·t = 1100 · 30 = 33 000 J. η = 23 520 / 33 000 · 100 ≈ 71,3 %
+- **P:** Un coche de 800 kg a 30 m/s frena con una fuerza de 10 000 N. ¿En qué distancia (m) se para?
+  **R:** 36
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 800 · 30² / 10 000 = 360 000 / 10 000 = 36 m
+- **P:** Una grúa sube 300 kg a 15 m en 30 s consumiendo 1800 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 81,7
+  **Sol.:** Útil: mgh = 300 · 9,8 · 15 = 44 100 J. Consumida: P·t = 1800 · 30 = 54 000 J. η = 44 100 / 54 000 · 100 ≈ 81,7 %
+- **P:** Un bloque de 1 kg baja desde el reposo un plano de 5 m inclinado 30° con μ = 0,2. ¿Con qué velocidad (m/s) llega abajo? (g = 9,8)
+  **R:** 5,66
+  **Sol.:** h = L·sen α = 5 · 0,5 = 2,5 m; Ep = 1 · 9,8 · 2,5 = 24,5 J. Wr = −μ·mg·cos α·L ≈ −0,2 · 1 · 9,8 · 0,866 · 5 ≈ −8,49 J. Ec ≈ 24,5 − 8,49 ≈ 16,0 J ⇒ v ≈ √(2 · 16,0 / 1) ≈ 5,66 m/s
+- **P:** Una grúa sube 300 kg a 15 m en 30 s consumiendo 2000 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 73,5
+  **Sol.:** Útil: mgh = 300 · 9,8 · 15 = 44 100 J. Consumida: P·t = 2000 · 30 = 60 000 J. η = 44 100 / 60 000 · 100 = 73,5 %
+- **P:** Un coche de 800 kg a 20 m/s frena con una fuerza de 6000 N. ¿En qué distancia (m) se para?
+  **R:** 26,7
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 800 · 20² / 6000 = 160 000 / 6000 ≈ 26,7 m
+- **P:** Una grúa sube 200 kg a 10 m en 20 s consumiendo 1400 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 70
+  **Sol.:** Útil: mgh = 200 · 9,8 · 10 = 19 600 J. Consumida: P·t = 1400 · 20 = 28 000 J. η = 19 600 / 28 000 · 100 = 70 %
+- **P:** Una grúa sube 300 kg a 10 m en 20 s consumiendo 1900 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 77,4
+  **Sol.:** Útil: mgh = 300 · 9,8 · 10 = 29 400 J. Consumida: P·t = 1900 · 20 = 38 000 J. η = 29 400 / 38 000 · 100 ≈ 77,4 %
+- **P:** Una grúa sube 200 kg a 12 m en 30 s consumiendo 1000 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 78,4
+  **Sol.:** Útil: mgh = 200 · 9,8 · 12 = 23 520 J. Consumida: P·t = 1000 · 30 = 30 000 J. η = 23 520 / 30 000 · 100 = 78,4 %
+- **P:** Un esquiador de 70 kg baja 50 m de desnivel desde el reposo y llega a 22 m/s. ¿Cuánta energía (J) se ha perdido por rozamiento? (g = 9,8)
+  **R:** 17 360
+  **Sol.:** Arriba: Ep = mgh = 70 · 9,8 · 50 = 34 300 J. Abajo: Ec = ½mv² = ½ · 70 · 22² = 16 940 J. Perdidos: 34 300 − 16 940 = 17 360 J
+- **P:** Una grúa sube 300 kg a 10 m en 20 s consumiendo 2000 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 73,5
+  **Sol.:** Útil: mgh = 300 · 9,8 · 10 = 29 400 J. Consumida: P·t = 2000 · 20 = 40 000 J. η = 29 400 / 40 000 · 100 = 73,5 %
+- **P:** Un bloque de 1 kg baja desde el reposo un plano de 4 m inclinado 45° con μ = 0,1. ¿Con qué velocidad (m/s) llega abajo? (g = 9,8)
+  **R:** 7,06
+  **Sol.:** h = L·sen α ≈ 4 · 0,707 ≈ 2,83 m; Ep ≈ 1 · 9,8 · 2,83 ≈ 27,7 J. Wr = −μ·mg·cos α·L ≈ −0,1 · 1 · 9,8 · 0,707 · 4 ≈ −2,77 J. Ec ≈ 27,7 − 2,77 ≈ 24,9 J ⇒ v ≈ √(2 · 24,9 / 1) ≈ 7,06 m/s
+- **P:** Una grúa sube 200 kg a 10 m en 20 s consumiendo 1300 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 75,4
+  **Sol.:** Útil: mgh = 200 · 9,8 · 10 = 19 600 J. Consumida: P·t = 1300 · 20 = 26 000 J. η = 19 600 / 26 000 · 100 ≈ 75,4 %
+- **P:** Un coche de 1200 kg a 25 m/s frena con una fuerza de 6000 N. ¿En qué distancia (m) se para?
+  **R:** 62,5
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 1200 · 25² / 6000 = 375 000 / 6000 = 62,5 m
+- **P:** Un coche de 1200 kg a 30 m/s frena con una fuerza de 10 000 N. ¿En qué distancia (m) se para?
+  **R:** 54
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 1200 · 30² / 10 000 = 540 000 / 10 000 = 54 m
+- **P:** Un coche de 800 kg a 25 m/s frena con una fuerza de 6000 N. ¿En qué distancia (m) se para?
+  **R:** 41,7
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 800 · 25² / 6000 = 250 000 / 6000 ≈ 41,7 m
+- **P:** Un bloque de 1 kg baja desde el reposo un plano de 10 m inclinado 45° con μ = 0,1. ¿Con qué velocidad (m/s) llega abajo? (g = 9,8)
+  **R:** 11,2
+  **Sol.:** h = L·sen α ≈ 10 · 0,707 ≈ 7,07 m; Ep ≈ 1 · 9,8 · 7,07 ≈ 69,3 J. Wr = −μ·mg·cos α·L ≈ −0,1 · 1 · 9,8 · 0,707 · 10 ≈ −6,93 J. Ec ≈ 69,3 − 6,93 ≈ 62,4 J ⇒ v ≈ √(2 · 62,4 / 1) ≈ 11,2 m/s
+- **P:** Una grúa sube 200 kg a 15 m en 30 s consumiendo 1700 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 57,6
+  **Sol.:** Útil: mgh = 200 · 9,8 · 15 = 29 400 J. Consumida: P·t = 1700 · 30 = 51 000 J. η = 29 400 / 51 000 · 100 ≈ 57,6 %
+- **P:** Una grúa sube 500 kg a 12 m en 20 s consumiendo 4000 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 73,5
+  **Sol.:** Útil: mgh = 500 · 9,8 · 12 = 58 800 J. Consumida: P·t = 4000 · 20 = 80 000 J. η = 58 800 / 80 000 · 100 = 73,5 %
+- **P:** Un bloque de 2 kg baja desde el reposo un plano de 8 m inclinado 45° con μ = 0,2. ¿Con qué velocidad (m/s) llega abajo? (g = 9,8)
+  **R:** 9,42
+  **Sol.:** h = L·sen α ≈ 8 · 0,707 ≈ 5,66 m; Ep ≈ 2 · 9,8 · 5,66 ≈ 111 J. Wr = −μ·mg·cos α·L ≈ −0,2 · 2 · 9,8 · 0,707 · 8 ≈ −22,2 J. Ec ≈ 111 − 22,2 ≈ 88,7 J ⇒ v ≈ √(2 · 88,7 / 2) ≈ 9,42 m/s
+- **P:** Una grúa sube 500 kg a 12 m en 20 s consumiendo 4600 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 63,9
+  **Sol.:** Útil: mgh = 500 · 9,8 · 12 = 58 800 J. Consumida: P·t = 4600 · 20 = 92 000 J. η = 58 800 / 92 000 · 100 ≈ 63,9 %
+- **P:** Un esquiador de 70 kg baja 30 m de desnivel desde el reposo y llega a 16 m/s. ¿Cuánta energía (J) se ha perdido por rozamiento? (g = 9,8)
+  **R:** 11 620
+  **Sol.:** Arriba: Ep = mgh = 70 · 9,8 · 30 = 20 580 J. Abajo: Ec = ½mv² = ½ · 70 · 16² = 8960 J. Perdidos: 20 580 − 8960 = 11 620 J
+- **P:** Un coche de 1200 kg a 25 m/s frena con una fuerza de 10 000 N. ¿En qué distancia (m) se para?
+  **R:** 37,5
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 1200 · 25² / 10 000 = 375 000 / 10 000 = 37,5 m
+- **P:** Una grúa sube 300 kg a 12 m en 20 s consumiendo 3000 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 58,8
+  **Sol.:** Útil: mgh = 300 · 9,8 · 12 = 35 280 J. Consumida: P·t = 3000 · 20 = 60 000 J. η = 35 280 / 60 000 · 100 = 58,8 %
+- **P:** Un coche de 800 kg a 25 m/s frena con una fuerza de 8000 N. ¿En qué distancia (m) se para?
+  **R:** 31,3
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 800 · 25² / 8000 = 250 000 / 8000 ≈ 31,3 m
+- **P:** Un esquiador de 70 kg baja 40 m de desnivel desde el reposo y llega a 14 m/s. ¿Cuánta energía (J) se ha perdido por rozamiento? (g = 9,8)
+  **R:** 20 580
+  **Sol.:** Arriba: Ep = mgh = 70 · 9,8 · 40 = 27 440 J. Abajo: Ec = ½mv² = ½ · 70 · 14² = 6860 J. Perdidos: 27 440 − 6860 = 20 580 J
+- **P:** Un coche de 1000 kg a 20 m/s frena con una fuerza de 8000 N. ¿En qué distancia (m) se para?
+  **R:** 25
+  **Sol.:** Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · 1000 · 20² / 8000 = 200 000 / 8000 = 25 m
+- **P:** Una grúa sube 500 kg a 15 m en 30 s consumiendo 3500 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 70
+  **Sol.:** Útil: mgh = 500 · 9,8 · 15 = 73 500 J. Consumida: P·t = 3500 · 30 = 105 000 J. η = 73 500 / 105 000 · 100 = 70 %
+- **P:** Una grúa sube 500 kg a 12 m en 30 s consumiendo 2400 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 81,7
+  **Sol.:** Útil: mgh = 500 · 9,8 · 12 = 58 800 J. Consumida: P·t = 2400 · 30 = 72 000 J. η = 58 800 / 72 000 · 100 ≈ 81,7 %
+- **P:** Una grúa sube 200 kg a 15 m en 20 s consumiendo 1900 W. ¿Cuál es su rendimiento (%)? (g = 9,8)
+  **R:** 77,4
+  **Sol.:** Útil: mgh = 200 · 9,8 · 15 = 29 400 J. Consumida: P·t = 1900 · 20 = 38 000 J. η = 29 400 / 38 000 · 100 ≈ 77,4 %
+
+## fis11.calorimetria
+
+- **P:** Un metal de 100 g a 100 °C se echa en 200 g de agua a 20 °C y el equilibrio es 27,8 °C. ¿Cuál es el calor específico del metal (J/(kg·K))? (cagua = 4180)
+  **R:** 903
+  **Sol.:** El agua gana Q = m·c·ΔT = 0,2 · 4180 · (27,8 − 20) ≈ 6520 J. El metal cede lo mismo: 0,1 · c · (100 − 27,8) ≈ 6520 ⇒ c ≈ 6520 / (0,1 · 72,2) ≈ 903 J/(kg·K)
+- **P:** Mezclamos 200 g de agua a 80 °C con 100 g de agua a 15 °C. ¿Cuál es la temperatura de equilibrio (°C)?
+  **R:** 58,3
+  **Sol.:** ΣQ = 0: 200·(Te − 80) + 100·(Te − 15) = 0 (el calor específico, el mismo, se va). Quitando paréntesis: 300·Te = 200 · 80 + 100 · 15 = 17 500 ⇒ Te = 17 500 / 300 ≈ 58,3 °C
+- **P:** Echamos un cubito de 30 g de hielo a 0 °C en 300 g de agua a 25 °C. ¿A qué temperatura (°C) queda la mezcla? (cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 15,5
+  **Sol.:** ΣQ = 0. El hielo se funde: 0,03 · 334 000 = 10 020 J. Su agua se calienta de 0 °C a Te: 0,03 · 4180 · Te = 125,4·Te. El agua del vaso se enfría: 0,3 · 4180 · (Te − 25) = 1254·Te − 31 350. Sumando: 10 020 + 1379,4·Te − 31 350 = 0 ⇒ Te = 21 330 / 1379,4 ≈ 15,5 °C (entre 0 y 25 °C)
+- **P:** ¿Cuánto calor (kJ) hace falta para pasar 0,2 kg de hielo a −15 °C a agua a 50 °C? (chielo = 2100 y cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 115
+  **Sol.:** Tres etapas. Hielo de −15 °C a 0 °C: Q₁ = 0,2 · 2100 · 15 = 6300 J. Fusión a 0 °C: Q₂ = 0,2 · 334 000 = 66 800 J. Agua de 0 °C a 50 °C: Q₃ = 0,2 · 4180 · 50 = 41 800 J. Total: 114 900 J ≈ 115 kJ
+- **P:** Un metal de 200 g a 100 °C se echa en 300 g de agua a 20 °C y el equilibrio es 30 °C. ¿Cuál es el calor específico del metal (J/(kg·K))? (cagua = 4180)
+  **R:** 896
+  **Sol.:** El agua gana Q = m·c·ΔT = 0,3 · 4180 · (30 − 20) ≈ 12 500 J. El metal cede lo mismo: 0,2 · c · (100 − 30) ≈ 12 500 ⇒ c ≈ 12 500 / (0,2 · 70) ≈ 896 J/(kg·K)
+- **P:** Mezclamos 300 g de agua a 90 °C con 400 g de agua a 20 °C. ¿Cuál es la temperatura de equilibrio (°C)?
+  **R:** 50
+  **Sol.:** ΣQ = 0: 300·(Te − 90) + 400·(Te − 20) = 0 (el calor específico, el mismo, se va). Quitando paréntesis: 700·Te = 300 · 90 + 400 · 20 = 35 000 ⇒ Te = 35 000 / 700 = 50 °C
+- **P:** ¿Cuánto calor (kJ) hace falta para pasar 0,25 kg de hielo a −5 °C a agua a 40 °C? (chielo = 2100 y cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 128
+  **Sol.:** Tres etapas. Hielo de −5 °C a 0 °C: Q₁ = 0,25 · 2100 · 5 = 2625 J. Fusión a 0 °C: Q₂ = 0,25 · 334 000 = 83 500 J. Agua de 0 °C a 40 °C: Q₃ = 0,25 · 4180 · 40 = 41 800 J. Total: 127 925 J ≈ 128 kJ
+- **P:** Un metal de 200 g a 100 °C se echa en 200 g de agua a 20 °C y el equilibrio es 27,6 °C. ¿Cuál es el calor específico del metal (J/(kg·K))? (cagua = 4180)
+  **R:** 439
+  **Sol.:** El agua gana Q = m·c·ΔT = 0,2 · 4180 · (27,6 − 20) ≈ 6350 J. El metal cede lo mismo: 0,2 · c · (100 − 27,6) ≈ 6350 ⇒ c ≈ 6350 / (0,2 · 72,4) ≈ 439 J/(kg·K)
+- **P:** ¿Cuánto hielo (kg) a 0 °C hace falta para enfriar 0,2 kg de agua de 40 °C a 0 °C? (Lf = 334 000 J/kg)
+  **R:** 0,100
+  **Sol.:** El agua cede Q = m·c·ΔT = 0,2 · 4180 · 40 = 33 440 J. Ese calor funde el hielo: Q = mh·Lf ⇒ mh = 33 440 / 334 000 ≈ 0,100 kg
+- **P:** Echamos un cubito de 50 g de hielo a 0 °C en 250 g de agua a 30 °C. ¿A qué temperatura (°C) queda la mezcla? (cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 11,7
+  **Sol.:** ΣQ = 0. El hielo se funde: 0,05 · 334 000 = 16 700 J. Su agua se calienta de 0 °C a Te: 0,05 · 4180 · Te = 209·Te. El agua del vaso se enfría: 0,25 · 4180 · (Te − 30) = 1045·Te − 31 350. Sumando: 16 700 + 1254·Te − 31 350 = 0 ⇒ Te = 14 650 / 1254 ≈ 11,7 °C (entre 0 y 30 °C)
+- **P:** ¿Cuánto hielo (kg) a 0 °C hace falta para enfriar 0,5 kg de agua de 20 °C a 0 °C? (Lf = 334 000 J/kg)
+  **R:** 0,125
+  **Sol.:** El agua cede Q = m·c·ΔT = 0,5 · 4180 · 20 = 41 800 J. Ese calor funde el hielo: Q = mh·Lf ⇒ mh = 41 800 / 334 000 ≈ 0,125 kg
+- **P:** Mezclamos 300 g de agua a 60 °C con 100 g de agua a 15 °C. ¿Cuál es la temperatura de equilibrio (°C)?
+  **R:** 48,8
+  **Sol.:** ΣQ = 0: 300·(Te − 60) + 100·(Te − 15) = 0 (el calor específico, el mismo, se va). Quitando paréntesis: 400·Te = 300 · 60 + 100 · 15 = 19 500 ⇒ Te = 19 500 / 400 ≈ 48,8 °C
+- **P:** ¿Cuánto hielo (kg) a 0 °C hace falta para enfriar 0,2 kg de agua de 30 °C a 0 °C? (Lf = 334 000 J/kg)
+  **R:** 0,0751
+  **Sol.:** El agua cede Q = m·c·ΔT = 0,2 · 4180 · 30 = 25 080 J. Ese calor funde el hielo: Q = mh·Lf ⇒ mh = 25 080 / 334 000 ≈ 0,0751 kg
+- **P:** Un raíl de acero de 25 m se calienta 40 °C. ¿Cuánto se alarga (mm)? (α = 1,2·10⁻⁵ K⁻¹)
+  **R:** 12
+  **Sol.:** ΔL = α·L₀·ΔT = 1,2·10⁻⁵ · 25 · 40 = 0,012 m = 12 mm
+- **P:** ¿Cuánto hielo (kg) a 0 °C hace falta para enfriar 1 kg de agua de 20 °C a 0 °C? (Lf = 334 000 J/kg)
+  **R:** 0,250
+  **Sol.:** El agua cede Q = m·c·ΔT = 1 · 4180 · 20 = 83 600 J. Ese calor funde el hielo: Q = mh·Lf ⇒ mh = 83 600 / 334 000 ≈ 0,250 kg
+- **P:** Un metal de 100 g a 100 °C se echa en 200 g de agua a 20 °C y el equilibrio es 24 °C. ¿Cuál es el calor específico del metal (J/(kg·K))? (cagua = 4180)
+  **R:** 440
+  **Sol.:** El agua gana Q = m·c·ΔT = 0,2 · 4180 · (24 − 20) ≈ 3340 J. El metal cede lo mismo: 0,1 · c · (100 − 24) ≈ 3340 ⇒ c ≈ 3340 / (0,1 · 76) = 440 J/(kg·K)
+- **P:** Echamos un cubito de 20 g de hielo a 0 °C en 400 g de agua a 30 °C. ¿A qué temperatura (°C) queda la mezcla? (cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 24,8
+  **Sol.:** ΣQ = 0. El hielo se funde: 0,02 · 334 000 = 6680 J. Su agua se calienta de 0 °C a Te: 0,02 · 4180 · Te = 83,6·Te. El agua del vaso se enfría: 0,4 · 4180 · (Te − 30) = 1672·Te − 50 160. Sumando: 6680 + 1755,6·Te − 50 160 = 0 ⇒ Te = 43 480 / 1755,6 ≈ 24,8 °C (entre 0 y 30 °C)
+- **P:** Un raíl de acero de 25 m se calienta 20 °C. ¿Cuánto se alarga (mm)? (α = 1,2·10⁻⁵ K⁻¹)
+  **R:** 6
+  **Sol.:** ΔL = α·L₀·ΔT = 1,2·10⁻⁵ · 25 · 20 = 0,006 m = 6 mm
+- **P:** Echamos un cubito de 25 g de hielo a 0 °C en 250 g de agua a 20 °C. ¿A qué temperatura (°C) queda la mezcla? (cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 10,9
+  **Sol.:** ΣQ = 0. El hielo se funde: 0,025 · 334 000 = 8350 J. Su agua se calienta de 0 °C a Te: 0,025 · 4180 · Te = 104,5·Te. El agua del vaso se enfría: 0,25 · 4180 · (Te − 20) = 1045·Te − 20 900. Sumando: 8350 + 1149,5·Te − 20 900 = 0 ⇒ Te = 12 550 / 1149,5 ≈ 10,9 °C (entre 0 y 20 °C)
+- **P:** Un raíl de acero de 10 m se calienta 40 °C. ¿Cuánto se alarga (mm)? (α = 1,2·10⁻⁵ K⁻¹)
+  **R:** 4,8
+  **Sol.:** ΔL = α·L₀·ΔT = 1,2·10⁻⁵ · 10 · 40 = 0,0048 m = 4,8 mm
+- **P:** Mezclamos 100 g de agua a 70 °C con 400 g de agua a 20 °C. ¿Cuál es la temperatura de equilibrio (°C)?
+  **R:** 30
+  **Sol.:** ΣQ = 0: 100·(Te − 70) + 400·(Te − 20) = 0 (el calor específico, el mismo, se va). Quitando paréntesis: 500·Te = 100 · 70 + 400 · 20 = 15 000 ⇒ Te = 15 000 / 500 = 30 °C
+- **P:** ¿Cuánto calor (kJ) hace falta para pasar 0,2 kg de hielo a −10 °C a agua a 20 °C? (chielo = 2100 y cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 87,7
+  **Sol.:** Tres etapas. Hielo de −10 °C a 0 °C: Q₁ = 0,2 · 2100 · 10 = 4200 J. Fusión a 0 °C: Q₂ = 0,2 · 334 000 = 66 800 J. Agua de 0 °C a 20 °C: Q₃ = 0,2 · 4180 · 20 = 16 720 J. Total: 87 720 J ≈ 87,7 kJ
+- **P:** ¿Cuánto calor (kJ) hace falta para pasar 0,5 kg de hielo a −5 °C a agua a 50 °C? (chielo = 2100 y cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 277
+  **Sol.:** Tres etapas. Hielo de −5 °C a 0 °C: Q₁ = 0,5 · 2100 · 5 = 5250 J. Fusión a 0 °C: Q₂ = 0,5 · 334 000 = 167 000 J. Agua de 0 °C a 50 °C: Q₃ = 0,5 · 4180 · 50 = 104 500 J. Total: 276 750 J ≈ 277 kJ
+- **P:** ¿Cuánto hielo (kg) a 0 °C hace falta para enfriar 0,5 kg de agua de 40 °C a 0 °C? (Lf = 334 000 J/kg)
+  **R:** 0,250
+  **Sol.:** El agua cede Q = m·c·ΔT = 0,5 · 4180 · 40 = 83 600 J. Ese calor funde el hielo: Q = mh·Lf ⇒ mh = 83 600 / 334 000 ≈ 0,250 kg
+- **P:** Echamos un cubito de 40 g de hielo a 0 °C en 400 g de agua a 25 °C. ¿A qué temperatura (°C) queda la mezcla? (cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 15,5
+  **Sol.:** ΣQ = 0. El hielo se funde: 0,04 · 334 000 = 13 360 J. Su agua se calienta de 0 °C a Te: 0,04 · 4180 · Te = 167,2·Te. El agua del vaso se enfría: 0,4 · 4180 · (Te − 25) = 1672·Te − 41 800. Sumando: 13 360 + 1839,2·Te − 41 800 = 0 ⇒ Te = 28 440 / 1839,2 ≈ 15,5 °C (entre 0 y 25 °C)
+- **P:** Un metal de 100 g a 100 °C se echa en 400 g de agua a 20 °C y el equilibrio es 21,8 °C. ¿Cuál es el calor específico del metal (J/(kg·K))? (cagua = 4180)
+  **R:** 385
+  **Sol.:** El agua gana Q = m·c·ΔT = 0,4 · 4180 · (21,8 − 20) ≈ 3010 J. El metal cede lo mismo: 0,1 · c · (100 − 21,8) ≈ 3010 ⇒ c ≈ 3010 / (0,1 · 78,2) ≈ 385 J/(kg·K)
+- **P:** ¿Cuánto calor (kJ) hace falta para pasar 0,1 kg de hielo a −5 °C a agua a 50 °C? (chielo = 2100 y cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 55,4
+  **Sol.:** Tres etapas. Hielo de −5 °C a 0 °C: Q₁ = 0,1 · 2100 · 5 = 1050 J. Fusión a 0 °C: Q₂ = 0,1 · 334 000 = 33 400 J. Agua de 0 °C a 50 °C: Q₃ = 0,1 · 4180 · 50 = 20 900 J. Total: 55 350 J ≈ 55,4 kJ
+- **P:** ¿Cuánto hielo (kg) a 0 °C hace falta para enfriar 1 kg de agua de 25 °C a 0 °C? (Lf = 334 000 J/kg)
+  **R:** 0,313
+  **Sol.:** El agua cede Q = m·c·ΔT = 1 · 4180 · 25 = 104 500 J. Ese calor funde el hielo: Q = mh·Lf ⇒ mh = 104 500 / 334 000 ≈ 0,313 kg
+- **P:** ¿Cuánto calor (kJ) hace falta para pasar 0,1 kg de hielo a −20 °C a agua a 10 °C? (chielo = 2100 y cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 41,8
+  **Sol.:** Tres etapas. Hielo de −20 °C a 0 °C: Q₁ = 0,1 · 2100 · 20 = 4200 J. Fusión a 0 °C: Q₂ = 0,1 · 334 000 = 33 400 J. Agua de 0 °C a 10 °C: Q₃ = 0,1 · 4180 · 10 = 4180 J. Total: 41 780 J ≈ 41,8 kJ
+- **P:** Echamos un cubito de 50 g de hielo a 0 °C en 400 g de agua a 20 °C. ¿A qué temperatura (°C) queda la mezcla? (cagua = 4180 J/(kg·K); Lf = 334 000 J/kg)
+  **R:** 8,90
+  **Sol.:** ΣQ = 0. El hielo se funde: 0,05 · 334 000 = 16 700 J. Su agua se calienta de 0 °C a Te: 0,05 · 4180 · Te = 209·Te. El agua del vaso se enfría: 0,4 · 4180 · (Te − 20) = 1672·Te − 33 440. Sumando: 16 700 + 1881·Te − 33 440 = 0 ⇒ Te = 16 740 / 1881 ≈ 8,90 °C (entre 0 y 20 °C)
+
+## fis11.choque
+
+- **P:** Un coche de 1500 kg a 20 m/s choca con otro de 800 kg parado y quedan unidos. ¿Qué energía cinética (J) se pierde?
+  **R:** 104 000
+  **Sol.:** Momento: 1500 · 20 = (1500 + 800)·v' ⇒ v' ≈ 13,0 m/s. Ec antes = ½ · 1500 · 20² = 300 000 J; después ≈ ½ · 2300 · 13,0² ≈ 196 000 J. Se pierden ≈ 104 000 J
+- **P:** Dos bolas se acercan de frente: la primera a 2 m/s y la segunda a 3 m/s. Tras el choque se separan: la primera rebota a 1 m/s y la segunda a 3 m/s. ¿Cuánto vale el coeficiente de restitución?
+  **R:** 0,8
+  **Sol.:** Se acercaban a 2 + 3 = 5 m/s; se separan a 1 + 3 = 4 m/s. e = rapidez con que se separan / rapidez con que se acercaban = 4 / 5 = 0,8
+- **P:** Una bola de 3 kg a 3 m/s choca elásticamente con otra de 1 kg en reposo. Tomando positivo el sentido inicial, ¿qué velocidad (m/s, con su signo) lleva después la primera?
+  **R:** 1,5
+  **Sol.:** v₁' = (m₁ − m₂)/(m₁ + m₂) · v₁ = (3 − 1) / (3 + 1) · 3 = 2 / 4 · 3 = 1,5 m/s (sigue hacia delante, más despacio). La segunda sale a v₂' = 2m₁v₁/(m₁ + m₂) = 4,5 m/s
+- **P:** Una bala de 10 g se incrusta en un bloque de 1 kg colgado que sube 10 cm. ¿Qué velocidad (m/s) llevaba la bala? (g = 9,8)
+  **R:** 141
+  **Sol.:** Subida (se conserva la energía): V = √(2gh) = √(2 · 9,8 · 0,1) = 1,4 m/s. Choque (se conserva el momento): m·v = (m + M)·V ⇒ v = (0,01 + 1) · 1,4 / 0,01 ≈ 141 m/s
+- **P:** Un coche de 1500 kg a 15 m/s choca con otro de 1000 kg parado y quedan unidos. ¿Qué energía cinética (J) se pierde?
+  **R:** 67 500
+  **Sol.:** Momento: 1500 · 15 = (1500 + 1000)·v' ⇒ v' = 9 m/s. Ec antes = ½ · 1500 · 15² = 168 750 J; después = ½ · 2500 · 9² ≈ 101 000 J. Se pierden = 67 500 J
+- **P:** Dos bolas se acercan de frente: la primera a 6 m/s y la segunda a 2 m/s. Tras el choque se separan: la primera rebota a 1,5 m/s y la segunda a 4,5 m/s. ¿Cuánto vale el coeficiente de restitución?
+  **R:** 0,75
+  **Sol.:** Se acercaban a 6 + 2 = 8 m/s; se separan a 1,5 + 4,5 = 6 m/s. e = rapidez con que se separan / rapidez con que se acercaban = 6 / 8 = 0,75
+- **P:** Una pelota cae desde 2 m y rebota hasta 0,5 m. ¿Cuánto vale el coeficiente de restitución del choque con el suelo? (g = 9,8)
+  **R:** 0,5
+  **Sol.:** Llega a v = √(2gh) = √(2 · 9,8 · 2) ≈ 6,26 m/s; sale con v' = √(2 · 9,8 · 0,5) ≈ 3,13 m/s. El suelo no se mueve: e ≈ 3,13 / 6,26 = 0,5 (es √(h'/h))
+- **P:** Dos bolas se acercan de frente: la primera a 2 m/s y la segunda a 3 m/s. Tras el choque se separan: la primera rebota a 1,5 m/s y la segunda a 2,5 m/s. ¿Cuánto vale el coeficiente de restitución?
+  **R:** 0,8
+  **Sol.:** Se acercaban a 2 + 3 = 5 m/s; se separan a 1,5 + 2,5 = 4 m/s. e = rapidez con que se separan / rapidez con que se acercaban = 4 / 5 = 0,8
+- **P:** Un coche de 800 kg a 20 m/s choca con otro de 1200 kg parado y quedan unidos. ¿Qué energía cinética (J) se pierde?
+  **R:** 96 000
+  **Sol.:** Momento: 800 · 20 = (800 + 1200)·v' ⇒ v' = 8 m/s. Ec antes = ½ · 800 · 20² = 160 000 J; después = ½ · 2000 · 8² = 64 000 J. Se pierden = 96 000 J
+- **P:** Un coche de 1200 kg a 20 m/s choca de frente con otro de 800 kg que va a 15 m/s en sentido contrario, y quedan enganchados. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** 6
+  **Sol.:** El segundo va en sentido contrario: −15 m/s. 1200 · 20 + 800 · (−15) = 24 000 − 12 000 = 12 000 kg·m/s = (1200 + 800)·v' ⇒ v' = 12 000 / 2000 = 6 m/s (siguen en el sentido del primero)
+- **P:** Una bola de 1 kg a 4 m/s choca elásticamente con otra de 1 kg en reposo. ¿Con qué velocidad (m/s) sale la segunda?
+  **R:** 4
+  **Sol.:** Choque elástico con la segunda en reposo: v₂' = 2m₁v₁/(m₁ + m₂) = 2 · 1 · 4 / (1 + 1) = 4 m/s
+- **P:** Un coche de 1200 kg a 12 m/s choca de frente con otro de 800 kg que va a 8 m/s en sentido contrario, y quedan enganchados. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** 4
+  **Sol.:** El segundo va en sentido contrario: −8 m/s. 1200 · 12 + 800 · (−8) = 14 400 − 6400 = 8000 kg·m/s = (1200 + 800)·v' ⇒ v' = 8000 / 2000 = 4 m/s (siguen en el sentido del primero)
+- **P:** Un coche de 1500 kg a 15 m/s choca con otro de 1200 kg parado y quedan unidos. ¿Qué energía cinética (J) se pierde?
+  **R:** 75 000
+  **Sol.:** Momento: 1500 · 15 = (1500 + 1200)·v' ⇒ v' ≈ 8,33 m/s. Ec antes = ½ · 1500 · 15² = 168 750 J; después ≈ ½ · 2700 · 8,33² ≈ 93 800 J. Se pierden = 75 000 J
+- **P:** Una bola de 1 kg a 6 m/s choca elásticamente con otra de 2 kg en reposo. ¿Con qué velocidad (m/s) sale la segunda?
+  **R:** 4
+  **Sol.:** Choque elástico con la segunda en reposo: v₂' = 2m₁v₁/(m₁ + m₂) = 2 · 1 · 6 / (1 + 2) = 4 m/s
+- **P:** Una pelota cae desde 1,5 m y rebota hasta 1,215 m. ¿Cuánto vale el coeficiente de restitución del choque con el suelo? (g = 9,8)
+  **R:** 0,9
+  **Sol.:** Llega a v = √(2gh) = √(2 · 9,8 · 1,5) ≈ 5,42 m/s; sale con v' = √(2 · 9,8 · 1,215) ≈ 4,88 m/s. El suelo no se mueve: e ≈ 4,88 / 5,42 = 0,9 (es √(h'/h))
+- **P:** Una pelota cae desde 1,5 m y rebota hasta 0,735 m. ¿Cuánto vale el coeficiente de restitución del choque con el suelo? (g = 9,8)
+  **R:** 0,7
+  **Sol.:** Llega a v = √(2gh) = √(2 · 9,8 · 1,5) ≈ 5,42 m/s; sale con v' = √(2 · 9,8 · 0,735) ≈ 3,80 m/s. El suelo no se mueve: e ≈ 3,80 / 5,42 = 0,7 (es √(h'/h))
+- **P:** Una pelota cae desde 2 m y rebota hasta 1,62 m. ¿Cuánto vale el coeficiente de restitución del choque con el suelo? (g = 9,8)
+  **R:** 0,9
+  **Sol.:** Llega a v = √(2gh) = √(2 · 9,8 · 2) ≈ 6,26 m/s; sale con v' = √(2 · 9,8 · 1,62) ≈ 5,63 m/s. El suelo no se mueve: e ≈ 5,63 / 6,26 = 0,9 (es √(h'/h))
+- **P:** Un coche de 1500 kg a 10 m/s choca de frente con otro de 1500 kg que va a 5 m/s en sentido contrario, y quedan enganchados. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** 2,5
+  **Sol.:** El segundo va en sentido contrario: −5 m/s. 1500 · 10 + 1500 · (−5) = 15 000 − 7500 = 7500 kg·m/s = (1500 + 1500)·v' ⇒ v' = 7500 / 3000 = 2,5 m/s (siguen en el sentido del primero)
+- **P:** Una bala de 5 g se incrusta en un bloque de 2 kg colgado que sube 10 cm. ¿Qué velocidad (m/s) llevaba la bala? (g = 9,8)
+  **R:** 561
+  **Sol.:** Subida (se conserva la energía): V = √(2gh) = √(2 · 9,8 · 0,1) = 1,4 m/s. Choque (se conserva el momento): m·v = (m + M)·V ⇒ v = (0,005 + 2) · 1,4 / 0,005 ≈ 561 m/s
+- **P:** Dos bolas se acercan de frente: la primera a 6 m/s y la segunda a 3 m/s. Tras el choque se separan: la primera rebota a 0,5 m/s y la segunda a 4 m/s. ¿Cuánto vale el coeficiente de restitución?
+  **R:** 0,5
+  **Sol.:** Se acercaban a 6 + 3 = 9 m/s; se separan a 0,5 + 4 = 4,5 m/s. e = rapidez con que se separan / rapidez con que se acercaban = 4,5 / 9 = 0,5
+- **P:** Una bola de 2 kg a 4 m/s choca elásticamente con otra de 3 kg en reposo. ¿Con qué velocidad (m/s) sale la segunda?
+  **R:** 3,2
+  **Sol.:** Choque elástico con la segunda en reposo: v₂' = 2m₁v₁/(m₁ + m₂) = 2 · 2 · 4 / (2 + 3) = 3,2 m/s
+- **P:** Un coche de 800 kg a 10 m/s choca de frente con otro de 1000 kg que va a 10 m/s en sentido contrario, y quedan enganchados. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** −1,11
+  **Sol.:** El segundo va en sentido contrario: −10 m/s. 800 · 10 + 1000 · (−10) = 8000 − 10 000 = −2000 kg·m/s = (800 + 1000)·v' ⇒ v' = −2000 / 1800 ≈ −1,11 m/s (el signo menos: siguen en el sentido del segundo)
+- **P:** Una bola de 1 kg a 4 m/s choca elásticamente con otra de 3 kg en reposo. ¿Con qué velocidad (m/s) sale la segunda?
+  **R:** 2
+  **Sol.:** Choque elástico con la segunda en reposo: v₂' = 2m₁v₁/(m₁ + m₂) = 2 · 1 · 4 / (1 + 3) = 2 m/s
+- **P:** Una bola de 3 kg a 8 m/s choca elásticamente con otra de 2 kg en reposo. ¿Con qué velocidad (m/s) sale la segunda?
+  **R:** 9,6
+  **Sol.:** Choque elástico con la segunda en reposo: v₂' = 2m₁v₁/(m₁ + m₂) = 2 · 3 · 8 / (3 + 2) = 9,6 m/s
+- **P:** Un coche de 1000 kg a 12 m/s choca de frente con otro de 2000 kg que va a 8 m/s en sentido contrario, y quedan enganchados. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** −1,33
+  **Sol.:** El segundo va en sentido contrario: −8 m/s. 1000 · 12 + 2000 · (−8) = 12 000 − 16 000 = −4000 kg·m/s = (1000 + 2000)·v' ⇒ v' = −4000 / 3000 ≈ −1,33 m/s (el signo menos: siguen en el sentido del segundo)
+- **P:** Un coche de 1500 kg a 20 m/s choca con otro de 1000 kg parado y quedan unidos. ¿Qué energía cinética (J) se pierde?
+  **R:** 120 000
+  **Sol.:** Momento: 1500 · 20 = (1500 + 1000)·v' ⇒ v' = 12 m/s. Ec antes = ½ · 1500 · 20² = 300 000 J; después = ½ · 2500 · 12² = 180 000 J. Se pierden = 120 000 J
+- **P:** Una bola de 2 kg a 5 m/s choca elásticamente con otra de 5 kg en reposo. Tomando positivo el sentido inicial, ¿qué velocidad (m/s, con su signo) lleva después la primera?
+  **R:** −2,14
+  **Sol.:** v₁' = (m₁ − m₂)/(m₁ + m₂) · v₁ = (2 − 5) / (2 + 5) · 5 = −3 / 7 · 5 ≈ −2,14 m/s (negativa: rebota hacia atrás, porque es más ligera). La segunda sale a v₂' = 2m₁v₁/(m₁ + m₂) ≈ 2,86 m/s
+- **P:** Una bola de 3 kg a 8 m/s choca elásticamente con otra de 4 kg en reposo. ¿Con qué velocidad (m/s) sale la segunda?
+  **R:** 6,86
+  **Sol.:** Choque elástico con la segunda en reposo: v₂' = 2m₁v₁/(m₁ + m₂) = 2 · 3 · 8 / (3 + 4) ≈ 6,86 m/s
+- **P:** Una bola de 1 kg a 5 m/s choca elásticamente con otra de 2 kg en reposo. Tomando positivo el sentido inicial, ¿qué velocidad (m/s, con su signo) lleva después la primera?
+  **R:** −1,67
+  **Sol.:** v₁' = (m₁ − m₂)/(m₁ + m₂) · v₁ = (1 − 2) / (1 + 2) · 5 = −1 / 3 · 5 ≈ −1,67 m/s (negativa: rebota hacia atrás, porque es más ligera). La segunda sale a v₂' = 2m₁v₁/(m₁ + m₂) ≈ 3,33 m/s
+- **P:** Dos bolas se acercan de frente: la primera a 3 m/s y la segunda a 2 m/s. Tras el choque se separan: la primera rebota a 1 m/s y la segunda a 2 m/s. ¿Cuánto vale el coeficiente de restitución?
+  **R:** 0,6
+  **Sol.:** Se acercaban a 3 + 2 = 5 m/s; se separan a 1 + 2 = 3 m/s. e = rapidez con que se separan / rapidez con que se acercaban = 3 / 5 = 0,6
+
+## fis11.circular
+
+- **P:** Una persona de 55 kg pasa por el punto más bajo de un bucle de 8 m de radio a 8 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 979
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 55 · (9,8 + 8²/8) = 55 · (9,8 + 8) = 979 N, unas 1,82 veces su peso
+- **P:** ¿A qué velocidad máxima (m/s) puede tomarse una curva plana de 50 m de radio si μ = 0,6? (g = 9,8)
+  **R:** 17,1
+  **Sol.:** El rozamiento lateral es la fuerza hacia el centro: μmg = mv²/R ⇒ v = √(μgR) = √(0,6 · 9,8 · 50) ≈ 17,1 m/s
+- **P:** Una persona de 50 kg pasa por el punto más bajo de un bucle de 10 m de radio a 8 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 810
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 50 · (9,8 + 8²/10) = 50 · (9,8 + 6,4) = 810 N, unas 1,65 veces su peso
+- **P:** ¿Qué velocidad mínima (m/s) necesita un vagón en lo alto de un bucle de 4 m de radio? (g = 9,8)
+  **R:** 6,26
+  **Sol.:** En lo alto, con la velocidad mínima la normal se anula: mg = mv²/R ⇒ v = √(gR) = √(9,8 · 4) ≈ 6,26 m/s
+- **P:** Una persona de 60 kg pasa por el punto más bajo de un bucle de 10 m de radio a 10 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 1190
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 60 · (9,8 + 10²/10) = 60 · (9,8 + 10) ≈ 1190 N, unas 2,02 veces su peso
+- **P:** ¿A qué velocidad (m/s) hay que tomar una curva de 100 m con un peralte de 15° para no depender del rozamiento? (g = 9,8)
+  **R:** 16,2
+  **Sol.:** N·cos θ = mg y N·sen θ = mv²/R; dividiendo, tg θ = v²/(gR) ⇒ v = √(gR·tg θ) = √(9,8 · 100 · tg 15°) ≈ √(9,8 · 100 · 0,268) ≈ 16,2 m/s
+- **P:** Una piedra de 0,5 kg gira atada a una cuerda de 0,8 m dando 3 vueltas por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?
+  **R:** 142
+  **Sol.:** ω = 2πf = 2π · 3 ≈ 18,8 rad/s. La tensión es la fuerza hacia el centro: T = mω²L ≈ 0,5 · 18,8² · 0,8 ≈ 142 N
+- **P:** ¿A qué velocidad (m/s) hay que tomar una curva de 100 m con un peralte de 10° para no depender del rozamiento? (g = 9,8)
+  **R:** 13,1
+  **Sol.:** N·cos θ = mg y N·sen θ = mv²/R; dividiendo, tg θ = v²/(gR) ⇒ v = √(gR·tg θ) = √(9,8 · 100 · tg 10°) ≈ √(9,8 · 100 · 0,176) ≈ 13,1 m/s
+- **P:** Una persona de 70 kg pasa por el punto más bajo de un bucle de 5 m de radio a 15 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 3840
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 70 · (9,8 + 15²/5) = 70 · (9,8 + 45) ≈ 3840 N, unas 5,59 veces su peso
+- **P:** Una piedra de 0,5 kg gira atada a una cuerda de 0,8 m dando 2 vueltas por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?
+  **R:** 63,2
+  **Sol.:** ω = 2πf = 2π · 2 ≈ 12,6 rad/s. La tensión es la fuerza hacia el centro: T = mω²L ≈ 0,5 · 12,6² · 0,8 ≈ 63,2 N
+- **P:** ¿Qué velocidad mínima (m/s) necesita un vagón en lo alto de un bucle de 5 m de radio? (g = 9,8)
+  **R:** 7
+  **Sol.:** En lo alto, con la velocidad mínima la normal se anula: mg = mv²/R ⇒ v = √(gR) = √(9,8 · 5) = 7 m/s
+- **P:** Una piedra de 0,2 kg gira atada a una cuerda de 1 m dando 2 vueltas por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?
+  **R:** 31,6
+  **Sol.:** ω = 2πf = 2π · 2 ≈ 12,6 rad/s. La tensión es la fuerza hacia el centro: T = mω²L ≈ 0,2 · 12,6² · 1 ≈ 31,6 N
+- **P:** Una persona de 55 kg pasa por el punto más bajo de un bucle de 8 m de radio a 15 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 2090
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 55 · (9,8 + 15²/8) ≈ 55 · (9,8 + 28,1) ≈ 2090 N, unas 3,87 veces su peso
+- **P:** Un coche de 1200 kg pasa a 15 m/s por lo alto de un badén de 30 m de radio. ¿Qué normal (N) le hace la carretera? (g = 9,8)
+  **R:** 2760
+  **Sol.:** Arriba, el centro está debajo: positivo hacia abajo, mg − N = mv²/R ⇒ N = m(g − v²/R) = 1200 · (9,8 − 15²/30) = 1200 · (9,8 − 7,5) = 2760 N, menos que su peso (despegaría a √(gR) ≈ 17,1 m/s)
+- **P:** ¿A qué velocidad (m/s) hay que tomar una curva de 200 m con un peralte de 30° para no depender del rozamiento? (g = 9,8)
+  **R:** 33,6
+  **Sol.:** N·cos θ = mg y N·sen θ = mv²/R; dividiendo, tg θ = v²/(gR) ⇒ v = √(gR·tg θ) = √(9,8 · 200 · tg 30°) ≈ √(9,8 · 200 · 0,577) ≈ 33,6 m/s
+- **P:** Un coche de 1200 kg pasa a 10 m/s por lo alto de un badén de 20 m de radio. ¿Qué normal (N) le hace la carretera? (g = 9,8)
+  **R:** 5760
+  **Sol.:** Arriba, el centro está debajo: positivo hacia abajo, mg − N = mv²/R ⇒ N = m(g − v²/R) = 1200 · (9,8 − 10²/20) = 1200 · (9,8 − 5) = 5760 N, menos que su peso (despegaría a √(gR) = 14 m/s)
+- **P:** ¿A qué velocidad máxima (m/s) puede tomarse una curva plana de 30 m de radio si μ = 0,6? (g = 9,8)
+  **R:** 13,3
+  **Sol.:** El rozamiento lateral es la fuerza hacia el centro: μmg = mv²/R ⇒ v = √(μgR) = √(0,6 · 9,8 · 30) ≈ 13,3 m/s
+- **P:** Una piedra de 0,2 kg gira atada a una cuerda de 0,8 m dando 3 vueltas por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?
+  **R:** 56,8
+  **Sol.:** ω = 2πf = 2π · 3 ≈ 18,8 rad/s. La tensión es la fuerza hacia el centro: T = mω²L ≈ 0,2 · 18,8² · 0,8 ≈ 56,8 N
+- **P:** ¿A qué velocidad máxima (m/s) puede tomarse una curva plana de 100 m de radio si μ = 0,5? (g = 9,8)
+  **R:** 22,1
+  **Sol.:** El rozamiento lateral es la fuerza hacia el centro: μmg = mv²/R ⇒ v = √(μgR) = √(0,5 · 9,8 · 100) ≈ 22,1 m/s
+- **P:** Una piedra de 0,1 kg gira atada a una cuerda de 0,5 m dando 3 vueltas por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?
+  **R:** 17,8
+  **Sol.:** ω = 2πf = 2π · 3 ≈ 18,8 rad/s. La tensión es la fuerza hacia el centro: T = mω²L ≈ 0,1 · 18,8² · 0,5 ≈ 17,8 N
+- **P:** Una persona de 80 kg pasa por el punto más bajo de un bucle de 5 m de radio a 15 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 4380
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 80 · (9,8 + 15²/5) = 80 · (9,8 + 45) ≈ 4380 N, unas 5,59 veces su peso
+- **P:** ¿Qué velocidad mínima (m/s) necesita un vagón en lo alto de un bucle de 10 m de radio? (g = 9,8)
+  **R:** 9,90
+  **Sol.:** En lo alto, con la velocidad mínima la normal se anula: mg = mv²/R ⇒ v = √(gR) = √(9,8 · 10) ≈ 9,90 m/s
+- **P:** Un coche de 1500 kg pasa a 10 m/s por lo alto de un badén de 20 m de radio. ¿Qué normal (N) le hace la carretera? (g = 9,8)
+  **R:** 7200
+  **Sol.:** Arriba, el centro está debajo: positivo hacia abajo, mg − N = mv²/R ⇒ N = m(g − v²/R) = 1500 · (9,8 − 10²/20) = 1500 · (9,8 − 5) = 7200 N, menos que su peso (despegaría a √(gR) = 14 m/s)
+- **P:** Un coche de 1500 kg pasa a 10 m/s por lo alto de un badén de 30 m de radio. ¿Qué normal (N) le hace la carretera? (g = 9,8)
+  **R:** 9700
+  **Sol.:** Arriba, el centro está debajo: positivo hacia abajo, mg − N = mv²/R ⇒ N = m(g − v²/R) = 1500 · (9,8 − 10²/30) ≈ 1500 · (9,8 − 3,33) = 9700 N, menos que su peso (despegaría a √(gR) ≈ 17,1 m/s)
+- **P:** Una persona de 55 kg pasa por el punto más bajo de un bucle de 10 m de radio a 12 m/s. ¿Qué fuerza (N) le hace el asiento? (g = 9,8)
+  **R:** 1330
+  **Sol.:** Abajo, el centro está encima: positivo hacia arriba, N − mg = mv²/R ⇒ N = m(g + v²/R) = 55 · (9,8 + 12²/10) = 55 · (9,8 + 14,4) ≈ 1330 N, unas 2,47 veces su peso
+- **P:** Un coche de 1000 kg pasa a 12 m/s por lo alto de un badén de 30 m de radio. ¿Qué normal (N) le hace la carretera? (g = 9,8)
+  **R:** 5000
+  **Sol.:** Arriba, el centro está debajo: positivo hacia abajo, mg − N = mv²/R ⇒ N = m(g − v²/R) = 1000 · (9,8 − 12²/30) = 1000 · (9,8 − 4,8) = 5000 N, menos que su peso (despegaría a √(gR) ≈ 17,1 m/s)
+- **P:** Una piedra de 0,5 kg gira atada a una cuerda de 0,5 m dando 3 vueltas por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?
+  **R:** 88,8
+  **Sol.:** ω = 2πf = 2π · 3 ≈ 18,8 rad/s. La tensión es la fuerza hacia el centro: T = mω²L ≈ 0,5 · 18,8² · 0,5 ≈ 88,8 N
+- **P:** Un coche de 800 kg pasa a 5 m/s por lo alto de un badén de 30 m de radio. ¿Qué normal (N) le hace la carretera? (g = 9,8)
+  **R:** 7170
+  **Sol.:** Arriba, el centro está debajo: positivo hacia abajo, mg − N = mv²/R ⇒ N = m(g − v²/R) = 800 · (9,8 − 5²/30) ≈ 800 · (9,8 − 0,833) ≈ 7170 N, menos que su peso (despegaría a √(gR) ≈ 17,1 m/s)
+- **P:** ¿A qué velocidad máxima (m/s) puede tomarse una curva plana de 80 m de radio si μ = 0,4? (g = 9,8)
+  **R:** 17,7
+  **Sol.:** El rozamiento lateral es la fuerza hacia el centro: μmg = mv²/R ⇒ v = √(μgR) = √(0,4 · 9,8 · 80) ≈ 17,7 m/s
+- **P:** ¿A qué velocidad (m/s) hay que tomar una curva de 25 m con un peralte de 10° para no depender del rozamiento? (g = 9,8)
+  **R:** 6,57
+  **Sol.:** N·cos θ = mg y N·sen θ = mv²/R; dividiendo, tg θ = v²/(gR) ⇒ v = √(gR·tg θ) = √(9,8 · 25 · tg 10°) ≈ √(9,8 · 25 · 0,176) ≈ 6,57 m/s
+
+## fis11.conserva
+
+- **P:** Un bloque de 1 kg comprime 0,2 m un muelle de 200 N/m. Al soltarlo, ¿con qué velocidad (m/s) sale? (sin rozamiento)
+  **R:** 2,83
+  **Sol.:** ½kx² = ½ · 200 · 0,2² = 4 J, que pasa a cinética: ½mv² = 4 ⇒ v = √(2 · 4 / 1) ≈ 2,83 m/s
+- **P:** Una bola de 0,2 kg cae desde 0,2 m sobre un muelle vertical de 1960 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 2
+  **Sol.:** La energía potencial que pierde, mgh = 0,2 · 9,8 · 0,2 = 0,392 J, acaba en el muelle: ½kx² = 0,392 ⇒ x = √(2 · 0,392 / 1960) = 0,02 m = 2 cm
+- **P:** Una bola de 0,2 kg cae desde 0,5 m sobre un muelle vertical de 1960 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 3,16
+  **Sol.:** La energía potencial que pierde, mgh = 0,2 · 9,8 · 0,5 = 0,98 J, acaba en el muelle: ½kx² = 0,98 ⇒ x = √(2 · 0,98 / 1960) ≈ 0,0316 m ≈ 3,16 cm
+- **P:** Un péndulo de 1 m se suelta formando 45° con la vertical. ¿Qué velocidad (m/s) lleva al pasar por el punto más bajo? (g = 9,8)
+  **R:** 2,40
+  **Sol.:** Baja una altura h = L − L·cos θ = 1 · (1 − cos 45°) ≈ 1 · (1 − 0,707) ≈ 0,293 m. mgh = ½mv² ⇒ v = √(2gh) ≈ √(2 · 9,8 · 0,293) ≈ 2,40 m/s
+- **P:** ¿Desde qué altura mínima (m) hay que soltar un vagón para que pase por lo alto de un bucle de 8 m de radio? (sin rozamiento)
+  **R:** 20
+  **Sol.:** Arriba (altura 2R = 16 m) la velocidad mínima cumple v² = gR. Energía abajo = energía arriba: mgh = mg · 16 + ½m·g·8 ⇒ h = 16 + 4 = 20 m (2,5R)
+- **P:** Un bloque de 1 kg comprime 0,05 m un muelle de 400 N/m. Al soltarlo, ¿con qué velocidad (m/s) sale? (sin rozamiento)
+  **R:** 1
+  **Sol.:** ½kx² = ½ · 400 · 0,05² = 0,5 J, que pasa a cinética: ½mv² = 0,5 ⇒ v = √(2 · 0,5 / 1) = 1 m/s
+- **P:** Un péndulo de 1 m se suelta formando 20° con la vertical. ¿Qué velocidad (m/s) lleva al pasar por el punto más bajo? (g = 9,8)
+  **R:** 1,09
+  **Sol.:** Baja una altura h = L − L·cos θ = 1 · (1 − cos 20°) ≈ 1 · (1 − 0,940) ≈ 0,0603 m. mgh = ½mv² ⇒ v = √(2gh) ≈ √(2 · 9,8 · 0,0603) ≈ 1,09 m/s
+- **P:** Una bola de 0,1 kg cae desde 0,5 m sobre un muelle vertical de 490 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 4,47
+  **Sol.:** La energía potencial que pierde, mgh = 0,1 · 9,8 · 0,5 = 0,49 J, acaba en el muelle: ½kx² = 0,49 ⇒ x = √(2 · 0,49 / 490) ≈ 0,0447 m ≈ 4,47 cm
+- **P:** Un vagón parte del reposo a 30 m de altura. ¿Qué velocidad (m/s) lleva a 15 m de altura, sin rozamiento? (g = 9,8)
+  **R:** 17,1
+  **Sol.:** Sin rozamiento, EA = EB: mg·30 = mg·15 + ½mv² (la m se va) ⇒ v = √(2g(h₁ − h₂)) = √(2 · 9,8 · 15) ≈ 17,1 m/s
+- **P:** ¿Desde qué altura mínima (m) hay que soltar un vagón para que pase por lo alto de un bucle de 10 m de radio? (sin rozamiento)
+  **R:** 25
+  **Sol.:** Arriba (altura 2R = 20 m) la velocidad mínima cumple v² = gR. Energía abajo = energía arriba: mgh = mg · 20 + ½m·g·10 ⇒ h = 20 + 5 = 25 m (2,5R)
+- **P:** ¿Desde qué altura mínima (m) hay que soltar un vagón para que pase por lo alto de un bucle de 4 m de radio? (sin rozamiento)
+  **R:** 10
+  **Sol.:** Arriba (altura 2R = 8 m) la velocidad mínima cumple v² = gR. Energía abajo = energía arriba: mgh = mg · 8 + ½m·g·4 ⇒ h = 8 + 2 = 10 m (2,5R)
+- **P:** Un péndulo de 0,5 m se suelta formando 53° con la vertical. ¿Qué velocidad (m/s) lleva al pasar por el punto más bajo? (g = 9,8)
+  **R:** 1,98
+  **Sol.:** Baja una altura h = L − L·cos θ = 0,5 · (1 − cos 53°) ≈ 0,5 · (1 − 0,602) ≈ 0,199 m. mgh = ½mv² ⇒ v = √(2gh) ≈ √(2 · 9,8 · 0,199) ≈ 1,98 m/s
+- **P:** Un bloque de 1 kg comprime 0,1 m un muelle de 1000 N/m. Al soltarlo, ¿con qué velocidad (m/s) sale? (sin rozamiento)
+  **R:** 3,16
+  **Sol.:** ½kx² = ½ · 1000 · 0,1² = 5 J, que pasa a cinética: ½mv² = 5 ⇒ v = √(2 · 5 / 1) ≈ 3,16 m/s
+- **P:** Un bloque de 0,2 kg comprime 0,05 m un muelle de 1000 N/m. Al soltarlo, ¿con qué velocidad (m/s) sale? (sin rozamiento)
+  **R:** 3,54
+  **Sol.:** ½kx² = ½ · 1000 · 0,05² = 1,25 J, que pasa a cinética: ½mv² = 1,25 ⇒ v = √(2 · 1,25 / 0,2) ≈ 3,54 m/s
+- **P:** Un péndulo de 2 m se suelta desde la horizontal. ¿Qué velocidad (m/s) lleva en el punto más bajo? (g = 9,8)
+  **R:** 6,26
+  **Sol.:** Desde la horizontal baja una altura h = L = 2 m: mgL = ½mv² ⇒ v = √(2gL) = √(2 · 9,8 · 2) ≈ 6,26 m/s
+- **P:** Un bloque de 0,2 kg comprime 0,1 m un muelle de 1000 N/m. Al soltarlo, ¿con qué velocidad (m/s) sale? (sin rozamiento)
+  **R:** 7,07
+  **Sol.:** ½kx² = ½ · 1000 · 0,1² = 5 J, que pasa a cinética: ½mv² = 5 ⇒ v = √(2 · 5 / 0,2) ≈ 7,07 m/s
+- **P:** Un vagón parte del reposo a 20 m de altura. ¿Qué velocidad (m/s) lleva a 5 m de altura, sin rozamiento? (g = 9,8)
+  **R:** 17,1
+  **Sol.:** Sin rozamiento, EA = EB: mg·20 = mg·5 + ½mv² (la m se va) ⇒ v = √(2g(h₁ − h₂)) = √(2 · 9,8 · 15) ≈ 17,1 m/s
+- **P:** Un péndulo de 0,5 m se suelta desde la horizontal. ¿Qué velocidad (m/s) lleva en el punto más bajo? (g = 9,8)
+  **R:** 3,13
+  **Sol.:** Desde la horizontal baja una altura h = L = 0,5 m: mgL = ½mv² ⇒ v = √(2gL) = √(2 · 9,8 · 0,5) ≈ 3,13 m/s
+- **P:** Un péndulo de 1,5 m se suelta formando 60° con la vertical. ¿Qué velocidad (m/s) lleva al pasar por el punto más bajo? (g = 9,8)
+  **R:** 3,83
+  **Sol.:** Baja una altura h = L − L·cos θ = 1,5 · (1 − cos 60°) = 1,5 · (1 − 0,5) = 0,75 m. mgh = ½mv² ⇒ v = √(2gh) = √(2 · 9,8 · 0,75) ≈ 3,83 m/s
+- **P:** Una bola de 0,2 kg cae desde 0,3 m sobre un muelle vertical de 1960 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 2,45
+  **Sol.:** La energía potencial que pierde, mgh = 0,2 · 9,8 · 0,3 = 0,588 J, acaba en el muelle: ½kx² = 0,588 ⇒ x = √(2 · 0,588 / 1960) ≈ 0,0245 m ≈ 2,45 cm
+- **P:** Un vagón parte del reposo a 40 m de altura. ¿Qué velocidad (m/s) lleva a 15 m de altura, sin rozamiento? (g = 9,8)
+  **R:** 22,1
+  **Sol.:** Sin rozamiento, EA = EB: mg·40 = mg·15 + ½mv² (la m se va) ⇒ v = √(2g(h₁ − h₂)) = √(2 · 9,8 · 25) ≈ 22,1 m/s
+- **P:** Un bloque de 0,2 kg comprime 0,1 m un muelle de 400 N/m. Al soltarlo, ¿con qué velocidad (m/s) sale? (sin rozamiento)
+  **R:** 4,47
+  **Sol.:** ½kx² = ½ · 400 · 0,1² = 2 J, que pasa a cinética: ½mv² = 2 ⇒ v = √(2 · 2 / 0,2) ≈ 4,47 m/s
+- **P:** Una bola de 0,1 kg cae desde 1 m sobre un muelle vertical de 1960 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 3,16
+  **Sol.:** La energía potencial que pierde, mgh = 0,1 · 9,8 · 1 = 0,98 J, acaba en el muelle: ½kx² = 0,98 ⇒ x = √(2 · 0,98 / 1960) ≈ 0,0316 m ≈ 3,16 cm
+- **P:** ¿Desde qué altura mínima (m) hay que soltar un vagón para que pase por lo alto de un bucle de 6 m de radio? (sin rozamiento)
+  **R:** 15
+  **Sol.:** Arriba (altura 2R = 12 m) la velocidad mínima cumple v² = gR. Energía abajo = energía arriba: mgh = mg · 12 + ½m·g·6 ⇒ h = 12 + 3 = 15 m (2,5R)
+- **P:** Un vagón parte del reposo a 20 m de altura. ¿Qué velocidad (m/s) lleva a 10 m de altura, sin rozamiento? (g = 9,8)
+  **R:** 14
+  **Sol.:** Sin rozamiento, EA = EB: mg·20 = mg·10 + ½mv² (la m se va) ⇒ v = √(2g(h₁ − h₂)) = √(2 · 9,8 · 10) = 14 m/s
+- **P:** Un péndulo de 1 m se suelta desde la horizontal. ¿Qué velocidad (m/s) lleva en el punto más bajo? (g = 9,8)
+  **R:** 4,43
+  **Sol.:** Desde la horizontal baja una altura h = L = 1 m: mgL = ½mv² ⇒ v = √(2gL) = √(2 · 9,8 · 1) ≈ 4,43 m/s
+- **P:** Un péndulo de 0,8 m se suelta formando 45° con la vertical. ¿Qué velocidad (m/s) lleva al pasar por el punto más bajo? (g = 9,8)
+  **R:** 2,14
+  **Sol.:** Baja una altura h = L − L·cos θ = 0,8 · (1 − cos 45°) ≈ 0,8 · (1 − 0,707) ≈ 0,234 m. mgh = ½mv² ⇒ v = √(2gh) ≈ √(2 · 9,8 · 0,234) ≈ 2,14 m/s
+- **P:** Una bola de 0,5 kg cae desde 0,2 m sobre un muelle vertical de 490 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 6,32
+  **Sol.:** La energía potencial que pierde, mgh = 0,5 · 9,8 · 0,2 = 0,98 J, acaba en el muelle: ½kx² = 0,98 ⇒ x = √(2 · 0,98 / 490) ≈ 0,0632 m ≈ 6,32 cm
+- **P:** Una bola de 0,2 kg cae desde 1 m sobre un muelle vertical de 490 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 8,94
+  **Sol.:** La energía potencial que pierde, mgh = 0,2 · 9,8 · 1 = 1,96 J, acaba en el muelle: ½kx² = 1,96 ⇒ x = √(2 · 1,96 / 490) ≈ 0,0894 m ≈ 8,94 cm
+- **P:** Una bola de 0,5 kg cae desde 0,5 m sobre un muelle vertical de 490 N/m. ¿Cuánto lo comprime como máximo (cm)? (Desprecia lo que baja mientras lo comprime; g = 9,8)
+  **R:** 10
+  **Sol.:** La energía potencial que pierde, mgh = 0,5 · 9,8 · 0,5 = 2,45 J, acaba en el muelle: ½kx² = 2,45 ⇒ x = √(2 · 2,45 / 490) = 0,1 m = 10 cm
+
+## fis11.conservap
+
+- **P:** Una persona de 70 kg corre a 3 m/s y salta sobre un carrito de 20 kg en reposo. ¿A qué velocidad (m/s) siguen juntos?
+  **R:** 2,33
+  **Sol.:** Antes: 70 · 3 = 210 kg·m/s (el carrito, parado, no aporta). Después, juntos: (70 + 20)·v = 210 ⇒ v = 210 / 90 ≈ 2,33 m/s
+- **P:** Un objeto de 10 kg en reposo estalla en tres trozos. Uno de 2 kg sale a 30 m/s hacia el este y otro de 3 kg a 10 m/s hacia el norte. ¿Con qué rapidez (m/s) sale el tercero, de 5 kg?
+  **R:** 13,4
+  **Sol.:** Antes, p = 0. Eje x (este): 0 = 2 · 30 + p3x ⇒ p3x = −60 kg·m/s. Eje y (norte): 0 = 3 · 10 + p3y ⇒ p3y = −30 kg·m/s. |p₃| = √(60² + 30²) ≈ 67,1 kg·m/s ⇒ v₃ ≈ 67,1 / 5 ≈ 13,4 m/s, hacia el suroeste
+- **P:** Dos patinadores de 40 kg y 60 kg, en reposo, se empujan. El primero sale a 4 m/s. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) lleva el segundo?
+  **R:** −2,67
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m₁v₁ + m₂v₂ = 40 · 4 + 60 · v₂ ⇒ v₂ = −160 / 60 ≈ −2,67 m/s (el signo menos: sale en sentido contrario)
+- **P:** Un vagón de 8000 kg a 1 m/s engancha otro de 20 000 kg parado. ¿A qué velocidad (m/s) siguen?
+  **R:** 0,286
+  **Sol.:** Antes: 8000 · 1 = 8000 kg·m/s. Después, enganchados: (8000 + 20 000)·v = 8000 ⇒ v = 8000 / 28 000 ≈ 0,286 m/s
+- **P:** Un objeto de 7 kg en reposo estalla en tres trozos. Uno de 2 kg sale a 20 m/s hacia el este y otro de 1 kg a 15 m/s hacia el norte. ¿Con qué rapidez (m/s) sale el tercero, de 4 kg?
+  **R:** 10,7
+  **Sol.:** Antes, p = 0. Eje x (este): 0 = 2 · 20 + p3x ⇒ p3x = −40 kg·m/s. Eje y (norte): 0 = 1 · 15 + p3y ⇒ p3y = −15 kg·m/s. |p₃| = √(40² + 15²) ≈ 42,7 kg·m/s ⇒ v₃ ≈ 42,7 / 4 ≈ 10,7 m/s, hacia el suroeste
+- **P:** Una persona de 50 kg corre a 3 m/s y salta sobre un carrito de 30 kg en reposo. ¿A qué velocidad (m/s) siguen juntos?
+  **R:** 1,88
+  **Sol.:** Antes: 50 · 3 = 150 kg·m/s (el carrito, parado, no aporta). Después, juntos: (50 + 30)·v = 150 ⇒ v = 150 / 80 ≈ 1,88 m/s
+- **P:** Un objeto de 8 kg en reposo estalla en tres trozos. Uno de 2 kg sale a 20 m/s hacia el este y otro de 1 kg a 30 m/s hacia el norte. ¿Con qué rapidez (m/s) sale el tercero, de 5 kg?
+  **R:** 10
+  **Sol.:** Antes, p = 0. Eje x (este): 0 = 2 · 20 + p3x ⇒ p3x = −40 kg·m/s. Eje y (norte): 0 = 1 · 30 + p3y ⇒ p3y = −30 kg·m/s. |p₃| = √(40² + 30²) = 50 kg·m/s ⇒ v₃ = 50 / 5 = 10 m/s, hacia el suroeste
+- **P:** Una persona de 60 kg corre a 4 m/s y salta sobre un carrito de 40 kg en reposo. ¿A qué velocidad (m/s) siguen juntos?
+  **R:** 2,4
+  **Sol.:** Antes: 60 · 4 = 240 kg·m/s (el carrito, parado, no aporta). Después, juntos: (60 + 40)·v = 240 ⇒ v = 240 / 100 = 2,4 m/s
+- **P:** Dos patinadores de 50 kg y 75 kg, en reposo, se empujan. El primero sale a 3 m/s. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) lleva el segundo?
+  **R:** −2
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m₁v₁ + m₂v₂ = 50 · 3 + 75 · v₂ ⇒ v₂ = −150 / 75 = −2 m/s (el signo menos: sale en sentido contrario)
+- **P:** Un objeto de 10 kg en reposo estalla en tres trozos. Uno de 3 kg sale a 10 m/s hacia el este y otro de 3 kg a 15 m/s hacia el norte. ¿Con qué rapidez (m/s) sale el tercero, de 4 kg?
+  **R:** 13,5
+  **Sol.:** Antes, p = 0. Eje x (este): 0 = 3 · 10 + p3x ⇒ p3x = −30 kg·m/s. Eje y (norte): 0 = 3 · 15 + p3y ⇒ p3y = −45 kg·m/s. |p₃| = √(30² + 45²) ≈ 54,1 kg·m/s ⇒ v₃ ≈ 54,1 / 4 ≈ 13,5 m/s, hacia el suroeste
+- **P:** Dos patinadores de 50 kg y 75 kg, en reposo, se empujan. El primero sale a 1,5 m/s. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) lleva el segundo?
+  **R:** −1
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m₁v₁ + m₂v₂ = 50 · 1,5 + 75 · v₂ ⇒ v₂ = −75 / 75 = −1 m/s (el signo menos: sale en sentido contrario)
+- **P:** Una persona de 70 kg corre a 5 m/s y salta sobre un carrito de 40 kg en reposo. ¿A qué velocidad (m/s) siguen juntos?
+  **R:** 3,18
+  **Sol.:** Antes: 70 · 5 = 350 kg·m/s (el carrito, parado, no aporta). Después, juntos: (70 + 40)·v = 350 ⇒ v = 350 / 110 ≈ 3,18 m/s
+- **P:** Una persona de 50 kg corre a 4 m/s y salta sobre un carrito de 40 kg en reposo. ¿A qué velocidad (m/s) siguen juntos?
+  **R:** 2,22
+  **Sol.:** Antes: 50 · 4 = 200 kg·m/s (el carrito, parado, no aporta). Después, juntos: (50 + 40)·v = 200 ⇒ v = 200 / 90 ≈ 2,22 m/s
+- **P:** Un vagón de 10 000 kg a 3 m/s engancha otro de 12 000 kg parado. ¿A qué velocidad (m/s) siguen?
+  **R:** 1,36
+  **Sol.:** Antes: 10 000 · 3 = 30 000 kg·m/s. Después, enganchados: (10 000 + 12 000)·v = 30 000 ⇒ v = 30 000 / 22 000 ≈ 1,36 m/s
+- **P:** Un vagón de 10 000 kg a 2 m/s engancha otro de 8000 kg parado. ¿A qué velocidad (m/s) siguen?
+  **R:** 1,11
+  **Sol.:** Antes: 10 000 · 2 = 20 000 kg·m/s. Después, enganchados: (10 000 + 8000)·v = 20 000 ⇒ v = 20 000 / 18 000 ≈ 1,11 m/s
+- **P:** Dos patinadores de 50 kg y 80 kg, en reposo, se empujan. El primero sale a 4 m/s. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) lleva el segundo?
+  **R:** −2,5
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m₁v₁ + m₂v₂ = 50 · 4 + 80 · v₂ ⇒ v₂ = −200 / 80 = −2,5 m/s (el signo menos: sale en sentido contrario)
+- **P:** Un vagón de 12 000 kg a 1 m/s engancha otro de 8000 kg parado. ¿A qué velocidad (m/s) siguen?
+  **R:** 0,6
+  **Sol.:** Antes: 12 000 · 1 = 12 000 kg·m/s. Después, enganchados: (12 000 + 8000)·v = 12 000 ⇒ v = 12 000 / 20 000 = 0,6 m/s
+- **P:** Un vagón de 8 t a 1,5 m/s choca con otro de 12 t que viene de frente a 2 m/s y se enganchan. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** −0,6
+  **Sol.:** El segundo va en sentido contrario: −2 m/s. Antes: 8 · 1,5 + 12 · (−2) = 12 − 24 = −12 t·m/s (las toneladas se simplifican al final). Después, enganchados: (8 + 12)·v' = −12 ⇒ v' = −12 / 20 = −0,6 m/s (el signo menos: siguen en el sentido del segundo)
+- **P:** Dos patinadores de 60 kg y 60 kg, en reposo, se empujan. El primero sale a 3 m/s. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) lleva el segundo?
+  **R:** −3
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m₁v₁ + m₂v₂ = 60 · 3 + 60 · v₂ ⇒ v₂ = −180 / 60 = −3 m/s (el signo menos: sale en sentido contrario)
+- **P:** Un vagón de 12 000 kg a 1 m/s engancha otro de 20 000 kg parado. ¿A qué velocidad (m/s) siguen?
+  **R:** 0,375
+  **Sol.:** Antes: 12 000 · 1 = 12 000 kg·m/s. Después, enganchados: (12 000 + 20 000)·v = 12 000 ⇒ v = 12 000 / 32 000 = 0,375 m/s
+- **P:** Un vagón de 10 t a 2 m/s choca con otro de 20 t que viene de frente a 1,5 m/s y se enganchan. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** −0,333
+  **Sol.:** El segundo va en sentido contrario: −1,5 m/s. Antes: 10 · 2 + 20 · (−1,5) = 20 − 30 = −10 t·m/s (las toneladas se simplifican al final). Después, enganchados: (10 + 20)·v' = −10 ⇒ v' = −10 / 30 ≈ −0,333 m/s (el signo menos: siguen en el sentido del segundo)
+- **P:** Un objeto de 10 kg en reposo estalla en tres trozos. Uno de 3 kg sale a 10 m/s hacia el este y otro de 3 kg a 30 m/s hacia el norte. ¿Con qué rapidez (m/s) sale el tercero, de 4 kg?
+  **R:** 23,7
+  **Sol.:** Antes, p = 0. Eje x (este): 0 = 3 · 10 + p3x ⇒ p3x = −30 kg·m/s. Eje y (norte): 0 = 3 · 30 + p3y ⇒ p3y = −90 kg·m/s. |p₃| = √(30² + 90²) ≈ 94,9 kg·m/s ⇒ v₃ ≈ 94,9 / 4 ≈ 23,7 m/s, hacia el suroeste
+- **P:** Un cañón de 1000 kg, en reposo, dispara un proyectil de 20 kg a 300 m/s. Tomando positivo el sentido del proyectil, ¿qué velocidad (m/s, con su signo) tiene el cañón al retroceder?
+  **R:** −6
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m·v + M·V = 20 · 300 + 1000 · V ⇒ V = −6000 / 1000 = −6 m/s (retrocede)
+- **P:** Dos patinadores de 60 kg y 60 kg, en reposo, se empujan. El primero sale a 1,5 m/s. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) lleva el segundo?
+  **R:** −1,5
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m₁v₁ + m₂v₂ = 60 · 1,5 + 60 · v₂ ⇒ v₂ = −90 / 60 = −1,5 m/s (el signo menos: sale en sentido contrario)
+- **P:** Un cañón de 2000 kg, en reposo, dispara un proyectil de 5 kg a 200 m/s. Tomando positivo el sentido del proyectil, ¿qué velocidad (m/s, con su signo) tiene el cañón al retroceder?
+  **R:** −0,5
+  **Sol.:** Antes, el momento total es 0. Después: 0 = m·v + M·V = 5 · 200 + 2000 · V ⇒ V = −1000 / 2000 = −0,5 m/s (retrocede)
+- **P:** Un objeto de 8 kg en reposo estalla en tres trozos. Uno de 2 kg sale a 20 m/s hacia el este y otro de 1 kg a 15 m/s hacia el norte. ¿Con qué rapidez (m/s) sale el tercero, de 5 kg?
+  **R:** 8,54
+  **Sol.:** Antes, p = 0. Eje x (este): 0 = 2 · 20 + p3x ⇒ p3x = −40 kg·m/s. Eje y (norte): 0 = 1 · 15 + p3y ⇒ p3y = −15 kg·m/s. |p₃| = √(40² + 15²) ≈ 42,7 kg·m/s ⇒ v₃ ≈ 42,7 / 5 ≈ 8,54 m/s, hacia el suroeste
+- **P:** Una persona de 60 kg corre a 5 m/s y salta sobre un carrito de 30 kg en reposo. ¿A qué velocidad (m/s) siguen juntos?
+  **R:** 3,33
+  **Sol.:** Antes: 60 · 5 = 300 kg·m/s (el carrito, parado, no aporta). Después, juntos: (60 + 30)·v = 300 ⇒ v = 300 / 90 ≈ 3,33 m/s
+- **P:** Un vagón de 8000 kg a 3 m/s engancha otro de 12 000 kg parado. ¿A qué velocidad (m/s) siguen?
+  **R:** 1,2
+  **Sol.:** Antes: 8000 · 3 = 24 000 kg·m/s. Después, enganchados: (8000 + 12 000)·v = 24 000 ⇒ v = 24 000 / 20 000 = 1,2 m/s
+- **P:** Un vagón de 12 t a 1,5 m/s choca con otro de 20 t que viene de frente a 2 m/s y se enganchan. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** −0,688
+  **Sol.:** El segundo va en sentido contrario: −2 m/s. Antes: 12 · 1,5 + 20 · (−2) = 18 − 40 = −22 t·m/s (las toneladas se simplifican al final). Después, enganchados: (12 + 20)·v' = −22 ⇒ v' = −22 / 32 ≈ −0,688 m/s (el signo menos: siguen en el sentido del segundo)
+- **P:** Un vagón de 15 t a 1 m/s choca con otro de 8 t que viene de frente a 1,5 m/s y se enganchan. Tomando positivo el sentido del primero, ¿qué velocidad (m/s, con su signo) llevan después?
+  **R:** 0,130
+  **Sol.:** El segundo va en sentido contrario: −1,5 m/s. Antes: 15 · 1 + 8 · (−1,5) = 15 − 12 = 3 t·m/s (las toneladas se simplifican al final). Después, enganchados: (15 + 8)·v' = 3 ⇒ v' = 3 / 23 ≈ 0,130 m/s (siguen en el sentido del primero)
+
+## fis11.grafica
+
+- **P:** Un móvil está en x₀ = −5 m en reposo y acelera a 3 m/s² durante 2 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 1
+  **Sol.:** Área bajo a–t: 3 · 2 = 6 m/s, así que acaba a v = 0 + 6 = 6 m/s. Área bajo v–t (triángulo): (0 + 6) / 2 · 2 = 6 m. x = x₀ + Δx = −5 + 6 = 1 m
+- **P:** Un móvil está en x₀ = −10 m en reposo y acelera a 3 m/s² durante 5 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 27,5
+  **Sol.:** Área bajo a–t: 3 · 5 = 15 m/s, así que acaba a v = 0 + 15 = 15 m/s. Área bajo v–t (triángulo): (0 + 15) / 2 · 5 = 37,5 m. x = x₀ + Δx = −10 + 37,5 = 27,5 m
+- **P:** Un móvil está en x₀ = −5 m con v₀ = 5 m/s y acelera a 3 m/s² durante 2 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 11
+  **Sol.:** Área bajo a–t: 3 · 2 = 6 m/s, así que acaba a v = 5 + 6 = 11 m/s. Área bajo v–t (trapecio): (5 + 11) / 2 · 2 = 16 m. x = x₀ + Δx = −5 + 16 = 11 m
+- **P:** Un coche acelera de 0 a 20 m/s en 5 s, mantiene esa velocidad 15 s y frena hasta pararse en 5 s. ¿Qué distancia recorre (m)?
+  **R:** 400
+  **Sol.:** Área bajo v–t: triángulo ½ · 5 · 20 = 50 m; rectángulo 15 · 20 = 300 m; triángulo ½ · 5 · 20 = 50 m. Total: 50 + 300 + 50 = 400 m
+- **P:** Un móvil está en x₀ = 10 m con v₀ = 5 m/s y acelera a 1 m/s² durante 6 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 58
+  **Sol.:** Área bajo a–t: 1 · 6 = 6 m/s, así que acaba a v = 5 + 6 = 11 m/s. Área bajo v–t (trapecio): (5 + 11) / 2 · 6 = 48 m. x = x₀ + Δx = 10 + 48 = 58 m
+- **P:** En una gráfica x–t recta, la posición pasa de −9 m a −29 m entre t = 2 s y t = 7 s. ¿Qué velocidad tiene (m/s)?
+  **R:** −4
+  **Sol.:** Pendiente: v = Δx/Δt = (−29 − (−9)) / (7 − 2) = −20 / 5 = −4 m/s
+- **P:** Un coche acelera de 0 a 25 m/s en 5 s, mantiene esa velocidad 30 s y frena hasta pararse en 5 s. ¿Qué distancia recorre (m)?
+  **R:** 875
+  **Sol.:** Área bajo v–t: triángulo ½ · 5 · 25 = 62,5 m; rectángulo 30 · 25 = 750 m; triángulo ½ · 5 · 25 = 62,5 m. Total: 62,5 + 750 + 62,5 = 875 m
+- **P:** Se lanza una pelota hacia arriba a 25 m/s (g = 10 m/s²). Con la gráfica v–t, calcula su desplazamiento y la distancia que recorre (m) en los primeros 3 s.
+  **R:** Desplazamiento (m): 30 · Distancia recorrida (m): 32,5
+  **Sol.:** La v–t es una recta que sale de 25 m/s con pendiente −10 y corta el eje en t = 25/10 = 2,5 s (lo más alto). Subida: triángulo ½ · 2,5 · 25 = 31,25 m, encima del eje. Bajada: en 0,5 s llega a −5 m/s; triángulo ½ · 0,5 · 5 = 1,25 m, debajo del eje. Desplazamiento = 31,25 − 1,25 = 30 m; distancia = 31,25 + 1,25 = 32,5 m
+- **P:** En una gráfica x–t recta, la posición pasa de 13 m a −7 m entre t = 1 s y t = 6 s. ¿Qué velocidad tiene (m/s)?
+  **R:** −4
+  **Sol.:** Pendiente: v = Δx/Δt = (−7 − 13) / (6 − 1) = −20 / 5 = −4 m/s
+- **P:** Un móvil está en x₀ = −10 m en reposo y acelera a 4 m/s² durante 6 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 62
+  **Sol.:** Área bajo a–t: 4 · 6 = 24 m/s, así que acaba a v = 0 + 24 = 24 m/s. Área bajo v–t (triángulo): (0 + 24) / 2 · 6 = 72 m. x = x₀ + Δx = −10 + 72 = 62 m
+- **P:** Se lanza una pelota hacia arriba a 30 m/s (g = 10 m/s²). Con la gráfica v–t, calcula su desplazamiento y la distancia que recorre (m) en los primeros 6 s.
+  **R:** Desplazamiento (m): 0 · Distancia recorrida (m): 90
+  **Sol.:** La v–t es una recta que sale de 30 m/s con pendiente −10 y corta el eje en t = 30/10 = 3 s (lo más alto). Subida: triángulo ½ · 3 · 30 = 45 m, encima del eje. Bajada: en 3 s llega a −30 m/s; triángulo ½ · 3 · 30 = 45 m, debajo del eje. Desplazamiento = 45 − 45 = 0 m; distancia = 45 + 45 = 90 m
+- **P:** Se lanza una pelota hacia arriba a 30 m/s (g = 10 m/s²). Con la gráfica v–t, calcula su desplazamiento y la distancia que recorre (m) en los primeros 4 s.
+  **R:** Desplazamiento (m): 40 · Distancia recorrida (m): 50
+  **Sol.:** La v–t es una recta que sale de 30 m/s con pendiente −10 y corta el eje en t = 30/10 = 3 s (lo más alto). Subida: triángulo ½ · 3 · 30 = 45 m, encima del eje. Bajada: en 1 s llega a −10 m/s; triángulo ½ · 1 · 10 = 5 m, debajo del eje. Desplazamiento = 45 − 5 = 40 m; distancia = 45 + 5 = 50 m
+- **P:** En una gráfica v–t recta, la velocidad pasa de 4 m/s a −8 m/s en 4 s. ¿Cuánto vale la aceleración (m/s²)?
+  **R:** −3
+  **Sol.:** Pendiente: a = Δv/Δt = (−8 − 4) / 4 = −12 / 4 = −3 m/s²
+- **P:** Un móvil está en x₀ = 20 m en reposo y acelera a 2 m/s² durante 2 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 24
+  **Sol.:** Área bajo a–t: 2 · 2 = 4 m/s, así que acaba a v = 0 + 4 = 4 m/s. Área bajo v–t (triángulo): (0 + 4) / 2 · 2 = 4 m. x = x₀ + Δx = 20 + 4 = 24 m
+- **P:** En una gráfica v–t recta, la velocidad pasa de 4 m/s a −6 m/s en 5 s. ¿Cuánto vale la aceleración (m/s²)?
+  **R:** −2
+  **Sol.:** Pendiente: a = Δv/Δt = (−6 − 4) / 5 = −10 / 5 = −2 m/s²
+- **P:** Un coche acelera de 0 a 10 m/s en 10 s, mantiene esa velocidad 20 s y frena hasta pararse en 8 s. ¿Qué distancia recorre (m)?
+  **R:** 290
+  **Sol.:** Área bajo v–t: triángulo ½ · 10 · 10 = 50 m; rectángulo 20 · 10 = 200 m; triángulo ½ · 8 · 10 = 40 m. Total: 50 + 200 + 40 = 290 m
+- **P:** En una gráfica x–t recta, la posición pasa de 17 m a −7 m entre t = 3 s y t = 9 s. ¿Qué velocidad tiene (m/s)?
+  **R:** −4
+  **Sol.:** Pendiente: v = Δx/Δt = (−7 − 17) / (9 − 3) = −24 / 6 = −4 m/s
+- **P:** Un móvil está en x₀ = 0 m con v₀ = 2 m/s y acelera a 3 m/s² durante 5 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 47,5
+  **Sol.:** Área bajo a–t: 3 · 5 = 15 m/s, así que acaba a v = 2 + 15 = 17 m/s. Área bajo v–t (trapecio): (2 + 17) / 2 · 5 = 47,5 m. x = x₀ + Δx = 0 + 47,5 = 47,5 m
+- **P:** Un coche acelera de 0 a 15 m/s en 4 s, mantiene esa velocidad 30 s y frena hasta pararse en 8 s. ¿Qué distancia recorre (m)?
+  **R:** 540
+  **Sol.:** Área bajo v–t: triángulo ½ · 4 · 15 = 30 m; rectángulo 30 · 15 = 450 m; triángulo ½ · 8 · 15 = 60 m. Total: 30 + 450 + 60 = 540 m
+- **P:** Un coche acelera de 0 a 20 m/s en 8 s, mantiene esa velocidad 15 s y frena hasta pararse en 6 s. ¿Qué distancia recorre (m)?
+  **R:** 440
+  **Sol.:** Área bajo v–t: triángulo ½ · 8 · 20 = 80 m; rectángulo 15 · 20 = 300 m; triángulo ½ · 6 · 20 = 60 m. Total: 80 + 300 + 60 = 440 m
+- **P:** En una gráfica x–t recta, la posición pasa de 6 m a 16 m entre t = 2 s y t = 4 s. ¿Qué velocidad tiene (m/s)?
+  **R:** 5
+  **Sol.:** Pendiente: v = Δx/Δt = (16 − 6) / (4 − 2) = 10 / 2 = 5 m/s
+- **P:** Un coche acelera de 0 a 12 m/s en 5 s, mantiene esa velocidad 15 s y frena hasta pararse en 6 s. ¿Qué distancia recorre (m)?
+  **R:** 246
+  **Sol.:** Área bajo v–t: triángulo ½ · 5 · 12 = 30 m; rectángulo 15 · 12 = 180 m; triángulo ½ · 6 · 12 = 36 m. Total: 30 + 180 + 36 = 246 m
+- **P:** En una gráfica v–t recta, la velocidad pasa de 30 m/s a 32 m/s en 2 s. ¿Cuánto vale la aceleración (m/s²)?
+  **R:** 1
+  **Sol.:** Pendiente: a = Δv/Δt = (32 − 30) / 2 = 2 / 2 = 1 m/s²
+- **P:** En una gráfica v–t recta, la velocidad pasa de 30 m/s a 20 m/s en 10 s. ¿Cuánto vale la aceleración (m/s²)?
+  **R:** −1
+  **Sol.:** Pendiente: a = Δv/Δt = (20 − 30) / 10 = −10 / 10 = −1 m/s²
+- **P:** En una gráfica x–t recta, la posición pasa de −9 m a 21 m entre t = 1 s y t = 7 s. ¿Qué velocidad tiene (m/s)?
+  **R:** 5
+  **Sol.:** Pendiente: v = Δx/Δt = (21 − (−9)) / (7 − 1) = 30 / 6 = 5 m/s
+- **P:** Un coche acelera de 0 a 12 m/s en 5 s, mantiene esa velocidad 30 s y frena hasta pararse en 4 s. ¿Qué distancia recorre (m)?
+  **R:** 414
+  **Sol.:** Área bajo v–t: triángulo ½ · 5 · 12 = 30 m; rectángulo 30 · 12 = 360 m; triángulo ½ · 4 · 12 = 24 m. Total: 30 + 360 + 24 = 414 m
+- **P:** Se lanza una pelota hacia arriba a 15 m/s (g = 10 m/s²). Con la gráfica v–t, calcula su desplazamiento y la distancia que recorre (m) en los primeros 2 s.
+  **R:** Desplazamiento (m): 10 · Distancia recorrida (m): 12,5
+  **Sol.:** La v–t es una recta que sale de 15 m/s con pendiente −10 y corta el eje en t = 15/10 = 1,5 s (lo más alto). Subida: triángulo ½ · 1,5 · 15 = 11,25 m, encima del eje. Bajada: en 0,5 s llega a −5 m/s; triángulo ½ · 0,5 · 5 = 1,25 m, debajo del eje. Desplazamiento = 11,25 − 1,25 = 10 m; distancia = 11,25 + 1,25 = 12,5 m
+- **P:** Un móvil está en x₀ = 0 m con v₀ = 4 m/s y acelera a 3 m/s² durante 5 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 57,5
+  **Sol.:** Área bajo a–t: 3 · 5 = 15 m/s, así que acaba a v = 4 + 15 = 19 m/s. Área bajo v–t (trapecio): (4 + 19) / 2 · 5 = 57,5 m. x = x₀ + Δx = 0 + 57,5 = 57,5 m
+- **P:** En una gráfica v–t recta, la velocidad pasa de 10 m/s a 16 m/s en 2 s. ¿Cuánto vale la aceleración (m/s²)?
+  **R:** 3
+  **Sol.:** Pendiente: a = Δv/Δt = (16 − 10) / 2 = 6 / 2 = 3 m/s²
+- **P:** Un móvil está en x₀ = 0 m en reposo y acelera a 4 m/s² durante 3 s. Con las áreas de las gráficas a–t y v–t, ¿en qué posición (m) acaba?
+  **R:** 18
+  **Sol.:** Área bajo a–t: 4 · 3 = 12 m/s, así que acaba a v = 0 + 12 = 12 m/s. Área bajo v–t (triángulo): (0 + 12) / 2 · 3 = 18 m. x = x₀ + Δx = 0 + 18 = 18 m
+
+## fis11.hooke
+
+- **P:** Dos muelles de 400 N/m y 600 N/m se colocan en paralelo. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 1000
+  **Sol.:** En paralelo: k = k₁ + k₂ = 400 + 600 = 1000 N/m
+- **P:** Dos muelles de 200 N/m y 300 N/m se colocan en paralelo. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 500
+  **Sol.:** En paralelo: k = k₁ + k₂ = 200 + 300 = 500 N/m
+- **P:** Un muelle de k = 49 N/m y 30 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 1 kg? (g = 9,8)
+  **R:** 50
+  **Sol.:** En equilibrio kx = mg ⇒ x = 1 · 9,8 / 49 = 0,2 m = 20 cm. L = L₀ + x = 30 + 20 = 50 cm
+- **P:** Dos muelles de 300 N/m y 200 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 120
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 300 · 200 / (300 + 200) = 120 N/m
+- **P:** Dos muelles de 400 N/m y 200 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 133
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 400 · 200 / (400 + 200) ≈ 133 N/m
+- **P:** Dos muelles de 200 N/m y 600 N/m se colocan en paralelo. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 800
+  **Sol.:** En paralelo: k = k₁ + k₂ = 200 + 600 = 800 N/m
+- **P:** Un muelle de 25 cm mide 31 cm al colgarle 100 g. ¿Cuánto vale su constante k (N/m)? (g = 9,8)
+  **R:** 16,3
+  **Sol.:** Alargamiento desde la longitud natural: x = 31 − 25 = 6 cm = 0,06 m. En equilibrio, kx = mg = 0,1 · 9,8 = 0,98 N ⇒ k = 0,98 / 0,06 ≈ 16,3 N/m
+- **P:** Un muelle de k = 49 N/m y 10 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 1 kg? (g = 9,8)
+  **R:** 30
+  **Sol.:** En equilibrio kx = mg ⇒ x = 1 · 9,8 / 49 = 0,2 m = 20 cm. L = L₀ + x = 10 + 20 = 30 cm
+- **P:** Dos muelles de 100 N/m y 200 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 66,7
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 100 · 200 / (100 + 200) ≈ 66,7 N/m
+- **P:** Un muelle de k = 98 N/m y 10 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 1 kg? (g = 9,8)
+  **R:** 20
+  **Sol.:** En equilibrio kx = mg ⇒ x = 1 · 9,8 / 98 = 0,1 m = 10 cm. L = L₀ + x = 10 + 10 = 20 cm
+- **P:** Un muelle de k = 49 N/m y 30 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 0,5 kg? (g = 9,8)
+  **R:** 40
+  **Sol.:** En equilibrio kx = mg ⇒ x = 0,5 · 9,8 / 49 = 0,1 m = 10 cm. L = L₀ + x = 30 + 10 = 40 cm
+- **P:** Dos muelles de 400 N/m y 100 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 80
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 400 · 100 / (400 + 100) = 80 N/m
+- **P:** Un muelle de 10 cm mide 14 cm al colgarle 200 g. ¿Cuánto vale su constante k (N/m)? (g = 9,8)
+  **R:** 49
+  **Sol.:** Alargamiento desde la longitud natural: x = 14 − 10 = 4 cm = 0,04 m. En equilibrio, kx = mg = 0,2 · 9,8 = 1,96 N ⇒ k = 1,96 / 0,04 = 49 N/m
+- **P:** De un dinamómetro (un muelle de k = 100 N/m) cuelga una masa de 1 kg dentro de un ascensor que arranca hacia abajo con 1 m/s². ¿Cuánto se alarga el muelle (cm)? (g = 9,8)
+  **R:** 8,8
+  **Sol.:** Positivo hacia arriba: kx − mg = m·(−1) ⇒ kx = m(g − a) = 1 · (9,8 − 1) = 8,8 N. x = 8,8 / 100 = 0,088 m = 8,8 cm
+- **P:** Dos muelles de 200 N/m y 100 N/m se colocan en paralelo. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 300
+  **Sol.:** En paralelo: k = k₁ + k₂ = 200 + 100 = 300 N/m
+- **P:** Dos muelles de 400 N/m y 300 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 171
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 400 · 300 / (400 + 300) ≈ 171 N/m
+- **P:** De un dinamómetro (un muelle de k = 200 N/m) cuelga una masa de 0,5 kg dentro de un ascensor que arranca hacia abajo con 1 m/s². ¿Cuánto se alarga el muelle (cm)? (g = 9,8)
+  **R:** 2,2
+  **Sol.:** Positivo hacia arriba: kx − mg = m·(−1) ⇒ kx = m(g − a) = 0,5 · (9,8 − 1) = 4,4 N. x = 4,4 / 200 = 0,022 m = 2,2 cm
+- **P:** Dos muelles de 100 N/m y 600 N/m se colocan en paralelo. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 700
+  **Sol.:** En paralelo: k = k₁ + k₂ = 100 + 600 = 700 N/m
+- **P:** Un muelle de 10 cm mide 14 cm al colgarle 100 g. ¿Cuánto vale su constante k (N/m)? (g = 9,8)
+  **R:** 24,5
+  **Sol.:** Alargamiento desde la longitud natural: x = 14 − 10 = 4 cm = 0,04 m. En equilibrio, kx = mg = 0,1 · 9,8 = 0,98 N ⇒ k = 0,98 / 0,04 = 24,5 N/m
+- **P:** Un muelle de k = 49 N/m y 20 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 0,5 kg? (g = 9,8)
+  **R:** 30
+  **Sol.:** En equilibrio kx = mg ⇒ x = 0,5 · 9,8 / 49 = 0,1 m = 10 cm. L = L₀ + x = 20 + 10 = 30 cm
+- **P:** De un dinamómetro (un muelle de k = 200 N/m) cuelga una masa de 0,5 kg dentro de un ascensor que arranca hacia abajo con 3 m/s². ¿Cuánto se alarga el muelle (cm)? (g = 9,8)
+  **R:** 1,7
+  **Sol.:** Positivo hacia arriba: kx − mg = m·(−3) ⇒ kx = m(g − a) = 0,5 · (9,8 − 3) = 3,4 N. x = 3,4 / 200 = 0,017 m = 1,7 cm
+- **P:** Un muelle de 10 cm mide 20 cm al colgarle 200 g. ¿Cuánto vale su constante k (N/m)? (g = 9,8)
+  **R:** 19,6
+  **Sol.:** Alargamiento desde la longitud natural: x = 20 − 10 = 10 cm = 0,1 m. En equilibrio, kx = mg = 0,2 · 9,8 = 1,96 N ⇒ k = 1,96 / 0,1 = 19,6 N/m
+- **P:** Dos muelles de 300 N/m y 100 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 75
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 300 · 100 / (300 + 100) = 75 N/m
+- **P:** De un dinamómetro (un muelle de k = 490 N/m) cuelga una masa de 2 kg dentro de un ascensor que arranca hacia abajo con 2 m/s². ¿Cuánto se alarga el muelle (cm)? (g = 9,8)
+  **R:** 3,18
+  **Sol.:** Positivo hacia arriba: kx − mg = m·(−2) ⇒ kx = m(g − a) = 2 · (9,8 − 2) = 15,6 N. x = 15,6 / 490 ≈ 0,0318 m ≈ 3,18 cm
+- **P:** Un muelle de k = 196 N/m y 30 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 0,5 kg? (g = 9,8)
+  **R:** 32,5
+  **Sol.:** En equilibrio kx = mg ⇒ x = 0,5 · 9,8 / 196 = 0,025 m = 2,5 cm. L = L₀ + x = 30 + 2,5 = 32,5 cm
+- **P:** Un muelle de 10 cm mide 16 cm al colgarle 100 g. ¿Cuánto vale su constante k (N/m)? (g = 9,8)
+  **R:** 16,3
+  **Sol.:** Alargamiento desde la longitud natural: x = 16 − 10 = 6 cm = 0,06 m. En equilibrio, kx = mg = 0,1 · 9,8 = 0,98 N ⇒ k = 0,98 / 0,06 ≈ 16,3 N/m
+- **P:** De un dinamómetro (un muelle de k = 490 N/m) cuelga una masa de 2 kg dentro de un ascensor que arranca hacia abajo con 1 m/s². ¿Cuánto se alarga el muelle (cm)? (g = 9,8)
+  **R:** 3,59
+  **Sol.:** Positivo hacia arriba: kx − mg = m·(−1) ⇒ kx = m(g − a) = 2 · (9,8 − 1) = 17,6 N. x = 17,6 / 490 ≈ 0,0359 m ≈ 3,59 cm
+- **P:** De un dinamómetro (un muelle de k = 100 N/m) cuelga una masa de 0,5 kg dentro de un ascensor que arranca hacia abajo con 2 m/s². ¿Cuánto se alarga el muelle (cm)? (g = 9,8)
+  **R:** 3,9
+  **Sol.:** Positivo hacia arriba: kx − mg = m·(−2) ⇒ kx = m(g − a) = 0,5 · (9,8 − 2) = 3,9 N. x = 3,9 / 100 = 0,039 m = 3,9 cm
+- **P:** Dos muelles de 200 N/m y 300 N/m se colocan en serie. ¿Cuál es la constante equivalente (N/m)?
+  **R:** 120
+  **Sol.:** En serie: 1/k = 1/k₁ + 1/k₂ ⇒ k = k₁k₂/(k₁ + k₂) = 200 · 300 / (200 + 300) = 120 N/m
+- **P:** Un muelle de k = 196 N/m y 30 cm de longitud natural. ¿Cuánto medirá (cm) al colgarle 1 kg? (g = 9,8)
+  **R:** 35
+  **Sol.:** En equilibrio kx = mg ⇒ x = 1 · 9,8 / 196 = 0,05 m = 5 cm. L = L₀ + x = 30 + 5 = 35 cm
+
+## fis11.horizontal
+
+- **P:** Se lanza una pelota horizontalmente a 15 m/s desde 20 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 24,8
+  **Sol.:** t = √(2 · 20 / 9,8) ≈ 2,02 s; vy = g·t ≈ 9,8 · 2,02 ≈ 19,8 m/s (hacia abajo). v = √(v₀² + vy²) ≈ √(15² + 19,8²) ≈ 24,8 m/s
+- **P:** Se lanza una piedra horizontalmente a 15 m/s desde 19,6 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 30
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 19,6 / 9,8) = 2 s. x = v₀·t = 15 · 2 = 30 m
+- **P:** Se lanza un objeto horizontalmente desde 20 m de altura. ¿Cuánto tarda (s) en llegar al suelo? (g = 9,8)
+  **R:** 2,02
+  **Sol.:** Llega al suelo cuando y = 0: h = ½gt² ⇒ t = √(2h/g) = √(2 · 20 / 9,8) ≈ 2,02 s
+- **P:** Se lanza un objeto horizontalmente desde 19,6 m de altura. ¿Cuánto tarda (s) en llegar al suelo? (g = 9,8)
+  **R:** 2
+  **Sol.:** Llega al suelo cuando y = 0: h = ½gt² ⇒ t = √(2h/g) = √(2 · 19,6 / 9,8) = 2 s
+- **P:** Se lanza un objeto horizontalmente desde 1,25 m de altura. ¿Cuánto tarda (s) en llegar al suelo? (g = 9,8)
+  **R:** 0,505
+  **Sol.:** Llega al suelo cuando y = 0: h = ½gt² ⇒ t = √(2h/g) = √(2 · 1,25 / 9,8) ≈ 0,505 s
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 1,2 m para caer a 1,5 m del borde? (g = 9,8)
+  **R:** 3,03
+  **Sol.:** Tiempo de caída: t = √(2 · 1,2 / 9,8) ≈ 0,495 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 1,5 / 0,495 ≈ 3,03 m/s
+- **P:** Se lanza un objeto horizontalmente desde 10 m de altura. ¿Cuánto tarda (s) en llegar al suelo? (g = 9,8)
+  **R:** 1,43
+  **Sol.:** Llega al suelo cuando y = 0: h = ½gt² ⇒ t = √(2h/g) = √(2 · 10 / 9,8) ≈ 1,43 s
+- **P:** Se lanza una pelota horizontalmente a 10 m/s desde 80 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 40,8
+  **Sol.:** t = √(2 · 80 / 9,8) ≈ 4,04 s; vy = g·t ≈ 9,8 · 4,04 ≈ 39,6 m/s (hacia abajo). v = √(v₀² + vy²) ≈ √(10² + 39,6²) ≈ 40,8 m/s
+- **P:** Se lanza una piedra horizontalmente a 15 m/s desde 80 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 60,6
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 80 / 9,8) ≈ 4,04 s. x = v₀·t ≈ 15 · 4,04 ≈ 60,6 m
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 0,8 m para caer a 1,2 m del borde? (g = 9,8)
+  **R:** 2,97
+  **Sol.:** Tiempo de caída: t = √(2 · 0,8 / 9,8) ≈ 0,404 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 1,2 / 0,404 ≈ 2,97 m/s
+- **P:** Se lanza un objeto horizontalmente desde 45 m de altura. ¿Cuánto tarda (s) en llegar al suelo? (g = 9,8)
+  **R:** 3,03
+  **Sol.:** Llega al suelo cuando y = 0: h = ½gt² ⇒ t = √(2h/g) = √(2 · 45 / 9,8) ≈ 3,03 s
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 0,8 m para caer a 1,5 m del borde? (g = 9,8)
+  **R:** 3,71
+  **Sol.:** Tiempo de caída: t = √(2 · 0,8 / 9,8) ≈ 0,404 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 1,5 / 0,404 ≈ 3,71 m/s
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 1 m para caer a 1,5 m del borde? (g = 9,8)
+  **R:** 3,32
+  **Sol.:** Tiempo de caída: t = √(2 · 1 / 9,8) ≈ 0,452 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 1,5 / 0,452 ≈ 3,32 m/s
+- **P:** Se lanza una piedra horizontalmente a 5 m/s desde 45 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 15,2
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 45 / 9,8) ≈ 3,03 s. x = v₀·t ≈ 5 · 3,03 ≈ 15,2 m
+- **P:** Se lanza una pelota horizontalmente a 10 m/s desde 10 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 17,2
+  **Sol.:** t = √(2 · 10 / 9,8) ≈ 1,43 s; vy = g·t ≈ 9,8 · 1,43 = 14 m/s (hacia abajo). v = √(v₀² + vy²) = √(10² + 14²) ≈ 17,2 m/s
+- **P:** Se lanza una pelota horizontalmente a 10 m/s desde 20 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 22,2
+  **Sol.:** t = √(2 · 20 / 9,8) ≈ 2,02 s; vy = g·t ≈ 9,8 · 2,02 ≈ 19,8 m/s (hacia abajo). v = √(v₀² + vy²) ≈ √(10² + 19,8²) ≈ 22,2 m/s
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 0,8 m para caer a 1 m del borde? (g = 9,8)
+  **R:** 2,47
+  **Sol.:** Tiempo de caída: t = √(2 · 0,8 / 9,8) ≈ 0,404 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 1 / 0,404 ≈ 2,47 m/s
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 1 m para caer a 1,2 m del borde? (g = 9,8)
+  **R:** 2,66
+  **Sol.:** Tiempo de caída: t = √(2 · 1 / 9,8) ≈ 0,452 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 1,2 / 0,452 ≈ 2,66 m/s
+- **P:** Se lanza una piedra horizontalmente a 15 m/s desde 45 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 45,5
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 45 / 9,8) ≈ 3,03 s. x = v₀·t ≈ 15 · 3,03 ≈ 45,5 m
+- **P:** Se lanza una pelota horizontalmente a 15 m/s desde 1,25 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 15,8
+  **Sol.:** t = √(2 · 1,25 / 9,8) ≈ 0,505 s; vy = g·t ≈ 9,8 · 0,505 ≈ 4,95 m/s (hacia abajo). v = √(v₀² + vy²) ≈ √(15² + 4,95²) ≈ 15,8 m/s
+- **P:** Se lanza una pelota horizontalmente a 20 m/s desde 1,25 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 20,6
+  **Sol.:** t = √(2 · 1,25 / 9,8) ≈ 0,505 s; vy = g·t ≈ 9,8 · 0,505 ≈ 4,95 m/s (hacia abajo). v = √(v₀² + vy²) ≈ √(20² + 4,95²) ≈ 20,6 m/s
+- **P:** Se lanza una pelota horizontalmente a 5 m/s desde 19,6 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 20,2
+  **Sol.:** t = √(2 · 19,6 / 9,8) = 2 s; vy = g·t = 9,8 · 2 = 19,6 m/s (hacia abajo). v = √(v₀² + vy²) = √(5² + 19,6²) ≈ 20,2 m/s
+- **P:** Se lanza una piedra horizontalmente a 20 m/s desde 20 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 40,4
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 20 / 9,8) ≈ 2,02 s. x = v₀·t ≈ 20 · 2,02 ≈ 40,4 m
+- **P:** Se lanza una pelota horizontalmente a 5 m/s desde 10 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 14,9
+  **Sol.:** t = √(2 · 10 / 9,8) ≈ 1,43 s; vy = g·t ≈ 9,8 · 1,43 = 14 m/s (hacia abajo). v = √(v₀² + vy²) = √(5² + 14²) ≈ 14,9 m/s
+- **P:** Se lanza una piedra horizontalmente a 5 m/s desde 1,25 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 2,53
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 1,25 / 9,8) ≈ 0,505 s. x = v₀·t ≈ 5 · 0,505 ≈ 2,53 m
+- **P:** Se lanza una pelota horizontalmente a 15 m/s desde 19,6 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 24,7
+  **Sol.:** t = √(2 · 19,6 / 9,8) = 2 s; vy = g·t = 9,8 · 2 = 19,6 m/s (hacia abajo). v = √(v₀² + vy²) = √(15² + 19,6²) ≈ 24,7 m/s
+- **P:** Se lanza un objeto horizontalmente desde 80 m de altura. ¿Cuánto tarda (s) en llegar al suelo? (g = 9,8)
+  **R:** 4,04
+  **Sol.:** Llega al suelo cuando y = 0: h = ½gt² ⇒ t = √(2h/g) = √(2 · 80 / 9,8) ≈ 4,04 s
+- **P:** ¿A qué velocidad (m/s) debe salir una canica de una mesa de 0,8 m para caer a 2 m del borde? (g = 9,8)
+  **R:** 4,95
+  **Sol.:** Tiempo de caída: t = √(2 · 0,8 / 9,8) ≈ 0,404 s. En ese tiempo avanza x = v₀·t ⇒ v₀ = x/t ≈ 2 / 0,404 ≈ 4,95 m/s
+- **P:** Se lanza una pelota horizontalmente a 10 m/s desde 45 m. ¿Con qué velocidad (m/s) llega al suelo? (g = 9,8)
+  **R:** 31,3
+  **Sol.:** t = √(2 · 45 / 9,8) ≈ 3,03 s; vy = g·t ≈ 9,8 · 3,03 ≈ 29,7 m/s (hacia abajo). v = √(v₀² + vy²) ≈ √(10² + 29,7²) ≈ 31,3 m/s
+- **P:** Se lanza una piedra horizontalmente a 15 m/s desde 10 m de altura. ¿A qué distancia (m) del pie toca el suelo? (g = 9,8)
+  **R:** 21,4
+  **Sol.:** Llega al suelo cuando y = 0: t = √(2h/g) = √(2 · 10 / 9,8) ≈ 1,43 s. x = v₀·t ≈ 15 · 1,43 ≈ 21,4 m
+
+## fis11.impulso
+
+- **P:** Una fuerza de 500 N actúa 0,1 s sobre un cuerpo de 0,5 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 100
+  **Sol.:** I = F·Δt = 500 · 0,1 = 50 N·s = Δp. Parte del reposo: v = Δp/m = 50 / 0,5 = 100 m/s
+- **P:** Una pelota de 0,1 kg, inicialmente en reposo, sale a 20 m/s tras un golpe que dura 0,02 s. ¿Qué fuerza media (N) recibe?
+  **R:** 100
+  **Sol.:** Δp = m·v − 0 = 0,1 · 20 = 2 kg·m/s; F = Δp/Δt = 2 / 0,02 = 100 N
+- **P:** Una pelota de 0,6 kg choca contra una pared a 8 m/s y rebota a 5 m/s; el contacto dura 0,005 s. ¿Qué fuerza media (N, en módulo) le hace la pared?
+  **R:** 1560
+  **Sol.:** Positivo hacia la pared: llega a +8 m/s y sale a −5 m/s. Δp = 0,6 · (−5) − 0,6 · 8 = −7,8 kg·m/s. F = Δp/Δt = −7,8 / 0,005: su módulo es 1560 N, alejándose de la pared
+- **P:** Una pelota de 0,1 kg, inicialmente en reposo, sale a 20 m/s tras un golpe que dura 0,004 s. ¿Qué fuerza media (N) recibe?
+  **R:** 500
+  **Sol.:** Δp = m·v − 0 = 0,1 · 20 = 2 kg·m/s; F = Δp/Δt = 2 / 0,004 = 500 N
+- **P:** Una fuerza de 200 N actúa 0,05 s sobre un cuerpo de 1 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 10
+  **Sol.:** I = F·Δt = 200 · 0,05 = 10 N·s = Δp. Parte del reposo: v = Δp/m = 10 / 1 = 10 m/s
+- **P:** Una pelota de 0,06 kg choca contra una pared a 5 m/s y rebota a 4 m/s; el contacto dura 0,005 s. ¿Qué fuerza media (N, en módulo) le hace la pared?
+  **R:** 108
+  **Sol.:** Positivo hacia la pared: llega a +5 m/s y sale a −4 m/s. Δp = 0,06 · (−4) − 0,06 · 5 = −0,54 kg·m/s. F = Δp/Δt = −0,54 / 0,005: su módulo es 108 N, alejándose de la pared
+- **P:** Una pelota de 0,2 kg choca contra una pared a 10 m/s y rebota a 6 m/s; el contacto dura 0,02 s. ¿Qué fuerza media (N, en módulo) le hace la pared?
+  **R:** 160
+  **Sol.:** Positivo hacia la pared: llega a +10 m/s y sale a −6 m/s. Δp = 0,2 · (−6) − 0,2 · 10 = −3,2 kg·m/s. F = Δp/Δt = −3,2 / 0,02: su módulo es 160 N, alejándose de la pared
+- **P:** Una pelota de 0,058 kg, inicialmente en reposo, sale a 50 m/s tras un golpe que dura 0,004 s. ¿Qué fuerza media (N) recibe?
+  **R:** 725
+  **Sol.:** Δp = m·v − 0 = 0,058 · 50 = 2,9 kg·m/s; F = Δp/Δt = 2,9 / 0,004 = 725 N
+- **P:** Una pelota de 1 kg choca contra una pared a 5 m/s y rebota a 4 m/s. ¿Cuánto vale el módulo del cambio de momento lineal (kg·m/s)?
+  **R:** 9
+  **Sol.:** Positivo hacia la pared: llega a +5 m/s y sale a −4 m/s. Δp = m·v₂ − m·v₁ = 1 · (−4) − 1 · 5 = −9 kg·m/s; su módulo es 9 kg·m/s
+- **P:** Un pasajero de 60 kg que va a 10 m/s se detiene en 0,1 s gracias al airbag. ¿Qué fuerza media (N) soporta?
+  **R:** 6000
+  **Sol.:** Pasa de 10 m/s a 0: |Δp| = m·v = 60 · 10 = 600 kg·m/s; F = |Δp|/Δt = 600 / 0,1 = 6000 N
+- **P:** Una fuerza de 200 N actúa 0,02 s sobre un cuerpo de 0,4 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 10
+  **Sol.:** I = F·Δt = 200 · 0,02 = 4 N·s = Δp. Parte del reposo: v = Δp/m = 4 / 0,4 = 10 m/s
+- **P:** Una fuerza de 100 N actúa 0,05 s sobre un cuerpo de 0,4 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 12,5
+  **Sol.:** I = F·Δt = 100 · 0,05 = 5 N·s = Δp. Parte del reposo: v = Δp/m = 5 / 0,4 = 12,5 m/s
+- **P:** Una pelota de 1 kg choca contra una pared a 10 m/s y rebota a 8 m/s. ¿Cuánto vale el módulo del cambio de momento lineal (kg·m/s)?
+  **R:** 18
+  **Sol.:** Positivo hacia la pared: llega a +10 m/s y sale a −8 m/s. Δp = m·v₂ − m·v₁ = 1 · (−8) − 1 · 10 = −18 kg·m/s; su módulo es 18 kg·m/s
+- **P:** Una pelota de 0,2 kg choca contra una pared a 15 m/s y rebota a 10 m/s; el contacto dura 0,02 s. ¿Qué fuerza media (N, en módulo) le hace la pared?
+  **R:** 250
+  **Sol.:** Positivo hacia la pared: llega a +15 m/s y sale a −10 m/s. Δp = 0,2 · (−10) − 0,2 · 15 = −5 kg·m/s. F = Δp/Δt = −5 / 0,02: su módulo es 250 N, alejándose de la pared
+- **P:** Un pasajero de 60 kg que va a 10 m/s se detiene en 0,2 s gracias al airbag. ¿Qué fuerza media (N) soporta?
+  **R:** 3000
+  **Sol.:** Pasa de 10 m/s a 0: |Δp| = m·v = 60 · 10 = 600 kg·m/s; F = |Δp|/Δt = 600 / 0,2 = 3000 N
+- **P:** Un pasajero de 60 kg que va a 15 m/s se detiene en 0,15 s gracias al airbag. ¿Qué fuerza media (N) soporta?
+  **R:** 6000
+  **Sol.:** Pasa de 15 m/s a 0: |Δp| = m·v = 60 · 15 = 900 kg·m/s; F = |Δp|/Δt = 900 / 0,15 = 6000 N
+- **P:** Un pasajero de 80 kg que va a 10 m/s se detiene en 0,2 s gracias al airbag. ¿Qué fuerza media (N) soporta?
+  **R:** 4000
+  **Sol.:** Pasa de 10 m/s a 0: |Δp| = m·v = 80 · 10 = 800 kg·m/s; F = |Δp|/Δt = 800 / 0,2 = 4000 N
+- **P:** Un pasajero de 80 kg que va a 15 m/s se detiene en 0,15 s gracias al airbag. ¿Qué fuerza media (N) soporta?
+  **R:** 8000
+  **Sol.:** Pasa de 15 m/s a 0: |Δp| = m·v = 80 · 15 = 1200 kg·m/s; F = |Δp|/Δt = 1200 / 0,15 = 8000 N
+- **P:** Una pelota de 0,5 kg choca contra una pared a 5 m/s y rebota a 4 m/s. ¿Cuánto vale el módulo del cambio de momento lineal (kg·m/s)?
+  **R:** 4,5
+  **Sol.:** Positivo hacia la pared: llega a +5 m/s y sale a −4 m/s. Δp = m·v₂ − m·v₁ = 0,5 · (−4) − 0,5 · 5 = −4,5 kg·m/s; su módulo es 4,5 kg·m/s
+- **P:** Una pelota de 0,43 kg, inicialmente en reposo, sale a 30 m/s tras un golpe que dura 0,01 s. ¿Qué fuerza media (N) recibe?
+  **R:** 1290
+  **Sol.:** Δp = m·v − 0 = 0,43 · 30 = 12,9 kg·m/s; F = Δp/Δt = 12,9 / 0,01 = 1290 N
+- **P:** Una fuerza de 500 N actúa 0,1 s sobre un cuerpo de 1 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 50
+  **Sol.:** I = F·Δt = 500 · 0,1 = 50 N·s = Δp. Parte del reposo: v = Δp/m = 50 / 1 = 50 m/s
+- **P:** Una pelota de 0,5 kg choca contra una pared a 12 m/s y rebota a 9 m/s. ¿Cuánto vale el módulo del cambio de momento lineal (kg·m/s)?
+  **R:** 10,5
+  **Sol.:** Positivo hacia la pared: llega a +12 m/s y sale a −9 m/s. Δp = m·v₂ − m·v₁ = 0,5 · (−9) − 0,5 · 12 = −10,5 kg·m/s; su módulo es 10,5 kg·m/s
+- **P:** Una pelota de 1 kg choca contra una pared a 12 m/s y rebota a 6 m/s. ¿Cuánto vale el módulo del cambio de momento lineal (kg·m/s)?
+  **R:** 18
+  **Sol.:** Positivo hacia la pared: llega a +12 m/s y sale a −6 m/s. Δp = m·v₂ − m·v₁ = 1 · (−6) − 1 · 12 = −18 kg·m/s; su módulo es 18 kg·m/s
+- **P:** Una pelota de 0,6 kg, inicialmente en reposo, sale a 10 m/s tras un golpe que dura 0,05 s. ¿Qué fuerza media (N) recibe?
+  **R:** 120
+  **Sol.:** Δp = m·v − 0 = 0,6 · 10 = 6 kg·m/s; F = Δp/Δt = 6 / 0,05 = 120 N
+- **P:** Una fuerza de 50 N actúa 0,02 s sobre un cuerpo de 0,4 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 2,5
+  **Sol.:** I = F·Δt = 50 · 0,02 = 1 N·s = Δp. Parte del reposo: v = Δp/m = 1 / 0,4 = 2,5 m/s
+- **P:** Un pasajero de 60 kg que va a 20 m/s se detiene en 0,15 s gracias al airbag. ¿Qué fuerza media (N) soporta?
+  **R:** 8000
+  **Sol.:** Pasa de 20 m/s a 0: |Δp| = m·v = 60 · 20 = 1200 kg·m/s; F = |Δp|/Δt = 1200 / 0,15 = 8000 N
+- **P:** Una pelota de 0,43 kg, inicialmente en reposo, sale a 30 m/s tras un golpe que dura 0,004 s. ¿Qué fuerza media (N) recibe?
+  **R:** 3230
+  **Sol.:** Δp = m·v − 0 = 0,43 · 30 = 12,9 kg·m/s; F = Δp/Δt = 12,9 / 0,004 ≈ 3230 N
+- **P:** Una pelota de 0,2 kg choca contra una pared a 5 m/s y rebota a 4 m/s; el contacto dura 0,02 s. ¿Qué fuerza media (N, en módulo) le hace la pared?
+  **R:** 90
+  **Sol.:** Positivo hacia la pared: llega a +5 m/s y sale a −4 m/s. Δp = 0,2 · (−4) − 0,2 · 5 = −1,8 kg·m/s. F = Δp/Δt = −1,8 / 0,02: su módulo es 90 N, alejándose de la pared
+- **P:** Una fuerza de 50 N actúa 0,1 s sobre un cuerpo de 0,4 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 12,5
+  **Sol.:** I = F·Δt = 50 · 0,1 = 5 N·s = Δp. Parte del reposo: v = Δp/m = 5 / 0,4 = 12,5 m/s
+- **P:** Una fuerza de 200 N actúa 0,05 s sobre un cuerpo de 0,4 kg en reposo. ¿Con qué velocidad (m/s) sale?
+  **R:** 25
+  **Sol.:** I = F·Δt = 200 · 0,05 = 10 N·s = Δp. Parte del reposo: v = Δp/m = 10 / 0,4 = 25 m/s
+
+## fis11.intrinseca
+
+- **P:** Un coche toma una curva de 200 m de radio a 25 m/s mientras frena a razón de 3 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 4,33
+  **Sol.:** Frena: at = −3 m/s². an = v²/R = 25² / 200 ≈ 3,13 m/s². Son perpendiculares: |a| ≈ √((−3)² + 3,13²) ≈ 4,33 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** Un coche toma una curva de 200 m de radio a 15 m/s mientras acelera a razón de 4 m/s². ¿Qué ángulo (°) forma su aceleración con la tangente a la curva?
+  **R:** 15,7
+  **Sol.:** an = v²/R = 15² / 200 ≈ 1,13 m/s²; |at| = 4 m/s². tg φ = an/|at| ≈ 1,13 / 4 ≈ 0,281 ⇒ φ ≈ 15,7°, hacia el interior de la curva y hacia delante (acelera)
+- **P:** Un coche toma una curva de 50 m de radio a 10 m/s con una aceleración tangencial de 1 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 2,24
+  **Sol.:** an = v²/R = 10² / 50 = 2 m/s²; son perpendiculares: |a| = √(at² + an²) = √(1² + 2²) ≈ 2,24 m/s²
+- **P:** ¿Qué aceleración normal (m/s²) tiene un móvil que va a 10 m/s por una curva de 100 m de radio?
+  **R:** 1
+  **Sol.:** an = v²/R = 10² / 100 = 1 m/s²
+- **P:** Un coche toma una curva de 80 m de radio a 20 m/s mientras frena a razón de 3 m/s². ¿Qué ángulo (°) forma su aceleración con la tangente a la curva?
+  **R:** 59,0
+  **Sol.:** an = v²/R = 20² / 80 = 5 m/s²; |at| = 3 m/s². tg φ = an/|at| = 5 / 3 ≈ 1,67 ⇒ φ ≈ 59,0°, hacia el interior de la curva y hacia atrás (frena)
+- **P:** Un coche toma una curva de 125 m de radio a 10 m/s mientras frena a razón de 1 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 1,28
+  **Sol.:** Frena: at = −1 m/s². an = v²/R = 10² / 125 = 0,8 m/s². Son perpendiculares: |a| = √((−1)² + 0,8²) ≈ 1,28 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** Un tren a 40 m/s no debe superar una aceleración normal de 1 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 1600
+  **Sol.:** an = v²/R ⇒ R = v²/an = 40² / 1 = 1600 m
+- **P:** Un coche toma una curva de 200 m de radio a 25 m/s con una aceleración tangencial de 4 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 5,08
+  **Sol.:** an = v²/R = 25² / 200 ≈ 3,13 m/s²; son perpendiculares: |a| = √(at² + an²) ≈ √(4² + 3,13²) ≈ 5,08 m/s²
+- **P:** Un coche toma una curva de 125 m de radio a 25 m/s con una aceleración tangencial de 2 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 5,39
+  **Sol.:** an = v²/R = 25² / 125 = 5 m/s²; son perpendiculares: |a| = √(at² + an²) = √(2² + 5²) ≈ 5,39 m/s²
+- **P:** Un tren a 40 m/s no debe superar una aceleración normal de 0,5 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 3200
+  **Sol.:** an = v²/R ⇒ R = v²/an = 40² / 0,5 = 3200 m
+- **P:** ¿Qué aceleración normal (m/s²) tiene un móvil que va a 10 m/s por una curva de 40 m de radio?
+  **R:** 2,5
+  **Sol.:** an = v²/R = 10² / 40 = 2,5 m/s²
+- **P:** Un coche toma una curva de 125 m de radio a 10 m/s mientras frena a razón de 4 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 4,08
+  **Sol.:** Frena: at = −4 m/s². an = v²/R = 10² / 125 = 0,8 m/s². Son perpendiculares: |a| = √((−4)² + 0,8²) ≈ 4,08 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** ¿Qué aceleración normal (m/s²) tiene un móvil que va a 30 m/s por una curva de 10 m de radio?
+  **R:** 90
+  **Sol.:** an = v²/R = 30² / 10 = 90 m/s²
+- **P:** Un tren a 30 m/s no debe superar una aceleración normal de 1 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 900
+  **Sol.:** an = v²/R ⇒ R = v²/an = 30² / 1 = 900 m
+- **P:** Un coche toma una curva de 200 m de radio a 10 m/s mientras frena a razón de 3 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 3,04
+  **Sol.:** Frena: at = −3 m/s². an = v²/R = 10² / 200 = 0,5 m/s². Son perpendiculares: |a| = √((−3)² + 0,5²) ≈ 3,04 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** Un coche toma una curva de 80 m de radio a 15 m/s mientras acelera a razón de 2 m/s². ¿Qué ángulo (°) forma su aceleración con la tangente a la curva?
+  **R:** 54,6
+  **Sol.:** an = v²/R = 15² / 80 ≈ 2,81 m/s²; |at| = 2 m/s². tg φ = an/|at| ≈ 2,81 / 2 ≈ 1,41 ⇒ φ ≈ 54,6°, hacia el interior de la curva y hacia delante (acelera)
+- **P:** ¿Qué aceleración normal (m/s²) tiene un móvil que va a 5 m/s por una curva de 25 m de radio?
+  **R:** 1
+  **Sol.:** an = v²/R = 5² / 25 = 1 m/s²
+- **P:** ¿Qué aceleración normal (m/s²) tiene un móvil que va a 12 m/s por una curva de 40 m de radio?
+  **R:** 3,6
+  **Sol.:** an = v²/R = 12² / 40 = 3,6 m/s²
+- **P:** Un coche toma una curva de 80 m de radio a 10 m/s mientras frena a razón de 2 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 2,36
+  **Sol.:** Frena: at = −2 m/s². an = v²/R = 10² / 80 = 1,25 m/s². Son perpendiculares: |a| = √((−2)² + 1,25²) ≈ 2,36 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** Un coche toma una curva de 50 m de radio a 15 m/s mientras frena a razón de 1 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 4,61
+  **Sol.:** Frena: at = −1 m/s². an = v²/R = 15² / 50 = 4,5 m/s². Son perpendiculares: |a| = √((−1)² + 4,5²) ≈ 4,61 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** Un coche toma una curva de 50 m de radio a 20 m/s con una aceleración tangencial de 4 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 8,94
+  **Sol.:** an = v²/R = 20² / 50 = 8 m/s²; son perpendiculares: |a| = √(at² + an²) = √(4² + 8²) ≈ 8,94 m/s²
+- **P:** Un tren a 40 m/s no debe superar una aceleración normal de 2 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 800
+  **Sol.:** an = v²/R ⇒ R = v²/an = 40² / 2 = 800 m
+- **P:** Un tren a 50 m/s no debe superar una aceleración normal de 2 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 1250
+  **Sol.:** an = v²/R ⇒ R = v²/an = 50² / 2 = 1250 m
+- **P:** Un coche toma una curva de 100 m de radio a 15 m/s con una aceleración tangencial de 2 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 3,01
+  **Sol.:** an = v²/R = 15² / 100 = 2,25 m/s²; son perpendiculares: |a| = √(at² + an²) = √(2² + 2,25²) ≈ 3,01 m/s²
+- **P:** Un tren a 50 m/s no debe superar una aceleración normal de 0,5 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 5000
+  **Sol.:** an = v²/R ⇒ R = v²/an = 50² / 0,5 = 5000 m
+- **P:** Un coche toma una curva de 80 m de radio a 10 m/s mientras frena a razón de 1 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 1,60
+  **Sol.:** Frena: at = −1 m/s². an = v²/R = 10² / 80 = 1,25 m/s². Son perpendiculares: |a| = √((−1)² + 1,25²) ≈ 1,60 m/s² (al elevar al cuadrado, el signo desaparece)
+- **P:** Un coche toma una curva de 80 m de radio a 25 m/s mientras acelera a razón de 3 m/s². ¿Qué ángulo (°) forma su aceleración con la tangente a la curva?
+  **R:** 69,0
+  **Sol.:** an = v²/R = 25² / 80 ≈ 7,81 m/s²; |at| = 3 m/s². tg φ = an/|at| ≈ 7,81 / 3 ≈ 2,60 ⇒ φ ≈ 69,0°, hacia el interior de la curva y hacia delante (acelera)
+- **P:** Un tren a 20 m/s no debe superar una aceleración normal de 1 m/s². ¿Qué radio mínimo (m) deben tener las curvas?
+  **R:** 400
+  **Sol.:** an = v²/R ⇒ R = v²/an = 20² / 1 = 400 m
+- **P:** Un coche toma una curva de 50 m de radio a 15 m/s con una aceleración tangencial de 2 m/s². ¿Cuánto vale su aceleración total (m/s²)?
+  **R:** 4,92
+  **Sol.:** an = v²/R = 15² / 50 = 4,5 m/s²; son perpendiculares: |a| = √(at² + an²) = √(2² + 4,5²) ≈ 4,92 m/s²
+- **P:** ¿Qué aceleración normal (m/s²) tiene un móvil que va a 12 m/s por una curva de 50 m de radio?
+  **R:** 2,88
+  **Sol.:** an = v²/R = 12² / 50 = 2,88 m/s²
+
+## fis11.maquina
+
+- **P:** ¿Cuál es el rendimiento máximo (%) de una máquina que trabaja entre 327 °C y 20 °C?
+  **R:** 51,2
+  **Sol.:** En kelvin: Tc = 327 + 273 = 600 K; Tf = 20 + 273 = 293 K. η = 1 − Tf/Tc = 1 − 293/600 ≈ 51,2 %
+- **P:** Un motor recibe 2500 J por ciclo y cede 1500 J. ¿Cuál es su rendimiento (%)?
+  **R:** 40
+  **Sol.:** W = Qc − Qf = 2500 − 1500 = 1000 J; η = W/Qc = 1000 / 2500 · 100 = 40 %
+- **P:** Un motor recibe 4000 J por ciclo y cede 2400 J. ¿Cuál es su rendimiento (%)?
+  **R:** 40
+  **Sol.:** W = Qc − Qf = 4000 − 2400 = 1600 J; η = W/Qc = 1600 / 4000 · 100 = 40 %
+- **P:** Un motor recibe 1000 J por ciclo y cede 650 J. ¿Cuál es su rendimiento (%)?
+  **R:** 35
+  **Sol.:** W = Qc − Qf = 1000 − 650 = 350 J; η = W/Qc = 350 / 1000 · 100 = 35 %
+- **P:** ¿Cuál es el rendimiento máximo (%) de una máquina que trabaja entre 500 °C y 17 °C?
+  **R:** 62,5
+  **Sol.:** En kelvin: Tc = 500 + 273 = 773 K; Tf = 17 + 273 = 290 K. η = 1 − Tf/Tc = 1 − 290/773 ≈ 62,5 %
+- **P:** Un motor de rendimiento 40 % da 1000 J de trabajo por ciclo. ¿Cuánto calor (J) cede al foco frío en cada ciclo?
+  **R:** 1500
+  **Sol.:** η = |W|/|Qc| ⇒ |Qc| = 1000 / 0,4 = 2500 J absorbidos. Lo que entra = lo que sale: |Qf| = |Qc| − |W| = 2500 − 1000 = 1500 J
+- **P:** Un frigorífico extrae 500 J del interior por cada 200 J eléctricos. ¿Cuál es su COP?
+  **R:** 2,5
+  **Sol.:** COP = Qf/W = 500 / 200 = 2,5
+- **P:** Una bomba de calor con COP = 3,5 consume 2000 J. ¿Cuánto calor (J) da a la casa?
+  **R:** 7000
+  **Sol.:** Qc = COP · W = 3,5 · 2000 = 7000 J
+- **P:** Una bomba de calor con COP = 4 consume 2000 J. ¿Cuánto calor (J) da a la casa?
+  **R:** 8000
+  **Sol.:** Qc = COP · W = 4 · 2000 = 8000 J
+- **P:** Un frigorífico extrae 400 J del interior por cada 100 J eléctricos. ¿Cuál es su COP?
+  **R:** 4
+  **Sol.:** COP = Qf/W = 400 / 100 = 4
+- **P:** Un motor recibe 2000 J por ciclo y cede 1400 J. ¿Cuál es su rendimiento (%)?
+  **R:** 30
+  **Sol.:** W = Qc − Qf = 2000 − 1400 = 600 J; η = W/Qc = 600 / 2000 · 100 = 30 %
+- **P:** Un motor recibe 1000 J por ciclo y cede 750 J. ¿Cuál es su rendimiento (%)?
+  **R:** 25
+  **Sol.:** W = Qc − Qf = 1000 − 750 = 250 J; η = W/Qc = 250 / 1000 · 100 = 25 %
+- **P:** Un motor recibe 4000 J por ciclo y cede 2800 J. ¿Cuál es su rendimiento (%)?
+  **R:** 30
+  **Sol.:** W = Qc − Qf = 4000 − 2800 = 1200 J; η = W/Qc = 1200 / 4000 · 100 = 30 %
+- **P:** ¿Cuál es el rendimiento máximo (%) de una máquina que trabaja entre 327 °C y 17 °C?
+  **R:** 51,7
+  **Sol.:** En kelvin: Tc = 327 + 273 = 600 K; Tf = 17 + 273 = 290 K. η = 1 − Tf/Tc = 1 − 290/600 ≈ 51,7 %
+- **P:** Una bomba de calor con COP = 5 consume 3000 J. ¿Cuánto calor (J) da a la casa?
+  **R:** 15 000
+  **Sol.:** Qc = COP · W = 5 · 3000 = 15 000 J
+- **P:** ¿Cuál es el rendimiento máximo (%) de una máquina que trabaja entre 500 °C y 20 °C?
+  **R:** 62,1
+  **Sol.:** En kelvin: Tc = 500 + 273 = 773 K; Tf = 20 + 273 = 293 K. η = 1 − Tf/Tc = 1 − 293/773 ≈ 62,1 %
+- **P:** Un motor de rendimiento 40 % da 800 J de trabajo por ciclo. ¿Cuánto calor (J) cede al foco frío en cada ciclo?
+  **R:** 1200
+  **Sol.:** η = |W|/|Qc| ⇒ |Qc| = 800 / 0,4 = 2000 J absorbidos. Lo que entra = lo que sale: |Qf| = |Qc| − |W| = 2000 − 800 = 1200 J
+- **P:** Un motor recibe 4000 J por ciclo y cede 3000 J. ¿Cuál es su rendimiento (%)?
+  **R:** 25
+  **Sol.:** W = Qc − Qf = 4000 − 3000 = 1000 J; η = W/Qc = 1000 / 4000 · 100 = 25 %
+- **P:** Un motor de rendimiento 20 % da 600 J de trabajo por ciclo. ¿Cuánto calor (J) cede al foco frío en cada ciclo?
+  **R:** 2400
+  **Sol.:** η = |W|/|Qc| ⇒ |Qc| = 600 / 0,2 = 3000 J absorbidos. Lo que entra = lo que sale: |Qf| = |Qc| − |W| = 3000 − 600 = 2400 J
+- **P:** Una bomba de calor con COP = 3 consume 3000 J. ¿Cuánto calor (J) da a la casa?
+  **R:** 9000
+  **Sol.:** Qc = COP · W = 3 · 3000 = 9000 J
+- **P:** Una bomba de calor con COP = 5 consume 1000 J. ¿Cuánto calor (J) da a la casa?
+  **R:** 5000
+  **Sol.:** Qc = COP · W = 5 · 1000 = 5000 J
+- **P:** ¿Cuál es el rendimiento máximo (%) de una máquina que trabaja entre 547 °C y 27 °C?
+  **R:** 63,4
+  **Sol.:** En kelvin: Tc = 547 + 273 = 820 K; Tf = 27 + 273 = 300 K. η = 1 − Tf/Tc = 1 − 300/820 ≈ 63,4 %
+- **P:** ¿Cuál es el rendimiento máximo (%) de una máquina que trabaja entre 547 °C y 17 °C?
+  **R:** 64,6
+  **Sol.:** En kelvin: Tc = 547 + 273 = 820 K; Tf = 17 + 273 = 290 K. η = 1 − Tf/Tc = 1 − 290/820 ≈ 64,6 %
+- **P:** Un frigorífico extrae 300 J del interior por cada 100 J eléctricos. ¿Cuál es su COP?
+  **R:** 3
+  **Sol.:** COP = Qf/W = 300 / 100 = 3
+- **P:** Un motor de rendimiento 20 % da 400 J de trabajo por ciclo. ¿Cuánto calor (J) cede al foco frío en cada ciclo?
+  **R:** 1600
+  **Sol.:** η = |W|/|Qc| ⇒ |Qc| = 400 / 0,2 = 2000 J absorbidos. Lo que entra = lo que sale: |Qf| = |Qc| − |W| = 2000 − 400 = 1600 J
+- **P:** Un motor de rendimiento 25 % da 1000 J de trabajo por ciclo. ¿Cuánto calor (J) cede al foco frío en cada ciclo?
+  **R:** 3000
+  **Sol.:** η = |W|/|Qc| ⇒ |Qc| = 1000 / 0,25 = 4000 J absorbidos. Lo que entra = lo que sale: |Qf| = |Qc| − |W| = 4000 − 1000 = 3000 J
+- **P:** Un motor recibe 2500 J por ciclo y cede 1875 J. ¿Cuál es su rendimiento (%)?
+  **R:** 25
+  **Sol.:** W = Qc − Qf = 2500 − 1875 = 625 J; η = W/Qc = 625 / 2500 · 100 = 25 %
+- **P:** Un frigorífico extrae 1000 J del interior por cada 250 J eléctricos. ¿Cuál es su COP?
+  **R:** 4
+  **Sol.:** COP = Qf/W = 1000 / 250 = 4
+- **P:** Un motor de rendimiento 25 % da 500 J de trabajo por ciclo. ¿Cuánto calor (J) cede al foco frío en cada ciclo?
+  **R:** 1500
+  **Sol.:** η = |W|/|Qc| ⇒ |Qc| = 500 / 0,25 = 2000 J absorbidos. Lo que entra = lo que sale: |Qf| = |Qc| − |W| = 2000 − 500 = 1500 J
+- **P:** Un motor recibe 2500 J por ciclo y cede 1750 J. ¿Cuál es su rendimiento (%)?
+  **R:** 30
+  **Sol.:** W = Qc − Qf = 2500 − 1750 = 750 J; η = W/Qc = 750 / 2500 · 100 = 30 %
+
+## fis11.mcu
+
+- **P:** Dos ruedas de 20 cm y 30 cm de radio están unidas por una correa. Si la primera gira a 30 rad/s, ¿a cuántos rad/s gira la segunda?
+  **R:** 20
+  **Sol.:** La correa no resbala: ω₁R₁ = ω₂R₂ ⇒ ω₂ = ω₁R₁/R₂ = 30 · 20 / 30 = 20 rad/s (los cm se cancelan)
+- **P:** Un punto gira en una circunferencia de 2 m de radio con un periodo de 1 s. ¿Cuál es su aceleración normal (m/s²)?
+  **R:** 79,0
+  **Sol.:** ω = 2π/T = 2π / 1 ≈ 6,28 rad/s; an = ω²·R ≈ 6,28² · 2 ≈ 79,0 m/s²
+- **P:** Un punto parte de φ₀ = 3π/2 rad y gira a ω = 3π/4 rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 6 s?
+  **R:** 0
+  **Sol.:** φ = φ₀ + ω·t = 3π/2 + 3π/4 · 6 = 6π rad. Quitamos 3 vueltas completas (2π cada una): φ = 0 rad (a la derecha del centro)
+- **P:** Dos ruedas de 10 cm y 40 cm de radio están unidas por una correa. Si la primera gira a 20 rad/s, ¿a cuántos rad/s gira la segunda?
+  **R:** 5
+  **Sol.:** La correa no resbala: ω₁R₁ = ω₂R₂ ⇒ ω₂ = ω₁R₁/R₂ = 20 · 10 / 40 = 5 rad/s (los cm se cancelan)
+- **P:** Un punto gira en una circunferencia de 2 m de radio con un periodo de 10 s. ¿Cuál es su aceleración normal (m/s²)?
+  **R:** 0,790
+  **Sol.:** ω = 2π/T = 2π / 10 ≈ 0,628 rad/s; an = ω²·R ≈ 0,628² · 2 ≈ 0,790 m/s²
+- **P:** Un disco gira a 300 rpm. ¿Qué velocidad lineal (m/s) tiene un punto a 0,15 m del eje?
+  **R:** 4,71
+  **Sol.:** En rad/s: ω = 300 · 2π/60 ≈ 31,4 rad/s. v = ω·R ≈ 31,4 · 0,15 ≈ 4,71 m/s
+- **P:** Un disco gira a 300 rpm. ¿Qué velocidad lineal (m/s) tiene un punto a 0,2 m del eje?
+  **R:** 6,28
+  **Sol.:** En rad/s: ω = 300 · 2π/60 ≈ 31,4 rad/s. v = ω·R ≈ 31,4 · 0,2 ≈ 6,28 m/s
+- **P:** El plato de una bici tiene 52 dientes y el piñón 14. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 3,71
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 52 / 14 ≈ 3,71 vueltas por pedalada
+- **P:** Un punto parte de φ₀ = π/2 rad y gira a ω = π/2 rad/s. ¿Cuántas vueltas ha dado a los 9 s?
+  **R:** 2,25
+  **Sol.:** Ángulo girado: Δφ = ω·t = π/2 · 9 = 9π/2 rad. Vueltas = Δφ/2π = 2,25 (φ₀ no cuenta: solo dice dónde empieza)
+- **P:** Dos ruedas de 10 cm y 40 cm de radio están unidas por una correa. Si la primera gira a 12 rad/s, ¿a cuántos rad/s gira la segunda?
+  **R:** 3
+  **Sol.:** La correa no resbala: ω₁R₁ = ω₂R₂ ⇒ ω₂ = ω₁R₁/R₂ = 12 · 10 / 40 = 3 rad/s (los cm se cancelan)
+- **P:** Un punto parte de φ₀ = 3π/2 rad y gira a ω = π/2 rad/s. ¿Cuántas vueltas ha dado a los 6 s?
+  **R:** 1,5
+  **Sol.:** Ángulo girado: Δφ = ω·t = π/2 · 6 = 3π rad. Vueltas = Δφ/2π = 1,5 (φ₀ no cuenta: solo dice dónde empieza)
+- **P:** El plato de una bici tiene 36 dientes y el piñón 16. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 2,25
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 36 / 16 = 2,25 vueltas por pedalada
+- **P:** Un disco gira a 33 rpm. ¿Qué velocidad lineal (m/s) tiene un punto a 0,15 m del eje?
+  **R:** 0,518
+  **Sol.:** En rad/s: ω = 33 · 2π/60 ≈ 3,46 rad/s. v = ω·R ≈ 3,46 · 0,15 ≈ 0,518 m/s
+- **P:** El plato de una bici tiene 42 dientes y el piñón 14. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 3
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 42 / 14 = 3 vueltas por pedalada
+- **P:** Dos ruedas de 10 cm y 40 cm de radio están unidas por una correa. Si la primera gira a 30 rad/s, ¿a cuántos rad/s gira la segunda?
+  **R:** 7,5
+  **Sol.:** La correa no resbala: ω₁R₁ = ω₂R₂ ⇒ ω₂ = ω₁R₁/R₂ = 30 · 10 / 40 = 7,5 rad/s (los cm se cancelan)
+- **P:** Dos ruedas de 20 cm y 10 cm de radio están unidas por una correa. Si la primera gira a 10 rad/s, ¿a cuántos rad/s gira la segunda?
+  **R:** 20
+  **Sol.:** La correa no resbala: ω₁R₁ = ω₂R₂ ⇒ ω₂ = ω₁R₁/R₂ = 10 · 20 / 10 = 20 rad/s (los cm se cancelan)
+- **P:** El plato de una bici tiene 36 dientes y el piñón 14. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 2,57
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 36 / 14 ≈ 2,57 vueltas por pedalada
+- **P:** Un punto parte de φ₀ = π/2 rad y gira a ω = π/4 rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 4 s?
+  **R:** 4,71
+  **Sol.:** φ = φ₀ + ω·t = π/2 + π/4 · 4 = 3π/2 rad. Ya está entre 0 y 2π: φ = 3π/2 rad ≈ 4,71 rad (abajo)
+- **P:** Un punto parte de φ₀ = 3π/2 rad y gira a ω = π rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 9 s?
+  **R:** 1,57
+  **Sol.:** φ = φ₀ + ω·t = 3π/2 + π · 9 = 21π/2 rad. Quitamos 5 vueltas completas (2π cada una): φ = π/2 rad ≈ 1,57 rad (arriba)
+- **P:** Un punto gira en una circunferencia de 0,5 m de radio con un periodo de 10 s. ¿Cuál es su aceleración normal (m/s²)?
+  **R:** 0,197
+  **Sol.:** ω = 2π/T = 2π / 10 ≈ 0,628 rad/s; an = ω²·R ≈ 0,628² · 0,5 ≈ 0,197 m/s²
+- **P:** Un disco gira a 33 rpm. ¿Qué velocidad lineal (m/s) tiene un punto a 0,2 m del eje?
+  **R:** 0,691
+  **Sol.:** En rad/s: ω = 33 · 2π/60 ≈ 3,46 rad/s. v = ω·R ≈ 3,46 · 0,2 ≈ 0,691 m/s
+- **P:** Un disco gira a 33 rpm. ¿Qué velocidad lineal (m/s) tiene un punto a 0,05 m del eje?
+  **R:** 0,173
+  **Sol.:** En rad/s: ω = 33 · 2π/60 ≈ 3,46 rad/s. v = ω·R ≈ 3,46 · 0,05 ≈ 0,173 m/s
+- **P:** Un punto parte de φ₀ = π rad y gira a ω = π/2 rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 8 s?
+  **R:** 3,14
+  **Sol.:** φ = φ₀ + ω·t = π + π/2 · 8 = 5π rad. Quitamos 2 vueltas completas (2π cada una): φ = π rad ≈ 3,14 rad (a la izquierda)
+- **P:** Un punto parte de φ₀ = π/2 rad y gira a ω = 3π/4 rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 2 s?
+  **R:** 0
+  **Sol.:** φ = φ₀ + ω·t = π/2 + 3π/4 · 2 = 2π rad. Quitamos 1 vuelta completa (2π cada una): φ = 0 rad (a la derecha del centro)
+- **P:** El plato de una bici tiene 48 dientes y el piñón 14. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 3,43
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 48 / 14 ≈ 3,43 vueltas por pedalada
+- **P:** Un punto parte de φ₀ = 3π/2 rad y gira a ω = 3π/4 rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 5 s?
+  **R:** 3,93
+  **Sol.:** φ = φ₀ + ω·t = 3π/2 + 3π/4 · 5 = 21π/4 rad. Quitamos 2 vueltas completas (2π cada una): φ = 5π/4 rad ≈ 3,93 rad
+- **P:** El plato de una bici tiene 48 dientes y el piñón 16. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 3
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 48 / 16 = 3 vueltas por pedalada
+- **P:** El plato de una bici tiene 36 dientes y el piñón 18. ¿Cuántas vueltas da la rueda por cada pedalada?
+  **R:** 2
+  **Sol.:** El radio es proporcional al número de dientes: el piñón, y con él la rueda, da 36 / 18 = 2 vueltas por pedalada
+- **P:** Un disco gira a 1200 rpm. ¿Qué velocidad lineal (m/s) tiene un punto a 0,05 m del eje?
+  **R:** 6,28
+  **Sol.:** En rad/s: ω = 1200 · 2π/60 ≈ 126 rad/s. v = ω·R ≈ 126 · 0,05 ≈ 6,28 m/s
+- **P:** Un punto parte de φ₀ = 3π/2 rad y gira a ω = 3π/2 rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los 3 s?
+  **R:** 0
+  **Sol.:** φ = φ₀ + ω·t = 3π/2 + 3π/2 · 3 = 6π rad. Quitamos 3 vueltas completas (2π cada una): φ = 0 rad (a la derecha del centro)
+
+## fis11.mcua
+
+- **P:** Una centrifugadora arranca desde el reposo con α = 4 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,25 m del eje a los 1 s?
+  **R:** 4,12
+  **Sol.:** ω = α·t = 4 · 1 = 4 rad/s. at = α·R = 4 · 0,25 = 1 m/s²; an = ω²·R = 4² · 0,25 = 4 m/s². |a| = √(1² + 4²) ≈ 4,12 m/s²
+- **P:** Una rueda pasa de 0 rad/s a 6 rad/s en 2 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 3
+  **Sol.:** α = Δω/Δt = (6 − 0) / 2 = 3 rad/s²
+- **P:** Una rueda de 0,3 m de radio arranca con α = 5 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 6 s?
+  **R:** 9
+  **Sol.:** ω = ω₀ + α·t = 0 + 5 · 6 = 30 rad/s; v = ω·R = 30 · 0,3 = 9 m/s
+- **P:** Una centrifugadora pasa del reposo a 6000 rpm en 5 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 126
+  **Sol.:** ω = 6000 · 2π/60 ≈ 628 rad/s; α = Δω/Δt ≈ 628 / 5 ≈ 126 rad/s²
+- **P:** Una centrifugadora arranca desde el reposo con α = 2 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,25 m del eje a los 2 s?
+  **R:** 4,03
+  **Sol.:** ω = α·t = 2 · 2 = 4 rad/s. at = α·R = 2 · 0,25 = 0,5 m/s²; an = ω²·R = 4² · 0,25 = 4 m/s². |a| = √(0,5² + 4²) ≈ 4,03 m/s²
+- **P:** Una rueda de 0,3 m de radio arranca con α = 4 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 5 s?
+  **R:** 6
+  **Sol.:** ω = ω₀ + α·t = 0 + 4 · 5 = 20 rad/s; v = ω·R = 20 · 0,3 = 6 m/s
+- **P:** Una centrifugadora pasa del reposo a 3000 rpm en 10 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 31,4
+  **Sol.:** ω = 3000 · 2π/60 ≈ 314 rad/s; α = Δω/Δt ≈ 314 / 10 ≈ 31,4 rad/s²
+- **P:** Una centrifugadora arranca desde el reposo con α = 4 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,2 m del eje a los 0,5 s?
+  **R:** 1,13
+  **Sol.:** ω = α·t = 4 · 0,5 = 2 rad/s. at = α·R = 4 · 0,2 = 0,8 m/s²; an = ω²·R = 2² · 0,2 = 0,8 m/s². |a| = √(0,8² + 0,8²) ≈ 1,13 m/s²
+- **P:** Un coche pasa de 0 a 25 m/s en 5 s con ruedas de 0,3 m de radio que ruedan sin deslizar. ¿Cuál es la aceleración angular (rad/s²) de las ruedas?
+  **R:** 16,7
+  **Sol.:** Aceleración del coche: a = Δv/Δt = 25 / 5 = 5 m/s². Rueda sin deslizar: a = α·R ⇒ α = a/R = 5 / 0,3 ≈ 16,7 rad/s²
+- **P:** Una rueda de 0,25 m de radio arranca con α = 5 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 6 s?
+  **R:** 7,5
+  **Sol.:** ω = ω₀ + α·t = 0 + 5 · 6 = 30 rad/s; v = ω·R = 30 · 0,25 = 7,5 m/s
+- **P:** Un ventilador a 100 rad/s se para uniformemente en 5 s. ¿Cuántas vueltas da hasta pararse?
+  **R:** 39,8
+  **Sol.:** α = (0 − 100) / 5 = −20 rad/s². Sin el tiempo: ω² − ω₀² = 2αΔφ ⇒ Δφ = (0 − 100²) / (2 · (−20)) = 250 rad (es el área del triángulo de la gráfica ω–t, ½ · 100 · 5). Vueltas = Δφ/2π = 250 / 2π ≈ 39,8
+- **P:** Un ventilador a 200 rad/s se para uniformemente en 10 s. ¿Cuántas vueltas da hasta pararse?
+  **R:** 159
+  **Sol.:** α = (0 − 200) / 10 = −20 rad/s². Sin el tiempo: ω² − ω₀² = 2αΔφ ⇒ Δφ = (0 − 200²) / (2 · (−20)) = 1000 rad (es el área del triángulo de la gráfica ω–t, ½ · 200 · 10). Vueltas = Δφ/2π = 1000 / 2π ≈ 159
+- **P:** Un coche pasa de 0 a 15 m/s en 5 s con ruedas de 0,35 m de radio que ruedan sin deslizar. ¿Cuál es la aceleración angular (rad/s²) de las ruedas?
+  **R:** 8,57
+  **Sol.:** Aceleración del coche: a = Δv/Δt = 15 / 5 = 3 m/s². Rueda sin deslizar: a = α·R ⇒ α = a/R = 3 / 0,35 ≈ 8,57 rad/s²
+- **P:** Una rueda pasa de 10 rad/s a 14 rad/s en 2 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 2
+  **Sol.:** α = Δω/Δt = (14 − 10) / 2 = 2 rad/s²
+- **P:** Una rueda pasa de 20 rad/s a 40 rad/s en 10 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 2
+  **Sol.:** α = Δω/Δt = (40 − 20) / 10 = 2 rad/s²
+- **P:** Una centrifugadora arranca desde el reposo con α = 10 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,25 m del eje a los 3 s?
+  **R:** 225
+  **Sol.:** ω = α·t = 10 · 3 = 30 rad/s. at = α·R = 10 · 0,25 = 2,5 m/s²; an = ω²·R = 30² · 0,25 = 225 m/s². |a| = √(2,5² + 225²) ≈ 225 m/s²
+- **P:** Un ventilador a 60 rad/s se para uniformemente en 4 s. ¿Cuántas vueltas da hasta pararse?
+  **R:** 19,1
+  **Sol.:** α = (0 − 60) / 4 = −15 rad/s². Sin el tiempo: ω² − ω₀² = 2αΔφ ⇒ Δφ = (0 − 60²) / (2 · (−15)) = 120 rad (es el área del triángulo de la gráfica ω–t, ½ · 60 · 4). Vueltas = Δφ/2π = 120 / 2π ≈ 19,1
+- **P:** Una centrifugadora arranca desde el reposo con α = 2 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,3 m del eje a los 1 s?
+  **R:** 1,34
+  **Sol.:** ω = α·t = 2 · 1 = 2 rad/s. at = α·R = 2 · 0,3 = 0,6 m/s²; an = ω²·R = 2² · 0,3 = 1,2 m/s². |a| = √(0,6² + 1,2²) ≈ 1,34 m/s²
+- **P:** Un coche pasa de 0 a 30 m/s en 8 s con ruedas de 0,25 m de radio que ruedan sin deslizar. ¿Cuál es la aceleración angular (rad/s²) de las ruedas?
+  **R:** 15
+  **Sol.:** Aceleración del coche: a = Δv/Δt = 30 / 8 = 3,75 m/s². Rueda sin deslizar: a = α·R ⇒ α = a/R = 3,75 / 0,25 = 15 rad/s²
+- **P:** Una centrifugadora pasa del reposo a 1200 rpm en 10 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 12,6
+  **Sol.:** ω = 1200 · 2π/60 ≈ 126 rad/s; α = Δω/Δt ≈ 126 / 10 ≈ 12,6 rad/s²
+- **P:** Una rueda de 0,25 m de radio arranca con α = 3 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 6 s?
+  **R:** 4,5
+  **Sol.:** ω = ω₀ + α·t = 0 + 3 · 6 = 18 rad/s; v = ω·R = 18 · 0,25 = 4,5 m/s
+- **P:** Una centrifugadora arranca desde el reposo con α = 10 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,3 m del eje a los 2 s?
+  **R:** 120
+  **Sol.:** ω = α·t = 10 · 2 = 20 rad/s. at = α·R = 10 · 0,3 = 3 m/s²; an = ω²·R = 20² · 0,3 = 120 m/s². |a| = √(3² + 120²) ≈ 120 m/s²
+- **P:** Un coche pasa de 0 a 25 m/s en 8 s con ruedas de 0,25 m de radio que ruedan sin deslizar. ¿Cuál es la aceleración angular (rad/s²) de las ruedas?
+  **R:** 12,5
+  **Sol.:** Aceleración del coche: a = Δv/Δt = 25 / 8 ≈ 3,13 m/s². Rueda sin deslizar: a = α·R ⇒ α = a/R ≈ 3,13 / 0,25 = 12,5 rad/s²
+- **P:** Una centrifugadora arranca desde el reposo con α = 5 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,25 m del eje a los 0,5 s?
+  **R:** 2,00
+  **Sol.:** ω = α·t = 5 · 0,5 = 2,5 rad/s. at = α·R = 5 · 0,25 = 1,25 m/s²; an = ω²·R = 2,5² · 0,25 = 1,5625 m/s². |a| = √(1,25² + 1,5625²) ≈ 2,00 m/s²
+- **P:** Una rueda de 0,3 m de radio arranca con α = 4 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 3 s?
+  **R:** 3,6
+  **Sol.:** ω = ω₀ + α·t = 0 + 4 · 3 = 12 rad/s; v = ω·R = 12 · 0,3 = 3,6 m/s
+- **P:** Una centrifugadora arranca desde el reposo con α = 2 rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a 0,5 m del eje a los 1 s?
+  **R:** 2,24
+  **Sol.:** ω = α·t = 2 · 1 = 2 rad/s. at = α·R = 2 · 0,5 = 1 m/s²; an = ω²·R = 2² · 0,5 = 2 m/s². |a| = √(1² + 2²) ≈ 2,24 m/s²
+- **P:** Una rueda de 0,4 m de radio arranca con α = 5 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 2 s?
+  **R:** 4
+  **Sol.:** ω = ω₀ + α·t = 0 + 5 · 2 = 10 rad/s; v = ω·R = 10 · 0,4 = 4 m/s
+- **P:** Un ventilador a 200 rad/s se para uniformemente en 4 s. ¿Cuántas vueltas da hasta pararse?
+  **R:** 63,7
+  **Sol.:** α = (0 − 200) / 4 = −50 rad/s². Sin el tiempo: ω² − ω₀² = 2αΔφ ⇒ Δφ = (0 − 200²) / (2 · (−50)) = 400 rad (es el área del triángulo de la gráfica ω–t, ½ · 200 · 4). Vueltas = Δφ/2π = 400 / 2π ≈ 63,7
+- **P:** Una rueda de 0,4 m de radio arranca con α = 5 rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los 6 s?
+  **R:** 12
+  **Sol.:** ω = ω₀ + α·t = 0 + 5 · 6 = 30 rad/s; v = ω·R = 30 · 0,4 = 12 m/s
+- **P:** Una rueda pasa de 10 rad/s a 18 rad/s en 4 s. ¿Cuál es su aceleración angular (rad/s²)?
+  **R:** 2
+  **Sol.:** α = Δω/Δt = (18 − 10) / 4 = 2 rad/s²
+
+## fis11.momento
+
+- **P:** Aplicas 50 N a 0,2 m del eje formando 60° con la barra. ¿Qué momento (N·m) produces?
+  **R:** 8,66
+  **Sol.:** M = F·r·sen θ = 50 · 0,2 · sen 60° ≈ 50 · 0,2 · 0,866 ≈ 8,66 N·m (el brazo es d = r·sen θ ≈ 0,173 m)
+- **P:** Giras un volante de 0,36 m de diámetro aplicando 10 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 3,6
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 10 · 0,36 = 3,6 N·m
+- **P:** Giras un volante de 0,36 m de diámetro aplicando 15 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 5,4
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 15 · 0,36 = 5,4 N·m
+- **P:** Giras un volante de 0,4 m de diámetro aplicando 10 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 4
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 10 · 0,4 = 4 N·m
+- **P:** Aplicas 20 N perpendicularmente a 0,5 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 10
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 20 · 0,5 = 10 N·m
+- **P:** Giras un volante de 0,3 m de diámetro aplicando 20 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 6
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 20 · 0,3 = 6 N·m
+- **P:** Aplicas 80 N a 0,5 m del eje formando 60° con la barra. ¿Qué momento (N·m) produces?
+  **R:** 34,6
+  **Sol.:** M = F·r·sen θ = 80 · 0,5 · sen 60° ≈ 80 · 0,5 · 0,866 ≈ 34,6 N·m (el brazo es d = r·sen θ ≈ 0,433 m)
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,3 m del eje para conseguir 20 N·m?
+  **R:** 66,7
+  **Sol.:** M = F·d ⇒ F = M/d = 20 / 0,3 ≈ 66,7 N
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,5 m del eje para conseguir 20 N·m?
+  **R:** 40
+  **Sol.:** M = F·d ⇒ F = M/d = 20 / 0,5 = 40 N
+- **P:** Aplicas 50 N perpendicularmente a 0,3 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 15
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 50 · 0,3 = 15 N·m
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,5 m del eje para conseguir 60 N·m?
+  **R:** 120
+  **Sol.:** M = F·d ⇒ F = M/d = 60 / 0,5 = 120 N
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,2 m del eje para conseguir 90 N·m?
+  **R:** 450
+  **Sol.:** M = F·d ⇒ F = M/d = 90 / 0,2 = 450 N
+- **P:** Giras un volante de 0,36 m de diámetro aplicando 20 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 7,2
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 20 · 0,36 = 7,2 N·m
+- **P:** Giras un volante de 0,4 m de diámetro aplicando 15 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 6
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 15 · 0,4 = 6 N·m
+- **P:** Giras un volante de 0,3 m de diámetro aplicando 10 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 3
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 10 · 0,3 = 3 N·m
+- **P:** Aplicas 50 N perpendicularmente a 0,2 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 10
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 50 · 0,2 = 10 N·m
+- **P:** Aplicas 80 N perpendicularmente a 0,3 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 24
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 80 · 0,3 = 24 N·m
+- **P:** Aplicas 50 N a 0,4 m del eje formando 30° con la barra. ¿Qué momento (N·m) produces?
+  **R:** 10
+  **Sol.:** M = F·r·sen θ = 50 · 0,4 · sen 30° = 50 · 0,4 · 0,5 = 10 N·m (el brazo es d = r·sen θ = 0,2 m)
+- **P:** Giras un volante de 0,4 m de diámetro aplicando 20 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 8
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 20 · 0,4 = 8 N·m
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,4 m del eje para conseguir 90 N·m?
+  **R:** 225
+  **Sol.:** M = F·d ⇒ F = M/d = 90 / 0,4 = 225 N
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,4 m del eje para conseguir 60 N·m?
+  **R:** 150
+  **Sol.:** M = F·d ⇒ F = M/d = 60 / 0,4 = 150 N
+- **P:** Aplicas 50 N perpendicularmente a 0,25 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 12,5
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 50 · 0,25 = 12,5 N·m
+- **P:** Aplicas 100 N perpendicularmente a 0,2 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 20
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 100 · 0,2 = 20 N·m
+- **P:** Aplicas 20 N a 0,4 m del eje formando 45° con la barra. ¿Qué momento (N·m) produces?
+  **R:** 5,66
+  **Sol.:** M = F·r·sen θ = 20 · 0,4 · sen 45° ≈ 20 · 0,4 · 0,707 ≈ 5,66 N·m (el brazo es d = r·sen θ ≈ 0,283 m)
+- **P:** Aplicas 20 N a 0,5 m del eje formando 45° con la barra. ¿Qué momento (N·m) produces?
+  **R:** 7,07
+  **Sol.:** M = F·r·sen θ = 20 · 0,5 · sen 45° ≈ 20 · 0,5 · 0,707 ≈ 7,07 N·m (el brazo es d = r·sen θ ≈ 0,354 m)
+- **P:** Aplicas 100 N perpendicularmente a 0,3 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 30
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 100 · 0,3 = 30 N·m
+- **P:** ¿Qué fuerza (N) hay que aplicar perpendicularmente a 0,3 m del eje para conseguir 40 N·m?
+  **R:** 133
+  **Sol.:** M = F·d ⇒ F = M/d = 40 / 0,3 ≈ 133 N
+- **P:** Aplicas 20 N perpendicularmente a 0,3 m del eje de giro. ¿Qué momento (N·m) produces?
+  **R:** 6
+  **Sol.:** Perpendicular: el brazo es la distancia al eje. M = F·d = 20 · 0,3 = 6 N·m
+- **P:** Aplicas 20 N a 0,25 m del eje formando 30° con la barra. ¿Qué momento (N·m) produces?
+  **R:** 2,5
+  **Sol.:** M = F·r·sen θ = 20 · 0,25 · sen 30° = 20 · 0,25 · 0,5 = 2,5 N·m (el brazo es d = r·sen θ = 0,125 m)
+- **P:** Giras un volante de 0,3 m de diámetro aplicando 25 N con cada mano en sentidos opuestos. ¿Qué momento (N·m) ejerces?
+  **R:** 7,5
+  **Sol.:** Par de fuerzas: M = F·d, con d la distancia entre las dos fuerzas (el diámetro). M = 25 · 0,3 = 7,5 N·m
+
+## fis11.newton
+
+- **P:** Sobre un cuerpo de 4 kg actúan F₁ = 5 i N y F₂ = 12 j N. ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 3,25
+  **Sol.:** ΣF = 5 i + 12 j N; |ΣF| = √(5² + 12²) = 13 N; a = |ΣF|/m = 13 / 4 = 3,25 m/s²
+- **P:** Una lámpara de 60 N cuelga de dos cuerdas que forman 53° y 37° con el techo. ¿Qué tensión (N) soporta la cuerda de 53°?
+  **R:** 47,9
+  **Sol.:** No son simétricas: hay que usar los dos ejes. En x: T₁·cos 53° = T₂·cos 37° ⇒ T₂ = T₁ · 0,602 / 0,799 ≈ 0,754·T₁. En y: T₁·sen 53° + T₂·sen 37° = 60 ⇒ T₁·(0,799 + 0,754 · 0,602) = 60 ⇒ T₁ ≈ 60 / 1,25 ≈ 47,9 N
+- **P:** Tiras de una caja de 20 kg con 30 N formando 30° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 181
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α = 20 · 9,8 − 30 · 0,5 = 196 − 15 = 181 N
+- **P:** Una lámpara de 80 N cuelga de dos cuerdas que forman 30° y 60° con el techo. ¿Qué tensión (N) soporta la cuerda de 30°?
+  **R:** 40
+  **Sol.:** No son simétricas: hay que usar los dos ejes. En x: T₁·cos 30° = T₂·cos 60° ⇒ T₂ = T₁ · 0,866 / 0,5 ≈ 1,73·T₁. En y: T₁·sen 30° + T₂·sen 60° = 80 ⇒ T₁·(0,5 + 1,73 · 0,866) = 80 ⇒ T₁ = 80 / 2 = 40 N
+- **P:** Tiras de una caja de 20 kg (sin rozamiento) con 100 N formando 60° con la horizontal. ¿Qué aceleración (m/s²) adquiere?
+  **R:** 2,5
+  **Sol.:** Eje x: Fx = F·cos α = 100 · 0,5 = 50 N. ΣFx = m·a ⇒ a = 50 / 20 = 2,5 m/s²
+- **P:** Un bloque de 4 kg baja sin rozamiento por un plano inclinado 20°. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 3,35
+  **Sol.:** Ejes paralelo y perpendicular al plano. A lo largo del plano solo actúa mg·sen α: mg·sen α = m·a ⇒ a = g·sen α = 9,8 · sen 20° ≈ 9,8 · 0,342 ≈ 3,35 m/s² (la masa se va)
+- **P:** Un bloque de 20 kg baja sin rozamiento por un plano inclinado 15°. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 2,54
+  **Sol.:** Ejes paralelo y perpendicular al plano. A lo largo del plano solo actúa mg·sen α: mg·sen α = m·a ⇒ a = g·sen α = 9,8 · sen 15° ≈ 9,8 · 0,259 ≈ 2,54 m/s² (la masa se va)
+- **P:** Una persona de 50 kg está sobre una báscula en un ascensor que arranca hacia abajo con 2 m/s². ¿Qué fuerza (N) marca la báscula? (g = 9,8)
+  **R:** 390
+  **Sol.:** Positivo hacia arriba; la aceleración va hacia abajo (−2 m/s²): N − mg = m·(−a) ⇒ N = m(g − a) = 50 · (9,8 − 2) = 390 N (menos que su peso)
+- **P:** Una lámpara de 40 N cuelga de dos cuerdas que forman 53° y 37° con el techo. ¿Qué tensión (N) soporta la cuerda de 53°?
+  **R:** 31,9
+  **Sol.:** No son simétricas: hay que usar los dos ejes. En x: T₁·cos 53° = T₂·cos 37° ⇒ T₂ = T₁ · 0,602 / 0,799 ≈ 0,754·T₁. En y: T₁·sen 53° + T₂·sen 37° = 40 ⇒ T₁·(0,799 + 0,754 · 0,602) = 40 ⇒ T₁ ≈ 40 / 1,25 ≈ 31,9 N
+- **P:** Una persona de 70 kg está sobre una báscula en un ascensor que arranca hacia abajo con 1,5 m/s². ¿Qué fuerza (N) marca la báscula? (g = 9,8)
+  **R:** 581
+  **Sol.:** Positivo hacia arriba; la aceleración va hacia abajo (−1,5 m/s²): N − mg = m·(−a) ⇒ N = m(g − a) = 70 · (9,8 − 1,5) = 581 N (menos que su peso)
+- **P:** Sobre un cuerpo de 2 kg actúan F₁ = 6 i N y F₂ = 8 j N. ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 5
+  **Sol.:** ΣF = 6 i + 8 j N; |ΣF| = √(6² + 8²) = 10 N; a = |ΣF|/m = 10 / 2 = 5 m/s²
+- **P:** Tiras de una caja de 5 kg con 20 N formando 45° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 34,9
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α ≈ 5 · 9,8 − 20 · 0,707 ≈ 49 − 14,1 ≈ 34,9 N
+- **P:** Sobre un cuerpo de 4 kg actúan F₁ = 12 i N y F₂ = 16 j N. ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 5
+  **Sol.:** ΣF = 12 i + 16 j N; |ΣF| = √(12² + 16²) = 20 N; a = |ΣF|/m = 20 / 4 = 5 m/s²
+- **P:** Un cuadro de 5 kg cuelga de dos cuerdas simétricas que forman 60° con la horizontal. ¿Qué tensión (N) soporta cada una? (g = 9,8)
+  **R:** 28,3
+  **Sol.:** En horizontal, las componentes T·cos α se anulan. En vertical: 2T·sen α = mg ⇒ T ≈ 5 · 9,8 / (2 · 0,866) ≈ 28,3 N
+- **P:** Una persona de 80 kg está sobre una báscula en un ascensor que arranca hacia abajo con 1 m/s². ¿Qué fuerza (N) marca la báscula? (g = 9,8)
+  **R:** 704
+  **Sol.:** Positivo hacia arriba; la aceleración va hacia abajo (−1 m/s²): N − mg = m·(−a) ⇒ N = m(g − a) = 80 · (9,8 − 1) = 704 N (menos que su peso)
+- **P:** Tiras de una caja de 4 kg con 40 N formando 37° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 15,1
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α ≈ 4 · 9,8 − 40 · 0,602 ≈ 39,2 − 24,1 ≈ 15,1 N
+- **P:** Un bloque de 2 kg baja sin rozamiento por un plano inclinado 10°. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 1,70
+  **Sol.:** Ejes paralelo y perpendicular al plano. A lo largo del plano solo actúa mg·sen α: mg·sen α = m·a ⇒ a = g·sen α = 9,8 · sen 10° ≈ 9,8 · 0,174 ≈ 1,70 m/s² (la masa se va)
+- **P:** Tiras de una caja de 20 kg con 40 N formando 45° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 168
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α ≈ 20 · 9,8 − 40 · 0,707 ≈ 196 − 28,3 ≈ 168 N
+- **P:** Una persona de 70 kg está sobre una báscula en un ascensor que arranca hacia arriba con 2,5 m/s². ¿Qué fuerza (N) marca la báscula? (g = 9,8)
+  **R:** 861
+  **Sol.:** Positivo hacia arriba; la aceleración va hacia arriba: N − mg = m·a ⇒ N = m(g + a) = 70 · (9,8 + 2,5) = 861 N (más que su peso)
+- **P:** Una persona de 60 kg está sobre una báscula en un ascensor que arranca hacia abajo con 1,5 m/s². ¿Qué fuerza (N) marca la báscula? (g = 9,8)
+  **R:** 498
+  **Sol.:** Positivo hacia arriba; la aceleración va hacia abajo (−1,5 m/s²): N − mg = m·(−a) ⇒ N = m(g − a) = 60 · (9,8 − 1,5) = 498 N (menos que su peso)
+- **P:** Un bloque de 5 kg baja sin rozamiento por un plano inclinado 10°. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 1,70
+  **Sol.:** Ejes paralelo y perpendicular al plano. A lo largo del plano solo actúa mg·sen α: mg·sen α = m·a ⇒ a = g·sen α = 9,8 · sen 10° ≈ 9,8 · 0,174 ≈ 1,70 m/s² (la masa se va)
+- **P:** Tiras de una caja de 10 kg con 20 N formando 30° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 88
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α = 10 · 9,8 − 20 · 0,5 = 98 − 10 = 88 N
+- **P:** Un bloque de 5 kg baja sin rozamiento por un plano inclinado 20°. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 3,35
+  **Sol.:** Ejes paralelo y perpendicular al plano. A lo largo del plano solo actúa mg·sen α: mg·sen α = m·a ⇒ a = g·sen α = 9,8 · sen 20° ≈ 9,8 · 0,342 ≈ 3,35 m/s² (la masa se va)
+- **P:** Tiras de una caja de 2 kg con 30 N formando 37° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 1,55
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α ≈ 2 · 9,8 − 30 · 0,602 ≈ 19,6 − 18,1 ≈ 1,55 N
+- **P:** Tiras de una caja de 5 kg con 40 N formando 60° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 14,4
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α ≈ 5 · 9,8 − 40 · 0,866 ≈ 49 − 34,6 ≈ 14,4 N
+- **P:** Un cuadro de 2 kg cuelga de dos cuerdas simétricas que forman 45° con la horizontal. ¿Qué tensión (N) soporta cada una? (g = 9,8)
+  **R:** 13,9
+  **Sol.:** En horizontal, las componentes T·cos α se anulan. En vertical: 2T·sen α = mg ⇒ T ≈ 2 · 9,8 / (2 · 0,707) ≈ 13,9 N
+- **P:** Un bloque de 4 kg baja sin rozamiento por un plano inclinado 45°. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 6,93
+  **Sol.:** Ejes paralelo y perpendicular al plano. A lo largo del plano solo actúa mg·sen α: mg·sen α = m·a ⇒ a = g·sen α = 9,8 · sen 45° ≈ 9,8 · 0,707 ≈ 6,93 m/s² (la masa se va)
+- **P:** Sobre un cuerpo de 2 kg actúan F₁ = 12 i N y F₂ = 16 j N. ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 10
+  **Sol.:** ΣF = 12 i + 16 j N; |ΣF| = √(12² + 16²) = 20 N; a = |ΣF|/m = 20 / 2 = 10 m/s²
+- **P:** Tiras de una caja de 10 kg con 10 N formando 30° con la horizontal. ¿Cuánto vale la normal (N)? (g = 9,8)
+  **R:** 93
+  **Sol.:** En vertical no hay aceleración: N + F·sen α − mg = 0 ⇒ N = mg − F·sen α = 10 · 9,8 − 10 · 0,5 = 98 − 5 = 93 N
+- **P:** Un cuadro de 2 kg cuelga de dos cuerdas simétricas que forman 20° con la horizontal. ¿Qué tensión (N) soporta cada una? (g = 9,8)
+  **R:** 28,7
+  **Sol.:** En horizontal, las componentes T·cos α se anulan. En vertical: 2T·sen α = mg ⇒ T ≈ 2 · 9,8 / (2 · 0,342) ≈ 28,7 N
+
+## fis11.palanca
+
+- **P:** Una escalera de 4 m y 100 N se apoya en una pared lisa formando 60° con el suelo. ¿Qué fuerza (N) le hace la pared?
+  **R:** 28,9
+  **Sol.:** Momentos respecto al pie (así Ns y Fr desaparecen). Brazo de la pared (altura del apoyo): 4 · sen 60° ≈ 4 · 0,866 ≈ 3,46 m. Brazos de los pesos (distancias horizontales): 2 · cos 60°, con cos 60° = 0,5. Np · 3,46 = 100 · 2 · 0,5 = 100 ⇒ Np ≈ 28,9 N (el suelo necesita μₑ ≥ 0,289)
+- **P:** Una carretilla lleva 600 N a 0,5 m de la rueda; las manos están a 1,5 m de la rueda. ¿Qué fuerza (N) hay que hacer?
+  **R:** 200
+  **Sol.:** Momentos respecto a la rueda: F · 1,5 = 600 · 0,5 ⇒ F = 600 · 0,5 / 1,5 = 200 N
+- **P:** En un balancín, un niño de 35 kg se sienta a 2 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 80 kg?
+  **R:** 0,875
+  **Sol.:** Momentos respecto al eje: 35 · g · 2 = 80 · g · d (la g se simplifica) ⇒ d = 35 · 2 / 80 = 0,875 m
+- **P:** En un balancín, un niño de 20 kg se sienta a 2,4 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 70 kg?
+  **R:** 0,686
+  **Sol.:** Momentos respecto al eje: 20 · g · 2,4 = 70 · g · d (la g se simplifica) ⇒ d = 20 · 2,4 / 70 ≈ 0,686 m
+- **P:** Una carretilla lleva 300 N a 0,3 m de la rueda; las manos están a 1,5 m de la rueda. ¿Qué fuerza (N) hay que hacer?
+  **R:** 60
+  **Sol.:** Momentos respecto a la rueda: F · 1,5 = 300 · 0,3 ⇒ F = 300 · 0,3 / 1,5 = 60 N
+- **P:** Un tablón de 6 m y 300 N se apoya en sus extremos A y B. Una persona de 600 N está a 4 m de A. ¿Qué fuerza (N) soporta el apoyo B?
+  **R:** 550
+  **Sol.:** Momentos respecto a A (así RA desaparece): RB · 6 = 600 · 4 + 300 · 3 = 3300 ⇒ RB = 3300 / 6 = 550 N
+- **P:** En un balancín, un niño de 20 kg se sienta a 2,4 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 60 kg?
+  **R:** 0,8
+  **Sol.:** Momentos respecto al eje: 20 · g · 2,4 = 60 · g · d (la g se simplifica) ⇒ d = 20 · 2,4 / 60 = 0,8 m
+- **P:** En un balancín, un niño de 30 kg se sienta a 2 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 60 kg?
+  **R:** 1
+  **Sol.:** Momentos respecto al eje: 30 · g · 2 = 60 · g · d (la g se simplifica) ⇒ d = 30 · 2 / 60 = 1 m
+- **P:** Una barra horizontal de 1,5 m y 50 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 53° con la barra. Del extremo cuelga un cartel de 300 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 407
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 53°, hace girar, con brazo 1,5 m: T · 0,799 · 1,5 = 50 · 0,75 + 300 · 1,5 ≈ 488 ⇒ T ≈ 407 N
+- **P:** Una barra horizontal de 2 m y 50 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 30° con la barra. Del extremo cuelga un cartel de 300 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 650
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 30°, hace girar, con brazo 2 m: T · 0,5 · 2 = 50 · 1 + 300 · 2 = 650 ⇒ T = 650 N
+- **P:** Una barra horizontal de 3 m y 80 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 37° con la barra. Del extremo cuelga un cartel de 150 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 316
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 37°, hace girar, con brazo 3 m: T · 0,602 · 3 = 80 · 1,5 + 150 · 3 = 570 ⇒ T ≈ 316 N
+- **P:** Una carretilla lleva 600 N a 0,4 m de la rueda; las manos están a 1,2 m de la rueda. ¿Qué fuerza (N) hay que hacer?
+  **R:** 200
+  **Sol.:** Momentos respecto a la rueda: F · 1,2 = 600 · 0,4 ⇒ F = 600 · 0,4 / 1,2 = 200 N
+- **P:** Una barra horizontal de 1,5 m y 40 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 53° con la barra. Del extremo cuelga un cartel de 300 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 401
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 53°, hace girar, con brazo 1,5 m: T · 0,799 · 1,5 = 40 · 0,75 + 300 · 1,5 = 480 ⇒ T ≈ 401 N
+- **P:** En un balancín, un niño de 30 kg se sienta a 2,4 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 70 kg?
+  **R:** 1,03
+  **Sol.:** Momentos respecto al eje: 30 · g · 2,4 = 70 · g · d (la g se simplifica) ⇒ d = 30 · 2,4 / 70 ≈ 1,03 m
+- **P:** Un tablón de 3 m y 100 N se apoya en sus extremos A y B. Una persona de 600 N está a 1 m de A. ¿Qué fuerza (N) soporta el apoyo B?
+  **R:** 250
+  **Sol.:** Momentos respecto a A (así RA desaparece): RB · 3 = 600 · 1 + 100 · 1,5 = 750 ⇒ RB = 750 / 3 = 250 N
+- **P:** Una barra horizontal de 1,5 m y 40 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 53° con la barra. Del extremo cuelga un cartel de 100 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 150
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 53°, hace girar, con brazo 1,5 m: T · 0,799 · 1,5 = 40 · 0,75 + 100 · 1,5 = 180 ⇒ T ≈ 150 N
+- **P:** Un tablón de 4 m y 300 N se apoya en sus extremos A y B. Una persona de 600 N está a 1 m de A. ¿Qué fuerza (N) soporta el apoyo B?
+  **R:** 300
+  **Sol.:** Momentos respecto a A (así RA desaparece): RB · 4 = 600 · 1 + 300 · 2 = 1200 ⇒ RB = 1200 / 4 = 300 N
+- **P:** Una escalera de 4 m y 200 N se apoya en una pared lisa formando 60° con el suelo. ¿Qué fuerza (N) le hace la pared?
+  **R:** 57,7
+  **Sol.:** Momentos respecto al pie (así Ns y Fr desaparecen). Brazo de la pared (altura del apoyo): 4 · sen 60° ≈ 4 · 0,866 ≈ 3,46 m. Brazos de los pesos (distancias horizontales): 2 · cos 60°, con cos 60° = 0,5. Np · 3,46 = 200 · 2 · 0,5 = 200 ⇒ Np ≈ 57,7 N (el suelo necesita μₑ ≥ 0,289)
+- **P:** Una barra horizontal de 3 m y 50 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 30° con la barra. Del extremo cuelga un cartel de 100 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 250
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 30°, hace girar, con brazo 3 m: T · 0,5 · 3 = 50 · 1,5 + 100 · 3 = 375 ⇒ T = 250 N
+- **P:** Una barra horizontal de 3 m y 80 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 53° con la barra. Del extremo cuelga un cartel de 150 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 238
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 53°, hace girar, con brazo 3 m: T · 0,799 · 3 = 80 · 1,5 + 150 · 3 = 570 ⇒ T ≈ 238 N
+- **P:** En un balancín, un niño de 35 kg se sienta a 1,5 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 60 kg?
+  **R:** 0,875
+  **Sol.:** Momentos respecto al eje: 35 · g · 1,5 = 60 · g · d (la g se simplifica) ⇒ d = 35 · 1,5 / 60 = 0,875 m
+- **P:** Una carretilla lleva 800 N a 0,5 m de la rueda; las manos están a 1,2 m de la rueda. ¿Qué fuerza (N) hay que hacer?
+  **R:** 333
+  **Sol.:** Momentos respecto a la rueda: F · 1,2 = 800 · 0,5 ⇒ F = 800 · 0,5 / 1,2 ≈ 333 N
+- **P:** Una escalera de 5 m y 100 N se apoya en una pared lisa formando 60° con el suelo. ¿Qué fuerza (N) le hace la pared?
+  **R:** 28,9
+  **Sol.:** Momentos respecto al pie (así Ns y Fr desaparecen). Brazo de la pared (altura del apoyo): 5 · sen 60° ≈ 5 · 0,866 ≈ 4,33 m. Brazos de los pesos (distancias horizontales): 2,5 · cos 60°, con cos 60° = 0,5. Np · 4,33 = 100 · 2,5 · 0,5 = 125 ⇒ Np ≈ 28,9 N (el suelo necesita μₑ ≥ 0,289)
+- **P:** Una barra horizontal de 1,5 m y 40 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 45° con la barra. Del extremo cuelga un cartel de 300 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 453
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 45°, hace girar, con brazo 1,5 m: T · 0,707 · 1,5 = 40 · 0,75 + 300 · 1,5 = 480 ⇒ T ≈ 453 N
+- **P:** Un tablón de 3 m y 100 N se apoya en sus extremos A y B. Una persona de 700 N está a 1 m de A. ¿Qué fuerza (N) soporta el apoyo B?
+  **R:** 283
+  **Sol.:** Momentos respecto a A (así RA desaparece): RB · 3 = 700 · 1 + 100 · 1,5 = 850 ⇒ RB = 850 / 3 ≈ 283 N
+- **P:** En un balancín, un niño de 20 kg se sienta a 2 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 70 kg?
+  **R:** 0,571
+  **Sol.:** Momentos respecto al eje: 20 · g · 2 = 70 · g · d (la g se simplifica) ⇒ d = 20 · 2 / 70 ≈ 0,571 m
+- **P:** En un balancín, un niño de 30 kg se sienta a 1,5 m del eje. ¿A qué distancia (m) debe sentarse al otro lado un adulto de 80 kg?
+  **R:** 0,563
+  **Sol.:** Momentos respecto al eje: 30 · g · 1,5 = 80 · g · d (la g se simplifica) ⇒ d = 30 · 1,5 / 80 ≈ 0,563 m
+- **P:** Un tablón de 6 m y 200 N se apoya en sus extremos A y B. Una persona de 600 N está a 1 m de A. ¿Qué fuerza (N) soporta el apoyo B?
+  **R:** 200
+  **Sol.:** Momentos respecto a A (así RA desaparece): RB · 6 = 600 · 1 + 200 · 3 = 1200 ⇒ RB = 1200 / 6 = 200 N
+- **P:** Una barra horizontal de 2 m y 80 N está sujeta a la pared por una bisagra y, en el otro extremo, por un cable que forma 53° con la barra. Del extremo cuelga un cartel de 100 N. ¿Qué tensión (N) soporta el cable?
+  **R:** 175
+  **Sol.:** Momentos respecto a la bisagra (así su fuerza desaparece). Solo la componente vertical del cable, T·sen 53°, hace girar, con brazo 2 m: T · 0,799 · 2 = 80 · 1 + 100 · 2 = 280 ⇒ T ≈ 175 N
+- **P:** Una escalera de 4 m y 200 N se apoya en una pared lisa formando 75° con el suelo, y una persona de 600 N está subida a 3 m del pie (medidos a lo largo de la escalera). ¿Qué fuerza (N) le hace la pared?
+  **R:** 147
+  **Sol.:** Momentos respecto al pie (así Ns y Fr desaparecen). Brazo de la pared (altura del apoyo): 4 · sen 75° ≈ 4 · 0,966 ≈ 3,86 m. Brazos de los pesos (distancias horizontales): 2 · cos 75° y 3 · cos 75°, con cos 75° ≈ 0,259. Np · 3,86 ≈ 200 · 2 · 0,259 + 600 · 3 · 0,259 ≈ 569 ⇒ Np ≈ 147 N (el suelo necesita μₑ ≥ 0,184)
+
+## fis11.parabolico
+
+- **P:** ¿Qué alcance máximo (m) puede lograr un proyectil lanzado a 20 m/s en terreno llano? (g = 9,8)
+  **R:** 40,8
+  **Sol.:** El alcance es máximo con 45° (sen 90° = 1): x = v₀²/g = 20² / 9,8 ≈ 40,8 m
+- **P:** Un proyectil sale a 15 m/s formando 37° con el suelo. ¿A qué altura (m) está a los 0,5 s? (g = 9,8)
+  **R:** 3,29
+  **Sol.:** v0y = 15 · sen 37° ≈ 15 · 0,602 ≈ 9,03 m/s. y = v0y·t − ½gt² ≈ 9,03 · 0,5 − 4,9 · 0,5² ≈ 4,51 − 1,23 ≈ 3,29 m
+- **P:** Un proyectil sale a 20 m/s formando 15° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 1,37
+  **Sol.:** v0y = v₀·sen θ = 20 · sen 15° ≈ 20 · 0,259 ≈ 5,18 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 5,18² / 19,6 ≈ 1,37 m
+- **P:** Un proyectil sale a 10 m/s formando 45° con el suelo. ¿Cuál es su alcance (m) en terreno llano? (g = 9,8)
+  **R:** 10,2
+  **Sol.:** Sale y cae a la misma altura: x = v₀²·sen 2θ / g = 10² · sen 90° / 9,8 = 100 · 1 / 9,8 ≈ 10,2 m
+- **P:** Un proyectil sale a 40 m/s formando 15° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 5,47
+  **Sol.:** v0y = v₀·sen θ = 40 · sen 15° ≈ 40 · 0,259 ≈ 10,4 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 10,4² / 19,6 ≈ 5,47 m
+- **P:** Un proyectil sale a 25 m/s formando 60° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 23,9
+  **Sol.:** v0y = v₀·sen θ = 25 · sen 60° ≈ 25 · 0,866 ≈ 21,7 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 21,7² / 19,6 ≈ 23,9 m
+- **P:** Un proyectil sale a 30 m/s formando 60° con el suelo. ¿Cuál es su alcance (m) en terreno llano? (g = 9,8)
+  **R:** 79,5
+  **Sol.:** Sale y cae a la misma altura: x = v₀²·sen 2θ / g = 30² · sen 120° / 9,8 ≈ 900 · 0,866 / 9,8 ≈ 79,5 m
+- **P:** Un proyectil sale a 10 m/s formando 15° con el suelo. ¿Cuál es su alcance (m) en terreno llano? (g = 9,8)
+  **R:** 5,10
+  **Sol.:** Sale y cae a la misma altura: x = v₀²·sen 2θ / g = 10² · sen 30° / 9,8 = 100 · 0,5 / 9,8 ≈ 5,10 m
+- **P:** ¿Qué alcance máximo (m) puede lograr un proyectil lanzado a 15 m/s en terreno llano? (g = 9,8)
+  **R:** 23,0
+  **Sol.:** El alcance es máximo con 45° (sen 90° = 1): x = v₀²/g = 15² / 9,8 ≈ 23,0 m
+- **P:** ¿Qué alcance máximo (m) puede lograr un proyectil lanzado a 30 m/s en terreno llano? (g = 9,8)
+  **R:** 91,8
+  **Sol.:** El alcance es máximo con 45° (sen 90° = 1): x = v₀²/g = 30² / 9,8 ≈ 91,8 m
+- **P:** Un proyectil sale a 30 m/s formando 45° con el suelo. ¿Cuánto tiempo (s) está en el aire? (g = 9,8)
+  **R:** 4,33
+  **Sol.:** v0y = 30 · sen 45° ≈ 30 · 0,707 ≈ 21,2 m/s. Sube y baja en el mismo tiempo: t = 2v0y/g ≈ 2 · 21,2 / 9,8 ≈ 4,33 s
+- **P:** Desde 20 m de altura se lanza una piedra a 10 m/s formando 30° con la horizontal. ¿A qué distancia horizontal (m) cae? (g = 9,8)
+  **R:** 22,5
+  **Sol.:** v0x = 10 · cos 30° ≈ 8,66 m/s; v0y = 10 · sen 30° = 5 m/s. Llega al suelo cuando y = 0: 0 = 20 + 5t − 4,9t², es decir, 4,9t² − 5t − 20 = 0. t = (5 ± √(5² + 4 · 4,9 · 20)) / 9,8 = (5 ± 20,4) / 9,8; la raíz negativa (−1,57 s) no vale: t ≈ 2,59 s. x ≈ 8,66 · 2,59 ≈ 22,5 m
+- **P:** Desde 20 m de altura se lanza una piedra a 12 m/s formando 30° con la horizontal. ¿A qué distancia horizontal (m) cae? (g = 9,8)
+  **R:** 28,3
+  **Sol.:** v0x = 12 · cos 30° ≈ 10,4 m/s; v0y = 12 · sen 30° = 6 m/s. Llega al suelo cuando y = 0: 0 = 20 + 6t − 4,9t², es decir, 4,9t² − 6t − 20 = 0. t = (6 ± √(6² + 4 · 4,9 · 20)) / 9,8 = (6 ± 20,7) / 9,8; la raíz negativa (−1,50 s) no vale: t ≈ 2,72 s. x ≈ 10,4 · 2,72 ≈ 28,3 m
+- **P:** Desde 5 m de altura se lanza una piedra a 8 m/s formando 53° con la horizontal. ¿A qué distancia horizontal (m) cae? (g = 9,8)
+  **R:** 8,93
+  **Sol.:** v0x = 8 · cos 53° ≈ 4,81 m/s; v0y = 8 · sen 53° ≈ 6,39 m/s. Llega al suelo cuando y = 0: 0 ≈ 5 + 6,39t − 4,9t², es decir, 4,9t² − 6,39t − 5 = 0. t ≈ (6,39 ± √(6,39² + 4 · 4,9 · 5)) / 9,8 ≈ (6,39 ± 11,8) / 9,8; la raíz negativa (−0,550 s) no vale: t ≈ 1,85 s. x ≈ 4,81 · 1,85 ≈ 8,93 m
+- **P:** Un proyectil sale a 20 m/s formando 53° con el suelo. ¿A qué altura (m) está a los 2,5 s? (g = 9,8)
+  **R:** 9,31
+  **Sol.:** v0y = 20 · sen 53° ≈ 20 · 0,799 ≈ 16,0 m/s. y = v0y·t − ½gt² ≈ 16,0 · 2,5 − 4,9 · 2,5² ≈ 39,9 − 30,6 ≈ 9,31 m
+- **P:** Un proyectil sale a 30 m/s formando 45° con el suelo. ¿A qué altura (m) está a los 1 s? (g = 9,8)
+  **R:** 16,3
+  **Sol.:** v0y = 30 · sen 45° ≈ 30 · 0,707 ≈ 21,2 m/s. y = v0y·t − ½gt² ≈ 21,2 · 1 − 4,9 · 1² ≈ 21,2 − 4,9 ≈ 16,3 m
+- **P:** Un proyectil sale a 40 m/s formando 75° con el suelo. ¿Cuánto tiempo (s) está en el aire? (g = 9,8)
+  **R:** 7,89
+  **Sol.:** v0y = 40 · sen 75° ≈ 40 · 0,966 ≈ 38,6 m/s. Sube y baja en el mismo tiempo: t = 2v0y/g ≈ 2 · 38,6 / 9,8 ≈ 7,89 s
+- **P:** Un proyectil sale a 40 m/s formando 53° con el suelo. ¿Cuánto tiempo (s) está en el aire? (g = 9,8)
+  **R:** 6,52
+  **Sol.:** v0y = 40 · sen 53° ≈ 40 · 0,799 ≈ 31,9 m/s. Sube y baja en el mismo tiempo: t = 2v0y/g ≈ 2 · 31,9 / 9,8 ≈ 6,52 s
+- **P:** Un proyectil sale a 40 m/s formando 37° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 29,6
+  **Sol.:** v0y = v₀·sen θ = 40 · sen 37° ≈ 40 · 0,602 ≈ 24,1 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 24,1² / 19,6 ≈ 29,6 m
+- **P:** Un proyectil sale a 10 m/s formando 60° con el suelo. ¿Cuál es su alcance (m) en terreno llano? (g = 9,8)
+  **R:** 8,84
+  **Sol.:** Sale y cae a la misma altura: x = v₀²·sen 2θ / g = 10² · sen 120° / 9,8 ≈ 100 · 0,866 / 9,8 ≈ 8,84 m
+- **P:** Desde 1,5 m de altura se lanza una piedra a 15 m/s formando 53° con la horizontal. ¿A qué distancia horizontal (m) cae? (g = 9,8)
+  **R:** 23,1
+  **Sol.:** v0x = 15 · cos 53° ≈ 9,03 m/s; v0y = 15 · sen 53° ≈ 12,0 m/s. Llega al suelo cuando y = 0: 0 ≈ 1,5 + 12,0t − 4,9t², es decir, 4,9t² − 12,0t − 1,5 = 0. t ≈ (12,0 ± √(12,0² + 4 · 4,9 · 1,5)) / 9,8 ≈ (12,0 ± 13,1) / 9,8; la raíz negativa (−0,119 s) no vale: t ≈ 2,56 s. x ≈ 9,03 · 2,56 ≈ 23,1 m
+- **P:** Un proyectil sale a 40 m/s formando 30° con el suelo. ¿A qué altura (m) está a los 3 s? (g = 9,8)
+  **R:** 15,9
+  **Sol.:** v0y = 40 · sen 30° = 40 · 0,5 = 20 m/s. y = v0y·t − ½gt² = 20 · 3 − 4,9 · 3² = 60 − 44,1 = 15,9 m
+- **P:** Un balón sale a 20 m/s formando 60° con el suelo. ¿A qué altura (m) pasa cuando ha avanzado 15 m en horizontal? (g = 9,8)
+  **R:** 15,0
+  **Sol.:** v0x = 20 · cos 60° = 20 · 0,5 = 10 m/s; v0y = 20 · sen 60° ≈ 20 · 0,866 ≈ 17,3 m/s. Condición x = 15: t = 15 / 10 = 1,5 s. En ese instante y ≈ 17,3 · 1,5 − 4,9 · 1,5² ≈ 26,0 − 11,0 ≈ 15,0 m
+- **P:** Un balón sale a 30 m/s formando 37° con el suelo. ¿A qué altura (m) pasa cuando ha avanzado 30 m en horizontal? (g = 9,8)
+  **R:** 14,9
+  **Sol.:** v0x = 30 · cos 37° ≈ 30 · 0,799 ≈ 24,0 m/s; v0y = 30 · sen 37° ≈ 30 · 0,602 ≈ 18,1 m/s. Condición x = 30: t ≈ 30 / 24,0 ≈ 1,25 s. En ese instante y ≈ 18,1 · 1,25 − 4,9 · 1,25² ≈ 22,6 − 7,68 ≈ 14,9 m
+- **P:** Un proyectil sale a 15 m/s formando 45° con el suelo. ¿A qué altura (m) está a los 1 s? (g = 9,8)
+  **R:** 5,71
+  **Sol.:** v0y = 15 · sen 45° ≈ 15 · 0,707 ≈ 10,6 m/s. y = v0y·t − ½gt² ≈ 10,6 · 1 − 4,9 · 1² ≈ 10,6 − 4,9 ≈ 5,71 m
+- **P:** Un proyectil sale a 40 m/s formando 60° con el suelo. ¿A qué altura (m) está a los 3 s? (g = 9,8)
+  **R:** 59,8
+  **Sol.:** v0y = 40 · sen 60° ≈ 40 · 0,866 ≈ 34,6 m/s. y = v0y·t − ½gt² ≈ 34,6 · 3 − 4,9 · 3² ≈ 104 − 44,1 ≈ 59,8 m
+- **P:** Un proyectil sale a 15 m/s formando 53° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 7,32
+  **Sol.:** v0y = v₀·sen θ = 15 · sen 53° ≈ 15 · 0,799 ≈ 12,0 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 12,0² / 19,6 ≈ 7,32 m
+- **P:** Un proyectil sale a 25 m/s formando 75° con el suelo. ¿Cuál es su alcance (m) en terreno llano? (g = 9,8)
+  **R:** 31,9
+  **Sol.:** Sale y cae a la misma altura: x = v₀²·sen 2θ / g = 25² · sen 150° / 9,8 = 625 · 0,5 / 9,8 ≈ 31,9 m
+- **P:** Un proyectil sale a 15 m/s formando 15° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 0,769
+  **Sol.:** v0y = v₀·sen θ = 15 · sen 15° ≈ 15 · 0,259 ≈ 3,88 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 3,88² / 19,6 ≈ 0,769 m
+- **P:** Un proyectil sale a 30 m/s formando 45° con el suelo. ¿Qué altura máxima (m) alcanza? (g = 9,8)
+  **R:** 23,0
+  **Sol.:** v0y = v₀·sen θ = 30 · sen 45° ≈ 30 · 0,707 ≈ 21,2 m/s. En lo más alto vy = 0: h = v0y²/(2g) ≈ 21,2² / 19,6 ≈ 23,0 m
+
+## fis11.primer
+
+- **P:** Un gas ideal se comprime a temperatura constante y se hacen 300 J de trabajo sobre él. ¿Qué calor (J, con su signo) intercambia?
+  **R:** −300
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. Trabajo sobre el gas: W = +300 J. ΔU = Q + W = 0 ⇒ Q = −W = −300 J (cede ese calor)
+- **P:** En una compresión adiabática se hacen 400 J de trabajo sobre un gas. ¿Cuánto vale ΔU (J)?
+  **R:** 400
+  **Sol.:** Adiabático: Q = 0. El trabajo se hace sobre el gas, W = +400 J. ΔU = Q + W = 400 J
+- **P:** Un gas en un recipiente rígido recibe 200 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** 200
+  **Sol.:** Recipiente rígido (isocórico): ΔV = 0, así que W = 0 y ΔU = Q = 200 J
+- **P:** Un gas recibe 800 J de calor y se expande a 200 000 Pa de 1 L a 3 L. ¿Cuánto vale ΔU (J)?
+  **R:** 400
+  **Sol.:** Recibe calor: Q = +800 J. Se expande: ΔV = 3 − 1 = 2 L = 2·10⁻³ m³; W = −P·ΔV = −200 000 · 2·10⁻³ = −400 J. ΔU = Q + W = 800 + (−400) = 400 J
+- **P:** Un gas recibe 300 J de calor y se expande a 200 000 Pa de 3 L a 4 L. ¿Cuánto vale ΔU (J)?
+  **R:** 100
+  **Sol.:** Recibe calor: Q = +300 J. Se expande: ΔV = 4 − 3 = 1 L = 1·10⁻³ m³; W = −P·ΔV = −200 000 · 1·10⁻³ = −200 J. ΔU = Q + W = 300 + (−200) = 100 J
+- **P:** Un gas ideal se comprime a temperatura constante y se hacen 150 J de trabajo sobre él. ¿Qué calor (J, con su signo) intercambia?
+  **R:** −150
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. Trabajo sobre el gas: W = +150 J. ΔU = Q + W = 0 ⇒ Q = −W = −150 J (cede ese calor)
+- **P:** Un gas ideal se expande a temperatura constante y hace 200 J de trabajo sobre el entorno. ¿Qué calor (J, con su signo) intercambia?
+  **R:** 200
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. El gas hace trabajo: W = −200 J. ΔU = Q + W = 0 ⇒ Q = −W = +200 J (recibe ese calor y lo da todo como trabajo)
+- **P:** En una compresión adiabática se hacen 100 J de trabajo sobre un gas. ¿Cuánto vale ΔU (J)?
+  **R:** 100
+  **Sol.:** Adiabático: Q = 0. El trabajo se hace sobre el gas, W = +100 J. ΔU = Q + W = 100 J
+- **P:** En una compresión adiabática se hacen 250 J de trabajo sobre un gas. ¿Cuánto vale ΔU (J)?
+  **R:** 250
+  **Sol.:** Adiabático: Q = 0. El trabajo se hace sobre el gas, W = +250 J. ΔU = Q + W = 250 J
+- **P:** Un gas recorre el ciclo A (1 L; 3·10⁵ Pa) → B (4 L; 3·10⁵ Pa) → C (4 L; 1·10⁵ Pa) → D (1 L; 1·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 600
+  **Sol.:** AB, expansión: W = −3·10⁵ · 3·10⁻³ = −900 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −1·10⁵ · (−3·10⁻³) = +300 J. Trabajo neto sobre el gas: −900 + 300 = −600 J: el gas da 600 J por ciclo (el área del rectángulo, (3 − 1)·10⁵ · 3·10⁻³)
+- **P:** Un gas ideal se comprime a temperatura constante y se hacen 450 J de trabajo sobre él. ¿Qué calor (J, con su signo) intercambia?
+  **R:** −450
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. Trabajo sobre el gas: W = +450 J. ΔU = Q + W = 0 ⇒ Q = −W = −450 J (cede ese calor)
+- **P:** Un gas ideal se comprime a temperatura constante y se hacen 200 J de trabajo sobre él. ¿Qué calor (J, con su signo) intercambia?
+  **R:** −200
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. Trabajo sobre el gas: W = +200 J. ΔU = Q + W = 0 ⇒ Q = −W = −200 J (cede ese calor)
+- **P:** Un gas recorre el ciclo A (1 L; 3·10⁵ Pa) → B (4 L; 3·10⁵ Pa) → C (4 L; 2·10⁵ Pa) → D (1 L; 2·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 300
+  **Sol.:** AB, expansión: W = −3·10⁵ · 3·10⁻³ = −900 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −2·10⁵ · (−3·10⁻³) = +600 J. Trabajo neto sobre el gas: −900 + 600 = −300 J: el gas da 300 J por ciclo (el área del rectángulo, (3 − 2)·10⁵ · 3·10⁻³)
+- **P:** Un gas se comprime a 200 000 Pa de 4 L a 2 L y cede 150 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** 250
+  **Sol.:** Se comprime: ΔV = 2 − 4 = −2 L = −2·10⁻³ m³; W = −P·ΔV = −200 000 · (−2·10⁻³) = +400 J. Cede calor: Q = −150 J. ΔU = Q + W = −150 + 400 = 250 J
+- **P:** Un gas recorre el ciclo A (2 L; 2·10⁵ Pa) → B (5 L; 2·10⁵ Pa) → C (5 L; 1·10⁵ Pa) → D (2 L; 1·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 300
+  **Sol.:** AB, expansión: W = −2·10⁵ · 3·10⁻³ = −600 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −1·10⁵ · (−3·10⁻³) = +300 J. Trabajo neto sobre el gas: −600 + 300 = −300 J: el gas da 300 J por ciclo (el área del rectángulo, (2 − 1)·10⁵ · 3·10⁻³)
+- **P:** Un gas se comprime a 200 000 Pa de 6 L a 4 L y cede 350 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** 50
+  **Sol.:** Se comprime: ΔV = 4 − 6 = −2 L = −2·10⁻³ m³; W = −P·ΔV = −200 000 · (−2·10⁻³) = +400 J. Cede calor: Q = −350 J. ΔU = Q + W = −350 + 400 = 50 J
+- **P:** Un gas en un recipiente rígido recibe 800 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** 800
+  **Sol.:** Recipiente rígido (isocórico): ΔV = 0, así que W = 0 y ΔU = Q = 800 J
+- **P:** Un gas en un recipiente rígido recibe 500 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** 500
+  **Sol.:** Recipiente rígido (isocórico): ΔV = 0, así que W = 0 y ΔU = Q = 500 J
+- **P:** Un gas ideal se comprime a temperatura constante y se hacen 600 J de trabajo sobre él. ¿Qué calor (J, con su signo) intercambia?
+  **R:** −600
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. Trabajo sobre el gas: W = +600 J. ΔU = Q + W = 0 ⇒ Q = −W = −600 J (cede ese calor)
+- **P:** Un gas recorre el ciclo A (1 L; 4·10⁵ Pa) → B (2 L; 4·10⁵ Pa) → C (2 L; 1·10⁵ Pa) → D (1 L; 1·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 300
+  **Sol.:** AB, expansión: W = −4·10⁵ · 1·10⁻³ = −400 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −1·10⁵ · (−1·10⁻³) = +100 J. Trabajo neto sobre el gas: −400 + 100 = −300 J: el gas da 300 J por ciclo (el área del rectángulo, (4 − 1)·10⁵ · 1·10⁻³)
+- **P:** Un gas recorre el ciclo A (2 L; 2·10⁵ Pa) → B (3 L; 2·10⁵ Pa) → C (3 L; 1·10⁵ Pa) → D (2 L; 1·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 100
+  **Sol.:** AB, expansión: W = −2·10⁵ · 1·10⁻³ = −200 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −1·10⁵ · (−1·10⁻³) = +100 J. Trabajo neto sobre el gas: −200 + 100 = −100 J: el gas da 100 J por ciclo (el área del rectángulo, (2 − 1)·10⁵ · 1·10⁻³)
+- **P:** Un gas ideal se expande a temperatura constante y hace 600 J de trabajo sobre el entorno. ¿Qué calor (J, con su signo) intercambia?
+  **R:** 600
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. El gas hace trabajo: W = −600 J. ΔU = Q + W = 0 ⇒ Q = −W = +600 J (recibe ese calor y lo da todo como trabajo)
+- **P:** Un gas recorre el ciclo A (2 L; 4·10⁵ Pa) → B (4 L; 4·10⁵ Pa) → C (4 L; 1·10⁵ Pa) → D (2 L; 1·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 600
+  **Sol.:** AB, expansión: W = −4·10⁵ · 2·10⁻³ = −800 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −1·10⁵ · (−2·10⁻³) = +200 J. Trabajo neto sobre el gas: −800 + 200 = −600 J: el gas da 600 J por ciclo (el área del rectángulo, (4 − 1)·10⁵ · 2·10⁻³)
+- **P:** Un gas ideal se expande a temperatura constante y hace 150 J de trabajo sobre el entorno. ¿Qué calor (J, con su signo) intercambia?
+  **R:** 150
+  **Sol.:** Isotermo (gas ideal): ΔU = 0. El gas hace trabajo: W = −150 J. ΔU = Q + W = 0 ⇒ Q = −W = +150 J (recibe ese calor y lo da todo como trabajo)
+- **P:** Un gas recorre el ciclo A (1 L; 5·10⁵ Pa) → B (2 L; 5·10⁵ Pa) → C (2 L; 2·10⁵ Pa) → D (1 L; 2·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 300
+  **Sol.:** AB, expansión: W = −5·10⁵ · 1·10⁻³ = −500 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −2·10⁵ · (−1·10⁻³) = +200 J. Trabajo neto sobre el gas: −500 + 200 = −300 J: el gas da 300 J por ciclo (el área del rectángulo, (5 − 2)·10⁵ · 1·10⁻³)
+- **P:** Un gas recibe 300 J de calor y se expande a 200 000 Pa de 2 L a 3 L. ¿Cuánto vale ΔU (J)?
+  **R:** 100
+  **Sol.:** Recibe calor: Q = +300 J. Se expande: ΔV = 3 − 2 = 1 L = 1·10⁻³ m³; W = −P·ΔV = −200 000 · 1·10⁻³ = −200 J. ΔU = Q + W = 300 + (−200) = 100 J
+- **P:** Un gas recorre el ciclo A (1 L; 5·10⁵ Pa) → B (4 L; 5·10⁵ Pa) → C (4 L; 2·10⁵ Pa) → D (1 L; 2·10⁵ Pa) → A. ¿Qué trabajo neto (J) da el gas en cada ciclo?
+  **R:** 900
+  **Sol.:** AB, expansión: W = −5·10⁵ · 3·10⁻³ = −1500 J. BC y DA, volumen constante: W = 0. CD, compresión: W = −2·10⁵ · (−3·10⁻³) = +600 J. Trabajo neto sobre el gas: −1500 + 600 = −900 J: el gas da 900 J por ciclo (el área del rectángulo, (5 − 2)·10⁵ · 3·10⁻³)
+- **P:** Un gas se comprime a 100 000 Pa de 5 L a 4 L y cede 500 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** −400
+  **Sol.:** Se comprime: ΔV = 4 − 5 = −1 L = −1·10⁻³ m³; W = −P·ΔV = −100 000 · (−1·10⁻³) = +100 J. Cede calor: Q = −500 J. ΔU = Q + W = −500 + 100 = −400 J
+- **P:** Un gas recibe 800 J de calor y se expande a 200 000 Pa de 1 L a 2 L. ¿Cuánto vale ΔU (J)?
+  **R:** 600
+  **Sol.:** Recibe calor: Q = +800 J. Se expande: ΔV = 2 − 1 = 1 L = 1·10⁻³ m³; W = −P·ΔV = −200 000 · 1·10⁻³ = −200 J. ΔU = Q + W = 800 + (−200) = 600 J
+- **P:** Un gas se comprime a 100 000 Pa de 5 L a 3 L y cede 500 J de calor. ¿Cuánto vale ΔU (J)?
+  **R:** −300
+  **Sol.:** Se comprime: ΔV = 3 − 5 = −2 L = −2·10⁻³ m³; W = −P·ΔV = −100 000 · (−2·10⁻³) = +200 J. Cede calor: Q = −500 J. ΔU = Q + W = −500 + 200 = −300 J
+
+## fis11.relativo
+
+- **P:** Una barca va a 2 m/s respecto al agua en un río de 80 m de ancho que corre a 1 m/s. Si apunta río arriba para llegar justo enfrente, ¿cuánto tarda (s) en cruzar?
+  **R:** 46,2
+  **Sol.:** Para no derivar: sen θ = vr/vb = 1 / 2 = 0,5 ⇒ θ = 30°. Solo cruza la parte vb·cos θ = 2 · cos 30° ≈ 1,73 m/s. t ≈ 80 / 1,73 ≈ 46,2 s
+- **P:** Una barca va a 6 m/s respecto al agua en un río de 60 m de ancho que corre a 3 m/s. Si apunta río arriba para llegar justo enfrente, ¿cuánto tarda (s) en cruzar?
+  **R:** 11,5
+  **Sol.:** Para no derivar: sen θ = vr/vb = 3 / 6 = 0,5 ⇒ θ = 30°. Solo cruza la parte vb·cos θ = 6 · cos 30° ≈ 5,20 m/s. t ≈ 60 / 5,20 ≈ 11,5 s
+- **P:** La lluvia cae vertical a 10 m/s y un coche avanza a 5 m/s. ¿Con qué velocidad (m/s) ve el conductor llegar la lluvia?
+  **R:** 11,2
+  **Sol.:** Respecto al coche, la lluvia baja a 10 m/s y además va hacia atrás a 5 m/s, perpendiculares: v' = √(10² + 5²) ≈ 11,2 m/s
+- **P:** La lluvia cae vertical a 10 m/s y un coche avanza a 6 m/s. ¿Con qué velocidad (m/s) ve el conductor llegar la lluvia?
+  **R:** 11,7
+  **Sol.:** Respecto al coche, la lluvia baja a 10 m/s y además va hacia atrás a 6 m/s, perpendiculares: v' = √(10² + 6²) ≈ 11,7 m/s
+- **P:** Una barca va a 5 m/s respecto al agua, perpendicular a la orilla, y el río corre a 3 m/s. ¿Cuál es su velocidad respecto a la orilla (m/s)?
+  **R:** 5,83
+  **Sol.:** Son perpendiculares: v = √(vb² + vr²) = √(5² + 3²) ≈ 5,83 m/s
+- **P:** Una barca va a 3 m/s respecto al agua, perpendicular a la orilla, y el río corre a 6 m/s. ¿Cuál es su velocidad respecto a la orilla (m/s)?
+  **R:** 6,71
+  **Sol.:** Son perpendiculares: v = √(vb² + vr²) = √(3² + 6²) ≈ 6,71 m/s
+- **P:** Una barca cruza un río de 40 m de ancho remando perpendicular a la orilla a 4 m/s; la corriente va a 1 m/s. ¿Cuántos metros la arrastra río abajo?
+  **R:** 10
+  **Sol.:** Solo cuenta la velocidad hacia la otra orilla: t = d/vb = 40 / 4 = 10 s. Deriva = vr·t = 1 · 10 = 10 m
+- **P:** La lluvia cae vertical a 12 m/s y un coche avanza a 6 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 26,6
+  **Sol.:** Respecto al coche, la lluvia baja a 12 m/s y además va hacia atrás a 6 m/s: tg α = 6 / 12 = 0,5 ⇒ α ≈ 26,6° con la vertical
+- **P:** La lluvia cae vertical a 10 m/s y un coche avanza a 4 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 21,8
+  **Sol.:** Respecto al coche, la lluvia baja a 10 m/s y además va hacia atrás a 4 m/s: tg α = 4 / 10 = 0,4 ⇒ α ≈ 21,8° con la vertical
+- **P:** La lluvia cae vertical a 10 m/s y un coche avanza a 15 m/s. ¿Con qué velocidad (m/s) ve el conductor llegar la lluvia?
+  **R:** 18,0
+  **Sol.:** Respecto al coche, la lluvia baja a 10 m/s y además va hacia atrás a 15 m/s, perpendiculares: v' = √(10² + 15²) ≈ 18,0 m/s
+- **P:** La lluvia cae vertical a 12 m/s y un coche avanza a 15 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 51,3
+  **Sol.:** Respecto al coche, la lluvia baja a 12 m/s y además va hacia atrás a 15 m/s: tg α = 15 / 12 = 1,25 ⇒ α ≈ 51,3° con la vertical
+- **P:** Una barca va a 3 m/s respecto al agua, perpendicular a la orilla, y el río corre a 4 m/s. ¿Cuál es su velocidad respecto a la orilla (m/s)?
+  **R:** 5
+  **Sol.:** Son perpendiculares: v = √(vb² + vr²) = √(3² + 4²) = 5 m/s
+- **P:** La lluvia cae vertical a 6 m/s y un coche avanza a 6 m/s. ¿Con qué velocidad (m/s) ve el conductor llegar la lluvia?
+  **R:** 8,49
+  **Sol.:** Respecto al coche, la lluvia baja a 6 m/s y además va hacia atrás a 6 m/s, perpendiculares: v' = √(6² + 6²) ≈ 8,49 m/s
+- **P:** Una barca va a 4 m/s respecto al agua en un río de 50 m de ancho que corre a 3 m/s. Si apunta río arriba para llegar justo enfrente, ¿cuánto tarda (s) en cruzar?
+  **R:** 18,9
+  **Sol.:** Para no derivar: sen θ = vr/vb = 3 / 4 = 0,75 ⇒ θ ≈ 48,6°. Solo cruza la parte vb·cos θ = 4 · cos 48,6° ≈ 2,65 m/s. t ≈ 50 / 2,65 ≈ 18,9 s
+- **P:** Una barca va a 4 m/s respecto al agua en un río de 50 m de ancho que corre a 2 m/s. Si apunta río arriba para llegar justo enfrente, ¿cuánto tarda (s) en cruzar?
+  **R:** 14,4
+  **Sol.:** Para no derivar: sen θ = vr/vb = 2 / 4 = 0,5 ⇒ θ = 30°. Solo cruza la parte vb·cos θ = 4 · cos 30° ≈ 3,46 m/s. t ≈ 50 / 3,46 ≈ 14,4 s
+- **P:** Una barca va a 5 m/s respecto al agua y el río corre a 4 m/s. ¿Qué ángulo (°) con la perpendicular a la orilla debe apuntar río arriba para llegar justo enfrente?
+  **R:** 53,1
+  **Sol.:** La parte de la velocidad de la barca a lo largo del río debe anular la corriente: vb·sen θ = vr ⇒ sen θ = 4 / 5 = 0,8 ⇒ θ ≈ 53,1°
+- **P:** La lluvia cae vertical a 12 m/s y un coche avanza a 5 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 22,6
+  **Sol.:** Respecto al coche, la lluvia baja a 12 m/s y además va hacia atrás a 5 m/s: tg α = 5 / 12 ≈ 0,417 ⇒ α ≈ 22,6° con la vertical
+- **P:** Caminas a 2 m/s sobre una cinta que avanza a 1 m/s en sentido contrario al tuyo. ¿A qué velocidad (m/s) te mueves respecto al suelo? (positivo en tu sentido)
+  **R:** 1
+  **Sol.:** Positivo en tu sentido; la cinta va en contra (−1 m/s): v = 2 + (−1) = 1 m/s
+- **P:** La lluvia cae vertical a 8 m/s y un coche avanza a 8 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 45
+  **Sol.:** Respecto al coche, la lluvia baja a 8 m/s y además va hacia atrás a 8 m/s: tg α = 8 / 8 = 1 ⇒ α = 45° con la vertical
+- **P:** La lluvia cae vertical a 6 m/s y un coche avanza a 8 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 53,1
+  **Sol.:** Respecto al coche, la lluvia baja a 6 m/s y además va hacia atrás a 8 m/s: tg α = 8 / 6 ≈ 1,33 ⇒ α ≈ 53,1° con la vertical
+- **P:** Una barca va a 5 m/s respecto al agua y el río corre a 3 m/s. ¿Qué ángulo (°) con la perpendicular a la orilla debe apuntar río arriba para llegar justo enfrente?
+  **R:** 36,9
+  **Sol.:** La parte de la velocidad de la barca a lo largo del río debe anular la corriente: vb·sen θ = vr ⇒ sen θ = 3 / 5 = 0,6 ⇒ θ ≈ 36,9°
+- **P:** Una barca cruza un río de 40 m de ancho remando perpendicular a la orilla a 2 m/s; la corriente va a 3 m/s. ¿Cuántos metros la arrastra río abajo?
+  **R:** 60
+  **Sol.:** Solo cuenta la velocidad hacia la otra orilla: t = d/vb = 40 / 2 = 20 s. Deriva = vr·t = 3 · 20 = 60 m
+- **P:** Una barca va a 5 m/s respecto al agua, perpendicular a la orilla, y el río corre a 2 m/s. ¿Cuál es su velocidad respecto a la orilla (m/s)?
+  **R:** 5,39
+  **Sol.:** Son perpendiculares: v = √(vb² + vr²) = √(5² + 2²) ≈ 5,39 m/s
+- **P:** Una barca cruza un río de 120 m de ancho remando perpendicular a la orilla a 3 m/s; la corriente va a 2 m/s. ¿Cuántos metros la arrastra río abajo?
+  **R:** 80
+  **Sol.:** Solo cuenta la velocidad hacia la otra orilla: t = d/vb = 120 / 3 = 40 s. Deriva = vr·t = 2 · 40 = 80 m
+- **P:** Una barca cruza un río de 40 m de ancho remando perpendicular a la orilla a 3 m/s; la corriente va a 1,5 m/s. ¿Cuántos metros la arrastra río abajo?
+  **R:** 20
+  **Sol.:** Solo cuenta la velocidad hacia la otra orilla: t = d/vb = 40 / 3 ≈ 13,3 s. Deriva = vr·t ≈ 1,5 · 13,3 = 20 m
+- **P:** La lluvia cae vertical a 10 m/s y un coche avanza a 6 m/s. ¿Qué ángulo (°) con la vertical forman las gotas que ve llegar el conductor?
+  **R:** 31,0
+  **Sol.:** Respecto al coche, la lluvia baja a 10 m/s y además va hacia atrás a 6 m/s: tg α = 6 / 10 = 0,6 ⇒ α ≈ 31,0° con la vertical
+- **P:** Una barca va a 2,5 m/s respecto al agua y el río corre a 1,5 m/s. ¿Qué ángulo (°) con la perpendicular a la orilla debe apuntar río arriba para llegar justo enfrente?
+  **R:** 36,9
+  **Sol.:** La parte de la velocidad de la barca a lo largo del río debe anular la corriente: vb·sen θ = vr ⇒ sen θ = 1,5 / 2,5 = 0,6 ⇒ θ ≈ 36,9°
+- **P:** La lluvia cae vertical a 12 m/s y un coche avanza a 8 m/s. ¿Con qué velocidad (m/s) ve el conductor llegar la lluvia?
+  **R:** 14,4
+  **Sol.:** Respecto al coche, la lluvia baja a 12 m/s y además va hacia atrás a 8 m/s, perpendiculares: v' = √(12² + 8²) ≈ 14,4 m/s
+- **P:** Una barca va a 4 m/s respecto al agua en un río de 120 m de ancho que corre a 3 m/s. Si apunta río arriba para llegar justo enfrente, ¿cuánto tarda (s) en cruzar?
+  **R:** 45,4
+  **Sol.:** Para no derivar: sen θ = vr/vb = 3 / 4 = 0,75 ⇒ θ ≈ 48,6°. Solo cruza la parte vb·cos θ = 4 · cos 48,6° ≈ 2,65 m/s. t ≈ 120 / 2,65 ≈ 45,4 s
+- **P:** Caminas a 2,5 m/s sobre una cinta que avanza a 1 m/s en sentido contrario al tuyo. ¿A qué velocidad (m/s) te mueves respecto al suelo? (positivo en tu sentido)
+  **R:** 1,5
+  **Sol.:** Positivo en tu sentido; la cinta va en contra (−1 m/s): v = 2,5 + (−1) = 1,5 m/s
+
+## fis11.rozamiento
+
+- **P:** Un bloque de 4 kg sobre una mesa (μ = 0,2) está unido por una cuerda y una polea a otro de 2 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 1,96
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 2 · 9,8 − T = 2a. Bloque de la mesa: T − 0,2 · 4 · 9,8 = 4a. Sumando: 19,6 − 7,84 = 6a ⇒ a = 1,96 m/s²
+- **P:** Un bloque de 5 kg sobre una mesa (μ = 0,2) está unido por una cuerda y una polea a otro de 2 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 1,4
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 2 · 9,8 − T = 2a. Bloque de la mesa: T − 0,2 · 5 · 9,8 = 5a. Sumando: 19,6 − 9,8 = 7a ⇒ a = 1,4 m/s²
+- **P:** Un bloque de 2 kg en un plano de 30° (μ = 0,1) está unido por una cuerda, que pasa por una polea en lo alto del plano, a otro de 3 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 3,58
+  **Sol.:** El de 3 kg baja (positivo hacia abajo): 3 · 9,8 − T = 3a. El del plano sube (positivo plano arriba): T − 2 · 9,8 · sen 30° − 0,1 · 2 · 9,8 · cos 30° = 2a. Sumando, la T se va: 29,4 − 9,8 − 1,70 = 5a ⇒ 17,9 = 5a ⇒ a ≈ 3,58 m/s²
+- **P:** Arrastras una caja de 10 kg con una fuerza horizontal de 30 N; μ = 0,2. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 1,04
+  **Sol.:** N = mg = 10 · 9,8 = 98 N; Fr = μN = 0,2 · 98 = 19,6 N. a = (F − Fr)/m = (30 − 19,6) / 10 = 1,04 m/s²
+- **P:** Un bloque de 2 kg sobre una mesa (μ = 0,25) está unido por una cuerda y una polea a otro de 6 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 6,74
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 6 · 9,8 − T = 6a. Bloque de la mesa: T − 0,25 · 2 · 9,8 = 2a. Sumando: 58,8 − 4,9 = 8a ⇒ a ≈ 6,74 m/s²
+- **P:** Un libro empieza a deslizar cuando la tabla se inclina 30°. ¿Cuánto vale μₑ?
+  **R:** 0,577
+  **Sol.:** A punto de deslizar: mg·sen α = μₑmg·cos α ⇒ μₑ = tg α = tg 30° ≈ 0,577
+- **P:** Un bloque baja por un plano inclinado 60° con μ = 0,15. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 7,75
+  **Sol.:** Positivo plano abajo: mg·sen α − μmg·cos α = ma ⇒ a = g(sen α − μ·cos α) ≈ 9,8 · (0,866 − 0,15 · 0,5) ≈ 7,75 m/s²
+- **P:** Un bloque de 4 kg sobre una mesa (μ = 0,1) está unido por una cuerda y una polea a otro de 4 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 4,41
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 4 · 9,8 − T = 4a. Bloque de la mesa: T − 0,1 · 4 · 9,8 = 4a. Sumando: 39,2 − 3,92 = 8a ⇒ a = 4,41 m/s²
+- **P:** Un bloque baja por un plano inclinado 30° con μ = 0,2. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 3,20
+  **Sol.:** Positivo plano abajo: mg·sen α − μmg·cos α = ma ⇒ a = g(sen α − μ·cos α) ≈ 9,8 · (0,5 − 0,2 · 0,866) ≈ 3,20 m/s²
+- **P:** Arrastras una caja de 20 kg con una fuerza horizontal de 100 N; μ = 0,1. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 4,02
+  **Sol.:** N = mg = 20 · 9,8 = 196 N; Fr = μN = 0,1 · 196 = 19,6 N. a = (F − Fr)/m = (100 − 19,6) / 20 = 4,02 m/s²
+- **P:** Un bloque de 2 kg en un plano de 37° (μ = 0,2) está unido por una cuerda, que pasa por una polea en lo alto del plano, a otro de 6 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 5,48
+  **Sol.:** El de 6 kg baja (positivo hacia abajo): 6 · 9,8 − T = 6a. El del plano sube (positivo plano arriba): T − 2 · 9,8 · sen 37° − 0,2 · 2 · 9,8 · cos 37° = 2a. Sumando, la T se va: 58,8 − 11,8 − 3,13 = 8a ⇒ 43,87 = 8a ⇒ a ≈ 5,48 m/s²
+- **P:** Un bloque de 3 kg en un plano de 20° (μ = 0,1) está unido por una cuerda, que pasa por una polea en lo alto del plano, a otro de 2 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 1,36
+  **Sol.:** El de 2 kg baja (positivo hacia abajo): 2 · 9,8 − T = 2a. El del plano sube (positivo plano arriba): T − 3 · 9,8 · sen 20° − 0,1 · 3 · 9,8 · cos 20° = 3a. Sumando, la T se va: 19,6 − 10,06 − 2,76 = 5a ⇒ 6,78 = 5a ⇒ a ≈ 1,36 m/s²
+- **P:** Un bloque de 2 kg en un plano de 37° (μ = 0,1) está unido por una cuerda, que pasa por una polea en lo alto del plano, a otro de 3 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 3,21
+  **Sol.:** El de 3 kg baja (positivo hacia abajo): 3 · 9,8 − T = 3a. El del plano sube (positivo plano arriba): T − 2 · 9,8 · sen 37° − 0,1 · 2 · 9,8 · cos 37° = 2a. Sumando, la T se va: 29,4 − 11,8 − 1,57 = 5a ⇒ 16,03 = 5a ⇒ a ≈ 3,21 m/s²
+- **P:** Lanzamos un bloque a 8 m/s plano arriba por un plano de 37° con μ = 0,3. ¿Qué distancia (m) recorre hasta pararse? (g = 9,8)
+  **R:** 3,88
+  **Sol.:** Al subir, la componente del peso (mg·sen α) y el rozamiento (μmg·cos α) van los dos plano abajo. Positivo plano arriba: a = −g(sen α + μ·cos α) ≈ −9,8 · (0,602 + 0,3 · 0,799) ≈ −8,25 m/s². Se para cuando v = 0: 0 − 8² ≈ 2 · (−8,25) · d ⇒ d ≈ 3,88 m
+- **P:** Empujas una caja de 10 kg con una fuerza horizontal de 20 N; μₑ = 0,3 y μd = 0,2. ¿Qué aceleración (m/s²) adquiere? (escribe 0 si no se mueve; g = 9,8)
+  **R:** 0
+  **Sol.:** N = mg = 10 · 9,8 = 98 N. Rozamiento estático máximo: μₑN = 0,3 · 98 = 29,4 N. 20 N < 29,4 N: no se mueve (a = 0). El rozamiento vale 20 N, justo lo que hace falta, no 29,4 N
+- **P:** Arrastras una caja de 5 kg con una fuerza horizontal de 35 N; μ = 0,4. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 3,08
+  **Sol.:** N = mg = 5 · 9,8 = 49 N; Fr = μN = 0,4 · 49 = 19,6 N. a = (F − Fr)/m = (35 − 19,6) / 5 = 3,08 m/s²
+- **P:** Arrastras una caja de 5 kg con una fuerza horizontal de 20 N; μ = 0,2. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 2,04
+  **Sol.:** N = mg = 5 · 9,8 = 49 N; Fr = μN = 0,2 · 49 = 9,8 N. a = (F − Fr)/m = (20 − 9,8) / 5 = 2,04 m/s²
+- **P:** Un bloque baja por un plano inclinado 30° con μ = 0,15. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 3,63
+  **Sol.:** Positivo plano abajo: mg·sen α − μmg·cos α = ma ⇒ a = g(sen α − μ·cos α) ≈ 9,8 · (0,5 − 0,15 · 0,866) ≈ 3,63 m/s²
+- **P:** Un bloque de 4 kg sobre una mesa (μ = 0,25) está unido por una cuerda y una polea a otro de 6 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 4,9
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 6 · 9,8 − T = 6a. Bloque de la mesa: T − 0,25 · 4 · 9,8 = 4a. Sumando: 58,8 − 9,8 = 10a ⇒ a = 4,9 m/s²
+- **P:** Un bloque de 5 kg sobre una mesa (μ = 0,1) está unido por una cuerda y una polea a otro de 6 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 4,9
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 6 · 9,8 − T = 6a. Bloque de la mesa: T − 0,1 · 5 · 9,8 = 5a. Sumando: 58,8 − 4,9 = 11a ⇒ a = 4,9 m/s²
+- **P:** Un libro empieza a deslizar cuando la tabla se inclina 25°. ¿Cuánto vale μₑ?
+  **R:** 0,466
+  **Sol.:** A punto de deslizar: mg·sen α = μₑmg·cos α ⇒ μₑ = tg α = tg 25° ≈ 0,466
+- **P:** Un bloque baja por un plano inclinado 60° con μ = 0,1. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 8,00
+  **Sol.:** Positivo plano abajo: mg·sen α − μmg·cos α = ma ⇒ a = g(sen α − μ·cos α) ≈ 9,8 · (0,866 − 0,1 · 0,5) ≈ 8,00 m/s²
+- **P:** Empujas una caja de 20 kg con una fuerza horizontal de 90 N; μₑ = 0,6 y μd = 0,5. ¿Qué aceleración (m/s²) adquiere? (escribe 0 si no se mueve; g = 9,8)
+  **R:** 0
+  **Sol.:** N = mg = 20 · 9,8 = 196 N. Rozamiento estático máximo: μₑN = 0,6 · 196 = 117,6 N. 90 N < 117,6 N: no se mueve (a = 0). El rozamiento vale 90 N, justo lo que hace falta, no 117,6 N
+- **P:** Lanzamos un bloque a 3 m/s plano arriba por un plano de 30° con μ = 0,3. ¿Qué distancia (m) recorre hasta pararse? (g = 9,8)
+  **R:** 0,604
+  **Sol.:** Al subir, la componente del peso (mg·sen α) y el rozamiento (μmg·cos α) van los dos plano abajo. Positivo plano arriba: a = −g(sen α + μ·cos α) ≈ −9,8 · (0,5 + 0,3 · 0,866) ≈ −7,45 m/s². Se para cuando v = 0: 0 − 3² ≈ 2 · (−7,45) · d ⇒ d ≈ 0,604 m
+- **P:** Un bloque de 2 kg sobre una mesa (μ = 0,25) está unido por una cuerda y una polea a otro de 4 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 5,72
+  **Sol.:** Positivo en el sentido del movimiento. Bloque que cuelga: 4 · 9,8 − T = 4a. Bloque de la mesa: T − 0,25 · 2 · 9,8 = 2a. Sumando: 39,2 − 4,9 = 6a ⇒ a ≈ 5,72 m/s²
+- **P:** Un libro empieza a deslizar cuando la tabla se inclina 20°. ¿Cuánto vale μₑ?
+  **R:** 0,364
+  **Sol.:** A punto de deslizar: mg·sen α = μₑmg·cos α ⇒ μₑ = tg α = tg 20° ≈ 0,364
+- **P:** Empujas una caja de 20 kg con una fuerza horizontal de 50 N; μₑ = 0,5 y μd = 0,4. ¿Qué aceleración (m/s²) adquiere? (escribe 0 si no se mueve; g = 9,8)
+  **R:** 0
+  **Sol.:** N = mg = 20 · 9,8 = 196 N. Rozamiento estático máximo: μₑN = 0,5 · 196 = 98 N. 50 N < 98 N: no se mueve (a = 0). El rozamiento vale 50 N, justo lo que hace falta, no 98 N
+- **P:** Arrastras una caja de 10 kg con una fuerza horizontal de 80 N; μ = 0,4. ¿Qué aceleración (m/s²) tiene? (g = 9,8)
+  **R:** 4,08
+  **Sol.:** N = mg = 10 · 9,8 = 98 N; Fr = μN = 0,4 · 98 = 39,2 N. a = (F − Fr)/m = (80 − 39,2) / 10 = 4,08 m/s²
+- **P:** Un libro empieza a deslizar cuando la tabla se inclina 35°. ¿Cuánto vale μₑ?
+  **R:** 0,700
+  **Sol.:** A punto de deslizar: mg·sen α = μₑmg·cos α ⇒ μₑ = tg α = tg 35° ≈ 0,700
+- **P:** Un bloque de 2 kg en un plano de 30° (μ = 0,2) está unido por una cuerda, que pasa por una polea en lo alto del plano, a otro de 6 kg que cuelga. ¿Qué aceleración (m/s²) tiene el sistema? (g = 9,8)
+  **R:** 5,70
+  **Sol.:** El de 6 kg baja (positivo hacia abajo): 6 · 9,8 − T = 6a. El del plano sube (positivo plano arriba): T − 2 · 9,8 · sen 30° − 0,2 · 2 · 9,8 · cos 30° = 2a. Sumando, la T se va: 58,8 − 9,8 − 3,39 = 8a ⇒ 45,61 = 8a ⇒ a ≈ 5,70 m/s²
+
+## fis11.trabajo
+
+- **P:** Una fuerza F = 2 i − 1 j N desplaza un cuerpo Δr = 6 i − 1 j m. ¿Qué trabajo (J) realiza?
+  **R:** 13
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 2 · 6 + (−1) · (−1) = 12 + 1 = 13 J
+- **P:** Una fuerza vale 20 N durante 4 m y luego baja linealmente hasta 0 en 4 m. ¿Qué trabajo (J) realiza?
+  **R:** 120
+  **Sol.:** Área bajo F–x: rectángulo 20 · 4 = 80 J; triángulo ½ · 4 · 20 = 40 J. Total: 120 J
+- **P:** Un coche avanza a 30 m/s venciendo una resistencia de 800 N. ¿Qué potencia (W) desarrolla el motor?
+  **R:** 24 000
+  **Sol.:** A velocidad constante, el motor empuja con una fuerza igual a la resistencia: P = F·v = 800 · 30 = 24 000 W
+- **P:** Una fuerza vale 10 N durante 2 m y luego baja linealmente hasta 0 en 2 m. ¿Qué trabajo (J) realiza?
+  **R:** 30
+  **Sol.:** Área bajo F–x: rectángulo 10 · 2 = 20 J; triángulo ½ · 2 · 10 = 10 J. Total: 30 J
+- **P:** Una fuerza vale 30 N durante 2 m y luego baja linealmente hasta 0 en 4 m. ¿Qué trabajo (J) realiza?
+  **R:** 120
+  **Sol.:** Área bajo F–x: rectángulo 30 · 2 = 60 J; triángulo ½ · 4 · 30 = 60 J. Total: 120 J
+- **P:** Un coche avanza a 10 m/s venciendo una resistencia de 500 N. ¿Qué potencia (W) desarrolla el motor?
+  **R:** 5000
+  **Sol.:** A velocidad constante, el motor empuja con una fuerza igual a la resistencia: P = F·v = 500 · 10 = 5000 W
+- **P:** ¿Qué trabajo (J) hay que hacer para estirar 0,1 m un muelle de k = 100 N/m?
+  **R:** 0,5
+  **Sol.:** W = ½kx² = ½ · 100 · 0,1² = 0,5 J
+- **P:** ¿Qué trabajo (J) hay que hacer para estirar 0,3 m un muelle de k = 100 N/m?
+  **R:** 4,5
+  **Sol.:** W = ½kx² = ½ · 100 · 0,3² = 4,5 J
+- **P:** Un coche avanza a 20 m/s venciendo una resistencia de 600 N. ¿Qué potencia (W) desarrolla el motor?
+  **R:** 12 000
+  **Sol.:** A velocidad constante, el motor empuja con una fuerza igual a la resistencia: P = F·v = 600 · 20 = 12 000 W
+- **P:** Una fuerza F = 6 i + 4 j N desplaza un cuerpo Δr = −2 i − 1 j m. ¿Qué trabajo (J) realiza?
+  **R:** −16
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 6 · (−2) + 4 · (−1) = −12 + (−4) = −16 J
+- **P:** ¿Qué trabajo (J) hay que hacer para estirar 0,2 m un muelle de k = 200 N/m?
+  **R:** 4
+  **Sol.:** W = ½kx² = ½ · 200 · 0,2² = 4 J
+- **P:** Una fuerza F = 4 i + 5 j N desplaza un cuerpo Δr = 3 i + 2 j m. ¿Qué trabajo (J) realiza?
+  **R:** 22
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 4 · 3 + 5 · 2 = 12 + 10 = 22 J
+- **P:** Una fuerza F = 3 i + 7 j N desplaza un cuerpo Δr = 5 i + 3 j m. ¿Qué trabajo (J) realiza?
+  **R:** 36
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 3 · 5 + 7 · 3 = 15 + 21 = 36 J
+- **P:** Una fuerza vale 10 N durante 4 m y luego baja linealmente hasta 0 en 2 m. ¿Qué trabajo (J) realiza?
+  **R:** 50
+  **Sol.:** Área bajo F–x: rectángulo 10 · 4 = 40 J; triángulo ½ · 2 · 10 = 10 J. Total: 50 J
+- **P:** Una fuerza vale 30 N durante 2 m y luego baja linealmente hasta 0 en 3 m. ¿Qué trabajo (J) realiza?
+  **R:** 105
+  **Sol.:** Área bajo F–x: rectángulo 30 · 2 = 60 J; triángulo ½ · 3 · 30 = 45 J. Total: 105 J
+- **P:** Un coche avanza a 20 m/s venciendo una resistencia de 300 N. ¿Qué potencia (W) desarrolla el motor?
+  **R:** 6000
+  **Sol.:** A velocidad constante, el motor empuja con una fuerza igual a la resistencia: P = F·v = 300 · 20 = 6000 W
+- **P:** Una fuerza vale 30 N durante 2 m y luego baja linealmente hasta 0 en 2 m. ¿Qué trabajo (J) realiza?
+  **R:** 90
+  **Sol.:** Área bajo F–x: rectángulo 30 · 2 = 60 J; triángulo ½ · 2 · 30 = 30 J. Total: 90 J
+- **P:** ¿Qué trabajo (J) hay que hacer para estirar 0,05 m un muelle de k = 200 N/m?
+  **R:** 0,25
+  **Sol.:** W = ½kx² = ½ · 200 · 0,05² = 0,25 J
+- **P:** Un coche avanza a 30 m/s venciendo una resistencia de 600 N. ¿Qué potencia (W) desarrolla el motor?
+  **R:** 18 000
+  **Sol.:** A velocidad constante, el motor empuja con una fuerza igual a la resistencia: P = F·v = 600 · 30 = 18 000 W
+- **P:** Un coche avanza a 10 m/s venciendo una resistencia de 600 N. ¿Qué potencia (W) desarrolla el motor?
+  **R:** 6000
+  **Sol.:** A velocidad constante, el motor empuja con una fuerza igual a la resistencia: P = F·v = 600 · 10 = 6000 W
+- **P:** Una fuerza vale 10 N durante 5 m y luego baja linealmente hasta 0 en 2 m. ¿Qué trabajo (J) realiza?
+  **R:** 60
+  **Sol.:** Área bajo F–x: rectángulo 10 · 5 = 50 J; triángulo ½ · 2 · 10 = 10 J. Total: 60 J
+- **P:** Una fuerza vale 10 N durante 4 m y luego baja linealmente hasta 0 en 3 m. ¿Qué trabajo (J) realiza?
+  **R:** 55
+  **Sol.:** Área bajo F–x: rectángulo 10 · 4 = 40 J; triángulo ½ · 3 · 10 = 15 J. Total: 55 J
+- **P:** Una fuerza F = 6 i + 5 j N desplaza un cuerpo Δr = 3 i + 1 j m. ¿Qué trabajo (J) realiza?
+  **R:** 23
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 6 · 3 + 5 · 1 = 18 + 5 = 23 J
+- **P:** Una fuerza F = 8 i + 2 j N desplaza un cuerpo Δr = −1 i − 4 j m. ¿Qué trabajo (J) realiza?
+  **R:** −16
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 8 · (−1) + 2 · (−4) = −8 + (−8) = −16 J
+- **P:** Una fuerza F = 6 i + 1 j N desplaza un cuerpo Δr = 4 i + 6 j m. ¿Qué trabajo (J) realiza?
+  **R:** 30
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 6 · 4 + 1 · 6 = 24 + 6 = 30 J
+- **P:** Una fuerza vale 20 N durante 5 m y luego baja linealmente hasta 0 en 3 m. ¿Qué trabajo (J) realiza?
+  **R:** 130
+  **Sol.:** Área bajo F–x: rectángulo 20 · 5 = 100 J; triángulo ½ · 3 · 20 = 30 J. Total: 130 J
+- **P:** ¿Qué trabajo (J) hay que hacer para estirar 0,3 m un muelle de k = 200 N/m?
+  **R:** 9
+  **Sol.:** W = ½kx² = ½ · 200 · 0,3² = 9 J
+- **P:** Una fuerza F = 6 i − 1 j N desplaza un cuerpo Δr = −1 i − 4 j m. ¿Qué trabajo (J) realiza?
+  **R:** −2
+  **Sol.:** W = F·Δr = FxΔx + FyΔy = 6 · (−1) + (−1) · (−4) = −6 + 4 = −2 J
+- **P:** Una fuerza vale 10 N durante 2 m y luego baja linealmente hasta 0 en 3 m. ¿Qué trabajo (J) realiza?
+  **R:** 35
+  **Sol.:** Área bajo F–x: rectángulo 10 · 2 = 20 J; triángulo ½ · 3 · 10 = 15 J. Total: 35 J
+- **P:** Una fuerza vale 10 N durante 5 m y luego baja linealmente hasta 0 en 4 m. ¿Qué trabajo (J) realiza?
+  **R:** 70
+  **Sol.:** Área bajo F–x: rectángulo 10 · 5 = 50 J; triángulo ½ · 4 · 10 = 20 J. Total: 70 J
+
+## fis11.vectorial
+
+- **P:** Un móvil sigue r(t) = t i + (t² + 4) j (SI). ¿Cuál es su rapidez (m/s) en t = 4 s?
+  **R:** 8,06
+  **Sol.:** x = t es un MRU: vx = 1 m/s. y = 4 + ½·2·t² es un MRUA con v0y = 0 y ay = 2 m/s², así que vy = 2t = 2 · 4 = 8 m/s. |v| = √(1² + 8²) ≈ 8,06 m/s
+- **P:** Un móvil sigue r(t) = (4t + t²) i + (3t² + 3) j (SI). ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 6,32
+  **Sol.:** x = 4t + ½·2·t² es un MRUA: ax = 2 m/s². y = 3 + ½·6·t² es un MRUA: ay = 6 m/s². a = 2 i + 6 j m/s² (constante); |a| = √(2² + 6²) ≈ 6,32 m/s²
+- **P:** Un móvil sigue r(t) = 2 cos t i + 2 sen t j (SI). ¿Qué forma tiene su trayectoria?  Opciones: a) Una circunferencia  b) Una parábola  c) Una recta
+  **R:** Una circunferencia
+  **Sol.:** x² + y² = 2²·cos² t + 2²·sen² t = 2²·(cos² t + sen² t) = 4: es una circunferencia de radio 2 m centrada en el origen
+- **P:** Un móvil sigue r(t) = 5t i + (3t² − 1) j (SI). ¿Cuál es su rapidez (m/s) en t = 3 s?
+  **R:** 18,7
+  **Sol.:** x = 5t es un MRU: vx = 5 m/s. y = −1 + ½·6·t² es un MRUA con v0y = 0 y ay = 6 m/s², así que vy = 6t = 6 · 3 = 18 m/s. |v| = √(5² + 18²) ≈ 18,7 m/s
+- **P:** Un móvil sigue r(t) = t i + (3t² + 4) j (SI). ¿Qué ángulo (°) forma su velocidad con el eje x en t = 2 s?
+  **R:** 85,2
+  **Sol.:** x = t es un MRU: vx = 1 m/s. y = 4 + ½·6·t² es un MRUA: vy = 6t = 6 · 2 = 12 m/s. tg α = vy/vx = 12 / 1 = 12 ⇒ α = arctan 12 ≈ 85,2°
+- **P:** Un móvil sigue r(t) = 2t i + (t² + 4) j (SI). ¿Cuál es el módulo de su velocidad media (m/s) entre t = 0 s y t = 2 s?
+  **R:** 2,83
+  **Sol.:** r(0) = 4 j m; r(2) = 4 i + 8 j m; Δr = 4 i + 4 j m. vm = Δr/Δt = (4 i + 4 j) / 2 = 2 i + 2 j m/s; |vm| = √(2² + 2²) ≈ 2,83 m/s
+- **P:** Un móvil sigue r(t) = 4t i + (t² − 4) j (SI). ¿Cuál es su rapidez (m/s) en t = 1 s?
+  **R:** 4,47
+  **Sol.:** x = 4t es un MRU: vx = 4 m/s. y = −4 + ½·2·t² es un MRUA con v0y = 0 y ay = 2 m/s², así que vy = 2t = 2 · 1 = 2 m/s. |v| = √(4² + 2²) ≈ 4,47 m/s
+- **P:** Un móvil sigue r(t) = t i + (2t² − 4) j (SI). ¿Cuál es su rapidez (m/s) en t = 3 s?
+  **R:** 12,0
+  **Sol.:** x = t es un MRU: vx = 1 m/s. y = −4 + ½·4·t² es un MRUA con v0y = 0 y ay = 4 m/s², así que vy = 4t = 4 · 3 = 12 m/s. |v| = √(1² + 12²) ≈ 12,0 m/s
+- **P:** Un móvil sigue r(t) = 5t i + 3t² j (SI). Calcula el módulo del desplazamiento (m) entre t = 1 s y t = 3 s.
+  **R:** 26
+  **Sol.:** Sustituimos el tiempo: r(1) = 5 i + 3 j m; r(3) = 15 i + 27 j m. Δr = r(3) − r(1) = 10 i + 24 j m; |Δr| = √(10² + 24²) = 26 m
+- **P:** Un móvil sigue r(t) = (5t + 2t²) i + (3t² − 2) j (SI). ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 7,21
+  **Sol.:** x = 5t + ½·4·t² es un MRUA: ax = 4 m/s². y = −2 + ½·6·t² es un MRUA: ay = 6 m/s². a = 4 i + 6 j m/s² (constante); |a| = √(4² + 6²) ≈ 7,21 m/s²
+- **P:** Un móvil sigue r(t) = 5t i + (2t² − 1) j (SI). ¿Cuál es el módulo de su velocidad media (m/s) entre t = 0 s y t = 2 s?
+  **R:** 6,40
+  **Sol.:** r(0) = −1 j m; r(2) = 10 i + 7 j m; Δr = 10 i + 8 j m. vm = Δr/Δt = (10 i + 8 j) / 2 = 5 i + 4 j m/s; |vm| = √(5² + 4²) ≈ 6,40 m/s
+- **P:** Un móvil sigue r(t) = 2t i + (3t² + 2) j (SI). ¿Cuál es su rapidez (m/s) en t = 2 s?
+  **R:** 12,2
+  **Sol.:** x = 2t es un MRU: vx = 2 m/s. y = 2 + ½·6·t² es un MRUA con v0y = 0 y ay = 6 m/s², así que vy = 6t = 6 · 2 = 12 m/s. |v| = √(2² + 12²) ≈ 12,2 m/s
+- **P:** Un móvil sigue r(t) = (4t + t²) i + (t² − 1) j (SI). ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 2,83
+  **Sol.:** x = 4t + ½·2·t² es un MRUA: ax = 2 m/s². y = −1 + ½·2·t² es un MRUA: ay = 2 m/s². a = 2 i + 2 j m/s² (constante); |a| = √(2² + 2²) ≈ 2,83 m/s²
+- **P:** Un móvil sigue r(t) = 5t i + (3t² + 4) j (SI). ¿Qué forma tiene su trayectoria?  Opciones: a) Una parábola  b) Una circunferencia  c) Una recta
+  **R:** Una parábola
+  **Sol.:** De x = 5t sale t = x/5; sustituyendo, y = 3·(x/5)² + 4 = (3/25)x² + 4: x aparece al cuadrado, es una parábola
+- **P:** Un móvil sigue r(t) = 5t i + (t² + 4) j (SI). ¿Qué ángulo (°) forma su velocidad con el eje x en t = 2 s?
+  **R:** 38,7
+  **Sol.:** x = 5t es un MRU: vx = 5 m/s. y = 4 + ½·2·t² es un MRUA: vy = 2t = 2 · 2 = 4 m/s. tg α = vy/vx = 4 / 5 = 0,8 ⇒ α = arctan 0,8 ≈ 38,7°
+- **P:** Un móvil sigue r(t) = 4t i + (2t² + 1) j (SI). ¿Cuál es su rapidez (m/s) en t = 1 s?
+  **R:** 5,66
+  **Sol.:** x = 4t es un MRU: vx = 4 m/s. y = 1 + ½·4·t² es un MRUA con v0y = 0 y ay = 4 m/s², así que vy = 4t = 4 · 1 = 4 m/s. |v| = √(4² + 4²) ≈ 5,66 m/s
+- **P:** Un móvil sigue r(t) = 6 cos t i + 6 sen t j (SI). ¿Qué forma tiene su trayectoria?  Opciones: a) Una circunferencia  b) Una parábola  c) Una recta
+  **R:** Una circunferencia
+  **Sol.:** x² + y² = 6²·cos² t + 6²·sen² t = 6²·(cos² t + sen² t) = 36: es una circunferencia de radio 6 m centrada en el origen
+- **P:** Un móvil sigue r(t) = 3t i + (2t² + 4) j (SI). ¿Qué ángulo (°) forma su velocidad con el eje x en t = 1 s?
+  **R:** 53,1
+  **Sol.:** x = 3t es un MRU: vx = 3 m/s. y = 4 + ½·4·t² es un MRUA: vy = 4t = 4 · 1 = 4 m/s. tg α = vy/vx = 4 / 3 ≈ 1,33 ⇒ α = arctan 1,33 ≈ 53,1°
+- **P:** Un móvil sigue r(t) = 3t i + (2t² + 3) j (SI). ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 4
+  **Sol.:** x = 3t es un MRU: ax = 0. y = 3 + ½·4·t² es un MRUA: ay = 4 m/s². a = 4 j m/s² (constante); |a| = √(0² + 4²) = 4 m/s²
+- **P:** Un móvil sigue r(t) = 2t i + (t² − 1) j (SI). ¿Qué forma tiene su trayectoria?  Opciones: a) Una recta  b) Una circunferencia  c) Una parábola
+  **R:** Una parábola
+  **Sol.:** De x = 2t sale t = x/2; sustituyendo, y = 1·(x/2)² − 1 = (1/4)x² − 1: x aparece al cuadrado, es una parábola
+- **P:** Un móvil sigue r(t) = 3t i + (2t² + 3) j (SI). ¿Cuál es su rapidez (m/s) en t = 3 s?
+  **R:** 12,4
+  **Sol.:** x = 3t es un MRU: vx = 3 m/s. y = 3 + ½·4·t² es un MRUA con v0y = 0 y ay = 4 m/s², así que vy = 4t = 4 · 3 = 12 m/s. |v| = √(3² + 12²) ≈ 12,4 m/s
+- **P:** Un móvil sigue r(t) = 3t i + (2t² − 3) j (SI). ¿Cuál es el módulo de su velocidad media (m/s) entre t = 2 s y t = 3 s?
+  **R:** 10,4
+  **Sol.:** r(2) = 6 i + 5 j m; r(3) = 9 i + 15 j m; Δr = 3 i + 10 j m. vm = Δr/Δt = (3 i + 10 j) / 1 = 3 i + 10 j m/s; |vm| = √(3² + 10²) ≈ 10,4 m/s
+- **P:** Un móvil sigue r(t) = (3t + t²) i + (2t² − 4) j (SI). ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 4,47
+  **Sol.:** x = 3t + ½·2·t² es un MRUA: ax = 2 m/s². y = −4 + ½·4·t² es un MRUA: ay = 4 m/s². a = 2 i + 4 j m/s² (constante); |a| = √(2² + 4²) ≈ 4,47 m/s²
+- **P:** Un móvil sigue r(t) = 2t i + (3t² + 3) j (SI). ¿Qué ángulo (°) forma su velocidad con el eje x en t = 3 s?
+  **R:** 83,7
+  **Sol.:** x = 2t es un MRU: vx = 2 m/s. y = 3 + ½·6·t² es un MRUA: vy = 6t = 6 · 3 = 18 m/s. tg α = vy/vx = 18 / 2 = 9 ⇒ α = arctan 9 ≈ 83,7°
+- **P:** Un móvil sigue r(t) = 3 cos t i + 3 sen t j (SI). ¿Qué forma tiene su trayectoria?  Opciones: a) Una parábola  b) Una circunferencia  c) Una recta
+  **R:** Una circunferencia
+  **Sol.:** x² + y² = 3²·cos² t + 3²·sen² t = 3²·(cos² t + sen² t) = 9: es una circunferencia de radio 3 m centrada en el origen
+- **P:** Un móvil sigue r(t) = 2t i + (3t² − 2) j (SI). ¿Qué ángulo (°) forma su velocidad con el eje x en t = 2 s?
+  **R:** 80,5
+  **Sol.:** x = 2t es un MRU: vx = 2 m/s. y = −2 + ½·6·t² es un MRUA: vy = 6t = 6 · 2 = 12 m/s. tg α = vy/vx = 12 / 2 = 6 ⇒ α = arctan 6 ≈ 80,5°
+- **P:** Un móvil sigue r(t) = 3t i + (t² − 1) j (SI). ¿Qué ángulo (°) forma su velocidad con el eje x en t = 2 s?
+  **R:** 53,1
+  **Sol.:** x = 3t es un MRU: vx = 3 m/s. y = −1 + ½·2·t² es un MRUA: vy = 2t = 2 · 2 = 4 m/s. tg α = vy/vx = 4 / 3 ≈ 1,33 ⇒ α = arctan 1,33 ≈ 53,1°
+- **P:** Un móvil sigue r(t) = 3t i + 2t² j (SI). Calcula el módulo del desplazamiento (m) entre t = 0 s y t = 2 s.
+  **R:** 10
+  **Sol.:** Sustituimos el tiempo: r(0) = 0 m; r(2) = 6 i + 8 j m. Δr = r(2) − r(0) = 6 i + 8 j m; |Δr| = √(6² + 8²) = 10 m
+- **P:** Un móvil sigue r(t) = (4t + 2t²) i + (2t² + 2) j (SI). ¿Cuál es el módulo de su aceleración (m/s²)?
+  **R:** 5,66
+  **Sol.:** x = 4t + ½·4·t² es un MRUA: ax = 4 m/s². y = 2 + ½·4·t² es un MRUA: ay = 4 m/s². a = 4 i + 4 j m/s² (constante); |a| = √(4² + 4²) ≈ 5,66 m/s²
+- **P:** Un móvil sigue r(t) = 3t i + (2t² − 4) j (SI). ¿Cuál es su rapidez (m/s) en t = 4 s?
+  **R:** 16,3
+  **Sol.:** x = 3t es un MRU: vx = 3 m/s. y = −4 + ½·4·t² es un MRUA con v0y = 0 y ay = 4 m/s², así que vy = 4t = 4 · 4 = 16 m/s. |v| = √(3² + 16²) ≈ 16,3 m/s
+

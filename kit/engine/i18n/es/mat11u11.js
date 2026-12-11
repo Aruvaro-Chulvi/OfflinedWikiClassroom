@@ -8,8 +8,10 @@ Object.assign(S, {
   ap_ex_f: ["Máximo en x =", "Mínimo en x ="],
   ap_ex_s: (d, fac, p, q, tv, mx, fmx, mn, fmn) => `f′(x) = ${d} = ${fac}, que se anula en x = ${p} y x = ${q}. Probamos un valor en cada tramo: ${tv}. En x = ${mx}, f′ pasa de + a −: <b>máximo en x = ${mx}</b>, de valor f(${mx}) = ${fmx}; en x = ${mn} pasa de − a +: <b>mínimo en x = ${mn}</b>, de valor f(${mn}) = ${fmn}.`,
   ap_pa_q: (f, P) => `Halla a y b para que <b>f(x) = ${f}</b> tenga un extremo relativo en el punto ${P}.`,
+  ap_pa_w: [", es decir, ", "; sustituyendo b: ", ", y "],   // trozos de la resolución de m11.ap.param (tipo ax³ + bx)
   ap_pa_s: (p, y, d, e1, P, e2, d2, v2, max) => `Extremo en x = ${p}: f′(${p}) = 0. Como f′(x) = ${d}, queda ${e1}. Pasa por ${P}: f(${p}) = ${y}, es decir, ${e2}. Comprobación con la segunda derivada: f″(x) = ${d2}, así que f″(${p}) = ${v2} ${max ? "&lt;" : "&gt;"} 0: es un <b>${max ? "máximo" : "mínimo"}</b>.`,
   ap_cr_q: f => `¿Cuáles son los intervalos de crecimiento y decrecimiento de <b>f(x) = ${f}</b>?`,
+  ap_cr_sm: "; ",   // separador de los extremos de un intervalo cuando hay decimales: (−0,5; +∞)
   ap_cr_o: (c, d) => `Crece en ${c} y decrece en ${d}`,
   ap_cr_s: (d, p, q, tv, inc, dec) => `f′(x) = ${d} se anula en x = ${p} y x = ${q}, que parten la recta en tres tramos. Probamos un valor en cada uno: ${tv}. <b>Crece en ${inc} y decrece en ${dec}</b>.`,
   ap_in_q: f => `Halla el punto de inflexión de <b>f(x) = ${f}</b>.`,

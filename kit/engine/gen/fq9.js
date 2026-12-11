@@ -24,12 +24,14 @@ const nearR = (a, b) => a === b || Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a
 // científica (4,33 · 10⁶). Los resultados exactos no se redondean (45 000).
 const GRANDE = 1e4, CIENTIFICA = 1e6;
 const cifP = (x, n) => Math.abs(x) >= GRANDE ? n : Math.min(21, Math.max(n, Math.floor(Math.log10(Math.abs(x))) + 1));
-const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +(+x).toPrecision(cifP(x, n));
+// tp: como toPrecision, pero redondeando en decimal (0,01125 → «0.0113», no «0.0112» por la coma flotante)
+const tp = (v, n) => { v = +v; if (!v || !isFinite(v)) return v.toPrecision(n); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-12); return (Math.round(+(v * 10 ** d).toPrecision(12)) / 10 ** d).toPrecision(n); };
+const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +tp(x, cifP(x, n));
 // x escrito con n cifras significativas: 22,03 → «22,0»; 0,06071 → «0,0607»; 0,004 → «0,004» (sin ceros que no
 // son medidos); estricto = exactamente n (las de sig y cs: 43 312 → «43 300»)
 const conCifras = (H, x, n = 3, estricto) => {
   if (!x || !isFinite(x)) return H.dec(x);
-  let s = Math.abs(x).toPrecision(estricto ? n : cifP(x, n));
+  let s = tp(Math.abs(x), estricto ? n : cifP(x, n));
   if (+s >= CIENTIFICA) {   // 4,33 · 10⁶
     const e = Math.floor(Math.log10(+s) + 1e-12), m = (+s / 10 ** e).toPrecision(n);   // con sus ceros: 4,00 · 10⁶
     return (x < 0 ? "−" : "") + m.replace(".", H.dec(0.5).replace(/\d/g, "")) + WA.H.sx(true) + "10<sup>" + e + "</sup>";
@@ -45,7 +47,7 @@ const igual = (a, u, v) => (a.estricto ? nearR : near)(u, v);
 const cifrasDe = r => { if (!r) return 0; const s = Math.abs(r).toPrecision(15).replace(/e.*$/, "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Number.isInteger(r) && Math.abs(r) >= 10 ? Math.max(2, s.length) : s.length; };
 const grande = a => !a.estricto && Math.abs(a.x) >= GRANDE;   // redondeado y de 5 cifras enteras o más: en la respuesta, 3 cifras significativas
 const paso = (H, a) => a.estricto ? conCifras(H, a.x, a.n, true) : !a.n || cifrasDe(a.r) >= 3 ? H.dec(a.r, 12) : conCifras(H, a.x, 3);   // un paso intermedio
-const pasoV = a => a.estricto ? +(+a.x).toPrecision(a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
+const pasoV = a => a.estricto ? +tp(a.x, a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
 // Un número grande redondeado que cierra una cuenta sin ser la respuesta ni usarse después (unos 16 500 kg; −151 000 J = −151 kJ):
 // como la respuesta, con 3 cifras significativas. Exacto o pequeño, como H.n.
 const cierra = (H, r) => { const a = typeof r === "number" ? AP.get(r) : null; return a && grande(a) ? marca(conCifras(H.raw || H, a.x, 3)) : H.n(r); };
@@ -53,8 +55,9 @@ const sale = r => { const a = typeof r === "number" ? AP.get(r) : null; return a
 // Signo para las plantillas con «=»/«≈» escrito a mano: x es el valor de verdad y r lo que se escribe (con dc, H.raw
 // o a mano; lo que se escribe con H.dec/H.n ya pone «≈» solo, con «=» en la plantilla): «=» si es exacto, «≈» si se redondeó
 const eq = (x, r) => Math.abs(x - r) <= 1e-9 * Math.max(Math.abs(x), Math.abs(r)) + 1e-12 ? "=" : "≈";
-const rd = (x, k = 2) => { const r = Math.round(x * 10 ** k) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
-const rdD = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
+// rd y rdD: toPrecision(12) quita el ruido de coma flotante antes de redondear (0,03375 → 0,0338)
+const rd = (x, k = 2) => { const r = Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
+const rdD = (x, k = 2) => Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k;
 const escribe = (H, x, f) => { const a = typeof x === "number" ? AP.get(x) : null; return a ? (igual(a, pasoV(a), a.x) ? paso(H, a) : marca(paso(H, a))) : f(); };
 const HS = H => Object.assign(Object.create(H), {
   dec: (x, dp) => escribe(H, x, () => typeof x === "number" && isFinite(x) && !near(x, rdD(x, dp == null ? 6 : dp))
@@ -70,7 +73,7 @@ function fin(it, H) {
   const ajusta = (o, todo) => {   // la respuesta: cifras significativas y, si hace falta, más cifras para la tolerancia
     if (o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
     const a = AP.get(o.ans);
-    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +(+b).toPrecision(e ? n : cifP(b, n));   // el valor que escribe conCifras
+    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +tp(b, e ? n : cifP(b, n));   // el valor que escribe conCifras
     if (a && !a.n && !grande(a)) return;
     if (a) {
       let n = a.n || 3;
@@ -266,19 +269,19 @@ def("fq9.semivida", (R, S, H) => {
 });
 
 // ── Unidad 4 ──
-const ELS = [["hidrógeno", 1], ["helio", 2], ["litio", 3], ["berilio", 4], ["boro", 5], ["carbono", 6], ["nitrógeno", 7], ["oxígeno", 8], ["flúor", 9], ["neón", 10], ["sodio", 11], ["magnesio", 12], ["aluminio", 13], ["silicio", 14], ["fósforo", 15], ["azufre", 16], ["cloro", 17], ["argón", 18], ["potasio", 19], ["calcio", 20]];
+const ELS = S => S.fq9.els_n.map((n, i) => [n, i + 1]);   // [nombre, Z] de Z = 1 a 20 (nombres en i18n)
 const SYMS = { 1: "H", 2: "He", 3: "Li", 4: "Be", 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 10: "Ne", 11: "Na", 12: "Mg", 13: "Al", 14: "Si", 15: "P", 16: "S", 17: "Cl", 18: "Ar", 19: "K", 20: "Ca" };
 const shells = Z => { const caps = []; let z = Z; for (const c of [2, 8, 8, 2]) { if (z <= 0) break; caps.push(Math.min(c, z)); z -= c; } return caps; };
 const ion = (sym, c) => sym + sup((Math.abs(c) > 1 ? Math.abs(c) : "") + (c > 0 ? "+" : "-"));
 def("fq9.capas", (R, S) => {
   const t = R.r();
-  if (t < 0.45) { const [n, Z] = R.pick(ELS), caps = shells(Z); return { q: S.fq9.ca_q(n, Z), kind: "int", ans: caps[caps.length - 1], sol: S.fq9.ca_s(caps.join(", "), caps[caps.length - 1]) }; }
+  if (t < 0.45) { const [n, Z] = R.pick(ELS(S)), caps = shells(Z); return { q: S.fq9.ca_q(n, Z), kind: "int", ans: caps[caps.length - 1], sol: S.fq9.ca_s(caps.join(", "), caps[caps.length - 1]) }; }
   if (t < 0.75) {   // grupo y periodo
-    const [n, Z] = R.pick(ELS), caps = shells(Z), v = caps[caps.length - 1], g = Z === 2 ? 18 : v <= 2 ? v : 10 + v;
+    const [n, Z] = R.pick(ELS(S)), caps = shells(Z), v = caps[caps.length - 1], g = Z === 2 ? 18 : v <= 2 ? v : 10 + v;
     return { q: S.fq9.ca_gp_q(n, Z), kind: "fields", fields: [{ label: S.fq9.ca_gp_f[0], ans: g }, { label: S.fq9.ca_gp_f[1], ans: caps.length }], sol: S.fq9.ca_gp_s(caps.join(", "), caps.length, v, g, Z === 2) };
   }
   // ion que tiende a formar (grupos 1, 2, 13 y 15 a 17)
-  const [n, Z] = R.pick(ELS.filter(([, z]) => [3, 11, 19, 4, 12, 20, 13, 7, 8, 9, 15, 16, 17].includes(z))), caps = shells(Z), v = caps[caps.length - 1], c = v <= 3 ? v : v - 8, sym = SYMS[Z];
+  const [n, Z] = R.pick(ELS(S).filter(([, z]) => [3, 11, 19, 4, 12, 20, 13, 7, 8, 9, 15, 16, 17].includes(z))), caps = shells(Z), v = caps[caps.length - 1], c = v <= 3 ? v : v - 8, sym = SYMS[Z];
   const bad = [ion(sym, -c), ion(sym, c > 0 ? -(8 - v) : v), ion(sym, c > 0 ? c + 1 : c - 1)];
   return choice(R, S.fq9.ca_io_q(n, Z), ion(sym, c), bad, S.fq9.ca_io_s(caps.join(", "), v, c, ion(sym, c)));
 });
@@ -295,7 +298,8 @@ def("fq9.centesimal", (R, S, H) => {
   const f = R.pick(FORMS.filter(x => x.every(([e]) => ["H", "C", "N", "O", "Na", "S", "Cl", "Ca", "Fe"].includes(e)))), M = f.reduce((s, [e, n]) => s + MM[e] * n, 0);
   const [el, n] = R.pick(f), part = MM[el] * n, r = rd(part / M * 100, 1);
   const D = H.raw, msum = f.map(([e, k]) => (k > 1 ? `${k} · ` : "") + D.dec(MM[e])).join(" + ");
-  return num(S.fq9.ce_q(fstr(f), S.fq9.ce_names[el]), r, S.fq9.ce_s(msum, D.dec(M), S.fq9.ce_names[el], (n > 1 ? `${n} · ` : "") + D.dec(MM[el]), D.dec(part), H.dec(r), n > 1), 0.15);
+  const ionic = f.some(([e]) => ["Na", "Mg", "Al", "K", "Ca", "Fe", "Cu"].includes(e));   // con metal: iónico (masa fórmula)
+  return num(S.fq9.ce_q(fstr(f), S.fq9.ce_names[el]), r, S.fq9.ce_s(msum, D.dec(M), S.fq9.ce_names[el], (n > 1 ? `${n} · ` : "") + D.dec(MM[el]), D.dec(part), H.dec(r), n > 1, ionic), 0.15);
 });
 def("fq9.formula", (R, S) => {
   const [f, n, how, wf, wn] = R.pick(S.fq9.NOMS);
@@ -317,7 +321,7 @@ def("fq9.ajuste", (R, S) => {
   return { q: S.fq9.aj_q(eq, name), kind: "fields", fields: sp.map((s, i) => ({ label: sub(s), ans: co[i] })), sol: S.fq9.aj_s(steps, okeq, check) };
 });
 def("fq9.proust", (R, S, H) => {
-  const cps = [[1, 8, "hidrógeno", "oxígeno", "el agua"], [7, 4, "hierro", "azufre", "el sulfuro de hierro"], [3, 2, "magnesio", "oxígeno", "el óxido de magnesio"], [3, 8, "carbono", "oxígeno", "el dióxido de carbono"], [23, 35.5, "sodio", "cloro", "el cloruro de sodio"], [2, 1, "cobre", "azufre", "el sulfuro de cobre(II)"]];
+  const cps = [[1, 8], [7, 4], [3, 2], [3, 8], [23, 35.5], [2, 1]].map((x, i) => [...x, ...S.fq9.pr_n[i]]);   // [proporción en masa, nombres (i18n)]
   const [a, b, A, Bn, C] = R.pick(cps), t = R.r();
   if (t < 0.3) {   // mezclas en exceso: ¿qué sobra?
     const k1 = R.int(3, 8), k2 = R.pick([k1 - 2, k1 - 1, k1 + 1, k1 + 2]);
@@ -349,7 +353,7 @@ def("fq9.emisiones", (R, S, H) => {
   if (k === 0) {   // un viaje: litros y CO₂
     const truck = R.r() < 0.2, [comb, f] = truck ? [E.comb[1], 2.6] : R.pick([[E.comb[0], 2.32], [E.comb[1], 2.6]]), L100 = truck ? R.pick([25, 30, 35]) : R.pick([4, 5, 6, 7, 8]);
     const km = R.pick([100, 200, 300, 500, 800, 1000, 15000]), L = rd(km * L100 / 100), r = rd(L * f, 1);
-    return num(E.q0(L100, comb, km, H.dec(f), truck), r, E.s0(km, L100, H.dec(L), H.dec(f), H.dec(r)), Math.max(0.06, r * 0.01));
+    return num(E.q0(L100, comb, H.n(km), H.dec(f), truck), r, E.s0(H.n(km), L100, H.dec(L), H.dec(f), H.dec(r)), Math.max(0.06, r * 0.01));
   }
   if (k === 1) {   // carbón: 12 g de C dan 44 g de CO₂
     const kg = R.pick([1, 2, 3, 5, 6, 10, 12, 30]), r = rd(kg * 44 / 12, 2);
@@ -394,9 +398,12 @@ def("fq9.resultante", (R, S, H) => {
     const F1 = a * f, F2 = b * f, sw = R.r() < 0.5;
     return num(T.q1(R.pick(T.ctx1), sw ? F2 : F1, sw ? F1 : F2), c * f, T.s1(sw ? F2 : F1, sw ? F1 : F2, H.n(F1 * F1 + F2 * F2), c * f));
   }
-  const m = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 8, 10, 12]), P = rd(m * 9.8, 2);
-  if (k === 2) return num(T.q2(R.pick(T.ctx2), H.dec(m)), P, T.s2(H.dec(m), H.dec(P)));
-  return num(T.q3(R.pick(T.ctx3), H.dec(m)), P, T.s3(H.dec(m), H.dec(P)));
+  // masas verosímiles para cada objeto, en el orden de ctx2 (lámpara, maceta, saco de boxeo, columpio) y ctx3 (libro, mochila, caja, portátil)
+  const MAS = k === 2 ? [[0.5, 1, 1.5, 2, 2.5, 3], [1, 1.5, 2, 2.5, 3, 4, 5], [8, 10, 12, 15, 20, 25, 30], [2, 2.5, 3, 4, 5]]
+    : [[0.5, 1, 1.5, 2], [2, 2.5, 3, 4, 5, 8], [1, 2, 2.5, 4, 5, 8, 10, 12], [1, 1.5, 2, 2.5]];
+  const i = R.int(0, 3), m = R.pick(MAS[i]), P = rd(m * 9.8, 2);
+  if (k === 2) return num(T.q2(T.ctx2[i], H.dec(m)), P, T.s2(H.dec(m), H.dec(P)));
+  return num(T.q3(T.ctx3[i], H.dec(m)), P, T.s3(H.dec(m), H.dec(P)));
 });
 def("fq9.detencion", (R, S, H) => {
   // velocidades con m/s exactos: coches y motos; bicis y patinetes, más despacio y con frenadas suaves
@@ -429,7 +436,7 @@ def("fq9.coulomb", (R, S, H) => {
   const sol = C.s(qs(q1), qs(q2), a1, a2, cm ? rd(dm * 100) : null, H.dec(dm), H.dec(r), p, H.dec(rd(p / 1000, 3)), H.dec(d2), near(sale(r), F), same);
   if (t < 0.45 && dm !== 1) {   // valor y sentido a la vez
     const w = rd(9e9 * a1 * 1e-6 * a2 * 1e-6 / dm, 4);   // error: no elevar la distancia al cuadrado
-    const o = (v, s) => `${H.dec(v)} N, ${s ? C.rep : C.atr}`;
+    const o = (v, s) => C.opt ? C.opt(H.dec(v), s) : `${H.dec(v)} N, ${s ? C.rep : C.atr}`;   // C.opt: gancho opcional (fr)
     return choice(R, C.qc(qs(q1), qs(q2), dtxt), o(r, same), [o(r, !same), o(w, same), o(w, !same)], sol);
   }
   return num(C.q(qs(q1), qs(q2), dtxt), r, sol, Math.max(1e-4, r * 0.01));
@@ -459,14 +466,15 @@ def("fq9.circuito", (R, S, H) => {
 });
 def("fq9.potencia", (R, S, H) => {
   const k = R.int(0, 4);
-  if (k === 0) { const V = R.pick([4.5, 12, 230]), I = R.pick(V === 4.5 ? [0.1, 0.2, 0.3, 0.5] : [0.5, 1, 2, 4, 5, 8, 10]), r = rd(V * I); return num(S.fq9.po_q[0](H.dec(V), H.dec(I)), r, S.fq9.po_s[0](H.dec(V), H.dec(I), H.dec(r))); }
+  if (k === 0) { const V = R.pick([4.5, 12, S.fq9.po_red]), I = R.pick(V === 4.5 ? [0.1, 0.2, 0.3, 0.5] : [0.5, 1, 2, 4, 5, 8, 10]), r = rd(V * I); return num(S.fq9.po_q[0](H.dec(V), H.dec(I)), r, S.fq9.po_s[0](H.dec(V), H.dec(I), H.dec(r))); }
   if (k === 1) {   // energía en kWh: potencia en W y, a veces, tiempo en minutos
     const [ap, W] = R.pick(S.fq9.aparatos), big = W >= 1000, mins = R.r() < (big ? 0.7 : 0.3), t = mins ? R.pick([15, 30, 45, 90]) : R.int(1, big ? 2 : 8), h = mins ? t / 60 : t, d = R.pick([7, 30, 31]), r = rd(W / 1000 * h * d, 3);
     return num(S.fq9.po_q[1](ap, W, t, mins, d), r, S.fq9.po_s[1](W, H.dec(W / 1000), t, H.dec(h), mins, d, H.dec(r)), Math.max(0.001, r * 0.01));
   }
-  if (k === 2) { const kw = R.int(10, 400), p = R.pick([0.12, 0.15, 0.18, 0.2]), r = rd(kw * p), eu = x => WA.MATH.eur(x, H, true); return exacto(Object.assign(num(S.fq9.po_q[2](kw, eu(p)), r, S.fq9.po_s[2](kw, eu(p), WA.MATH.eur(r, H))), { ansHtml: WA.MATH.eur(r, H) + " €" })); }
+  if (k === 2) { const kw = R.int(10, 400), p = R.pick([0.12, 0.15, 0.18, 0.2]), r = rd(kw * p), eu = x => WA.MATH.eur(x, H, true); return exacto(Object.assign(num(S.fq9.po_q[2](kw, eu(p)), r, S.fq9.po_s[2](kw, eu(p), WA.MATH.eur(r, H))), { ansHtml: H.money(r) })); }
   if (k === 3) {   // efecto Joule, como el Ejemplo 2 de la lección
-    const R0 = R.pick([23, 46, 92, 115, 230]), I = 230 / R0, r = 230 * I; return num(S.fq9.po_q[3](R0), r, S.fq9.po_s[3](R0, H.dec(I), H.dec(r)));
+    // tensión de la red de casa y calefactores con los que I sale exacta (i18n)
+    const V0 = S.fq9.po_red, R0 = R.pick(S.fq9.po_R0), I = V0 / R0, r = V0 * I; return num(S.fq9.po_q[3](R0), r, S.fq9.po_s[3](R0, H.dec(I), H.dec(r)));
   }
   const R0 = R.pick([2, 5, 10, 20, 50]), I = R.pick([0.5, 1, 2, 3, 4, 5]), r = rd(I * I * R0); return num(S.fq9.po_q[4](R0, H.dec(I)), r, S.fq9.po_s[4](H.dec(I), R0, H.dec(r)));
 });
@@ -484,7 +492,7 @@ def("fq9.mecanica", (R, S, H) => {
   const v = R.int(2, 10), hv = rd(v * v / 2, 2), r = rd(hv / 9.8); return num(S.fq9.me_q[4](v), r, S.fq9.me_s[4](v, H.dec(hv), H.dec(r), Math.abs(r * 9.8 - hv) < 1e-9), Math.max(0.02, r * 0.01));
 });
 def("fq9.calor", (R, S, H) => {
-  if (R.r() < 0.6) { const [sus, c] = R.pick([["agua", 4180], ["aceite", 2000], ["aluminio", 900], ["hierro", 450], ["cobre", 385]]), m = R.pick([0.2, 0.5, 1, 1.5, 2, 5]), t1 = R.pick([10, 15, 20, 25]), t2 = t1 + R.int(2, sus === "agua" ? Math.floor((100 - t1) / 5) : 16) * 5, r = rd(m * c * (t2 - t1));   // agua líquida: hasta 100 °C
+  if (R.r() < 0.6) { const [sus, c, agua] = R.pick([4180, 2000, 900, 450, 385].map((c, i) => [S.fq9.cl_sus[i], c, i === 0])), m = R.pick([0.2, 0.5, 1, 1.5, 2, 5]), t1 = R.pick([10, 15, 20, 25]), t2 = t1 + R.int(2, agua ? Math.floor((100 - t1) / 5) : 16) * 5, r = rd(m * c * (t2 - t1));   // agua líquida: hasta 100 °C
     return num(S.fq9.cl_q[0](H.dec(m), sus, c, t1, t2), r, S.fq9.cl_s[0](H.dec(m), c, t2 - t1, H.dec(r))); }
   // Método de la lección: calor cedido = calor absorbido, se tacha 4180 y se resuelve la ecuación
   const m1 = R.int(1, 4), m2 = R.int(1, 4), t1 = R.pick([10, 20, 30]), t2 = R.pick([60, 70, 80, 90]), r = rd((m1 * t1 + m2 * t2) / (m1 + m2), 2);

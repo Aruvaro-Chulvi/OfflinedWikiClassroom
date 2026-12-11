@@ -44,7 +44,7 @@ Object.assign(S, {
     pct_q: (tab, c) => `En esta tabla de frecuencias:${tab}¿Qué porcentaje de los datos es «${c}»?`,
     pct_s: (n, N, d, p) => `Frecuencia relativa: ${n} : ${N} = ${d}. En porcentaje, por 100: <b>${p} %</b>.`,
     encuestas: [["prefiere ir a la playa en vacaciones", "personas"], ["tiene mascota", "personas"], ["lee al menos un libro al mes", "personas"], ["va al instituto andando", "alumnos"]],
-    inv_q: (N, p, que) => `En una encuesta a ${N} personas, el ${p} % ${que}. ¿Cuántas personas son?`,
+    inv_q: (N, p, que, cosa) => cosa === "alumnos" ? `En una encuesta a ${N} alumnos, el ${p} % ${que}. ¿Cuántos alumnos son?` : `En una encuesta a ${N} personas, el ${p} % ${que}. ¿Cuántas personas son?`,
     inv_s: (N, p, r, cosa) => `Como en la unidad de porcentajes: el ${p} % de ${N} es ${N} · ${p} : 100 = ${N * p} : 100 = <b>${r}</b> ${cosa}.`
       + (p % 10 === 0 ? ` (De cabeza: el 10 % de ${N} es ${N / 10}, y el ${p} % es ${p / 10} veces más.)` : ""),
   },

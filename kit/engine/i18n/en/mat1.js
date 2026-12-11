@@ -22,6 +22,8 @@ const his = n => SHE.has(n) ? "her" : "his";
 const purse = (parts, f, what) => {
   let s = parts[0];
   const steps = parts.slice(1).map(v => { const t = `${s} + ${v} = ${s + v}`; s += v; return t; });
+  if (parts.every(v => v === parts[0]))   // all the same: nothing is "worth the most"
+    return `All the ${what}s are worth the same: ${f(parts[0])}. Add them: ${steps.join("; ")}. That is <b>${f(s)}</b> in all.`;
   return `Start with the ${what} worth the most: ${f(parts[0])}. Add the rest: ${steps.join("; ")}. That is <b>${f(s)}</b> in all.`;
 };
 Object.assign(S, {
@@ -181,6 +183,8 @@ Object.assign(S, {
   figuras_de: c => `${c} shapes`,
   clas_s: (n, [w]) => n === 0 ? `Look for the ${w}: there aren't any. There are <b>0</b>.` : `Count only the ${w}, one by one: there ${is(n)} <b>${n}</b>.`,
   frutas: ["apples", "pears", "bananas", "oranges"],
+  // answer choices of m1.picto (same order as frutas; capitalized, like the other choices)
+  frutas_o: ["Apples", "Pears", "Bananas", "Oranges"],
   picto_q: f => `Look at the picture graph. How many pictures of <b>${f}</b> are there?`,
   picto_s: (f, n) => `In the row for ${f}, there ${is(n)} <b>${n}</b> ${n === 1 ? "picture" : "pictures"}.`,
   pmas_q: "Look at the picture graph. Which fruit has the <b>most</b> pictures?",
@@ -189,12 +193,12 @@ Object.assign(S, {
   pdif_q: (a, b) => `Look at the picture graph. How many more pictures of ${a} are there than pictures of ${b}?`,
   ptot_q: "Look at the picture graph. How many pictures are there <b>in all</b>?",
   ptot_s: (rows, t) => `Count each row: ${rows.map(([f, n]) => `${f}, ${n}`).join("; ")}. Put them together: ${rows.map(r => r[1]).join(" + ")} = <b>${t}</b>.`,
-  pdif_s: (a, b, r, la, lb) => `${cap(la)}: ${a}. ${cap(lb)}: ${b}. Make pairs and count how many are left over: ${a} − ${b} = <b>${r}</b> more.`,
+  pdif_s: (a, b, r, la, lb) => `${cap(la)}: ${a}. ${cap(lb)}: ${b}. Match them up and count the extras: ${a} − ${b} = <b>${r}</b> more.`,
 });
 
 const cuadros = n => n === 1 ? "1 square" : `${n} squares`;
 
-// Math in Your Head (m1.mental)
+// Mental Math with Tens (m1.mental)
 S.mental_q = (a, b, plus) => `What is <b>${a} ${plus ? "+" : "−"} ${b}</b>? Do it in your head.`;
 S.MT = {
   dec_s: (a, b, r, plus) => `Tens work just like ones: ${a} ${plus ? "+" : "−"} ${b} = ${r}, so ${a * 10} ${plus ? "+" : "−"} ${b * 10} = <b>${r * 10}</b>.`,
@@ -205,7 +209,7 @@ S.MT = {
   quitad_s: (n, d, r) => `Take away ${d === 10 ? "the ten" : `the ${d / 10} tens`}, and ${r === 1 ? "the 1 one is left" : "the ones are left"}: ${n} − ${d} = <b>${r}</b>.`,
 };
 
-// Above, Below, Inside, Outside (m1.posicion1): on top/under · inside/outside · in front/behind · near/far · top/bottom
+// On Top Of, Under, Inside, Outside (m1.posicion1): on top/under · inside/outside · in front/behind · near/far · top/bottom
 S.P1 = {
   q: ["Where is the ball?", "Where is the ball?", "Where is the ball?", "Where is the ball?", "Where is the ball?"],
   o: [["On top of the table", "Under the table"], ["Inside the box", "Outside the box"], ["In front of the car", "Behind the car"],
@@ -292,8 +296,9 @@ S.AH = {
   // [what we do, 0 morning · 1 afternoon · 2 night]
   act: [["eat breakfast", 0], ["wake up to go to school", 0], ["have an after-school snack", 1], ["eat dinner", 2], ["see the moon and the stars", 2], ["put on our pajamas to go to sleep", 2]],
   act_q: w => `When do we ${w}?`,
-  act_o: ["In the morning", "In the afternoon", "At night"],
-  act_s: (w, r) => `We ${w} <b>${r}</b>. The day goes like this: morning, afternoon, and night.`,
+  // in the US, dinner is in the evening (the start of the night part of the day)
+  act_o: ["In the morning", "In the afternoon", "In the evening"],
+  act_s: (w, r) => `We ${w} <b>${r}</b>. The day goes like this: morning, afternoon, and then evening and night.`,
   orden: [["putting on your socks", "putting on your shoes"], ["planting the seed", "seeing the flower"], ["waking up", "getting out of bed"], ["getting wet in the shower", "drying off with the towel"],
     ["putting toothpaste on the toothbrush", "brushing your teeth"], ["eating breakfast", "eating dinner"], ["opening the present", "playing with the new toy"], ["putting on your pajamas", "falling asleep"], ["filling the glass", "drinking the water"], ["cracking the egg", "making the omelet"]],
   orden_q: (first, x, y) => `Which happens <b>${first ? "first" : "later"}</b>: ${x} or ${y}?`,

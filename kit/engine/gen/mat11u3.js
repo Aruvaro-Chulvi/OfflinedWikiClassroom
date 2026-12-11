@@ -3,12 +3,15 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: ]a ; b[), fijada al empezar cada generador
 const { rnz, lin } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const sgnT = (c, t) => c ? (c < 0 ? " − " : " + ") + (Math.abs(c) === 1 && t ? "" : Math.abs(c)) + t : "";
-const listS = xs => [...xs].sort((a, b) => a - b).map(neg).join(", ");
-const ivl = (a, b, ca, cb) => `${a === -Infinity ? "(−∞" : (ca ? "[" : "(") + neg(a)}, ${b === Infinity ? "+∞)" : neg(b) + (cb ? "]" : ")")}`;
+const SEP = () => NT && NT.sep || ", ";   // lista de números (fr: « ; »)
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;   // par (x, y); fr: (x ; y)
+const OPEN = s => NT && NT.open ? NT.open(s) : s.replace(/[\[\]]/g, c => c === "[" ? "(" : ")");   // los mismos intervalos, abiertos (distractor)
+const listS = xs => [...xs].sort((a, b) => a - b).map(neg).join(SEP());
+const ivl = (a, b, ca, cb) => NT && NT.iv ? NT.iv(a === -Infinity ? "−∞" : neg(a), a !== -Infinity && !!ca, b === Infinity ? "+∞" : neg(b), b !== Infinity && !!cb) : `${a === -Infinity ? "(−∞" : (ca ? "[" : "(") + neg(a)}, ${b === Infinity ? "+∞)" : neg(b) + (cb ? "]" : ")")}`;
 const sys = rows => `<table style="border-left:2px solid #202122;margin:6px 0 6px 4px">${rows.map(r => `<tr><td style="padding:1px 8px">${r}</td></tr>`).join("")}</table>`;
 
 // ── Ecuaciones ────────────────────────────────────────────────────────
@@ -67,7 +70,7 @@ def("m11.al.exponencial", (R, S, H) => {
     sol: S.m11.exp_s(k, `t²${sgnT(B, "t")}${sgnT(C, "")} = 0`, Math.min(t1, t2), Math.max(t1, t2), [[t1, e1], [t2, e2]].sort((p, q) => p[0] - q[0]), listS(sols)) };
 });
 def("m11.al.sistema", (R, S, H) => {
-  const pr = ([u, v]) => `(${neg(u)}, ${neg(v)})`;
+  const pr = ([u, v]) => P2(neg(u), neg(v));
   const out = (e, P, sol) => { P.sort((u, v) => u[0] - v[0]); return { q: S.m11.sis_q(e), kind: "fields", fields: S.m11.sis_f.map((l, i) => ({ label: l, ans: P[i >> 1][i & 1] })), sol }; };
   if (R.r() < 0.45) {   // circunferencia x² + y² = r² y recta x ∓ y = k con dos puntos de corte enteros
     let p, q, minus;
@@ -77,14 +80,14 @@ def("m11.al.sistema", (R, S, H) => {
     const yx = minus ? lin(1, -k) : (k ? `${neg(k)} − x` : "−x");
     const e = sys([`x² + y² = ${r2}`, `${minus ? "x − y" : "x + y"} = ${neg(k)}`]);
     const ys = P.slice().sort((u, v) => u[0] - v[0]).map(([u, v]) => `x = ${neg(u)} → y = ${neg(v)}`).join("; ");
-    return out(e, P, S.m11.sis_cr(yx, r2, `2x²${sgnT(-2 * k, "x")}${sgnT(k * k - r2, "")} = 0`, `x²${sgnT(-k, "x")}${sgnT(c0, "")} = 0`, ys, P.slice().sort((u, v) => u[0] - v[0]).map(pr).join(" y ")));
+    return out(e, P, S.m11.sis_cr(yx, r2, `2x²${sgnT(-2 * k, "x")}${sgnT(k * k - r2, "")} = 0`, `x²${sgnT(-k, "x")}${sgnT(c0, "")} = 0`, ys, P.slice().sort((u, v) => u[0] - v[0]).map(pr).join(S.m11.sis_and)));
   }
   let x1, x2;
   do { x1 = R.int(-5, 7); x2 = R.int(-5, 7); } while (x1 === x2 || x1 + x2 === 0 || x1 * x2 === 0);
   const s = x1 + x2, p = x1 * x2, P = [[x1, x2], [x2, x1]];
   const e = sys([`x + y = ${neg(s)}`, `x · y = ${neg(p)}`]);
   const ys = P.slice().sort((u, v) => u[0] - v[0]).map(([u, v]) => `x = ${neg(u)} → y = ${neg(v)}`).join("; ");
-  return out(e, P, S.m11.sis_s(lin(-1, s), `x(${lin(-1, s)}) = ${neg(p)} → −x²${sgnT(s, "x")} = ${neg(p)}`, `x²${sgnT(-s, "x")}${sgnT(p, "")} = 0`, listS([x1, x2]), ys, P.slice().sort((u, v) => u[0] - v[0]).map(pr).join(" y ")));
+  return out(e, P, S.m11.sis_s(lin(-1, s), `x(${lin(-1, s)}) = ${neg(p)} → −x²${sgnT(s, "x")} = ${neg(p)}`, `x²${sgnT(-s, "x")}${sgnT(p, "")} = 0`, listS([x1, x2]), ys, P.slice().sort((u, v) => u[0] - v[0]).map(pr).join(S.m11.sis_and)));
 });
 // Lo nuevo de 1.º: ecuaciones con soluciones falsas (racionales de 2.º grado, racionales sin solución), irracionales sin
 // aislar y con dos radicales.
@@ -165,7 +168,7 @@ def("m11.al.inec1", (R, S, H) => {
 });
 def("m11.al.inec2", (R, S, H) => {
   const T = S.m11.in2_t, rel = R.pick(["&lt;", "≤", "&gt;", "≥"]), strict = rel === "&lt;" || rel === "&gt;", less = rel === "&lt;" || rel === "≤";
-  const RR = "(−∞, +∞)", t = R.r();
+  const RR = ivl(-Infinity, Infinity), t = R.r();   // (−∞, +∞)
   if (t < 0.15) {   // sin raíces (x² + c) o raíz doble ((x − r)²)
     if (R.r() < 0.5) {
       const c = R.int(1, 9), ok = less ? "∅" : RR;
@@ -235,8 +238,8 @@ def("m11.al.inecpol", (R, S, H) => {
       e = `x³${sgnT(s1, "x²")}${sgnT(s2, "x")}`;
       how = T.fz(e, `x(x²${sgnT(s1, "x")}${sgnT(s2, "")})`, `x · ${o.map(fac).join("")}`);
     } else { e = [...rs].sort(() => R.r() - 0.5).map(fac).join(""); how = ""; }
-    const alts = [st.ok.replace(/[\[\]]/g, c => c === "[" ? "(" : ")"), signTable(rs.map(v => ({ v })), x => -f(x), rel).ok, `${ivl(rs[0], rs[1], true, true)}`];
-    return { q: S.m11.in_q(`${e} ${rel} 0`), kind: "choice", ...opts4(R, st.ok, alts.filter(x => x !== st.ok)), sol: T.s0(how, rs.map(neg).join(", "), st.tram, rel, st.ok) };
+    const alts = [OPEN(st.ok), signTable(rs.map(v => ({ v })), x => -f(x), rel).ok, `${ivl(rs[0], rs[1], true, true)}`];
+    return { q: S.m11.in_q(`${e} ${rel} 0`), kind: "choice", ...opts4(R, st.ok, alts.filter(x => x !== st.ok)), sol: T.s0(how, rs.map(neg).join(SEP()), st.tram, rel, st.ok) };
   }
   if (k === 1) {   // c/(x − b) rel m: se pasa todo a un miembro (¡sin multiplicar por x − b!)
     const b = R.int(-4, 5), m = R.pick([1, 1, 2, -1]);
@@ -244,7 +247,7 @@ def("m11.al.inecpol", (R, S, H) => {
     const z = (c + m * b) / m;   // c − m(x − b) = 0 en x = (c + mb)/m
     const num = lin(-m, c + m * b), f = x => (c - m * (x - b)) / (x - b);
     const st = signTable([{ v: z }, { v: b, pole: true }], f, rel);
-    const alts = [signTable([{ v: z }, { v: b, pole: true }], x => -f(x), rel).ok, st.ok.replace(/[\[\]]/g, c2 => c2 === "[" ? "(" : ")"), ivl(Math.min(z, b), Math.max(z, b), true, true)];
+    const alts = [signTable([{ v: z }, { v: b, pole: true }], x => -f(x), rel).ok, OPEN(st.ok), ivl(Math.min(z, b), Math.max(z, b), true, true)];
     return { q: S.m11.in_q(`${H.frac(neg(c), lin(1, -b))} ${rel} ${neg(m)}`), kind: "choice", ...opts4(R, st.ok, alts.filter(x => x !== st.ok)),
       sol: T.s1(neg(m), lin(1, -b), `${H.frac(`${neg(c)}${m === 1 ? " − " : m === -1 ? " + " : m > 0 ? ` − ${m}` : ` + ${-m}`}${b ? `(${lin(1, -b)})` : "x"}`, lin(1, -b))} = ${H.frac(num, lin(1, -b))}`, neg(z), neg(b), st.tram, rel, st.ok) };
   }

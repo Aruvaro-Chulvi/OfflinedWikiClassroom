@@ -92,9 +92,9 @@ Object.assign(S, {
   sg0_s: (r2, r) => `Incompleta sin término en x: se despeja x² = ${r2}, así que x = ±√${r2}: <b>${r} y −${r}</b>.`,
   sgi0_s: (ax2, a, ar2, r2, r) => `Incompleta sin término en x: se despeja x². Pasamos el número al otro lado: ${ax2} = ${ar2}.${a ? ` Dividimos entre ${a}: x² = ${r2}.` : ""} Raíz cuadrada, sin olvidar el ±: x = ±√${r2} = ±${r}. Soluciones: <b>${r} y −${r}</b>.`,
   sg1_s: (f, r) => `Incompleta sin término independiente: se saca x factor común: x(${f}) = 0. O x = 0, o ${f} = 0 → x = ${r}. Soluciones: <b>0 y ${r}</b>.`,
-  si_q: (e1, e2) => `Resuelve el sistema: <b>${e1}</b> ; <b>${e2}</b>`,
+  si_q: (e1, e2) => `Resuelve el sistema: <b>${e1}</b>; <b>${e2}</b>`,
   sp_q: [
-    (n, p, q, t) => `En una tienda se venden ${n} entradas de dos tipos: unas a ${p} € y otras a ${q} €. Se recaudan ${t} €. ¿Cuántas entradas de cada tipo se vendieron?`,
+    (n, p, q, t) => `En una tienda se vendieron ${n} entradas de dos tipos: unas a ${p} € y otras a ${q} €. Se recaudaron ${t} €. ¿Cuántas entradas de cada tipo se vendieron?`,
     (s, d_) => `Dos números suman ${s} y su diferencia es ${d_}. ¿Qué números son?`,
     (cab, pat) => `En una granja hay gallinas y conejos: ${cab} cabezas y ${pat} patas. ¿Cuántos animales hay de cada clase?`,
     (n, k, s) => `Hace ${n} años, la edad de Lucía era ${k === 2 ? "el doble" : k === 3 ? "el triple" : "el cuádruple"} que la de su prima. Ahora, entre las dos suman ${s} años. ¿Cuántos años tiene cada una?`],
@@ -529,7 +529,7 @@ S.AF = {
   y_q: (c, x) => `¿Cuánto vale y cuando x = ${x}?`,
   y_s: (E, x, m, n, y, c) => `La fórmula es ${E}. Sustituimos x = ${x}: y = ${m} · ${x} + ${n} = <b>${y}</b>.`,
   x_q: (c, y) => `¿Para qué valor de x se cumple y = ${y}?`,
-  x_s: (E, y, m, n, d, x, c) => `La fórmula es ${E}. Hacemos y = ${y}: ${y} = ${m}x + ${n} → ${m}x = ${y} − ${n} = ${d} → x = ${d} : ${m.startsWith("−") ? `(${m})` : m} = <b>${x}</b>.`,
+  x_s: (E, y, m, n, d, x, c) => { const k = m === "1" ? "" : m === "−1" ? "−" : m; return `La fórmula es ${E}. Hacemos y = ${y}: ${y} = ${k}x + ${n} → ${k}x = ${y} − ${n} = ${k ? `${d} → x = ${d} : ${m.startsWith("−") ? `(${m})` : m} = ` : ""}<b>${x}</b>.`; },
   mn_q: e => `¿Cuáles son la pendiente (m) y la ordenada en el origen (n) de la recta <b>${e}</b>?`,
   mn_s: (e, m, n) => `Primero se ordena: y = ${e}. La pendiente es el número que multiplica a la x: <b>m = ${neg(m)}</b>; la ordenada en el origen es el número suelto: <b>n = ${neg(n)}</b>. (Cuidado: el primer número que se ve no es siempre la pendiente.)`,
 };
@@ -638,6 +638,7 @@ S.LP = {
   no_s: (p, c) => `Lo que se pide es el contrario: 1 − ${p} = <b>${c}</b>.`,
   mon_q: k => `Se lanzan tres monedas. ¿Cuál es la probabilidad de sacar ${k === 0 ? "ninguna cara" : `exactamente ${k === 1 ? "una cara" : `${k} caras`}`}? (Fracción irreducible.)`,
   mon_s: (all, fav, f, r) => `Con un árbol salen 2 · 2 · 2 = 8 resultados igual de probables: ${all}. Favorables: ${fav || "ninguno"} (${f}). P = <b>${r}</b>.`,
+  cartas: 40,   // cartas de la baraja que describe bar_q
   // [suceso, casos favorables, por qué, ¿se pide el contrario?]
   bar: [["sea un as", 4, "hay 4 ases, uno por palo", false], ["sea una figura (sota, caballo o rey)", 12, "hay 3 figuras en cada uno de los 4 palos: 12", false],
     ["sea de oros", 10, "cada palo tiene 10 cartas", false], ["sea un as o un rey", 8, "4 ases y 4 reyes: 8", false], ["sea una figura de oros", 3, "sota, caballo y rey de oros: 3", false],

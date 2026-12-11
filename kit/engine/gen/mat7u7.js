@@ -42,7 +42,7 @@ def("m7.al.valor", (R, S, H) => {
     const a = rnz(R, -7, 9), b = rnz(R, -12, 12), p = a * v;
     e = lin(a, b); r = p + b;
     lines.push(L.sust(`${coefDot(a)}${pp(v)}${b < 0 ? " − " : " + "}${Math.abs(b)}`, v < 0));
-    if (a !== 1) lines.push(L.prod(`${coefDot(a)}${pp(v)} = ${neg(p)}`));
+    if (a !== 1 && !(a === -1 && v > 0)) lines.push(L.prod(`${coefDot(a)}${pp(v)} = ${neg(p)}`));   // «−6 = −6» sobra
     lines.push(L.fin(`${sumTxt([p, b])} = <b>${neg(r)}</b>`));
   } else if (kind === 1) {   // ax² + bx + c
     const a = rnz(R, -4, 5), b = R.int(-6, 6), c = R.int(-9, 9), v2 = v * v, p1 = a * v2, p2 = b * v;
@@ -177,7 +177,7 @@ def("m7.ec.denominador", (R, S, H) => {
   const a = R.pick([2, 3, 4, 5, 6]), k = rnz(R, -8, 9), x = a * k, b = R.int(-9, 9), c = k + b;
   const q = `${H.frac("x", a)}${b ? (b < 0 ? " − " : " + ") + Math.abs(b) : ""} = ${neg(c)}`;
   // Primero se deja sola la fracción (si hay número que pasar); después, lo que divide pasa multiplicando
-  const sol = [...(b ? [`${H.frac("x", a)} = ${neg(c)}${b < 0 ? " + " : " − "}${Math.abs(b)}`, `${H.frac("x", a)} = ${neg(k)}`] : []), `x = ${neg(k)} · ${a}`, `<b>x = ${neg(x)}</b>`];
+  const sol = [...(b ? [`${H.frac("x", a)} = ${neg(c)}${b < 0 ? " + " : " − "}${Math.abs(b)}`, `${H.frac("x", a)} = ${neg(k)}`] : []), `x = ${neg(k)} ${H.mul} ${a}`, `<b>x = ${neg(x)}</b>`];
   return { q: S.m7.ec_q(q), kind: "int", ans: x, hint: S.m7.ec_hint, sol: S.m7.ec_den_steps(a, !!b) + "<br>" + sol.join("<br>") };
 });
 def("m7.ec.essol", (R, S, H) => {

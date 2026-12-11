@@ -29,7 +29,7 @@ def("m7.es.frecrel", (R, S, H) => {
     const N = R.pick([20, 30, 40, 50, 60, 80, 120, 200, 250, 300]), p = R.pick([10, 20, 25, 30, 40, 50, 60, 75, 5, 15, 35, 45]);
     if ((N * p) % 100) return null;
     const [que, cosa] = R.pick(T.encuestas);
-    return { q: T.inv_q(N, p, que), kind: "int", ans: N * p / 100, sol: T.inv_s(N, p, N * p / 100, cosa) };
+    return { q: T.inv_q(N, p, que, cosa), kind: "int", ans: N * p / 100, sol: T.inv_s(N, p, N * p / 100, cosa) };
   }
   // tabla de frecuencias absolutas con un total cómodo (10, 20, 25, 40 o 50)
   const [tema, cats] = R.pick(T.tablas), N = R.pick([10, 20, 25, 40, 50]), m = cats.length;

@@ -3,17 +3,19 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: ]a ; b[), fijada al empezar cada generador
 const { rnz, factorize, gcd } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
 
 // ── Intervalos y valor absoluto ───────────────────────────────────────
 function ivl(a, b, ca, cb) { // a, b pueden ser ±Infinity
+  if (NT && NT.iv) return NT.iv(a === -Infinity ? "−∞" : neg(a), a !== -Infinity && !!ca, b === Infinity ? "+∞" : neg(b), b !== Infinity && !!cb);
   const L = a === -Infinity ? "(−∞" : (ca ? "[" : "(") + neg(a);
   const Rr = b === Infinity ? "+∞)" : neg(b) + (cb ? "]" : ")");
   return `${L}, ${Rr}`;
 }
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;   // par (c, r) / (x, y); fr: (c ; r)
 function choice4(R, ok, alts) {   // la buena y hasta tres distractores distintos de ella
   const seen = [ok];
   for (const s of R.shuffle(alts)) { if (seen.length === 4) break; if (s && !seen.includes(s)) seen.push(s); }
@@ -64,17 +66,17 @@ def("m11.re.intervalo", (R, S, H) => {
   // entornos: E(c, r) y el reducido E*(c, r)
   const c = R.int(-5, 6), r = R.int(1, 6), red = R.r() < 0.5;
   const plain = ivl(c - r, c + r, false, false);
-  if (!red) return Object.assign({ q: T.q3(`E(${neg(c)}, ${r})`), sol: T.s3(neg(c), r, neg(c - r), neg(c + r), plain) },
+  if (!red) return Object.assign({ q: T.q3(`${T.E}${P2(neg(c), r)}`), sol: T.s3(neg(c), r, neg(c - r), neg(c + r), plain) },
     choice4(R, plain, [ivl(c - r, c + r, true, true), ivl(c, c + r, false, false), ivl(c - 2 * r, c + 2 * r, false, false)]));
   const ok = `${ivl(c - r, c, false, false)} ∪ ${ivl(c, c + r, false, false)}`;
-  return Object.assign({ q: T.q3(`E*(${neg(c)}, ${r})`), sol: T.s3r(neg(c), r, neg(c - r), neg(c + r), ok) },
+  return Object.assign({ q: T.q3(`${T.E}*${P2(neg(c), r)}`), sol: T.s3r(neg(c), r, neg(c - r), neg(c + r), ok) },
     choice4(R, ok, [plain, `${ivl(c - r, c, true, false)} ∪ ${ivl(c, c + r, false, true)}`, `${ivl(c - r, c, false, true)} ∪ ${ivl(c, c + r, true, false)}`]));
 });
 def("m11.re.absoluto", (R, S, H) => {
   const a = R.int(-6, 6), r = R.int(1, 7), sa = a < 0 ? `x + ${-a}` : a ? `x − ${a}` : "x";
   const k = R.int(0, 2);
   if (k === 0) return { q: S.m11.abs_q(`|${sa}| = ${r}`), kind: "set", ans: [a - r, a + r], hint: S.m11.abs_hint,
-    sol: S.m11.abs_eq_s(sa, neg(a), r, neg(a - r), neg(a + r)) + ` Soluciones: <b>${neg(a - r)}, ${neg(a + r)}</b>.` };
+    sol: S.m11.abs_eq_s(sa, neg(a), r, neg(a - r), neg(a + r)) + S.m11.abs_sols(neg(a - r), neg(a + r)) };
   const lt = k === 1, eq = R.r() < 0.5;   // «≤» o «≥» la mitad de las veces
   const two = (c1, c2) => `${ivl(-Infinity, a - r, false, c1)} ∪ ${ivl(a + r, Infinity, c2)}`;
   const ok = lt ? ivl(a - r, a + r, eq, eq) : two(eq, eq);
@@ -97,8 +99,8 @@ def("m11.re.inecabs", (R, S, H) => {
   const flip = o => ({ "&lt;": "&gt;", "&gt;": "&lt;", "≤": "≥", "≥": "≤" })[o];
   const two = e => `${ivl(-Infinity, x1, false, e)} ∪ ${ivl(x2, Infinity, e)}`;
   if (R.r() < 0.15) {   // segundo miembro negativo: ningún número o todos
-    const rr = -R.int(1, 5), ok = lt ? "∅" : "(−∞, +∞)";
-    const c = choice4(R, ok, [lt ? "(−∞, +∞)" : "∅", ivl(x1, x2, eq, eq), two(eq)]);
+    const rr = -R.int(1, 5), RR = ivl(-Infinity, Infinity), ok = lt ? "∅" : RR;   // (−∞, +∞)
+    const c = choice4(R, ok, [lt ? RR : "∅", ivl(x1, x2, eq, eq), two(eq)]);
     return c && Object.assign({ q: T.q(`|${A}| ${OP} ${neg(rr)}`), sol: lt ? T.none(neg(rr)) : T.all(neg(rr)) }, c);
   }
   const ok = lt ? ivl(x1, x2, eq, eq) : two(eq);
@@ -215,23 +217,23 @@ def("m11.re.logprop", (R, S, H) => {
   const [e, dec, sub, m] = R.pick(cases), r = Math.round(m) / 1000;
   const loc = s => WA.H.esn(s).replace(/ : /g, ` ${H.div} `);   // los datos están escritos a la española
   const r3 = (r < 0 ? "−" : "") + Math.abs(r).toFixed(3).replace(".", WA.H.ds);   // siempre tres decimales: 0,100
-  return { q: S.m11.logp_q(loc(e), loc("log 2 ≈ 0,301 y log 3 ≈ 0,477")), kind: "num", ans: r, tol: 0.0015, sol: S.m11.logp_s(loc(`${e} = ${dec}`), loc(sub), r3) };
+  return { q: S.m11.logp_q(loc(e), loc(S.m11.logp_d)), kind: "num", ans: r, tol: 0.0015, sol: S.m11.logp_s(loc(`${e} = ${dec}`), loc(sub), r3) };
 });
 def("m11.re.logecuacion", (R, S, H) => {
   const k = R.int(0, 2);
   if (k === 0) { // log_b(x) = c
     const b = R.pick([2, 3, 5, 10]), c = R.int(1, b === 2 ? 6 : 3), x = b ** c;
-    return { q: S.m11.logeq_q(`${b === 10 ? "log" : `log<sub>${b}</sub>`} x = ${c}`), kind: "int", ans: x, sol: S.m11.logeq_s(`Por definición de logaritmo, x = ${b}<sup>${c}</sup> = <b>${H.n(x)}</b>.`) };
+    return { q: S.m11.logeq_q(`${b === 10 ? "log" : `log<sub>${b}</sub>`} x = ${c}`), kind: "int", ans: x, sol: S.m11.logeq_s(S.m11.logeq_def(`${b}<sup>${c}</sup>`, H.n(x))) };
   }
   if (k === 1) { // b^(x + m) = b^n
     const b = R.pick([2, 3, 5]), n = R.int(2, b === 2 ? 7 : 4), m = R.int(-3, 3), x = n - m;
     return { q: S.m11.logeq_q(`${b}<sup>x${m ? (m < 0 ? " − " + -m : " + " + m) : ""}</sup> = ${H.n(b ** n)}`), kind: "int", ans: x,
-      sol: S.m11.logeq_s(`${H.n(b ** n)} = ${b}<sup>${n}</sup>. Igualamos exponentes: ${m ? `x${m < 0 ? " − " + -m : " + " + m} = ${n} → <b>x = ${neg(x)}</b>` : `<b>x = ${n}</b>`}.`) };
+      sol: S.m11.logeq_s(S.m11.logeq_exp(`${H.n(b ** n)} = ${b}<sup>${n}</sup>`, m ? `x${m < 0 ? " − " + -m : " + " + m} = ${n} → <b>x = ${neg(x)}</b>` : `<b>x = ${n}</b>`)) };
   }
   // log x + log(x + k) = log c: segundo grado, con una raíz negativa que se descarta
   const j = R.int(1, 6), x = R.int(1, 8), c = x * (x + j), o = x + j, kx = j === 1 ? "x" : `${j}x`;
   return { q: S.m11.logeq_q(`log x + log(x + ${j}) = log ${c}`), kind: "int", ans: x,
-    sol: S.m11.logeq_s(S.m11.logeq_disc(`log[x(x + ${j})] = log ${c} → x² + ${kx} = ${c} → x² + ${kx} − ${c} = 0 → x = ${x} o x = −${o}`, o, x)) };
+    sol: S.m11.logeq_s(S.m11.logeq_disc(`log[x(x + ${j})] = log ${c} → x² + ${kx} = ${c} → x² + ${kx} − ${c} = 0 → ${S.m11.logeq_or(`x = ${x}`, `x = −${o}`)}`, o, x)) };
 });
 // ── Lo nuevo de 1.º: logaritmos fraccionarios, ecuaciones con logaritmos y sistemas ──
 const F = WA.MATH.F;
@@ -288,7 +290,7 @@ def("m11.re.ecexplog", (R, S, H) => {
     const x0 = R.pick(ds), o = N / x0, kk = Math.abs(o - x0), plus = o > x0, nm = B === 10 ? "log" : "log<sub>2</sub>";
     const kx = kk === 1 ? "x" : `${kk}x`, sg = plus ? "+" : "−";
     return { q: S.m11.logeq_q(`${nm} x + ${nm}(x ${sg} ${kk}) = ${n}`), kind: "int", ans: x0,
-      sol: T.s1(n, nm, N, `${nm}[x(x ${sg} ${kk})] = ${nm} ${N} → x² ${sg} ${kx} = ${N} → x² ${sg} ${kx} − ${N} = 0 → x = ${x0} o x = −${o}`, o, x0) };
+      sol: T.s1(n, nm, N, `${nm}[x(x ${sg} ${kk})] = ${nm} ${N} → x² ${sg} ${kx} = ${N} → x² ${sg} ${kx} − ${N} = 0 → ${S.m11.logeq_or(`x = ${x0}`, `x = −${o}`)}`, o, x0) };
   }
   if (k === 2) {   // cociente: log(x + a) − log(x − b) = 1
     const x0 = R.int(2, 9), b = R.int(1, x0 - 1), a = 9 * x0 - 10 * b;

@@ -3,7 +3,8 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: (x ; y)), fijada al empezar cada generador
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;
 const { rnz, lin, polyHtml, polyText, sup, F } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const cf = c => c === 1 ? "" : c === -1 ? "−" : neg(c);            // coeficiente delante de una letra
@@ -108,7 +109,7 @@ def("m11.de.lateral", (R, S, H) => {
   if (!m) return null;
   const n = L - m * c;
   const f1 = polyHtml([1, p, q]), f2 = lin(m, n), pc = c < 0 ? `(${neg(c)})` : String(c);
-  const piece = `<span style="white-space:nowrap">f(x) = ${f1} si x &lt; ${neg(c)}</span>; <span style="white-space:nowrap">f(x) = ${f2} si x ≥ ${neg(c)}</span>`;
+  const piece = `<span style="white-space:nowrap">f(x) = ${f1} ${S.m11.dl_t.si} x &lt; ${neg(c)}</span>; <span style="white-space:nowrap">f(x) = ${f2} ${S.m11.dl_t.si} x ≥ ${neg(c)}</span>`;
   return { q: S.m11.dl_t.q(piece, neg(c)), kind: "fields", fields: [{ label: S.m11.dl_t.f[0], ans: dl }, { label: S.m11.dl_t.f[1], ans: m }],
     sol: S.m11.dl_t.s(neg(c), neg(L), polyHtml([2, p]), `2 · ${pc}${p ? ` ${p < 0 ? "−" : "+"} ${Math.abs(p)}` : ""}`, neg(dl), neg(m), dl === m) };
 });
@@ -130,18 +131,19 @@ def("m11.de.tgcond", (R, S, H) => {
     const p = rnz(R, -2, 2), q = R.int(-5, 5), r = R.int(-5, 5), cs = [p, q, r];
     let a; do a = R.int(-2, 2); while (2 * p * a + q === 0);
     const fa = ev(cs, a), m = 2 * p * a + q, mn = F.make(-1, m), n = F.sub([fa, 1], F.mul(mn, [a, 1]));
-    const mh = F.html(mn, H), nh = n[0] ? ` ${n[0] < 0 ? "−" : "+"} ${F.html([Math.abs(n[0]), n[1]], H)}` : "";
+    const mh0 = F.html(mn, H), mh = mh0 === "1" ? "" : mh0 === "−1" ? "−" : mh0, nh = n[0] ? ` ${n[0] < 0 ? "−" : "+"} ${F.html([Math.abs(n[0]), n[1]], H)}` : "";
     const ft = q => q[1] === 1 ? String(q[0]) : `${q[0]}/${q[1]}`;
     return { q: T.q2(polyHtml(cs), neg(a)), kind: "expr", ans: `(${ft(mn)})*x+(${ft(n)})`, ansHtml: `y = ${mh}x${nh}`, hint: S.m11.de_tg_hint,
-      sol: T.s2(neg(a), neg(fa), polyHtml(dpoly(cs)), neg(m), mh, `y = ${mh}x${nh}`) };
+      sol: T.s2(neg(a), neg(fa), polyHtml(dpoly(cs)), neg(m), m < 0 || m === 1 ? mh0 : null, `y = ${mh}x${nh}`) };   // m > 0: −1/m ya es la pendiente (sin «−1/12 = −1/12»)
   }
   if (k === 3) {   // tangentes a y = x² desde un punto exterior P(p, q): t² − 2pt + q = 0
     let t1, t2; do { t1 = R.int(-4, 4); t2 = R.int(-4, 4); } while (t1 === t2 || (t1 + t2) % 2);
     const p = (t1 + t2) / 2, q = t1 * t2, tg = t => `y = ${lin(2 * t, -t * t)}`;
-    const ok = `${tg(Math.min(t1, t2))} ; ${tg(Math.max(t1, t2))}`;
-    const opts = R.shuffle([...new Set([ok, `${tg(-t1)} ; ${tg(-t2)}`, `${tg(Math.min(t1, t2))} ; y = ${lin(2 * Math.max(t1, t2), t2 * t2)}`, `y = ${lin(2 * t1, 0)} ; y = ${lin(2 * t2, 0)}`])]);
+    const sc = NT && NT.sep || " ; ";   // entre las dos rectas (fr: espacio fino antes de «;»)
+    const ok = `${tg(Math.min(t1, t2))}${sc}${tg(Math.max(t1, t2))}`;
+    const opts = R.shuffle([...new Set([ok, `${tg(-t1)}${sc}${tg(-t2)}`, `${tg(Math.min(t1, t2))}${sc}y = ${lin(2 * Math.max(t1, t2), t2 * t2)}`, `y = ${lin(2 * t1, 0)}${sc}y = ${lin(2 * t2, 0)}`])]);
     if (opts.length < 3) return null;
-    return { q: T.q3(`(${neg(p)}, ${neg(q)})`), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s3(neg(p), neg(q), `t²${sg(-2 * p, "t")}${sg(q, "")} = 0`, neg(Math.min(t1, t2)), neg(Math.max(t1, t2)), ok) };
+    return { q: T.q3(P2(neg(p), neg(q))), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s3(neg(p), neg(q), `t²${sg(-2 * p, "t")}${sg(q, "")} = 0`, neg(Math.min(t1, t2)), neg(Math.max(t1, t2)), ok) };
   }
   // tangente a e^(kx) en x = 0 o a ln x en x = 1
   if (R.r() < 0.5) {

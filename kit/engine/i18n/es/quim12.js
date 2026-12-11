@@ -75,17 +75,17 @@ Object.assign(S, {
     q: x => `${x}. ¿Hacia dónde se desplaza el equilibrio?`,
     cats: ["Hacia los productos", "Hacia los reactivos", "No se desplaza"],
     why: ["El sistema contrarresta la perturbación formando productos.", "El sistema contrarresta la perturbación formando reactivos.", "La perturbación no afecta al cociente de reacción."],
-    items: [["N₂ + 3 H₂ ⇌ 2 NH₃ (ΔH < 0): se aumenta la presión", 0, "Al aumentar la presión, el sistema va hacia menos moles de gas: de 4 a 2, hacia el NH₃."],
-      ["N₂ + 3 H₂ ⇌ 2 NH₃ (ΔH < 0): se aumenta la temperatura", 1, "Es exotérmica: al calentar se favorece el sentido endotérmico, el inverso (y K disminuye)."],
+    items: [["N₂ + 3 H₂ ⇌ 2 NH₃ (ΔH &lt; 0): se aumenta la presión", 0, "Al aumentar la presión, el sistema va hacia menos moles de gas: de 4 a 2, hacia el NH₃."],
+      ["N₂ + 3 H₂ ⇌ 2 NH₃ (ΔH &lt; 0): se aumenta la temperatura", 1, "Es exotérmica: al calentar se favorece el sentido endotérmico, el inverso (y K disminuye)."],
       ["N₂ + 3 H₂ ⇌ 2 NH₃: se retira NH₃", 0, "Al retirar un producto, Q se hace menor que K: se forma más NH₃."],
       ["N₂ + 3 H₂ ⇌ 2 NH₃: se añade un catalizador", 2, "El catalizador acelera por igual la reacción directa y la inversa: solo se llega antes al equilibrio."],
       ["H₂ + I₂ ⇌ 2 HI: se aumenta la presión", 2, "Hay 2 moles de gas a cada lado (Δn = 0): la presión no desplaza el equilibrio."],
-      ["CaCO₃(s) ⇌ CaO(s) + CO₂(g): se retira CO₂", 0, "K<sub>c</sub> = [CO₂]: al retirarlo, Q < K y se descompone más CaCO₃."],
+      ["CaCO₃(s) ⇌ CaO(s) + CO₂(g): se retira CO₂", 0, "K<sub>c</sub> = [CO₂]: al retirarlo, Q &lt; K y se descompone más CaCO₃."],
       ["CaCO₃(s) ⇌ CaO(s) + CO₂(g): se añade CaCO₃ sólido", 2, "El CaCO₃ es sólido: no aparece en K<sub>c</sub> = [CO₂], así que Q no cambia."],
       ["N₂O₄ ⇌ 2 NO₂ (ΔH > 0): se calienta", 0, "Es endotérmica: al calentar se favorece el sentido directo (y K aumenta)."],
       ["N₂O₄ ⇌ 2 NO₂: se reduce el volumen", 1, "Al comprimir, el sistema va hacia menos moles de gas: de 2 NO₂ a 1 N₂O₄."],
       ["PCl₅ ⇌ PCl₃ + Cl₂: se añade Cl₂", 1, "Al añadir un producto, Q se hace mayor que K: se consume Cl₂ y se forma PCl₅."],
-      ["2 SO₂ + O₂ ⇌ 2 SO₃ (ΔH < 0): se enfría", 0, "Es exotérmica: al enfriar se favorece el sentido que desprende calor, el directo (y K aumenta)."],
+      ["2 SO₂ + O₂ ⇌ 2 SO₃ (ΔH &lt; 0): se enfría", 0, "Es exotérmica: al enfriar se favorece el sentido que desprende calor, el directo (y K aumenta)."],
       ["2 SO₂ + O₂ ⇌ 2 SO₃: se añade un gas inerte a volumen constante", 2, "A volumen constante, el gas inerte no cambia ninguna concentración ni presión parcial."],
       ["N₂O₄ ⇌ 2 NO₂: se añade argón a presión total constante", 0, "A presión total constante el recipiente crece: las presiones parciales bajan, como en una expansión, y el sistema va hacia más moles de gas (2 NO₂)."],
       ["N₂ + 3 H₂ ⇌ 2 NH₃: se añade argón a presión total constante", 1, "A presión total constante el recipiente crece: las presiones parciales bajan, como en una expansión, y el sistema va hacia más moles de gas (4 de reactivos frente a 2)."]],
@@ -257,7 +257,7 @@ Object.assign(S, {
   kc_s: [(sub, r) => `K<sub>c</sub> = ${sub} = <b>${r}</b>`,
     (kc, T, rt, dn, v, r) => `K<sub>p</sub> = K<sub>c</sub>·(RT)<sup>Δn</sup> = ${kc}·(0,082·${T})${dn === "1" ? "" : `<sup>${dn}</sup>`} = ${kc}·${rt}${dn === "1" ? "" : `<sup>${dn}</sup>`} = ${r ? `${v}: escribe <b>${r}</b>` : `<b>${v}</b>`}`,
     (n0, sq, x, r) => `Tabla (mol/L): inicial ${n0}, ${n0}, 0; cambio −x, −x, +2x; equilibrio ${n0} − x, ${n0} − x, 2x. K<sub>c</sub> = (2x)²/(${n0} − x)²: los dos lados son cuadrados, así que 2x/(${n0} − x) = √K<sub>c</sub> = ${sq}. Multiplicando en cruz, 2x = ${sq}·${n0} − ${sq}x, así que x = ${sq}·${n0}/(2 + ${sq}) = ${x}; [HI] = 2x = <b>${r} M</b>`,
-    (n0, V, c0, K, disc, sq, d2, al, r) => `Concentración inicial: c₀ = n₀/V = ${n0}/${V} = ${c0} mol/L. Tabla (mol/L), con x = c₀α: inicial ${c0}, 0, 0; cambio −${c0}α, +${c0}α, +${c0}α; equilibrio ${c0}(1 − α), ${c0}α, ${c0}α. K<sub>c</sub> = (${c0}α)²/[${c0}(1 − α)] = ${c0}α²/(1 − α) = ${K}. Multiplicando en cruz y pasando todo a un lado: ${c0}α² + ${K}α − ${K} = 0. α = [−${K} + √(${K}² + 4·${c0}·${K})]/(2·${c0}) = (−${K} + √${disc})/${d2} = (−${K} + ${sq})/${d2} = ${al} (la raíz negativa no vale): <b>${r} %</b>`,
+    (n0, V, c0, K, disc, sq, d2, al, r) => { const k = c0 === "1" ? "" : c0; return `Concentración inicial: c₀ = n₀/V = ${n0}/${V} = ${c0} mol/L. Tabla (mol/L), con x = c₀α: inicial ${c0}, 0, 0; cambio −${k}α, +${k}α, +${k}α; equilibrio ${k ? `${k}(1 − α)` : "1 − α"}, ${k}α, ${k}α. K<sub>c</sub> = ${k ? `(${k}α)²/[${k}(1 − α)] = ` : ""}${k}α²/(1 − α) = ${K}. Multiplicando en cruz y pasando todo a un lado: ${k}α² + ${K}α − ${K} = 0. α = [−${K} + √(${K}² + 4·${c0}·${K})]/(2·${c0}) = (−${K} + √${disc})/${d2} = (−${K} + ${sq})/${d2} = ${al} (la raíz negativa no vale): <b>${r} %</b>`; },
     (two, a, ra, pa, tot, xr, xp, P, pr, pp, r) => `Partimos de n₀ mol, con α = ${a}. En el equilibrio: ${two ? "N₂O₄" : "PCl₅"}, n₀(1 − α) = ${ra}n₀; ${two ? `NO₂, 2n₀α = ${pa}n₀` : `PCl₃ y Cl₂, n₀α = ${pa}n₀ cada uno`}; total n₀(1 + α) = ${tot}n₀. Fracciones molares: ${ra}/${tot} = ${xr} y ${pa}/${tot} = ${xp}. Presiones parciales (p = x·P, con P = ${P} atm): ${pr} atm y ${pp} atm. ` +
       (two ? `K<sub>p</sub> = p(NO₂)²/p(N₂O₄) = ${pp}²/${pr} = <b>${r}</b>` : `K<sub>p</sub> = p(PCl₃)·p(Cl₂)/p(PCl₅) = ${pp}·${pp}/${pr} = <b>${r}</b>`)],
   ks_q: [(f, ks, t) => `El ${f} tiene K<sub>s</sub> = ${ks}. ¿Cuál es su solubilidad molar? Sale del orden de 10<sup>−${t}</sup> M: escribe solo el número que va delante de ·10<sup>−${t}</sup> (si te sale s = 1,34·10<sup>−${t}</sup> M, escribe 1,34).`,
@@ -335,5 +335,22 @@ Object.assign(S, {
     (n, ne, r) => `Cátodo: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻, así que hacen falta 2 mol de e⁻ por mol de H₂: n(e⁻) = 2·${n} = ${ne} mol; Q = n(e⁻)·F = ${ne}·96 485 = <b>${r} C</b>`,
     (h2, t, ts, I, Q, ne, e, ng, r) => `t = ${t} min = ${ts} s. Q = I·t = ${I}·${ts} = ${Q} C; n(e⁻) = Q/F = ${Q}/96 485 = ${ne} mol. ${h2 ? "Cátodo: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻, 2 e⁻ por H₂" : "Ánodo: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻, 4 e⁻ por O₂"}: n = ${ne}/${e} = ${ng} mol. V = nRT/P = ${ng}·0,082·298/1 = <b>${r} L</b>`,
     (g, M1, n1, z1, ne, z2, n2, M2, r) => `Por las dos cubas pasa la misma carga, es decir, los mismos moles de electrones. Primera cuba: n = ${g}/${M1} = ${n1} mol; cada ion gana ${z1} e⁻: n(e⁻) = ${z1}·${String(n1).includes("·10") ? `(${n1})` : n1} = ${ne} mol. Segunda cuba: cada ion gana ${z2} e⁻: n = ${ne}/${z2} = ${n2} mol; m = n·M = ${String(n2).includes("·10") ? `(${n2})` : n2}·${M2} = <b>${r} g</b>`],
+  // Sacado del código de gen/quim12.js (2026-11-17): el código va por índice o por símbolo
+  // quim12.cuanticos: por qué es posible o no cada conjunto de números cuánticos (mismo orden que en el código)
+  cu_why: ["l &lt; n y |m<sub>l</sub>| ≤ l.", "l debe ser menor que n.", "con l = 2, m<sub>l</sub> va de −2 a +2.", "orbital 5s.", "orbital 3d.", "m<sub>s</sub> solo puede ser ±½.", "orbital 4f."],
+  pe_w: ["mayor", "menor"],   // quim12.periodica: «¿cuál tiene mayor/menor radio?»
+  // quim12.hibrido (σ y π): cómo se escribe cada molécula (mismo orden que hi_w)
+  hi_m: ["CH₄", "C₂H₄ (eteno)", "C₂H₂ (etino)", "CO₂", "N₂", "HCN", "H₂O", "CH₂O (metanal)", "C₃H₆ (propeno)", "O₂"],
+  en_f: ["metano", "propano", "etanol", "butano", "glucosa"],   // quim12.entalpia: combustibles
+  // quim12.hess: el grafito en las ecuaciones, «y» entre los reactivos y el etanol de la tabla de formación
+  he_gr: "C(grafito)", he_y: " y ", he_et: "etanol",
+  // quim12.kc: lo que une las concentraciones del enunciado ([2] = antes del último de tres) y la K del CaCO₃
+  kc_y: [" y ", ", ", " y "], kc_sol: "(los sólidos no aparecen)",
+  db_f: ["ácido acético", "ácido fluorhídrico", "ácido hipocloroso", "ácido benzoico"],   // quim12.debil
+  rx_ox: "(oxalato)", rx_per: "(es un peróxido)",   // quim12.redox
+  pi_hcl: "(ácido clorhídrico)", pi_dan: "(pila Daniell)",   // quim12.pila
+  // nombres de los elementos por símbolo (quim12.redox, quim12.pila, quim12.faraday)
+  el: { Mn: "manganeso", Cr: "cromo", S: "azufre", N: "nitrógeno", Cl: "cloro", O: "oxígeno", C: "carbono", Fe: "hierro", Zn: "cinc", Cu: "cobre", Ag: "plata", Mg: "magnesio", Pb: "plomo",
+    Ni: "níquel", Au: "oro", Al: "aluminio" },
 });
 })();

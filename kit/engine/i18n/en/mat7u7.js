@@ -63,10 +63,10 @@ Object.assign(S, {
     + (reduce ? `, and combine like terms: <b>${r}</b>.` : "."),
   ec_q: e => `Solve the equation: <b>${e}</b>`,
   ec_hint: "Write the value of x. Example: −3",
-  ec_steps: "Move the x terms to one side and the numbers to the other (a term that is added on one side moves to the other side subtracted, and a factor that multiplies moves to the other side dividing):",
+  ec_steps: "Get the x terms on one side and the numbers on the other by doing the same thing to both sides (to undo a term that is added, subtract it from both sides; to undo a factor that multiplies x, divide both sides by it):",
   ec_den_steps: (a, pasa) => pasa
-    ? `First get the fraction by itself (a number that is added moves to the other side subtracted, and one that is subtracted moves to the other side added). Then the ${a} that divides x moves to the other side multiplying:`
-    : `The ${a} that divides x moves to the other side multiplying:`,
+    ? `First get the fraction by itself (subtract the number that is added from both sides, or add the number that is subtracted to both sides). Then multiply both sides by the ${a} that divides x:`
+    : `Multiply both sides by the ${a} that divides x:`,
   // Patterns (m7.pat.regla)
   pat_q0: seq => `Write the rule for the term in position n of the pattern <b>${seq}, …</b>`,
   pat_hint: "Write the rule using the letter n. Example: 3n + 2",

@@ -106,7 +106,7 @@ def("m7.pc.aumento", (R, S, H) => {
 def("m7.pc.iva", (R, S, H) => {
   const p = R.pick(S.m7.pc_iva_p);
   let x; do x = R.int(10, 300) * 2; while (S.m7.pc_iva_no.includes(x));   // sin los importes de la lección del idioma
-  const i = rd(1 + p / 100, 2), r = rd(x * i, 2);
+  const i = rd(1 + p / 100, 4), r = rd(x * i, 2);   // 4 decimales: tipos como el 5,5 % (fr) dan 1,055
   const E = v => WA.MATH.eur(v, H);
   return { q: S.m7.pc_iva_q(E(x), p), kind: "num", ans: r, tol: 0.006, ansHtml: H.money(r), sol: S.m7.pc_aum_s(E(x), H.dec(i), E(r), true) };
 });

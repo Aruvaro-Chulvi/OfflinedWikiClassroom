@@ -92,9 +92,9 @@ Object.assign(S, {
   pd_s2: (d, q, r, D) => `Use the division check: dividend = divisor × quotient + remainder = ${d} × ${q} + ${r} = ${d * q} + ${r} = <b>${D}</b>.`,
   bus_q: (n, c) => `A group of ${n} students is going on a field trip in buses with ${c} seats each. What is the smallest number of buses they need?`,
   bus_s: (n, c, q, r, b) => `${divr(n, c, q, r)}. ${r ? `With ${q === 1 ? "1 bus" : `${q} buses`}, ${r === 1 ? "1 student would be" : `${r} students would be`} left behind, so they need one more bus: <b>${b}</b> buses.` : `They fit exactly: <b>${b}</b> ${b === 1 ? "bus" : "buses"}.`}`,
-  cajas_q: (n, per) => `We have ${N(n)} eggs, and we put them in cartons of ${per}. How many cartons can we fill completely?`,
-  cajas_s: (n, per, q, r) => `${divr(n, per, q, r)}. We fill <b>${q}</b> cartons${r ? `, and ${r === 1 ? "1 egg is" : `${r} eggs are`} left over` : ""}.`,
-  precio_q: (t, p) => `With $${t}, we buy some T-shirts that cost $${p} each, and no money is left over. How many T-shirts do we buy?`,
+  cajas_q: (n, per) => `You have ${N(n)} eggs, and you put them in cartons of ${per}. How many cartons can you fill completely?`,
+  cajas_s: (n, per, q, r) => `${divr(n, per, q, r)}. You fill <b>${q}</b> cartons${r ? `, and ${r === 1 ? "1 egg is" : `${r} eggs are`} left over` : ""}.`,
+  precio_q: (t, p) => `With $${t}, you buy some T-shirts that cost $${p} each, and no money is left over. How many T-shirts do you buy?`,
   precio_s: (t, p, r) => `${t} ÷ ${p} = <b>${r}</b>.`,
   eq_q: e => `Fill in the box so that the fractions are equivalent: <b>${e}</b>`,
   eq_s: (a, b, k) => `Multiply the numerator and the denominator by ${k}: ${a}/${b} = ${a * k}/${b * k}.`,
@@ -130,9 +130,9 @@ Object.assign(S, {
   dc_q: (a, b) => `Choose the sign: <b>${a} ☐ ${b}</b>`,
   dc_s: (a, b, k) => `Compare the whole-number parts first, then the tenths and the hundredths (you can add zeros: 3.5 = 3.50). <b>${a} ${sg(k)} ${b}</b>.`,
   sd_s: (add, r) => `Line up the numbers by their decimal points (ones under ones, tenths under tenths…), ${add ? "add" : "subtract"} as usual, and put the decimal point in the same place: <b>${r}</b>.`,
-  ti_q: (a, b, c) => `At the school supply store, we buy a backpack for $${a}, a pencil case for $${b}, and a notebook for $${c}. How much do we pay?`,
+  ti_q: (a, b, c) => `At the school supply store, you buy a backpack for $${a}, a pencil case for $${b}, and a notebook for $${c}. How much do you pay?`,
   ti_s: t => `Add with the decimal points lined up: <b>$${t}</b>.`,
-  vu_q: (p, pay) => `A game costs $${p}, and we pay with a $${pay} bill. How much change do we get?`,
+  vu_q: (p, pay) => `A game costs $${p}, and you pay with a $${pay} bill. How much change do you get?`,
   vu_s: (pay, p, r) => `${pay} − ${p} = <b>$${r}</b>.`,
   ud_q: (n, p) => `A ticket costs $${p}. How much do ${n} tickets cost?`,
   ud_s: (n, p, r) => `${n} × ${p} = <b>$${r}</b>.`,
@@ -171,8 +171,9 @@ Object.assign(S, {
   tri_s: ["All three angles are acute: it is an <b>acute</b> triangle.", "It has a right angle: it is a <b>right</b> triangle.", "It has an obtuse angle: it is an <b>obtuse</b> triangle."],
   cu_q: "What is the <b>most specific</b> name for this quadrilateral?",
   // «trapezoide» (no parallel sides) has no name in the US: "general quadrilateral" (glossary)
-  cu_o: ["Square", "Rectangle", "Rhombus", "Rhomboid", "Trapezoid", "General quadrilateral"],
-  cu_s: ["4 equal sides and 4 right angles: it is a <b>square</b>. (It is also a rectangle and a rhombus, but “square” tells you more.)", "4 right angles, but the sides are not all equal: <b>rectangle</b>.", "4 equal sides, but its angles are not right angles: <b>rhombus</b>.", "Opposite sides are parallel and equal, but not all four sides are equal, and there are no right angles: <b>rhomboid</b>.", "Only two sides are parallel: <b>trapezoid</b>.", "No side is parallel to another: <b>general quadrilateral</b> (a quadrilateral with no parallel sides)."],
+  // «romboide» has no name of its own in the US: it is just a parallelogram (glossary, US adaptation 2026-11-17)
+  cu_o: ["Square", "Rectangle", "Rhombus", "Parallelogram", "Trapezoid", "General quadrilateral"],
+  cu_s: ["4 equal sides and 4 right angles: it is a <b>square</b>. (It is also a rectangle and a rhombus, but “square” tells you more.)", "4 right angles, but the sides are not all equal: <b>rectangle</b>.", "4 equal sides, but its angles are not right angles: <b>rhombus</b>.", "Opposite sides are parallel and equal, but not all four sides are equal, and there are no right angles: it is not a rectangle or a rhombus, so its most specific name is <b>parallelogram</b>.", "Only two sides are parallel: <b>trapezoid</b>.", "No side is parallel to another: <b>general quadrilateral</b> (a quadrilateral with no parallel sides)."],
   cu2_q: "Which group does this quadrilateral belong to?",
   cu2_o: ["Parallelogram", "Trapezoid", "General quadrilateral"],
   cu2_s: ["Its opposite sides are parallel in pairs: <b>parallelogram</b>.", "It has only one pair of parallel sides: <b>trapezoid</b>.", "It has no parallel sides: <b>general quadrilateral</b>."],
@@ -202,9 +203,9 @@ Object.assign(S, {
   media_q: (c, d) => `${c}: ${d}. What is the mean?`,
   media_s: (sum, t, n, m) => `Add all the values and divide by how many there are: (${sum}) ÷ ${n} = ${t} ÷ ${n} = <b>${m}</b>.`,
   dado: [["an even number", 3], ["a 6", 1], ["a number greater than 4", 2], ["a number less than 3", 2], ["a multiple of 3", 2], ["an odd number", 3], ["a number greater than 2", 4], ["a number other than 1", 5]],
-  pd_q: d => `We roll a number cube. What is the probability of rolling ${d}? (Write it as a fraction.)`,
-  pb_q: (r, a, v) => { const ball = (n, c) => n === 1 ? `1 ${c} ball` : `${n} ${c} balls`; return `A bag has ${v ? `${ball(r, "red")}, ${ball(a, "blue")}, and ${ball(v, "green")}` : `${ball(r, "red")} and ${ball(a, "blue")}`}. We pick one without looking. What is the probability that it is red?`; },
-  rul_q: "We spin the spinner. What is the probability that it lands on red? (All the parts are the same size.)",
+  pd_q: d => `You roll a number cube. What is the probability of rolling ${d}? (Write it as a fraction.)`,
+  pb_q: (r, a, v) => { const ball = (n, c) => n === 1 ? `1 ${c} ball` : `${n} ${c} balls`; return `A bag has ${v ? `${ball(r, "red")}, ${ball(a, "blue")}, and ${ball(v, "green")}` : `${ball(r, "red")} and ${ball(a, "blue")}`}. You pick one without looking. What is the probability that it is red?`; },
+  rul_q: "You spin the spinner. What is the probability that it lands on red? (All the parts are the same size.)",
   pdj_s: (f, t) => `Probability = favorable outcomes / possible outcomes = <b>${f}/${t}</b>.`,
   // m4.convlong / m4.convmasa (Grade 4: no decimals; counting steps on the staircase)
   cv4_s: (a, b, k, down, chain, f, v, r) => `From ${a} to ${b}, you go ${down ? "down" : "up"} ${k === 1 ? "one step" : `${W(k)} steps`} (${chain}): ${down ? "multiply by" : "divide by"} ${k > 1 ? `${Array(k).fill(10).join(" × ")} = ` : ""}${f}. ${v} ${down ? "×" : "÷"} ${f} = <b>${r} ${b}</b>.`,
@@ -281,14 +282,14 @@ S.CI = {
   lineas: ["Radius", "Diameter", "Chord", "Arc"],
   figuras: ["Semicircle", "Sector", "Arc"],
   nombre_s: ["It is a line segment that goes from the center O to the circle: it is a <b>radius</b>.", "It is a chord that passes through the center O, the longest one of all: it is a <b>diameter</b>.",
-    "It is a line segment that joins two points on the circle without passing through the center: it is a <b>chord</b>.", "It is a piece of the circle, a curved line: it is an <b>arc</b>.",
-    "It is half of a disk, bounded by a diameter and half of the circle: it is a <b>semicircle</b>.", "It is the part of the disk between two radii and the arc that joins them, like a slice of cake: it is a <b>sector</b>."],
+    "It is a line segment that connects two points on the circle without passing through the center: it is a <b>chord</b>.", "It is a piece of the circle, a curved line: it is an <b>arc</b>.",
+    "It is half of the inside of a circle, bounded by a diameter and an arc that goes halfway around the circle: it is a <b>semicircle</b>.", "It is the part of the inside of a circle between two radii and the arc that connects them, like a slice of cake: it is a <b>sector</b>."],
   cosas: ["a pizza", "a birthday cake", "a round box of cheese wedges", "an apple pie"],
   partes_q: (w, n) => `${cap(w)} is cut from the center into ${n} equal slices. How many degrees is the angle of each slice?`,
   partes_s: (n, a) => `A full turn is 360°: 360 ÷ ${n} = <b>${a}</b>°.`,
   parte: n => ({ 2: "One-half", 3: "One-third", 4: "One-fourth", 5: "One-fifth", 6: "One-sixth", 8: "One-eighth", 10: "One-tenth", 12: "One-twelfth" })[n],
-  cual_q: a => `What part of the disk is ${artNum(a)} ${a}° sector?`,
-  cual_s: (a, n, p) => `${a}° goes into 360° ${n} times (360 ÷ ${a} = ${n}): the sector is <b>${p}</b> of the disk.`,
+  cual_q: a => `What part of the circle is ${artNum(a)} ${a}° sector?`,
+  cual_s: (a, n, p) => `${a}° goes into 360° ${n} times (360 ÷ ${a} = ${n}): the sector is <b>${p}</b> of the circle.`,
   cuerda_q: r => `A circle has a radius of ${r} cm. How many centimeters long is its longest chord?`,
   cuerda_s: r => `The longest chord is the diameter, which is two radii long: ${r} × 2 = <b>${2 * r}</b> cm.`,
   puede_q: (d, x) => `In a circle with a diameter of ${d} cm, you draw several chords. Can any of them be ${x} cm long?`,
@@ -331,8 +332,8 @@ S.ES = {
 Object.assign(S, {
   // m4.jerarquia
   JE: {
-    lead: { md: "Multiplication and division first; then addition and subtraction", par: "Parentheses first", lr: "There are only additions and subtractions: do them from left to right",
-      mdlr: "Multiplication first; then the addition and the subtraction, from left to right", pmd: "Parentheses first; then the multiplication, and last, the subtraction", mdiz: "Division and multiplication are at the same level: do them from left to right" },
+    lead: { md: "Multiplication and division first; then addition and subtraction", par: "Parentheses first", lr: "There are only additions and subtractions, so do them from left to right",
+      mdlr: "Multiplication first; then the addition and the subtraction, from left to right", pmd: "Parentheses first; then the multiplication, and last, the subtraction", mdiz: "Division and multiplication are at the same level, so do them from left to right" },
     s: (k, st) => `${S.JE.lead[k]}:<br>${st.slice(0, -1).join("<br>")}${st.length > 1 ? "<br>" : ""}${st[st.length - 1].replace(/= (\d+)$/, "= <b>$1</b>")}.`,
   },
   // m4.propdiv: crossing out zeros
@@ -342,10 +343,10 @@ Object.assign(S, {
     precio_s: (t, p, m) => `This is making groups: how many times does $${p} go into $${t}? ${t} ÷ ${p} = <b>${m}</b> T-shirts (${p} × ${m} = ${t}).`,
     max_q: (t, p) => `You have $${t} and buy as many $${p} T-shirts as you can. How many T-shirts do you buy?`,
     max_s: (t, p, m, r) => `${divr(t, p, m, r)}. $${r} is not enough for another T-shirt, so that money is left over, and you buy <b>${m}</b>.`,
-    cuerda_q: (n, t) => `We have ${n} m of rope, and we cut it into pieces ${t} m long. How many meters of rope are left over?`,
+    cuerda_q: (n, t) => `You have ${n} m of rope, and you cut it into pieces ${t} m long. How many meters of rope are left over?`,
     cuerda_s: (n, t, q, r) => `${divr(n, t, q, r)}. You get ${q} pieces, but the question asks what is left over: the remainder, <b>${r} m</b>. Check: ${t} × ${q} + ${r} = ${n}.`,
     rep: [["trading cards", "friends", false], ["marbles", "children", true], ["stickers", "classmates", true], ["pieces of candy", "cousins", false]],
-    rep_q: (n, c, k, w, fem) => `We share ${n} ${c} equally among ${k} ${w}. How many ${c} does each one get?`,
+    rep_q: (n, c, k, w, fem) => `You share ${n} ${c} equally among ${k} ${w}. How many ${c} does each one get?`,
     rep_s: (n, k, q, r, c) => `This is sharing: find how many each one gets. ${divr(n, k, q, r)}. Each one gets <b>${q}</b> ${c}${r ? ` (and ${r === 1 ? "1 is" : `${r} are`} left over, not enough for everyone)` : ""}.`,
   },
   // m4.sumadec: written in columns, like the lesson (A, B, Rr in hundredths). Subtraction with US regrouping
@@ -405,7 +406,7 @@ Object.assign(S, {
   cp_s2: (name, k, tipo, n, v) => {
     const base = { 3: "a triangle", 4: "a square", 6: "a hexagon" }[n], pre = tipo === "cubo" ? "A cube is a prism with square bases (4 sides)." : `The base is ${base} (${n} sides).`;
     const w = ["faces", "vertices", "edges"][k], r = `<b>${v[k]} ${w}</b>`;
-    const P = [`2 bases and ${n} faces around the sides: 2 + ${n} = ${r}`, `${n} vertices on each base: ${n} + ${n} = ${r}`, `${n} edges on each base and ${n} edges joining them: ${n} + ${n} + ${n} = ${r}`];
+    const P = [`2 bases and ${n} faces around the sides: 2 + ${n} = ${r}`, `${n} vertices on each base: ${n} + ${n} = ${r}`, `${n} edges on each base and ${n} edges connecting them: ${n} + ${n} + ${n} = ${r}`];
     const Y = [`1 base and ${n} triangles: 1 + ${n} = ${r}`, `${n} vertices on the base plus the apex: ${n} + 1 = ${r}`, `${n} edges on the base and ${n} going up to the apex: ${n} + ${n} = ${r}`];
     return `${pre} ${(tipo === "piramide" ? Y : P)[k]}.`;
   },
@@ -495,7 +496,7 @@ S.DP = {
   comp_q: (N1, a, o, N2, d, mas, fem) => `${N1} has ${a} ${o}, and ${N2} has ${d} ${mas ? "more" : "fewer"} than ${N1}. How many ${o} do they have in all?`,
   comp_s: (N1, N2, a, d, b, t, mas, o, fem) => `First find how many ${N2} has: ${a} ${mas ? "+" : "−"} ${d} = ${b} ${o}.<br>Then add the two: ${a} + ${b} = <b>${t}</b> ${o}.<br>(Careful: ${b} is only how many ${N2} has, not the total.)`,
   rep: [["boxes", "cookies", "friends", true], ["packs", "markers", "tables", false], ["packs", "trading cards", "children", false]],
-  rep_q: (c, caja, p, cosa, n, q, fem) => `We buy ${c} ${caja} of ${p} ${cosa} and share them equally among ${n} ${q}. How many ${cosa} does each ${q === "tables" ? "table" : "one"} get?`,
+  rep_q: (c, caja, p, cosa, n, q, fem) => `You buy ${c} ${caja} of ${p} ${cosa} and share them equally among ${n} ${q}. How many ${cosa} does each ${q === "tables" ? "table" : "one"} get?`,
   rep_s: (c, p, t, n, r, cosa, q) => `${cap(cosa)} in all: ${c} × ${p} = ${t}.<br>Each ${q === "tables" ? "table" : "one"}: ${t} ÷ ${n} = <b>${r}</b>.<br>In one expression: ${c} × ${p} ÷ ${n} = ${t} ÷ ${n} = ${r}.`,
 };
 // m4.fraccomp

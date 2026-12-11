@@ -385,6 +385,7 @@ def("m7.heur", (R, S, H) => {
   const up = R.int(3, 7), down = R.int(1, up - 1), g = up - down;
   const h = R.int(up + g + 1, Math.min(30, up + 11 * g));   // como mucho 12 días de tabla
   const day = Math.ceil((h - up) / g) + 1;           // primer día en que start + up ≥ h
+  if ((h === 10 && up === 3 && down === 2) || (h === 20 && up === 5 && down === 3)) return null;   // el caracol y la rana de la lección
   const st = d => (d - 1) * g;
   return { q: S.heur_pozo_q(R.pick(S.heur_animal), h, up, down), kind: "int", ans: day,
     sol: S.heur_pozo_s(h, up, down, g, day, st(day - 1), st(day)) };
@@ -455,7 +456,9 @@ def("crit.cifra", (R, S, H) => {
     const ok = [];
     for (let x = 0; x <= 9; x++) { const ds = digits.slice(); ds[hole] = x; if (+ds.join("") % d === 0) ok.push(x); }
     if (!ok.length) continue;
-    const shown = digits.map((x, i) => i === hole ? "<span class=\"wa-hole\">□</span>" : x).join("");
+    // Separador de miles como en H.n, solo si el idioma no usa espacio (en: 4,□56; es: igual que antes)
+    const grp = H.gs.trim() !== "" && H.n(10 ** (len - 1)) !== String(10 ** (len - 1));
+    const shown = digits.map((x, i) => (grp && i > 0 && (len - i) % 3 === 0 ? H.gs : "") + (i === hole ? "<span class=\"wa-hole\">□</span>" : x)).join("");
     // Método de la lección (ejemplo 4): sumar las cifras conocidas y ver cuánto falta
     let sol;
     if (d !== 11) {

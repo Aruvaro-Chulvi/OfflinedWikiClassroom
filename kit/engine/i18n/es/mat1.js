@@ -171,6 +171,8 @@ Object.assign(S, {
   figuras_de: c => `figuras ${c}`,
   clas_s: (n, [w, fem]) => n === 0 ? `Buscamos ${fem ? "las" : "los"} ${w}: no hay ${fem ? "ninguna" : "ninguno"}. Hay <b>0</b>.` : `Contamos solo ${fem ? "las" : "los"} ${w}, ${fem ? "una a una" : "uno a uno"}: hay <b>${n}</b>.`,
   frutas: ["manzanas", "peras", "plátanos", "naranjas"],
+  // opciones de m1.picto (en el mismo orden que frutas; en español, en minúscula)
+  frutas_o: ["manzanas", "peras", "plátanos", "naranjas"],
   picto_q: f => `Mira el pictograma. ¿Cuántos dibujos hay de <b>${f}</b>?`,
   picto_s: (f, n) => `En la fila de ${f} hay <b>${n}</b> ${n === 1 ? "dibujo" : "dibujos"}.`,
   pmas_q: "Mira el pictograma. ¿De qué fruta hay <b>más</b>?",
@@ -194,7 +196,7 @@ S.MT = {
   dec_s: (a, b, r, plus) => `Las decenas son como unidades: ${a} ${plus ? "+" : "−"} ${b} = ${r}, así que ${a * 10} ${plus ? "+" : "−"} ${b * 10} = <b>${r * 10}</b>.`,
   uno_s: (n, r, plus) => plus ? `Más 1 es el número que sigue: ${n} + 1 = <b>${r}</b>.` : `Menos 1 es el número de antes: ${n} − 1 = <b>${r}</b>.`,
   diez_s: (n, r, plus) => `${plus ? "Más 10 es una decena más (en la tabla, una fila abajo)" : "Menos 10 es una decena menos (en la tabla, una fila arriba)"}; las unidades no cambian: ${n} ${plus ? "+" : "−"} 10 = <b>${r}</b>.`,
-  du_s: (d, u) => `Ponemos juntas las decenas y las unidades: ${d / 10} decenas y ${u} ${u === 1 ? "unidad" : "unidades"} son <b>${d + u}</b>.`,
+  du_s: (d, u) => `Ponemos juntas las decenas y las unidades: ${d / 10} ${d === 10 ? "decena" : "decenas"} y ${u} ${u === 1 ? "unidad" : "unidades"} son <b>${d + u}</b>.`,
   quitau_s: (n, u, r) => `Quitamos ${u === 1 ? "la unidad" : `las ${u} unidades`} y quedan las decenas justas: ${n} − ${u} = <b>${r}</b>.`,
   quitad_s: (n, d, r) => `Quitamos ${d === 10 ? "la decena" : `las ${d / 10} decenas`} y ${r === 1 ? "queda la unidad" : "quedan las unidades"}: ${n} − ${d} = <b>${r}</b>.`,
 };

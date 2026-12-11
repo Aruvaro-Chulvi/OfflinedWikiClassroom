@@ -87,7 +87,18 @@ const PARSE_CASES = [
   ["en", "int", "20,00", 20, true], ["en", "int", "12.500", 12500, false], ["en", "int", "1,234.0", 1234, true],
   ["en", "set", "1, 2, 4", [1, 2, 4], true], ["en", "set", "1,2,4", [1, 2, 4], true], ["en", "set", "0.5; 2; −3", [0.5, 2, -3], true, { sep: ";" }],
   ["en", "set", "0.5, 2, −3", [0.5, 2, -3], true, { sep: ";" }], ["en", "set", "1,250, 3", [1250, 3], false],
-  ["en", "frac", "3/4", [3, 4], true], ["en", "expr", "3x^2 − 2.5x", "3*x^2-2.5*x", true],
+  ["en", "frac", "3/4", [3, 4], true], ["en", "frac", "1378/1000", [1378, 1000], true], ["en", "frac", "1,378/1,000", [1378, 1000], true],
+  ["en", "frac", "−2,096/990", [-2096, 990], true], ["en", "frac", "1,37/1000", [137, 1000], false], ["es", "frac", "1378/1000", [1378, 1000], true],
+  ["es", "frac", "12 500/1000", [12500, 1000], true],["en", "expr", "3x^2 − 2.5x", "3*x^2-2.5*x", true],
+  // fr: como es (coma decimal, miles con espacio fino desde 4 cifras); listas con «;» (también con comas)
+  ["fr", "num", "2,5", 2.5, true], ["fr", "num", "2.5", 2.5, true], ["fr", "num", "−0,125", -0.125, true],
+  ["fr", "num", "12 500,75", 12500.75, true], ["fr", "num", "12 500,75", 12500.75, true], ["fr", "num", "1 234,5", 1234.5, true],
+  ["fr", "num", "1 1/2", 1.5, true], ["fr", "int", "1 000", 1000, true], ["fr", "int", "1 000", 1000, true], ["fr", "int", "12.500", 12500, true],
+  ["fr", "int", "20,00", 20, true], ["fr", "int", "12,500", 12500, false],
+  ["fr", "set", "1 ; 2 ; 4", [1, 2, 4], true], ["fr", "set", "1 ; 2 ; 4", [1, 2, 4], true], ["fr", "set", "1, 2, 4", [1, 2, 4], true],
+  ["fr", "set", "0,5 ; 2 ; −3", [0.5, 2, -3], true, { sep: ";" }], ["fr", "set", "0,5 ; 2 ; −3", [0.5, 2, -3], true, { sep: ";" }],
+  ["fr", "frac", "1378/1000", [1378, 1000], true], ["fr", "frac", "12 500/1000", [12500, 1000], true],
+  ["fr", "expr", "3x^2 − 2,5x", "3*x^2-2.5*x", true], ["fr", "factors", "2^3 × 5", 40, true],
 ];
 function testParse() {
   let bad = 0, n = 0;
@@ -133,7 +144,8 @@ function typed(it) {
 // La misma respuesta escrita como la enseña el motor (con separador de miles: 12 500 · 12,500)
 function typedGrouped(it) {
   if (it.kind === "int" && Math.abs(it.ans) >= 1000) return WA.H.n(it.ans);
-  if (it.kind === "num" && Math.abs(it.ans) >= 1000 && Math.abs(it.ans * 1e6 - Math.round(it.ans * 1e6)) < 1e-6) return WA.H.dec(it.ans);
+  if (it.kind === "frac" && Math.max(Math.abs(it.ans[0]), it.ans[1]) >= 1000) return (it.ans[0] < 0 ? "−" : "") + WA.H.n(Math.abs(it.ans[0])) + "/" + WA.H.n(it.ans[1]);
+  if (it.kind === "num" && Math.abs(it.ans) >= 1000 &&Math.abs(it.ans * 1e6 - Math.round(it.ans * 1e6)) < 1e-6) return WA.H.dec(it.ans);
   return null;
 }
 

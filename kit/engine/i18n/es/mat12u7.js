@@ -6,9 +6,10 @@ const S = G.m12 = G.m12 || {};
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const pn = n => n < 0 ? `(${neg(n)})` : String(n);
 Object.assign(S, {
+  ord_l: "n",   // letra de la ordenada en el origen (y = mx + n): casilla y LaTeX del código
   lc_bz_q: f => `Sea ${f}. ¿En cuál de estos intervalos asegura el teorema de Bolzano que hay una raíz?`,
   lc_bz_qe: (eq, f) => `Para ver dónde tiene solución la ecuación ${eq}, se pasa todo a un lado: ${f} = 0. ¿En cuál de estos intervalos asegura el teorema de Bolzano que hay una solución?`,
-  lc_bz_why: ["f es suma de funciones continuas en ℝ, así que es continua en cualquier intervalo cerrado", "f es suma de funciones continuas para x &gt; 0 (ln x solo existe ahí), así que es continua en cualquier intervalo [a, b] con a &gt; 0", "f es resta de funciones continuas en ℝ, así que es continua en cualquier intervalo cerrado", "f es un polinomio, así que es continua en cualquier intervalo cerrado"],
+  lc_bz_why: ["La función f es suma de funciones continuas en ℝ, así que es continua en cualquier intervalo cerrado", "La función f es suma de funciones continuas para x &gt; 0 (ln x solo existe ahí), así que es continua en cualquier intervalo [a, b] con a &gt; 0", "La función f es resta de funciones continuas en ℝ, así que es continua en cualquier intervalo cerrado", "La función f es un polinomio, así que es continua en cualquier intervalo cerrado"],
   lc_bz_s: (why, a, b, vals) => `${why}. Valores en los extremos de las opciones: ${vals}. Solo en [${a}, ${b}] tienen signos distintos f(${a}) y f(${b}): por Bolzano hay al menos una raíz en <b>(${a}, ${b})</b>. En los otros intervalos f no cambia de signo (y Bolzano no asegura nada).`,
   lc_bz2_q: (eq, a, b) => `Para demostrar con el teorema de Bolzano que la ecuación ${eq} tiene una solución en (${a}, ${b}), se escribe como f(x) = 0. ¿Cuánto valen f(${a}) y f(${b})? (Dos decimales.)`,
   lc_bz2_s: (eq, f, why, a, fa, b, fb) => `1. Se pasa todo a un lado: ${eq} es ${f} = 0. 2. ${why}. 3. f(${a}) = <b>${fa}</b> y f(${b}) ≈ <b>${fb}</b>: tienen signos distintos. 4. Por el teorema de Bolzano, existe c ∈ (${a}, ${b}) con f(c) = 0, es decir, una solución de la ecuación.`,
@@ -43,7 +44,7 @@ Object.assign(S, {
     (k, k2, k2x) => `A la izquierda de ${k}, |x − ${k}| = −(x − ${k}) y f(x) = −(x − ${k})², con f′(x) = −2(x − ${k}) → 0; a la derecha, f(x) = (x − ${k})², con f′(x) = 2(x − ${k}) → 0. Las dos derivadas laterales valen 0: <b>sí</b> es derivable (es continua y no hace pico).`,
     (k, k2, k2x) => `Cerca de x = 0, x² − ${k2} es negativo (vale −${k2} en 0), así que f(x) = ${k2} − x² en todo un entorno de 0, que es un polinomio: <b>sí</b> es derivable, con f′(0) = 0. (Los únicos puntos dudosos son x = ±${k}, donde se anula lo de dentro.)`],
   dv_rp_q: (f, p, L) => `Halla a, b y c para que ${f} cumpla las hipótesis del teorema de Rolle en [0, ${L}].`,
-  dv_rp_s: (p, L, p2, p2x, a, b, c, x0) => `Hay que imponer tres cosas. Continuidad en x = ${p}: ${p2} + ${p}a = ${p}b + c. Derivabilidad en x = ${p}: f′ es 2x + a a la izquierda y b a la derecha, así que ${p2x} + a = b. Y f(0) = f(${L}): 0 = ${L}b + c. Sustituyendo b y c = −${L}b en la primera y despejando: <b>a = ${a}</b>, <b>b = ${b}</b> y <b>c = ${c}</b>. Entonces, para x &lt; ${p}, f′(x) = 2x + a se anula en ${x0}, dentro de (0, ${L}): es el punto que asegura Rolle.`,
+  dv_rp_s: (p, L, p2, p2x, a, b, c, x0) => `Hay que imponer tres cosas. Continuidad en x = ${p}: ${p2} + ${p === 1 ? "" : p}a = ${p === 1 ? "" : p}b + c. Derivabilidad en x = ${p}: f′ es 2x + a a la izquierda y b a la derecha, así que ${p2x} + a = b. Y f(0) = f(${L}): 0 = ${L}b + c. Sustituyendo b y c = −${L}b en la primera y despejando: <b>a = ${a}</b>, <b>b = ${b}</b> y <b>c = ${c}</b>. Entonces, para x &lt; ${p}, f′(x) = 2x + a se anula en ${x0}, dentro de (0, ${L}): es el punto que asegura Rolle.`,
   dv_hip_q: (f, a, b) => `¿Qué hipótesis del teorema de Rolle falla para ${f} en [${a}, ${b}]?`,
   dv_hip_o: ["No es continua en el intervalo", "No es derivable en el intervalo", "f(a) ≠ f(b)", "Ninguna: se cumplen todas"],
   dv_hip_s: [
@@ -52,7 +53,7 @@ Object.assign(S, {
     (k, a, b, fa, fb) => `Es un polinomio, así que es continua y derivable; pero f(${a}) = ${fa} y f(${b}) = ${fb} son distintos: falla <b>f(a) = f(b)</b>.`,
     (k, a, b, fa, fb, v, fd) => `Es un polinomio (continua y derivable) y f(${a}) = f(${b}) = ${v}: se cumplen <b>todas</b>. Por Rolle hay un c con f′(c) = 0: ${fd} se anula en el vértice de la parábola, que está dentro del intervalo.`],
   dv_nsol_q: e => `¿Cuántas soluciones reales tiene la ecuación ${e}?`,
-  dv_nsol_s: (m3, m, mm, fa, mp, fb, three) => `Con f(x) = x³ − ${m3}x + q: f′(x) = 3x² − ${m3} se anula solo en x = ${mm} y x = ${mp}. Por Rolle, entre dos raíces de f habría una de f′, así que f tiene <b>como mucho 3</b> raíces, una en cada tramo (−∞, ${mm}), (${mm}, ${mp}) y (${mp}, +∞). f(${mm}) = ${fa} y f(${mp}) = ${fb}. ` + (three ? `f(${mm}) &gt; 0 &gt; f(${mp}), y f va de −∞ a +∞: por Bolzano hay una raíz en cada tramo. <b>3 soluciones</b>.` : `Los dos tienen el mismo signo, así que f solo cambia de signo en uno de los tramos (Bolzano) y en los otros no se anula (es monótona en cada uno): <b>1 solución</b>.`),
+  dv_nsol_s: (m3, m, mm, fa, mp, fb, three, q) => `Con f(x) = x³ − ${m3}x ${q}: f′(x) = 3x² − ${m3} se anula solo en x = ${mm} y x = ${mp}. Por Rolle, entre dos raíces de f habría una de f′, así que f tiene <b>como mucho 3</b> raíces, una en cada tramo (−∞, ${mm}), (${mm}, ${mp}) y (${mp}, +∞). f(${mm}) = ${fa} y f(${mp}) = ${fb}. ` + (three ? `f(${mm}) &gt; 0 &gt; f(${mp}), y f va de −∞ a +∞: por Bolzano hay una raíz en cada tramo. <b>3 soluciones</b>.` : `Los dos tienen el mismo signo, así que f solo cambia de signo en uno de los tramos (Bolzano) y en los otros no se anula (es monótona en cada uno): <b>1 solución</b>.`),
   dv_tvm_q: (f, a, b) => `Para ${f} en [${a}, ${b}], halla el punto c que asegura el teorema del valor medio.`,
   dv_tvm_s: (a, b, chord, m, fd, eq, c, extra) => `Hipótesis: f es un polinomio, así que es continua en [${a}, ${b}] y derivable en (${a}, ${b}). Pendiente de la cuerda: (f(${b}) − f(${a}))/(${b} − ${a.startsWith("−") ? `(${a})` : a}) = ${chord} = ${m}. Como ${fd}, buscamos c con f′(c) = ${m}: ${eq} → <b>c = ${c}</b>, que está en (${a}, ${b}).${extra ? " " + extra : ""}`,
   dv_tvm_par: "(En una parábola, c es siempre el punto medio del intervalo.)",
@@ -65,7 +66,7 @@ Object.assign(S, {
   dv_lhe_q: e => `${e} es una indeterminación del tipo 1<sup>∞</sup> y vale e<sup>L</sup>. Calcula L tomando logaritmos.`,
   dv_lh2_s: [
     k => k === 1 ? `Es 0·∞. Se baja la x y se deja arriba el logaritmo (que se deriva fácil): x·ln x = ln x / (1/x), que es ∞/∞. Por L'Hôpital: (1/x)/(−1/x²) = −x → <b>0</b>.` : `Es 0·∞. Se baja la potencia y se deja arriba el logaritmo (que se deriva fácil): x<sup>${k}</sup>·ln x = ln x / x<sup>−${k}</sup>, que es ∞/∞. Por L'Hôpital: (1/x)/(−${k}x<sup>−${k + 1}</sup>) = −x<sup>${k}</sup>/${k} → <b>0</b>.`,
-    () => `Es ∞ − ∞: común denominador, (eˣ − 1 − x)/(x(eˣ − 1)), que es 0/0. Por L'Hôpital: (eˣ − 1)/(eˣ − 1 + x·eˣ), otra vez 0/0. Otra vez: eˣ/(2eˣ + x·eˣ) → 1/2 = <b>1/2</b>.`,
+    () => `Es ∞ − ∞: común denominador, (eˣ − 1 − x)/(x(eˣ − 1)), que es 0/0. Por L'Hôpital: (eˣ − 1)/(eˣ − 1 + x·eˣ), otra vez 0/0. Otra vez: eˣ/(2eˣ + x·eˣ) → <b>1/2</b>.`,
     (a, ax, a2, L) => `Si el límite es e<sup>L</sup>, L es el límite del logaritmo: ln((cos ${ax})<sup>1/x²</sup>) = ln(cos ${ax})/x², que es 0/0. Por L'Hôpital: (−${a === 1 ? "" : a}sen ${ax}/cos ${ax})/(2x) = −${a === 1 ? "" : a}tg ${ax}/(2x), otra vez 0/0. Otra vez: −${a2}/(cos² ${ax}·2) → −${a2}/2. <b>L = ${L}</b>.`],
   dv_lhp_qa: e => `¿Para qué valor de a es finito ${e}?`,
   dv_lhp_qv: e => `Sabiendo que a es el valor que hace finito ${e}, calcula el límite.`,
@@ -76,7 +77,7 @@ Object.assign(S, {
     (num, b, end) => `Indeterminación 0/0 (ln 1 = 0). Por L'Hôpital: la derivada de arriba es ${num} y la de abajo, ${b}: ${b === "1" ? num : `(${num})/${b}`} → ${end}.`,
     (s1, c2, end) => `Indeterminación 0/0. Por L'Hôpital: ${s1}/(2x), que sigue siendo 0/0; otra vez: ${c2}/2 → ${end}.`,
     (end) => `Indeterminación 0/0. L'Hôpital tres veces: (1 − cos x)/(3x²) → sen x/(6x) → cos x/6 → ${end}.`,
-    (chain, n, end) => `Indeterminación ∞/∞. Aplicando L'Hôpital ${n}: ${chain}. El numerador queda constante y el denominador eˣ crece sin límite: → ${end}.`,
+    (chain, n, end) => `Indeterminación ∞/∞. Aplicando L'Hôpital ${n === 1 ? "una vez" : `${n} veces`}: ${chain}. El numerador queda constante y el denominador eˣ crece sin límite: → ${end}.`,
     (b, a, end) => `Indeterminación 0/0 (ln 1 = 0). Por L'Hôpital: 2x / (1/(x − ${b})) = 2x·(x − ${b}) → 2·${a}·1 = ${end}.`],
   dv_caja_min: v8 => ` Comprobación: S″(x) = 2 + ${v8}/x³ &gt; 0 para x &gt; 0: es un <b>mínimo</b>.`,
   dv_cajat_q: V => `Se quiere fabricar una caja <b>con tapa</b>, de base cuadrada y volumen ${V} cm³, con la menor cantidad de material. ¿Qué dimensiones debe tener?`,
@@ -134,7 +135,7 @@ Object.assign(S, {
     "Es un cociente de polinomios: si el grado de arriba es mayor o igual, se divide; si no, se factoriza el denominador y se descompone en <b>fracciones simples</b>."],
   id_br_q: e => `Calcula ${e}.`,
   id_dec: " (Con dos decimales.)",
-  id_br_s: (F, b, a, Fb, Fa, d, v) => `Regla de Barrow: una primitiva es ${F}. F(${b}) = ${Fb} y F(${a}) = ${Fa} (¡cuidado con los signos al sustituir un número negativo!). La integral vale F(${b}) − F(${a}) = ${d} = <b>${v}</b>.`,
+  id_br_s: (F, b, a, Fb, Fa, d, v, ng) => `Regla de Barrow: una primitiva es ${F}. F(${b}) = ${Fb} y F(${a}) = ${Fa}${ng ? ` (¡cuidado con los signos al sustituir un número negativo!)` : ""}. La integral vale F(${b}) − F(${a}) = ${d} = <b>${v}</b>.`,
   id_abs_s: (c, I, v1, v2, v) => `Se quita el valor absoluto separando en x = ${c}, donde se anula lo de dentro: a la izquierda es negativo (se le cambia el signo) y a la derecha, positivo. ${I}. La primera vale ${v1} y la segunda ${v2} (son áreas de triángulos). Total: <b>${v}</b>.`,
   id_trs: [
     (a, m, r) => `Una primitiva de ${a}/x es ${a}·ln x (en [1, e<sup>${m}</sup>] x es positivo). F(e<sup>${m}</sup>) − F(1) = ${a.startsWith("−") ? `(${a})` : a}·${m} − ${a.startsWith("−") ? `(${a})` : a}·0 = <b>${r}</b>, porque ln e<sup>${m}</sup> = ${m} y ln 1 = 0.`,
@@ -150,7 +151,7 @@ Object.assign(S, {
   id_ar_s: (a, b, I, above, v) => `La curva corta al eje X en x = ${a} y x = ${b}, y entre ellos está ${above ? "por encima" : "por debajo"} del eje. Barrow: ${I}. El área es su valor absoluto: <b>${v}</b> u².`,
   id_ar2_q: (f, g) => `Calcula el área del recinto limitado por ${f} y ${g}.`,
   id_ar2_s: (a, b, I, v) => `Se cortan donde x² es igual a la recta: x = ${a} y x = ${b}. Entre ellos la recta está por encima, así que se integra «recta menos parábola»: ${I} = <b>${v}</b> u².`,
-  id_cub_s: (k, k2, P, h, v) => `x³ − ${k2 === 1 ? "" : k2}x = x(x − ${k})(x + ${k}) corta al eje en x = −${k}, 0 y ${k}: hay <b>dos recintos</b>, uno por encima del eje y otro por debajo. Una primitiva es ${P}. Entre −${k} y 0 la integral vale ${h}, y entre 0 y ${k}, −${h}: si se integrara de −${k} a ${k} de una vez, saldría 0. Se suman los valores absolutos: <b>${v}</b> u².`,
+  id_cub_s: (k, k2, P, h, v, mh) => `x³ − ${k2 === 1 ? "" : k2}x = x(x − ${k})(x + ${k}) corta al eje en x = −${k}, 0 y ${k}: hay <b>dos recintos</b>, uno por encima del eje y otro por debajo. Una primitiva es ${P}. Entre −${k} y 0 la integral vale ${h}, y entre 0 y ${k}, ${mh}: si se integrara de −${k} a ${k} de una vez, saldría 0. Se suman los valores absolutos: <b>${v}</b> u².`,
   id_sen_q: (f, b) => `Calcula el área del recinto limitado por ${f} y el eje X entre x = 0 y x = ${b}.`,
   id_sen_s: b => `sen x cambia de signo en cada múltiplo de π: ${b === 1 ? "entre 0 y π hay un recinto, por encima del eje" : `hay ${b} recintos, alternativamente por encima y por debajo del eje`}. En cada uno, |∫sen x dx| = |−cos x| entre sus extremos = 2. Área total: ${b}·2 = <b>${2 * b}</b> u².${b > 1 ? ` (La integral de 0 a ${b}π, sin separar, daría ${b % 2 ? 2 : 0}.)` : ""}`,
   id_ln_q: (f, x) => `Calcula el área del recinto limitado por ${f}, el eje X y la recta ${x}.`,
@@ -174,6 +175,7 @@ Object.assign(S, {
   pr_ok_q: (n, p) => `¿Se puede aproximar la binomial B(${n}; ${p}) por una normal?`,
   pr_ok_s: (n, p, np, nq, ok) => `La condición es n·p ≥ 5 y n·q ≥ 5. n·p = ${n}·${p} = ${np} y n·q = ${nq}: ` + (ok ? "se cumplen las dos, <b>sí</b>." : "alguno es menor que 5, <b>no</b> (la binomial está demasiado pegada a un extremo para parecerse a una campana)."),
   pr_ap_q: (n, p, ask, datos) => `X sigue una binomial B(${n}; ${p}). Aproximando por la normal (con la corrección de continuidad), calcula P(${ask}). (Datos de la tabla: ${datos}.)`,
+  pr_ap_tip2: (z1, z2) => `z₁ = ${z1} y z₂ = ${z2}`,
   pr_ap_s: (n, p, np, nq, mu, sd, ask, corr, tip, last, r) => `n·p = ${String(np).replace(".", ",")} ≥ 5 y n·q = ${String(nq).replace(".", ",")} ≥ 5: se puede aproximar por X′ ~ N(${mu}; ${sd}), con μ = n·p y σ = √(n·p·q). Corrección de continuidad: P(${ask}) ≈ P(${corr}). Tipificando: ${tip}. ${last.endsWith(`= ${r}`) ? last.slice(0, -r.length) + `<b>${r}</b>` : last}.`,
 });
 // ═════ Probabilidad condicionada e independencia (textos del generador añadido) ═════
@@ -225,13 +227,13 @@ S.BI = {
   n_q: (txt, c) => `${txt} (llamamos «éxito» a ese suceso). ¿Cuántas pruebas hacen falta, como mínimo, para que la probabilidad de al menos un éxito sea ${c} o más?`,
   n_s: (p, q, c, r, l, n, a, b) => `Con n pruebas, P(al menos uno) = 1 − P(ninguno) = 1 − ${q}ⁿ. Se pide 1 − ${q}ⁿ ≥ ${c}, es decir, ${q}ⁿ ≤ ${r}. Tomando logaritmos (y como ln ${q} es negativo, la desigualdad se da la vuelta): n ≥ ln ${r} / ln ${q} ≈ ${l}. El menor entero es <b>n = ${n}</b>. (Comprobación: ${q}<sup>${n - 1}</sup> ≈ ${a} todavía es mayor que ${r}, y ${q}<sup>${n}</sup> ≈ ${b} ya no.)`,
   ms_q: (txt, n) => `${txt}. Se observan ${n} casos al azar y X cuenta los éxitos. ¿Cuánto valen la media y la desviación típica de X? (Dos decimales.)`,
-  ms_s: (n, p, q, mu, npq, sd) => `X ~ B(${n}; ${p}): n pruebas independientes con la misma probabilidad de éxito. μ = n·p = ${n}·${p} = <b>${mu}</b> y σ = √(n·p·q) = √(${n}·${p}·${q}) = √${npq} ≈ <b>${sd}</b>.`,
+  ms_s: (n, p, q, mu, npq, sd, ex) => `X ~ B(${n}; ${p}): n pruebas independientes con la misma probabilidad de éxito. μ = n·p = ${n}·${p} = <b>${mu}</b> y σ = √(n·p·q) = √(${n}·${p}·${q}) = √${npq} ${ex ? "=" : "≈"} <b>${sd}</b>.`,
   eq_q: (txt, n, k) => `${txt}. Si se observan ${n} casos al azar, ¿qué probabilidad hay de que haya exactamente ${k} éxitos? (Cuatro decimales.)`,
   eq_s: (n, p, k, c, q, nk, v) => `X ~ B(${n}; ${p}). P(X = ${k}) = C(${n}, ${k})·${p}<sup>${k}</sup>·${q}<sup>${nk}</sup> = ${c}·${p}<sup>${k}</sup>·${q}<sup>${nk}</sup> ≈ <b>${v}</b>. (C(${n}, ${k}) cuenta las maneras de colocar los ${k} éxitos entre las ${n} pruebas.)`,
   w: ["al menos", "más de", "como mucho", "menos de"],
   rel: [k => `X ≥ ${k}`, k => `X &gt; ${k}, es decir, X ≥ ${k + 1}`, k => `X ≤ ${k}`, k => `X &lt; ${k}, es decir, X ≤ ${k - 1}`],
   tr_q: (txt, n, w, k) => `${txt}. Si se observan ${n} casos al azar, ¿qué probabilidad hay de que haya ${w} ${k} éxitos? (Cuatro decimales.)`,
-  tr_s: (n, p, w, k, rel, xs, terms, v) => `X ~ B(${n}; ${p}). Traducción: «${w} ${k}» es ${rel} (en la binomial, &gt; y ≥ no son lo mismo). Cuentan ${xs}: ${terms}. Sumando: <b>${v}</b>.`,
+  tr_s: (n, p, w, k, rel, xs, terms, v, one) => `X ~ B(${n}; ${p}). Traducción: «${w} ${k}» es ${rel} (en la binomial, &gt; y ≥ no son lo mismo). ${one ? `Solo cuenta ${xs}: P(${xs}) = <b>${v}</b>.` : `Cuentan ${xs}: ${terms}. Sumando: <b>${v}</b>.`}`,
 };
 S.NO = {
   // [contexto, μ, σ, unidad]
@@ -239,7 +241,7 @@ S.NO = {
     ["La duración de las baterías de un modelo de móvil", 30, 4, "h"], ["El tiempo que tarda un autobús en hacer su recorrido", 45, 5, "min"], ["La temperatura máxima de julio en una ciudad", 32, 3, "°C"]],
   d_q: (txt, mu, sd, rel, datos) => `${txt} sigue una distribución normal N(${mu}; ${sd}). Calcula P(${rel}). (Datos de la tabla: ${datos}.)`,
   d_s: (mu, sd, w, x1, z1, x2, z2, P1, P2, v) => `Se tipifica, Z = (X − μ)/σ: z = (${x1} − ${mu})/${sd} = ${z1}${w === 2 ? ` y z = (${x2} − ${mu})/${sd} = ${z2}` : ""}. ` + [
-    `P(X ≤ ${x1}) = P(Z ≤ ${z1}) = ${P1}${z1.startsWith("−") ? " (por simetría, 1 menos el dato de la tabla)" : ""} = <b>${v}</b>.`,
+    `P(X ≤ ${x1}) = P(Z ≤ ${z1}) = ${String(P1) === String(v) ? "" : `${P1} = `}<b>${v}</b>${z1.startsWith("−") ? " (por simetría, 1 menos el dato de la tabla)" : ""}.`,
     `P(X ≥ ${x1}) = 1 − P(Z ≤ ${z1}) = 1 − ${P1} = <b>${v}</b>.`,
     `P = P(Z ≤ ${z2}) − P(Z ≤ ${z1}) = ${P2} − ${P1} = <b>${v}</b>.`][w] + (z1.startsWith("−") && w !== 0 ? ` (Con z negativo, P(Z ≤ ${z1}) = 1 − P(Z ≤ ${z1.slice(1)}), por la simetría de la campana.)` : ""),
   i_q: (txt, mu, sd, pct, dato) => `${txt} sigue una distribución normal N(${mu}; ${sd}). ¿Qué valor solo es superado por el ${pct} %? (Dato de la tabla: ${dato}.)`,

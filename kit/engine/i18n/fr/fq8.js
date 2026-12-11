@@ -1,0 +1,502 @@
+/* WikiAula — textes de gen/fq8.js (Physique-chimie, 4e), en français de France.
+   Traduit par le G de 4e (2026-12-11). Collège : tutoiement et impératif (« Calcule… », « Convertis… »), solutions
+   avec « on ». Vocabulaire du cycle 4 (coordinacion_fq8.md) : masse volumique ρ, corps pur / corps simple / corps
+   composé, solution / soluté / solvant, concentration en masse C_m (g/L), modèle particulaire, liquéfaction (gaz →
+   liquide) et condensation (gaz → solide), transformation chimique, nombre stœchiométrique, v = Δx / t, P = m × g,
+   réaction du support R_N, somme des forces ΣF, constante de raideur k et allongement Δℓ, θ en °C (T = θ + 273),
+   U = R × I (loi d’Ohm), branchement en dérivation, E = P × Δt, levier : F_m (force motrice), F_r (force résistante),
+   d_m, d_r, genres inter-appui / inter-résistant / inter-moteur ; électrisation par influence ; ua.
+   Données de la France : kWh à 0,20 € (tarif Bleu d’EDF), prise à 230 V, alcool de pharmacie à 70° ou 90°,
+   12 000 km par an pour une voiture (SDES), canicule à Nîmes.
+   Typographie : S.fq8.post (appelé par gen/fq8.js sur l’exercice entier, y compris la solution des banques écrite par
+   gen/_common.js) met l’espace fine insécable avant ; : ! ? et %, l’espace insécable dans « » et entre un nombre et
+   son unité, groupe les entiers de 4 chiffres et plus (1 000, sauf une année entre parenthèses) et remplace par « × »
+   le « · » du code (facteurs de conversion). */
+"use strict";
+(function () {
+const G = window.WA.I18N.fr.gen;
+const S = G.fq8 = G.fq8 || {};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const neg = x => String(x).replace("-", "−");
+const par = x => (x < 0 ? "(" + neg(x) + ")" : String(x));   // négatif entre parenthèses dans une soustraction
+const VOY = /^[aeiouyéèêàâîôûœh]/i;
+const de = s => (VOY.test(s) ? "d’" : "de ") + s;     // d’eau, de fer
+const art = s => (VOY.test(s) ? "l’" : "le ") + s;    // l’eau, le fer (noms masculins ou élidés)
+const du = s => (VOY.test(s) ? "de l’" : "du ") + s;  // de l’eau, du fer
+const pl = (n, un, plusieurs) => `${n} ${Math.abs(n) <= 1 ? un : plusieurs}`;
+const il = s => (s.startsWith("une ") ? "elle" : "il");
+Object.assign(S, {
+  // ── textes des problèmes numériques ──
+  un_q: (v, u1, u2) => `Convertis ${v} ${u1} en ${u2}.`,
+  un_s: (v, u1, f, r, u2) => `${v} ${u1} × ${f} = <b>${r} ${u2}</b>`,
+  // masse volumique : valeurs du tableau de la leçon (nom, g/cm³, solide ?)
+  DE: {
+    cap,
+    mats: [["liège", 0.24, true], ["bois de pin", 0.5, true], ["huile d’olive", 0.92, false], ["eau", 1, false], ["eau de mer", 1.03, false],
+      ["aluminium", 2.7, true], ["fer", 7.9, true], ["plomb", 11.3, true], ["or", 19.3, true]],
+    liqs: [["eau", 1], ["huile d’olive", 0.92]],
+    q0: (m, V) => `Une substance a une masse de ${m} g et occupe un volume de ${V} cm³. Quelle est sa masse volumique, en g/cm³?`,
+    s0: (m, V, d, n) => `ρ = m / V = ${m} / ${V} = <b>${d} g/cm³</b>. D’après le tableau de la leçon, c’est ${art(n)}.`,
+    q1: (n, d, V) => `${cap(art(n))} a une masse volumique de ${d} g/cm³. Quelle est la masse, en grammes, d’un volume de ${V} cm³?`,
+    s1: (d, V, m) => `On isole la masse: m = ρ × V = ${d} × ${V} = <b>${m} g</b>`,
+    q1L: (n, d, L) => `${cap(art(n))} a une masse volumique de ${d} g/cm³. Quelle est la masse, en grammes, de ${L} L ${de(n)}?`,
+    s1L: (L, V, d, m) => `On convertit le volume en cm³: ${L} L = ${V} cm³. On isole la masse: m = ρ × V = ${d} × ${V} = <b>${m} g</b>`,
+    q2: (m, n, d) => `Quel volume, en cm³, occupe une masse de ${m} g ${de(n)}? (Masse volumique: ${d} g/cm³.)`,
+    s2: (m, d, V) => `On isole le volume: V = m / ρ = ${m} / ${d} = <b>${V} cm³</b>`,
+    q3: (m, V0, V1) => `Tu plonges une pièce métallique de ${m} g dans une éprouvette graduée qui contient ${V0} mL d’eau, et le niveau monte jusqu’à ${V1} mL. Quelle est la masse volumique de la pièce, en g/cm³?`,
+    s3: (V1, V0, dV, m, d, n) => `Volume de la pièce: V = ${V1} − ${V0} = ${dV} mL = ${dV} cm³. ρ = m / V = ${m} / ${dV} = <b>${d} g/cm³</b>: d’après le tableau, c’est ${art(n)}.`,
+    q4: (m, V, liq) => `Un objet de ${m} g occupe un volume de ${V} cm³. Flotte-t-il ou coule-t-il dans ${art(liq)}?`,
+    o4: ["Il flotte", "Il coule"],
+    s4: (m, V, d, liq, dl, fl) => `ρ = m / V = ${m} / ${V} = ${d} g/cm³. C’est ${fl ? "moins" : "plus"} que la masse volumique ${du(liq)} (${dl} g/cm³): <b>il ${fl ? "flotte" : "coule"}</b>.`,
+    q5: (m, V) => `Un objet plein de ${m} g occupe un volume de ${V} cm³. D’après le tableau des masses volumiques de la leçon, de quelle matière peut-il être fait?`,
+    s5: (m, V, d, n) => `ρ = m / V = ${m} / ${V} = ${d} g/cm³. Dans le tableau, c’est la masse volumique ${VOY.test(n) ? "de l’" : "du "}<b>${n}</b>.`,
+  },
+  // corps de fq8.estadoT, dans cet ordre : eau, éthanol, mercure, fer, dioxygène, plomb, acétone
+  et_n: ["l’eau", "l’éthanol", "le mercure", "le fer", "le dioxygène", "le plomb", "l’acétone"],
+  et_q: (name, f, e, t) => `${cap(name)} fond à ${neg(f)} °C et bout à ${neg(e)} °C (à la pression atmosphérique normale). Quel est son état physique à ${neg(t)} °C?`,
+  et_o: ["Solide", "Liquide", "Gazeux"],
+  et_s: (t, f, e, k) => { t = neg(t); f = neg(f); e = neg(e); return [`À ${t} °C, on est en dessous de la température de fusion (${f} °C): état <b>solide</b>.`, `À ${t} °C, on est entre la température de fusion (${f} °C) et la température d’ébullition (${e} °C): état <b>liquide</b>.`, `À ${t} °C, on est au-dessus de la température d’ébullition (${e} °C): état <b>gazeux</b>.`][k]; },
+  co_q: [(m, V) => `On dissout ${m} g de sel dans de l’eau et on obtient ${V} mL de solution. Quelle est la concentration en masse C<sub>m</sub> de la solution, en g/L?`,
+    (ms, md) => `On dissout ${ms} g de sucre dans ${md} g d’eau. Quel est le pourcentage massique de sucre dans la solution?`,
+    (c, V) => `Quelle masse de soluté, en grammes, y a-t-il dans ${V} mL d’une solution de concentration en masse ${c} g/L?`,
+    (what, V, p, sol) => `${cap(what)} de ${V} mL contient ${p} % vol ${de(sol)}. Quel volume ${de(sol)}, en millilitres, contient-il?`,
+    (s, w) => `À 20 °C, on peut dissoudre au maximum 36 g de sel dans 100 g d’eau. Tu verses ${s} g de sel dans ${w} g d’eau à 20 °C et tu mélanges. Quelle masse de sel, en grammes, reste non dissoute?`],
+  co_s: [(m, V, L, r) => `On convertit le volume en litres: ${V} mL = ${L} L. C<sub>m</sub> = m / V = ${m} / ${L} = <b>${r} g/L</b>`,
+    (ms, md, tot, r) => `Masse de la solution = masse du soluté + masse du solvant = ${ms} + ${md} = ${tot} g. Pourcentage massique = ${ms} / ${tot} × 100 = <b>${r} %</b>`,
+    (c, V, L, r) => `On convertit le volume en litres: ${V} mL = ${L} L. On isole la masse: m = C<sub>m</sub> × V = ${c} × ${L} = <b>${r} g</b>`,
+    (p, sol, V, r) => `${p} % vol signifie ${p} mL ${de(sol)} dans 100 mL de mélange. V = ${V} × ${p} / 100 = <b>${r} mL</b>`,
+    (w, mx, s, r) => w == 100 ? `Dans 100 g d’eau, on peut dissoudre au maximum 36 g de sel. Il reste ${s} − 36 = <b>${r} g</b> de sel non dissous: la solution est saturée.`
+      : `Dans ${w} g d’eau, on peut dissoudre au maximum 36 × ${w} / 100 = ${mx} g de sel. Il reste ${s} − ${mx} = <b>${r} g</b> de sel non dissous: la solution est saturée.`],
+  // alcool de pharmacie : 70° ou 90° en France (96 % vol en Espagne)
+  co_vol: [["un flacon d’alcool de pharmacie", [70, 90], "alcool pur"], ["un soda", [5, 8, 10, 12], "jus de fruits"], ["un flacon d’eau de Cologne", [70, 75, 80], "alcool"]],
+  // couples de fq8.lavoisier (proportions en masse dans le code : 7:4, 3:8, 3:2, 2:1, 1:8, 46:71)
+  la_n: [["fer", "soufre"], ["carbone", "dioxygène"], ["magnésium", "dioxygène"], ["cuivre", "soufre"], ["dihydrogène", "dioxygène"], ["sodium", "dichlore"]],
+  la_q: [(a, b, A, B) => `${a} g ${de(A)} ${a == 1 ? "réagit" : "réagissent"} exactement avec ${b} g ${de(B)}. Quelle masse de produit obtient-on?`,
+    (a, p, A, B) => `${a} g ${de(A)} ${a == 1 ? "réagit" : "réagissent"} avec ${du(B)} et on obtient ${p} g de produit. Quelle masse ${de(B)}, en grammes, a réagi?`,
+    (eq, el) => `Dans la réaction ${eq}, combien d’atomes ${de(el)} y a-t-il de chaque côté de la flèche?`],
+  la_s: [(a, b, r) => `Loi de Lavoisier: la masse des produits est égale à celle des réactifs. ${a} + ${b} = <b>${r} g</b>.`,
+    (p, a, r, A, B) => `Loi de Lavoisier: masse ${de(A)} + masse ${de(B)} = ${p} g. Masse ${de(B)} = ${p} − ${a} = <b>${r} g</b>.`,
+    (izq, der, n) => `Nombre d’atomes = nombre stœchiométrique × indice. Réactifs: ${izq}. Produits: ${der}. Il y en a <b>${n}</b> de chaque côté: les atomes se conservent.`],
+  // [équation, [[élément, atomes de chaque côté, décompte dans les réactifs, décompte dans les produits], …]]
+  LA_EQ: [
+    ["CH₄ + 2 O₂ → CO₂ + 2 H₂O", [["hydrogène", 4, "4 dans CH₄", "2 × 2 = 4 dans les deux molécules H₂O"], ["oxygène", 4, "2 × 2 = 4 dans les deux molécules O₂", "2 dans CO₂ et 2 × 1 = 2 dans l’eau, 2 + 2 = 4"]]],
+    ["2 H₂ + O₂ → 2 H₂O", [["hydrogène", 4, "2 × 2 = 4", "2 × 2 = 4"], ["oxygène", 2, "2 dans O₂", "2 × 1 = 2"]]],
+    ["2 Mg + O₂ → 2 MgO", [["magnésium", 2, "2 × 1 = 2", "2 × 1 = 2"], ["oxygène", 2, "2 dans O₂", "2 × 1 = 2"]]],
+    ["N₂ + 3 H₂ → 2 NH₃", [["hydrogène", 6, "3 × 2 = 6", "2 × 3 = 6"], ["azote", 2, "2 dans N₂", "2 × 1 = 2"]]],
+    ["C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O", [["carbone", 3, "3 dans C₃H₈", "3 × 1 = 3"], ["hydrogène", 8, "8 dans C₃H₈", "4 × 2 = 8"], ["oxygène", 10, "5 × 2 = 10", "3 × 2 + 4 × 1 = 6 + 4 = 10"]]],
+    ["2 H₂O → 2 H₂ + O₂", [["hydrogène", 4, "2 × 2 = 4", "2 × 2 = 4"], ["oxygène", 2, "2 × 1 = 2", "2 dans O₂"]]],
+    ["2 Na + Cl₂ → 2 NaCl", [["sodium", 2, "2 × 1 = 2", "2 × 1 = 2"], ["chlore", 2, "2 dans Cl₂", "2 × 1 = 2"]]],
+    ["CaCO₃ → CaO + CO₂", [["oxygène", 3, "3 dans CaCO₃", "1 dans CaO et 2 dans CO₂, 1 + 2 = 3"]]],
+    ["2 CO + O₂ → 2 CO₂", [["carbone", 2, "2 × 1 = 2", "2 × 1 = 2"], ["oxygène", 4, "2 × 1 = 2 dans CO et 2 dans O₂, 2 + 2 = 4", "2 × 2 = 4"]]],
+    ["C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O", [["carbone", 2, "2 dans C₂H₆O", "2 × 1 = 2"], ["hydrogène", 6, "6 dans C₂H₆O", "3 × 2 = 6"], ["oxygène", 7, "1 dans C₂H₆O et 3 × 2 = 6 dans O₂, 1 + 6 = 7", "2 × 2 + 3 × 1 = 4 + 3 = 7"]]],
+  ],
+  // [question, options (la bonne d’abord), explication]
+  LA_ABIERTO: [
+    ["Tu brûles 10 g de papier dans une assiette et il reste 1 g de cendres. Où sont passés les 9 autres grammes?", ["Dans les gaz partis dans l’air (dioxyde de carbone et vapeur d’eau)", "Ils ont disparu: quand on brûle quelque chose, la masse se perd", "Ils se sont transformés en lumière et en chaleur"], "La masse se conserve: les gaz de la combustion s’échappent dans l’air. Dans un récipient fermé, la balance indiquerait la même valeur."],
+    ["Un clou en fer rouille à l’air et, quand on le pèse, sa masse a augmenté. Pourquoi?", ["Il s’est combiné au dioxygène de l’air", "La rouille apparaît à partir de rien", "L’humidité l’a rendu plus dense"], "La rouille, c’est du fer combiné au dioxygène de l’air: la masse gagnée est celle du dioxygène qui a réagi."],
+    ["Tu mélanges du vinaigre et du bicarbonate de soude dans un verre ouvert posé sur une balance. Qu’indique la balance à la fin?", ["Moins qu’au début, car le dioxyde de carbone s’échappe", "La même valeur, car la masse se conserve", "Plus, car une nouvelle espèce chimique se forme"], "La masse totale se conserve, mais le gaz part dans l’air et la balance ne le pèse plus. Dans un récipient fermé, elle indiquerait la même valeur."],
+    ["Tu refais la réaction du vinaigre et du bicarbonate dans une bouteille bien fermée posée sur la balance. Qu’indique la balance à la fin?", ["La même valeur qu’au début", "Moins, car un gaz se forme", "Plus, car un gaz se forme"], "Le gaz ne peut pas sortir: la masse des produits est égale à celle des réactifs."],
+    ["Tu brûles un ruban de magnésium et la cendre est plus lourde que le ruban. La loi de Lavoisier est-elle fausse?", ["Non: la cendre contient du dioxygène de l’air, qu’on n’avait pas pesé", "Oui: de la masse a été créée", "Oui: le feu a une masse"], "Magnésium + dioxygène → oxyde de magnésium. Si on pèse aussi le dioxygène qui réagit, la masse se conserve."],
+  ],
+  dz_q: (x0, x1, x2) => `Un cycliste part de x = ${x0} m, va jusqu’à x = ${x1} m, puis revient jusqu’à x = ${neg(x2)} m. Calcule la distance parcourue et le déplacement (en m).`,
+  dz_f: ["Distance parcourue", "Déplacement"],
+  dz_s: (x0, x1, x2, d, D) => `Aller: ${x1} − ${x0} = ${x1 - x0} m. Retour: ${x1} − ${par(x2)} = ${x1 - x2} m. Distance parcourue: ${x1 - x0} + ${x1 - x2} = <b>${d} m</b>. Déplacement: Δx = x<sub>f</sub> − x<sub>i</sub> = ${neg(x2)} − ${x0} = <b>${neg(D)} m</b>.`,
+  ve_q: [(d, t) => `Un cycliste parcourt ${d} m en ${t} s en ligne droite. Quelle est sa vitesse moyenne, en m/s?`,
+    (v, t) => `Une voiture roule à ${v} km/h pendant ${t} h. Quelle distance parcourt-elle (en km)?`,
+    (d, v) => `Combien d’heures met un train pour parcourir ${d} km à ${v} km/h?`,
+    v => `Convertis ${v} km/h en m/s.`,
+    (x0, v, t) => `Une voiture passe à la position x = ${x0} m d’une route rectiligne et avance à la vitesse constante de ${v} m/s. À quelle position, en mètres, sera-t-elle ${t} s plus tard?`,
+    (who, v, min) => `${who} à ${v} m/s pendant ${min} minutes en ligne droite. Quelle distance parcourt-${who.startsWith("Une") ? "elle" : "il"}, en mètres?`],
+  ve_s: [(d, t, r) => `Données: Δx = ${d} m, t = ${t} s. v = Δx / t = ${d} / ${t} = <b>${r} m/s</b>`,
+    (v, t, r) => `Δx = v × t = ${v} × ${t} = <b>${r} km</b> (des km/h multipliés par des heures donnent des km)`,
+    (d, v, r) => `On isole la durée: t = Δx / v = ${d} / ${v} = <b>${r} h</b>`,
+    (v, r) => `Pour passer des km/h aux m/s, on divise par 3,6: ${v} / 3,6 = <b>${r} m/s</b>`,
+    (x0, v, t, vt, x) => `Mouvement rectiligne uniforme: x = x₀ + v × t = ${x0} + ${v} × ${t} = ${x0} + ${vt} = <b>${x} m</b>`,
+    (min, s, v, d) => `D’abord, la durée en secondes: t = ${min} × 60 = ${s} s. Δx = v × t = ${v} × ${s} = <b>${d} m</b>`],
+  ve_quien: [["Une personne marche", [1.2, 1.3, 1.4, 1.5]], ["Un cycliste pédale", [4, 5, 6]], ["Une coureuse trottine", [2.5, 3, 3.5]]],
+  ac_q: [(v0, v, t) => `Un véhicule passe de ${v0} m/s à ${v} m/s en ${t} s. Quelle est son accélération (en m/s²)?`,
+    (v0, a, t) => `Un objet roule à ${v0} m/s et subit une accélération de ${a} m/s² pendant ${t} s. Quelle vitesse atteint-il (en m/s)?`,
+    t => `On lâche une pierre du haut d’une falaise, sans vitesse initiale. En négligeant les frottements de l’air, quelle est sa vitesse ${t} s après l’avoir lâchée, en m/s? (g = 9,8 m/s²)`,
+    (kmh, t) => `Une voiture passe de 0 à ${kmh} km/h en ${t} s. Quelle est son accélération, en m/s²?`,
+    (v0, a) => `Une voiture roule à ${v0} m/s et freine avec une accélération de −${a} m/s². Combien de secondes lui faut-il pour s’arrêter?`],
+  ac_s: [(v, v0, t, r) => `a = (v − v₀) / t = (${v} − ${v0}) / ${t} = <b>${r} m/s²</b>`, (v0, a, t, r) => `v = v₀ + a × t = ${v0} + ${a} × ${t} = <b>${r} m/s</b>`,
+    (t, v) => `Elle part du repos (v₀ = 0) et gagne 9,8 m/s chaque seconde: v = v₀ + g × t = 0 + 9,8 × ${t} = <b>${v} m/s</b>`,
+    (kmh, ms, t, a) => `D’abord, la vitesse en m/s: ${kmh} / 3,6 = ${ms} m/s. a = (v − v₀) / t = (${ms} − 0) / ${t} = <b>${a} m/s²</b>`,
+    (v0, a, t) => `Elle perd ${a} m/s chaque seconde et s’arrête quand sa vitesse vaut 0: t = ${v0} / ${a} = <b>${t} s</b>`],
+  ho_q: [(k, cm) => `Un ressort de constante de raideur ${k} N/m s’allonge de ${cm} cm. Quelle force (en N) s’exerce sur lui?`,
+    (k, F) => `De combien de centimètres s’allonge un ressort de constante de raideur ${k} N/m quand on lui applique une force de ${F} N?`,
+    (F, cm) => `Un ressort s’allonge de ${cm} cm quand on y suspend un objet de poids ${F} N. Quelle est sa constante de raideur (en N/m)?`,
+    (a, F1, F2) => `Un ressort s’allonge de ${a} cm quand on y suspend un objet de poids ${F1} N. De combien de centimètres s’allongera-t-il avec ${F2} N?`],
+  ho_s: [(k, cm, m, r) => `On convertit en mètres: Δℓ = ${cm} cm = ${m} m. F = k × Δℓ = ${k} × ${m} = <b>${r} N</b>`,
+    (F, k, m, r) => `On isole l’allongement: Δℓ = F / k = ${F} / ${k} = ${m} m. En centimètres: ${m} m = <b>${r} cm</b>`,
+    (F, cm, m, r) => `On convertit en mètres: Δℓ = ${cm} cm = ${m} m. k = F / Δℓ = ${F} / ${m} = <b>${r} N/m</b>`,
+    (a, F1, r, F2, b) => `L’allongement est proportionnel à la force: ${a} cm / ${F1} N = ${r} cm par newton. Avec ${F2} N: ${F2} × ${r} = <b>${b} cm</b>`],
+  pe_lugares: [["la Terre", 9.8], ["la Lune", 1.6], ["Mars", 3.7], ["Jupiter", 24.8]],
+  pe_objs: [["un livre", [0.5, 1, 1.5, 2]], ["un pot de fleurs", [2, 3, 4, 5]], ["une caisse à outils", [5, 8, 10, 12]], ["un sac de pommes de terre", [10, 15, 20, 25]]],
+  pe_q: [(m, w, g) => `Quel est le poids, en newtons, d’un corps de masse ${m} kg sur ${w}? (g = ${g} N/kg)`,
+    P => `Un objet pèse ${P} N sur la Terre (g = 9,8 N/kg). Quelle est sa masse, en kilogrammes?`,
+    (obj, m) => `${cap(obj)} de ${m} kg repose immobile sur une table. Que vaut la réaction du support exercée par la table, en newtons? (g = 9,8 N/kg)`,
+    (F, f) => `Tu pousses une caisse avec une force de ${F} N, et les frottements valent ${f} N. Que vaut la somme des forces, en newtons?`,
+    (a, b, f) => `Deux amis poussent une caisse dans le même sens, avec des forces de ${a} N et de ${b} N, et les frottements valent ${f} N. Que vaut la somme des forces, en newtons?`,
+    F => `Tu pousses une caisse avec une force de ${F} N, mais elle ne bouge pas. Que vaut la force de frottement, en newtons?`],
+  pe_s: [(m, g, r) => `P = m × g = ${m} × ${g} = <b>${r} N</b>`,
+    (P, r) => `On isole la masse dans P = m × g: m = P / g = ${P} / 9,8 = <b>${r} kg</b>`,
+    (m, N) => `L’objet est immobile: la réaction du support compense le poids. R<sub>N</sub> = P = m × g = ${m} × 9,8 = <b>${N} N</b>, vers le haut.`,
+    (F, f, r) => `Les deux forces sont horizontales et de sens opposés: on les soustrait. ΣF = ${F} − ${f} = <b>${r} N</b>, dans le sens de la poussée.`,
+    (a, b, f, r) => `Les poussées sont de même sens et s’additionnent; les frottements sont de sens opposé et se soustraient: ΣF = ${a} + ${b} − ${f} = <b>${r} N</b>.`,
+    F => `Si la caisse ne bouge pas, les forces se compensent: les frottements valent autant que ta poussée, <b>${F} N</b>, dans le sens opposé.`],
+  al_destinos: [["la Terre", 150000000], ["Mercure", 58000000], ["Vénus", 108000000], ["Mars", 228000000], ["Jupiter", 778000000], ["Saturne", 1430000000], ["Neptune", 4500000000], ["la Lune", 384000]],
+  al_planetas: [["Mercure", 0.4], ["Vénus", 0.7], ["Mars", 1.5], ["Jupiter", 5.2], ["Saturne", 9.5], ["Uranus", 19.2], ["Neptune", 30]],
+  al_q: [(name, d) => `La lumière se propage à 300000 km/s. Combien de secondes met la lumière réfléchie par ${name}, qui se trouve à ${d} km, pour nous parvenir?`,
+    (name, dm) => `La lumière du Soleil se propage à 300000 km/s. Combien de minutes met-elle pour arriver jusqu’à ${name}, qui se trouve à ${dm} millions de km? (Arrondis au dixième.)`,
+    s => `Quelle distance, en km, la lumière parcourt-elle en ${s} s? (La lumière se propage à 300000 km/s.)`,
+    (p, ua) => `${p} est à ${ua} ua du Soleil. À combien de millions de kilomètres cela correspond-il? (1 ua = 150 millions de km.)`,
+    (p, mk) => `${p} est à environ ${mk} millions de kilomètres du Soleil. Combien d’unités astronomiques (ua) cela fait-il? (1 ua = 150 millions de km.)`],
+  al_s: [(d, r) => `t = Δx / v = ${d} / 300000 = <b>${r} s</b>: on voit la Lune telle qu’elle était il y a un peu plus d’une seconde.`,
+    (d, s, mi) => `t = Δx / v = ${d} / 300000 = ${s} s. En minutes: ${s} / 60 = <b>${mi} min</b>`,
+    (s, r) => `Δx = v × t = 300000 × ${s} = <b>${r} km</b>`,
+    (ua, r) => `${ua} × 150 = <b>${r} millions de km</b>`,
+    (mk, r) => `${mk} / 150 = <b>${r} ua</b>`],
+  ju_q: [k => `Convertis ${k} kWh en joules.`,
+    (food, k) => `${cap(food)} apporte ${k} kcal. Combien de joules cela fait-il? (1 cal = 4,18 J)`,
+    (ap, W, h) => `${cap(ap)} de ${W} W fonctionne pendant ${h} h. Combien de kWh consomme-t-${il(ap)}?`,
+    (ap, W, h) => `${cap(ap)} de ${W} W fonctionne ${h} h par jour pendant 30 jours. Si le kWh coûte 0,20 €, combien cela coûte-t-il, en euros? (Donne le résultat avec deux décimales.)`,
+    (maq, Ein, Eu) => `${maq} reçoit ${Ein} J d’énergie et fournit ${Eu} J d’énergie utile. Quel est son rendement, en %?`],
+  ju_s: [(k, r) => `1 kWh = 3600000 J, donc ${k} kWh = ${k} × 3600000 = <b>${r} J</b>`,
+    (k, cal, r) => `${k} kcal = ${k} × 1000 = ${cal} cal. ${cal} × 4,18 = <b>${r} J</b>`,
+    (W, kW, h, E) => `On convertit la puissance en kilowatts: ${W} W = ${kW} kW. E = P × Δt = ${kW} × ${h} = <b>${E} kWh</b>`,
+    (W, kW, h, hh, E, c4, c, ex, cm) => `${W} W = ${kW} kW. Durée: Δt = ${h} × 30 = ${hh} h. E = P × Δt = ${kW} × ${hh} = ${E} kWh. Coût: ${E} × 0,20 = ${ex ? "" : c4 + " ≈ "}<b>${cm}</b>`,
+    (Eu, Ein, r, rest) => `Rendement = E<sub>utile</sub> / E<sub>consommée</sub> × 100 = ${Eu} / ${Ein} × 100 = <b>${r} %</b>. Le reste, ${rest} J, est surtout dissipé sous forme d’énergie thermique (chaleur).`],
+  ju_kwh: 0.2,   // prix du kWh dans ju_q[3]/ju_s[3] (tarif Bleu d’EDF, 0,1952 € TTC en 2025 ; le texte l’écrit à la main : « 0,20 € »)
+  ju_comida: [["un yaourt", [80, 100, 120]], ["une pomme", [50, 60, 70, 80]], ["une banane", [90, 100, 110]], ["un verre de lait", [120, 130, 150]], ["une barre de céréales", [90, 120, 150]], ["un sandwich", [250, 300, 350, 400]]],
+  // [appareil, puissances en W, durées d’utilisation raisonnables]
+  ju_aparatos: [["un sèche-cheveux", [1500, 2000], [0.25, 0.5]], ["un four", [2000, 2500], [0.5, 1, 1.5, 2]], ["un four à micro-ondes", [800, 1000], [0.25, 0.5]], ["un ordinateur", [200, 300], [2, 3, 4, 5]],
+    ["un téléviseur", [100, 150], [2, 3, 4]], ["un radiateur électrique", [1000, 2000], [2, 3, 4]], ["une lampe LED", [8, 10, 12], [3, 4, 5, 6]]],
+  ju_maquinas: [["Un moteur électrique", [75, 80, 85, 90]], ["Une lampe LED", [35, 40, 45]], ["Une ampoule à incandescence", [5]], ["Un moteur à essence", [20, 25, 30]], ["Un panneau solaire", [15, 20]]],
+  kv_q: [c => `Convertis ${c} °C en kelvins.`, k => `Convertis ${k} K en degrés Celsius.`,
+    (n, c) => `${cap(n)} est à ${c} °C. À combien de kelvins cela correspond-il?`, (n, k) => `${cap(n)} est à ${k} K. Combien de degrés Celsius cela fait-il?`],
+  kv_s: [(c, r) => `T = θ + 273 = ${c} + 273 = <b>${r} K</b>`, (k, r) => `θ = T − 273 = ${k} − 273 = <b>${r} °C</b>`],
+  kv_celsius: [["un four de cuisine", 220], ["le corps humain", 37], ["l’air de l’Antarctique en hiver", -60], ["l’eau qui bout", 100], ["la glace qui fond", 0],
+    ["l’air d’un après-midi de canicule à Nîmes", 40], ["un congélateur", -18], ["la lave d’un volcan", 1100], ["la carboglace", -78], ["une tasse de café qu’on vient de préparer", 80], ["l’azote liquide", -196]],
+  kv_kelvin: [["la surface de Vénus", 737], ["le zéro absolu", 0], ["une pièce agréable", 293], ["le dihydrogène liquide", 20], ["la surface du Soleil", 5800],
+    ["la surface de Pluton", 40], ["l’intérieur d’un réfrigérateur", 278], ["l’azote liquide", 77]],
+  oh_q: [(V, R) => `Un conducteur ohmique de résistance ${R} Ω est soumis à une tension de ${V} V. Quelle est l’intensité du courant qui le traverse (en A)?`,
+    (I, R) => `Quelle tension (en V) faut-il appliquer pour qu’un courant de ${I} A traverse une résistance de ${R} Ω?`,
+    (V, I) => `Un appareil branché sous une tension de ${V} V est traversé par un courant de ${I} A. Quelle est sa résistance (en Ω)?`,
+    (R1, R2, V) => `Deux résistances de ${R1} Ω et de ${R2} Ω sont branchées en série aux bornes d’un générateur de ${V} V. Quelle est l’intensité du courant, en ampères?`,
+    (mA, R) => `Quelle tension, en volts, faut-il appliquer pour qu’un courant de ${mA} mA traverse une résistance de ${R} Ω?`,
+    (R, V) => `Deux lampes identiques de résistance ${R} Ω sont branchées en dérivation aux bornes d’une pile de ${V} V (on considère qu’elles se comportent comme des conducteurs ohmiques). Quelle est l’intensité du courant dans chaque lampe? Et celle du courant débité par la pile? (En ampères.)`],
+  oh_f: ["Dans chaque lampe", "Débitée par la pile"],
+  oh_red: 230,   // tension de la prise de courant, en V (un appareil branché sur le secteur dans fq8.ohm)
+  oh_s: [(V, R, r) => `Loi d’Ohm: I = U / R = ${V} / ${R} = <b>${r} A</b>`, (I, R, r) => `Loi d’Ohm: U = R × I = ${R} × ${I} = <b>${r} V</b>`, (V, I, r) => `Loi d’Ohm: R = U / I = ${V} / ${I} = <b>${r} Ω</b>`,
+    (R1, R2, Rt, V, I) => `En série, les résistances s’additionnent: résistance totale = ${R1} + ${R2} = ${Rt} Ω. I = U / R = ${V} / ${Rt} = <b>${I} A</b>`,
+    (mA, I, R, V) => `D’abord, l’intensité en ampères: ${mA} mA = ${I} A. U = R × I = ${R} × ${I} = <b>${V} V</b>`,
+    (V, R, i, t) => `En dérivation, chaque lampe est soumise à toute la tension de la pile: I = U / R = ${V} / ${R} = ${i} A dans chacune. La pile débite la somme des deux (loi des nœuds): ${i} + ${i} = <b>${t} A</b>`],
+  // l’atome : Z, électrons, quel élément et atomes d’une formule
+  AT: {
+    els: [[1, "hydrogène", "H"], [2, "hélium", "He"], [3, "lithium", "Li"], [4, "béryllium", "Be"], [5, "bore", "B"], [6, "carbone", "C"], [7, "azote", "N"], [8, "oxygène", "O"],
+      [9, "fluor", "F"], [10, "néon", "Ne"], [11, "sodium", "Na"], [12, "magnésium", "Mg"], [13, "aluminium", "Al"], [14, "silicium", "Si"], [15, "phosphore", "P"], [16, "soufre", "S"],
+      [17, "chlore", "Cl"], [18, "argon", "Ar"], [19, "potassium", "K"], [20, "calcium", "Ca"], [26, "fer", "Fe"], [29, "cuivre", "Cu"], [30, "zinc", "Zn"]],
+    nom: e => `${cap(e[1])} (${e[2]})`,
+    q0: (n, s, Z) => `Un atome neutre ${de(n)} (${s}) a pour numéro atomique Z = ${Z}. Combien d’électrons possède-t-il?`,
+    s0: Z => `Z est le nombre de protons: ${Z}. Un atome neutre possède autant d’électrons que de protons: <b>${pl(Z, "électron", "électrons")}</b>.`,
+    q1: (e, nn) => `Un atome neutre possède ${pl(e, "électron", "électrons")} et ${pl(nn, "neutron", "neutrons")}. Quel est son numéro atomique Z?`,
+    s1: Z => `Un atome neutre possède autant de protons que d’électrons: ${Z}. Z est le nombre de protons: <b>Z = ${Z}</b>. Les neutrons ne comptent pas.`,
+    q2: Z => `Un atome possède ${pl(Z, "proton", "protons")}. De quel élément s’agit-il? (Cherche son numéro atomique dans le tableau périodique de la leçon.)`,
+    s2: (Z, n, s) => `Son numéro atomique est Z = ${Z}. Dans le tableau, l’élément numéro ${Z} est ${VOY.test(n) ? "l’" : "le "}<b>${n} (${s})</b>.`,
+    // [« de … », formule, [[élément, atomes], …]]
+    forms: [["de l’eau", "H₂O", [["hydrogène", 2], ["oxygène", 1]]], ["du dioxyde de carbone", "CO₂", [["carbone", 1], ["oxygène", 2]]], ["de l’ammoniac", "NH₃", [["azote", 1], ["hydrogène", 3]]],
+      ["du méthane", "CH₄", [["carbone", 1], ["hydrogène", 4]]], ["de l’acide sulfurique", "H₂SO₄", [["hydrogène", 2], ["soufre", 1], ["oxygène", 4]]],
+      ["du carbonate de calcium (le calcaire)", "CaCO₃", [["calcium", 1], ["carbone", 1], ["oxygène", 3]]], ["de l’éthanol (l’alcool)", "C₂H₆O", [["carbone", 2], ["hydrogène", 6], ["oxygène", 1]]],
+      ["du glucose", "C₆H₁₂O₆", [["carbone", 6], ["hydrogène", 12], ["oxygène", 6]]], ["de l’ozone", "O₃", [["oxygène", 3]]], ["de l’acide nitrique", "HNO₃", [["hydrogène", 1], ["azote", 1], ["oxygène", 3]]],
+      ["du propane", "C₃H₈", [["carbone", 3], ["hydrogène", 8]]], ["de l’hydrogénocarbonate de sodium (le bicarbonate de soude)", "NaHCO₃", [["sodium", 1], ["hydrogène", 1], ["carbone", 1], ["oxygène", 3]]],
+      ["de l’eau oxygénée", "H₂O₂", [["hydrogène", 2], ["oxygène", 2]]], ["du chlorure de sodium (le sel de cuisine)", "NaCl", [["sodium", 1], ["chlore", 1]]]],
+    q3: (nom, f) => `Combien d’atomes y a-t-il au total dans la formule ${nom}, ${f}?`,
+    s3: (parts, tot) => parts.length === 1 ? `L’indice indique ${tot} atomes ${de(parts[0][0])}: <b>${tot}</b>.`
+      : `On additionne les indices (un symbole sans indice compte pour 1): ${parts.map(p => `${pl(p[1], "atome", "atomes")} ${de(p[0])}`).join(", ")}. Total: ${parts.map(p => p[1]).join(" + ")} = <b>${tot}</b> atomes.`,
+    q3el: (el, f, nom) => `Combien d’atomes ${de(el)} y a-t-il dans la formule ${nom}, ${f}?`,
+    s3el: (el, c) => `C’est l’indice placé après le symbole ${du(el)} (sans indice, il vaut 1): <b>${c}</b>.`,
+  },
+  am_g: [100, 110, 120, 130, 150, 180],   // g de CO₂ par km (voitures européennes : comme en Espagne)
+  am_km: [50, 100, 200, 250, 500, 1000, 12000],   // 12 000 km : ce que parcourt en moyenne une voiture en France en un an (SDES)
+  am_q: (g, km) => `Une voiture émet ${g} g de CO₂ par kilomètre. Quelle masse de CO₂, en kilogrammes, émet-elle en ${km} km?`,
+  am_s: (g, km, t, kg) => `Masse en grammes: ${g} × ${km} = ${t} g. On convertit en kilogrammes: ${t} / 1000 = <b>${kg} kg</b>`,
+  ca_q: [(p, e) => `Un corps possède ${pl(p, "proton", "protons")} et ${pl(e, "électron", "électrons")}. Quelle est sa charge, en charges élémentaires et avec son signe? (S’il est neutre, écris 0.)`,
+    (gana, n) => `Un corps neutre ${gana ? "gagne" : "perd"} ${pl(n, "électron", "électrons")}. Quelle est sa charge, en charges élémentaires et avec son signe?`],
+  ca_s: [(p, e, sq, q) => `Chaque proton compte +1 et chaque électron −1: ${p} − ${e} = <b>${sq}</b>. ` + (q < 0 ? `Il a ${q == -1 ? "1 électron" : `${-q} électrons`} en trop: il est chargé négativement.` : q > 0 ? `Il lui manque ${q == 1 ? "1 électron" : `${q} électrons`}: il est chargé positivement.` : "Il possède autant de protons que d’électrons: il est neutre."),
+    (gana, n, sq) => gana ? `En gagnant des électrons, il a un excès de charges négatives: <b>${sq}</b>.` : `En perdant des électrons, il lui manque des charges négatives; il a donc un excès de charges positives: <b>${sq}</b>. (Les protons ne se déplacent pas.)`],
+  ca_frotar: [
+    ["Quand on frotte un ballon de baudruche sur ses cheveux, le ballon se charge négativement. Que s’est-il passé pour le ballon?", ["Il a gagné des électrons", "Il a perdu des électrons", "Il a gagné des protons"], "Une charge négative, c’est un excès d’électrons: le ballon en a gagné (pris aux cheveux). Les protons ne se déplacent pas."],
+    ["Quand on frotte une baguette de verre avec de la soie, le verre se charge positivement. Que s’est-il passé pour le verre?", ["Il a perdu des électrons", "Il a gagné des électrons", "Il a gagné des protons"], "Une charge positive, c’est un manque d’électrons: le verre en a perdu (ils sont passés sur la soie). Les protons ne se déplacent pas."],
+    ["Quand on frotte une baguette de verre avec de la soie, le verre se charge positivement. Quelle est la charge de la soie?", ["Négative, de même valeur", "Positive", "Aucune: elle reste neutre"], "Les électrons perdus par le verre passent sur la soie: elle se charge négativement, avec la même charge. La charge se conserve."],
+    ["Quand on frotte un stylo en plastique sur un pull, le stylo se charge négativement. Quelle est la charge du pull?", ["Positive, de même valeur", "Négative", "Aucune: il reste neutre"], "Le stylo a gagné les électrons perdus par le pull: le pull se charge positivement. La charge totale reste nulle."],
+    ["Tu frottes un ballon de baudruche avec un chiffon en laine et le ballon gagne mille électrons. Combien d’électrons le chiffon a-t-il perdus?", ["Mille", "Aucun", "Cinq-cents"], "La charge ne se crée pas et ne disparaît pas: les électrons gagnés par le ballon ont été perdus par le chiffon."],
+  ],
+  polos: ["nord", "sud"],
+  im_o: ["Ils s’attirent", "Ils se repoussent"],
+  im_o2: ["Un pôle nord", "Un pôle sud", "Aucun: ce morceau n’a qu’un seul pôle"],
+  im_q: [(a, b) => `Tu approches le pôle ${a} d’un aimant du pôle ${b} d’un autre aimant. Les deux aimants s’attirent-ils ou se repoussent-ils?`,
+    (nIzq, tIzq) => `Un barreau aimanté a son pôle nord à ${nIzq ? "gauche" : "droite"} et son pôle sud à ${nIzq ? "droite" : "gauche"}. Tu le coupes en deux. Quel pôle apparaît à l’extrémité coupée du morceau de ${tIzq ? "gauche" : "droite"}?`,
+    (v, c, v2) => `Un électroaimant de ${v} tours de fil soulève ${c} trombones. Sans changer la pile ni le clou, combien de trombones soulèvera-t-il, à peu près, avec ${v2} tours?`],
+  im_s: [same => same ? "Pôles de même nom: <b>ils se repoussent</b>." : "Pôles de noms différents: <b>ils s’attirent</b>.",
+    (nIzq, tIzq, corteN) => `Chaque morceau est un aimant complet, avec ses deux pôles. Le morceau de ${tIzq ? "gauche" : "droite"} garde à son extrémité extérieure le pôle ${tIzq === nIzq ? "nord" : "sud"}; à l’extrémité coupée apparaît donc un pôle <b>${corteN ? "nord" : "sud"}</b>.`,
+    (m, c, r) => `Le nombre de trombones est à peu près proportionnel au nombre de tours: avec ${m} fois plus de tours, environ ${m} fois plus de trombones: ${c} × ${m} = <b>${r} trombones</b>.`],
+  im_ideas: [
+    ["Vers où pointe le pôle nord de l’aiguille d’une boussole?", ["Vers le nord géographique", "Vers le sud géographique", "Vers l’est"], "Près du pôle Nord géographique se trouve un pôle sud magnétique, qui attire le pôle nord de l’aiguille."],
+    ["Tu débranches la pile d’un électroaimant qui retient des trombones. Que se passe-t-il?", ["Les trombones tombent", "Ils restent collés pour toujours", "Ils sont attirés plus fort"], "Sans courant, le clou n’est plus un aimant: un électroaimant s’allume et s’éteint."],
+    ["Lequel de ces objets N’EST PAS attiré par un aimant?", ["Une canette de soda en aluminium", "Un clou en fer", "Une boîte de conserve en acier"], "Les aimants attirent le fer (et l’acier), le nickel et le cobalt, mais pas l’aluminium, le cuivre ni l’or."],
+    ["Tu approches une boussole d’un fil et tu fermes le circuit pour que le courant passe. Que se passe-t-il?", ["L’aiguille de la boussole dévie", "Il ne se passe rien", "Le fil devient un aimant pour toujours"], "C’est l’expérience d’Œrsted (1820): un courant électrique crée un champ magnétique."],
+  ],
+
+  // ── banques de classement ──
+  metodo: {
+    q: x => `«${cap(x)}». À quelle étape de la démarche scientifique cela correspond-il?`,
+    cats: ["Observation", "Hypothèse", "Expérience", "Analyse des résultats", "Conclusion"],
+    why: ["On observe un fait et une question se pose.", "C’est une explication possible, que l’on peut tester.", "On conçoit et on réalise un test en contrôlant les variables.", "On organise les données dans des tableaux et des graphiques.", "On valide ou on invalide l’hypothèse, et on communique les résultats."],
+    items: [["Je remarque que la glace fond plus vite sur le trottoir salé", 0], ["Je constate que le pain moisit plus vite en été", 0],
+      ["Je pense que le sel fait fondre la glace à une température plus basse", 1], ["Je suppose que la chaleur favorise la moisissure", 1],
+      ["Je place deux glaçons identiques, l’un avec du sel et l’autre sans", 2], ["Je conserve des pains identiques à 5 °C et à 25 °C", 2],
+      ["Je trace un graphique de la durée de fusion", 3], ["Je calcule la moyenne de trois mesures", 3],
+      ["Le sel accélère bien la fusion, donc l’hypothèse est validée", 4], ["Je publie les résultats dans le journal du collège", 4]],
+    find: null,
+  },
+  // variables de plusieurs expériences : [question, indépendante, dépendante, [contrôlées]]
+  VAR: {
+    cap,
+    cats: ["Indépendante", "Dépendante", "Contrôlée"],
+    q: (exp, x) => `Expérience: «${cap(exp)}» ${cap(x)}: quel type de variable est-ce?`,
+    find: (exp, k) => `Expérience: «${cap(exp)}» Quelle est ${["la variable indépendante", "la variable dépendante", "une variable contrôlée"][k]}?`,
+    sol: (x, k) => `${cap(x)}: variable <b>${["indépendante", "dépendante", "contrôlée"][k]}</b>. ${["C’est celle que l’on fait varier exprès.", "C’est celle que l’on mesure comme résultat.", "On la garde identique pour que le test soit équitable."][k]}`,
+    exps: [
+      ["la hauteur d’où l’on lâche une balle influence-t-elle la hauteur de son rebond?", "la hauteur d’où l’on lâche la balle", "la hauteur du rebond", ["le type de balle", "le sol", "la façon de la lâcher"]],
+      ["le sucre se dissout-il plus vite dans l’eau chaude que dans l’eau froide?", "la température de l’eau", "la durée de dissolution", ["la quantité de sucre", "la quantité d’eau", "la façon de mélanger"]],
+      ["les plantes poussent-elles plus à la lumière que dans l’obscurité?", "la quantité de lumière", "la croissance de la plante en deux semaines", ["le type de graine", "l’eau d’arrosage", "le pot et la terre"]],
+      ["une petite voiture va-t-elle plus loin si la rampe est plus inclinée?", "l’inclinaison de la rampe", "la distance parcourue à la sortie de la rampe", ["la petite voiture", "le sol", "le point de départ sur la rampe"]],
+      ["la durée d’une oscillation d’un pendule dépend-elle de la longueur du fil?", "la longueur du fil", "la durée d’une oscillation", ["l’écrou suspendu", "l’écart au moment de le lâcher"]],
+      ["un élastique s’allonge-t-il davantage quand on y suspend plus de pièces de monnaie?", "le nombre de pièces", "l’allongement de l’élastique", ["l’élastique", "le type de pièces"]],
+      ["un glaçon fond-il plus vite avec du sel que sans sel?", "le fait de mettre du sel ou non", "la durée de fusion", ["la taille des glaçons", "la température de la pièce", "l’assiette"]],
+    ],
+  },
+  material: {
+    q: x => `À quoi sert ${x}?`,
+    cats: ["À mesurer des volumes avec précision", "À contenir, mélanger ou dissoudre", "À chauffer (c’est une source de chaleur)", "À filtrer", "À mesurer des masses"],
+    why: ["Il possède une graduation précise.", "C’est un récipient: s’il a des graduations, elles ne sont qu’approximatives.", "C’est une source de chaleur.", "Il retient les solides grâce au papier filtre.", "Il compare des masses."],
+    items: [["l’éprouvette graduée", 0, "Elle possède une graduation précise."], ["la pipette jaugée", 0, "Elle possède un trait de jauge précis."], ["la burette", 0, "Elle possède une graduation précise."], ["le bécher", 1, "C’est un récipient pour dissoudre et mélanger (on peut le chauffer sur une source de chaleur); ses graduations ne sont qu’approximatives."],
+      ["l’erlenmeyer", 1, "C’est un récipient de forme conique: on peut l’agiter sans que le liquide éclabousse."], ["le tube à essai", 1, "C’est un récipient pour des essais avec de petites quantités."],
+      ["le bec Bunsen", 2, "C’est une source de chaleur: il donne une flamme de gaz."], ["la plaque chauffante", 2, "C’est une source de chaleur électrique, sans flamme: elle est plus sûre avec les produits inflammables."],
+      ["l’entonnoir avec un papier filtre", 3], ["la balance", 4, "Elle mesure des masses."]],
+    find: null,
+  },
+  pictograma: {
+    q: x => `L’étiquette d’un produit porte le pictogramme montrant ${x}. Que signifie-t-il?`,
+    cats: ["Inflammable", "Corrosif", "Toxicité aiguë", "Nocif ou irritant", "Dangereux pour l’environnement", "Explosif", "Comburant", "Gaz sous pression", "Danger grave pour la santé"],
+    why: ["Le produit s’enflamme facilement.", "Le produit attaque la peau et les métaux.", "Le produit peut tuer à petite dose.", "Le produit irrite la peau ou les yeux, ou il est nocif s’il est avalé.", "Le produit est dangereux pour les êtres vivants aquatiques.", "Le produit peut exploser.",
+      "Le produit ne brûle pas lui-même, mais il active la combustion d’autres substances (comme le dioxygène).", "Le récipient contient un gaz sous pression: il peut exploser s’il est chauffé.", "Le produit peut endommager des organes à long terme (poumons, système nerveux…)."],
+    items: [["une flamme", 0], ["un liquide qui ronge une main et un métal", 1], ["une tête de mort", 2], ["un point d’exclamation", 3], ["un arbre et un poisson morts", 4], ["une bombe qui explose", 5],
+      ["une flamme au-dessus d’un cercle", 6], ["une bouteille de gaz", 7], ["une silhouette humaine avec une étoile sur la poitrine", 8]],
+    find: ["Quel pictogramme signale qu’un produit s’enflamme facilement?", "Quel pictogramme signale qu’un produit attaque la peau et les métaux?", "Quel pictogramme signale qu’un produit peut tuer à petite dose?",
+      "Quel pictogramme signale un danger moins grave: un produit qui irrite la peau ou qui est nocif s’il est avalé?", "Quel pictogramme signale qu’un produit est dangereux pour les poissons et les plantes?", "Quel pictogramme signale qu’un produit peut exploser?",
+      "Quel pictogramme signale qu’un produit active la combustion, même s’il ne brûle pas lui-même?", "Quel pictogramme signale qu’un récipient contient un gaz sous pression?", "Quel pictogramme signale qu’un produit peut endommager des organes à long terme?"],
+  },
+  propiedad: {
+    q: x => `${cap(x)}: est-ce une propriété générale ou une propriété caractéristique?`,
+    cats: ["Générale", "Caractéristique"],
+    why: ["Toutes les substances la possèdent: elle ne permet pas de les distinguer.", "Elle permet d’identifier la substance."],
+    items: [["la masse", 0], ["le volume", 0], ["la température", 0], ["la longueur", 0], ["la masse volumique", 1], ["la température de fusion", 1], ["la température d’ébullition", 1], ["la solubilité", 1], ["la conductivité électrique", 1]],
+    find: ["Laquelle est une propriété générale?", "Laquelle est une propriété caractéristique?"],
+  },
+  estado: {
+    q: x => `«${cap(x)}». De quel état s’agit-il?`,
+    cats: ["Solide", "Liquide", "Gaz"],
+    why: ["Particules à des places fixes, qui vibrent; forme et volume propres.", "Particules proches qui glissent les unes sur les autres; volume fixe, forme du récipient.", "Particules libres et éloignées; il occupe tout le récipient."],
+    items: [["Il a une forme et un volume propres", 0], ["Ses particules ne font que vibrer", 0], ["Il garde sa forme même si on le sort du récipient", 0], ["Ses particules sont ordonnées et très proches", 0],
+      ["Il a un volume fixe mais prend la forme du récipient", 1], ["Ses particules glissent les unes sur les autres", 1], ["Si on le transvase d’un verre dans une tasse, il occupe le même volume mais change de forme", 1], ["On peut le verser et il forme une surface plane dans le verre", 1],
+      ["On peut beaucoup le comprimer", 2], ["Ses particules sont très éloignées et se déplacent librement", 2], ["Il occupe tout le volume du récipient", 2], ["Si on ouvre le récipient, il s’échappe et remplit toute la pièce", 2], ["L’attraction entre ses particules est presque nulle", 2]],
+    find: ["Quelle phrase décrit un solide?", "Quelle phrase décrit un liquide?", "Quelle phrase décrit un gaz?"],
+  },
+  tcm: {
+    q: x => `«${cap(x)}». D’après le modèle particulaire de la matière, est-ce vrai ou faux?`,
+    cats: ["Vrai", "Faux"],
+    why: ["C’est l’une des idées du modèle particulaire de la matière.", "C’est contraire au modèle particulaire de la matière."],
+    items: [["Les particules sont en agitation permanente", 0], ["Entre les particules, il y a du vide", 0], ["Quand la température augmente, les particules s’agitent plus vite", 0], ["La pression d’un gaz est due aux chocs de ses particules contre les parois", 0],
+      ["Dans un solide, les particules vibrent sans quitter leur place", 0], ["Dans un gaz, les particules sont très éloignées les unes des autres", 0], ["Quand on refroidit un gaz, ses particules se déplacent plus lentement", 0],
+      ["Les particules d’un liquide peuvent glisser les unes sur les autres", 0], ["Un gaz est compressible parce qu’il y a beaucoup de vide entre ses particules", 0],
+      ["Les particules se dilatent quand on les chauffe", 1, "Les particules ne changent pas de taille: elles s’agitent davantage et s’éloignent un peu, c’est pourquoi le corps occupe plus de place."],
+      ["Dans les solides, les particules sont complètement immobiles", 1, "Dans les solides, les particules vibrent sans quitter leur place."],
+      ["Entre les particules d’un gaz, il y a de l’air", 1, "Entre les particules, il y a du vide: l’air aussi est fait de particules."],
+      ["Quand l’eau gèle, ses particules deviennent dures", 1, "Les particules sont les mêmes dans les trois états; ce qui change, c’est leur organisation et leur mouvement."],
+      ["Quand on comprime l’air d’une seringue, ses particules deviennent plus petites", 1, "Les particules ne changent pas de taille: elles se rapprochent, car l’espace vide entre elles diminue."],
+      ["Quand on chauffe un gaz, le nombre de particules augmente", 1, "Le nombre de particules ne change pas: elles s’agitent seulement plus vite."],
+      ["Les particules d’un gaz s’arrêtent si le récipient est immobile", 1, "Les particules s’agitent toujours, même si le récipient est immobile."]],
+    find: ["Laquelle de ces phrases est vraie d’après le modèle particulaire de la matière?", "Laquelle de ces phrases est fausse d’après le modèle particulaire de la matière?"],
+  },
+  elemento: {
+    q: x => `${cap(x)}: quel type d’élément est-ce?`,
+    cats: ["Métal", "Non-métal", "Gaz noble"],
+    why: ["Il est à gauche ou au centre du tableau périodique: il est brillant et conduit bien la chaleur et l’électricité.", "Il est en haut à droite du tableau périodique: il n’est pas brillant et conduit mal la chaleur et l’électricité.", "Il est dans la dernière colonne du tableau périodique: il ne se combine presque jamais avec d’autres éléments."],
+    items: [["le sodium (Na)", 0], ["le fer (Fe)", 0], ["le calcium (Ca)", 0], ["l’aluminium (Al)", 0], ["le cuivre (Cu)", 0], ["l’oxygène (O)", 1], ["le chlore (Cl)", 1], ["le soufre (S)", 1], ["le carbone (C)", 1], ["l’azote (N)", 1],
+      ["l’hélium (He)", 2], ["le néon (Ne)", 2], ["l’argon (Ar)", 2]],
+    find: null,
+  },
+  cambioestado: {
+    q: x => `${cap(x)}. De quel changement d’état s’agit-il?`,
+    cats: ["Fusion", "Solidification", "Vaporisation", "Liquéfaction", "Sublimation", "Condensation"],
+    why: ["Solide → liquide.", "Liquide → solide.", "Liquide → gaz.", "Gaz → liquide.", "Solide → gaz.", "Gaz → solide."],
+    items: [["Une glace fond", 0], ["La cire d’une bougie coule", 0], ["L’eau gèle dans le congélateur", 1], ["La lave refroidit et forme de la roche", 1], ["Une flaque sèche", 2], ["L’eau bout", 2],
+      ["Le miroir de la salle de bains se couvre de buée", 3], ["De la rosée se forme", 3], ["Les boules de naphtaline disparaissent", 4], ["Un morceau de carboglace disparaît sans laisser de flaque", 4], ["Du givre se forme par une nuit glaciale", 5]],
+    find: null,
+  },
+  mezcla: {
+    q: x => `${cap(x)}: de quoi s’agit-il?`,
+    cats: ["Corps simple", "Corps composé", "Mélange homogène", "Mélange hétérogène"],
+    why: ["Corps pur formé d’un seul élément chimique: on ne peut pas le décomposer en corps plus simples.", "Corps pur formé de plusieurs éléments chimiques liés chimiquement.", "Mélange d’aspect uniforme (une solution).", "Mélange dont on distingue les constituants."],
+    items: [["l’or", 0], ["le dioxygène", 0], ["le cuivre", 0], ["l’eau distillée", 1], ["le sel de cuisine", 1], ["le dioxyde de carbone", 1], ["le sucre", 1],
+      ["l’air", 2], ["l’eau de mer", 2], ["le bronze", 2], ["le vinaigre", 2], ["le granite", 3], ["l’eau avec de l’huile", 3], ["une salade composée", 3], ["le sable de la plage", 3]],
+    find: ["Lequel est un corps simple?", "Lequel est un corps composé?", "Lequel est un mélange homogène?", "Lequel est un mélange hétérogène?"],
+  },
+  separar: {
+    q: x => `Quelle technique utiliserais-tu pour séparer ${x}?`,
+    cats: ["Tamisage", "Séparation magnétique (aimant)", "Filtration", "Décantation (deux liquides non miscibles)", "Cristallisation ou évaporation", "Distillation (liquides qui bouillent à des températures différentes)", "Chromatographie"],
+    why: ["Elle sépare des solides de tailles différentes.", "Elle sépare ce qui contient du fer.", "Elle sépare un solide non dissous d’un liquide.", "Elle sépare des liquides non miscibles, grâce à leurs masses volumiques différentes.", "Elle récupère un solide dissous en laissant l’eau s’évaporer.", "Elle sépare des liquides grâce à leurs températures d’ébullition.", "Elle sépare les colorants d’un mélange."],
+    items: [["du sable et du gravier", 0], ["de la limaille de fer et du soufre", 1], ["de l’eau et du sable", 2, "Le papier filtre retient le sable, un solide non dissous, et laisse passer l’eau. (Laisser reposer aide, mais on ne sépare pas ainsi tout le sable.)"],
+      ["de l’eau et de l’huile", 3], ["de l’eau et de l’essence", 3], ["le sel de l’eau de mer, si tu veux seulement récupérer le sel", 4], ["le sulfate de cuivre dissous dans l’eau, si tu veux obtenir ses cristaux", 4],
+      ["de l’eau et de l’alcool", 5], ["les couleurs d’une encre", 6], ["les pigments d’une feuille verte", 6]],
+    find: null,
+  },
+  cambio: {
+    q: x => `${cap(x)}: est-ce une transformation physique ou une transformation chimique?`,
+    cats: ["Transformation physique", "Transformation chimique"],
+    why: ["Aucune nouvelle espèce chimique n’apparaît.", "De nouvelles espèces chimiques apparaissent."],
+    items: [["Faire fondre de la glace", 0], ["Dissoudre du sel dans l’eau", 0], ["Casser un verre", 0], ["Un rail qui se dilate à la chaleur", 0], ["De l’alcool qui s’évapore", 0],
+      ["Brûler du butane", 1], ["Un clou qui rouille", 1], ["La pâte à pain qui fermente", 1], ["Verser du bicarbonate de soude dans du vinaigre", 1], ["Faire cuire un œuf", 1], ["La photosynthèse", 1]],
+    find: ["Laquelle est une transformation physique?", "Laquelle est une transformation chimique?"],
+  },
+  ambiente: {
+    q: x => `${cap(x)}: à quel problème environnemental est-ce lié?`,
+    cats: ["Renforcement de l’effet de serre", "Pluies acides", "Destruction de la couche d’ozone", "Déchets plastiques"],
+    why: ["Le CO₂ et d’autres gaz retiennent la chaleur de la Terre.", "Les oxydes de soufre et d’azote forment des acides avec l’eau de pluie.", "Les CFC détruisent l’ozone de la stratosphère.", "Le plastique met des siècles à se dégrader."],
+    items: [["l’augmentation du CO₂ dans l’air due à la combustion des combustibles", 0], ["le dioxyde de carbone", 0], ["la fonte des glaciers", 0, "C’est une conséquence du réchauffement de la Terre, causé par le renforcement de l’effet de serre."],
+      ["la montée du niveau de la mer", 0, "Elle est due à la fonte des glaces et au réchauffement de l’eau, causés par le renforcement de l’effet de serre."],
+      ["les oxydes de soufre rejetés par les cheminées", 1], ["des statues en marbre rongées", 1], ["des lacs sans poissons parce que leur eau est devenue acide", 1],
+      ["les CFC des anciennes bombes aérosols", 2], ["le protocole de Montréal", 2], ["le trou qui s’ouvre chaque printemps au-dessus de l’Antarctique", 2],
+      ["les bouteilles à usage unique", 3], ["les microplastiques dans la mer", 3], ["les tortues marines qui avalent des sacs", 3]],
+    find: null,
+  },
+  astro: {
+    q: x => `«${cap(x)}». De quoi parle-t-on?`,
+    cats: ["Étoile", "Planète", "Satellite", "Galaxie", "Année-lumière"],
+    why: ["Elle produit sa propre lumière.", "Elle tourne autour d’une étoile.", "Il tourne autour d’une planète.", "Regroupement de centaines de milliards d’étoiles.", "Unité de distance."],
+    items: [["Le Soleil", 0], ["Proxima du Centaure", 0], ["Mars", 1], ["La Terre", 1], ["La Lune", 2], ["Europe, qui tourne autour de Jupiter", 2], ["La Voie lactée", 3], ["Andromède", 3], ["Distance parcourue par la lumière en un an", 4]],
+    find: null,
+  },
+  formaenergia: {
+    q: x => `${cap(x)}: quelle forme d’énergie est la plus importante?`,
+    cats: ["Cinétique", "Potentielle", "Thermique", "Chimique", "Électrique", "Rayonnante (lumineuse)", "Nucléaire"],
+    why: ["Elle est due au mouvement.", "Elle est due à la hauteur ou à la déformation.", "Elle est due à l’agitation des particules.", "Elle est stockée dans les substances et libérée lors des transformations chimiques.", "Elle est due au déplacement de charges.", "Elle est transportée par la lumière et d’autres ondes.", "Elle se trouve dans le noyau des atomes."],
+    items: [["Une voiture en marche", 0], ["Le vent", 0], ["Une pierre lancée", 0], ["L’eau d’une rivière qui fait tourner une roue à aubes", 0], ["L’eau d’un barrage", 1], ["Un arc tendu", 1], ["Un ballon posé en haut d’une étagère", 1], ["Un ressort comprimé", 1],
+      ["L’eau chaude d’une bouteille isotherme", 2], ["Une soupe chaude", 2], ["Une baguette de pain", 3], ["L’essence", 3], ["Le butane d’une bouteille de gaz", 3], ["Le courant d’une prise électrique", 4], ["La lumière du Soleil", 5], ["La lumière d’une ampoule", 5], ["L’uranium d’une centrale", 6]],
+    find: null,
+  },
+  fuente: {
+    q: x => `${cap(x)}: est-ce une source d’énergie renouvelable ou non renouvelable?`,
+    cats: ["Renouvelable", "Non renouvelable"],
+    why: ["Cette source ne s’épuise pas à l’échelle humaine.", "Cette source existe en quantité limitée."],
+    items: [["le Soleil", 0], ["le vent", 0], ["l’eau des rivières", 0], ["la biomasse", 0], ["la chaleur interne de la Terre", 0], ["les marées", 0], ["le charbon", 1], ["le pétrole", 1], ["le gaz naturel", 1], ["l’uranium", 1]],
+    find: ["Laquelle est renouvelable?", "Laquelle n’est pas renouvelable?"],
+  },
+  transmision: {
+    q: x => `${cap(x)}. Comment la chaleur se transmet-elle?`,
+    cats: ["Conduction", "Convection", "Rayonnement"],
+    why: ["Par contact, de particule en particule.", "Le fluide chaud monte et le fluide froid descend.", "Par des ondes, même dans le vide."],
+    items: [["Le manche d’une cuillère plongée dans la soupe chauffe", 0], ["Tu te brûles en touchant le fer à repasser", 0], ["Le manche métallique d’une poêle chauffe", 0], ["Tu te réchauffes les mains en tenant une tasse chaude", 0], ["Un carrelage te paraît froid quand tu marches pieds nus", 0],
+      ["L’air d’une pièce se réchauffe grâce à un radiateur", 1], ["L’eau d’une casserole se met en mouvement quand on la chauffe", 1], ["Les brises de mer", 1], ["La fumée chaude monte dans la cheminée", 1], ["L’air chaud d’un four à chaleur tournante dore le gâteau", 1],
+      ["Tu sens la chaleur du Soleil sur ton visage", 2], ["Tu te réchauffes devant un feu de camp", 2], ["La chaleur du Soleil arrive sur Terre à travers le vide", 2], ["Une lampe à infrarouge chauffe sans contact", 2]],
+    find: ["Dans lequel de ces cas la chaleur se transmet-elle par conduction?", "Dans lequel de ces cas la chaleur se transmet-elle par convection?", "Dans lequel de ces cas la chaleur se transmet-elle par rayonnement?"],
+  },
+  electrizacion: {
+    // la question nomme le corps qui s’électrise (pas celui qui était déjà chargé), pour qu’il n’y ait pas deux réponses
+    q: x => `Quel mode d’électrisation a chargé ${x}?`,
+    cats: ["Par frottement", "Par contact", "Par influence"],
+    why: ["Quand on frotte, des électrons passent d’un corps à l’autre.", "Un corps chargé partage sa charge en touchant un autre corps.", "Un corps chargé réorganise les charges d’un autre corps sans le toucher."],
+    items: [["un ballon de baudruche, frotté sur les cheveux", 0], ["un stylo en plastique, frotté sur un pull", 0],
+      ["un électroscope, quand on touche sa boule avec une baguette chargée (ses lames s’écartent)", 1], ["une boule métallique neutre, quand elle touche une autre boule chargée", 1],
+      ["un petit morceau de papier qui saute vers un peigne chargé qu’on approche sans le toucher", 2, "Le peigne chargé réorganise les charges du petit papier sans le toucher: la partie la plus proche porte une charge de signe contraire et elle est attirée. (Le peigne, lui, a été chargé avant, par frottement.)"],
+      ["un électroscope, quand on approche de sa boule une baguette chargée sans la toucher (ses lames s’écartent)", 2]],
+    find: null,
+  },
+  cargas: {
+    q: x => `${cap(x)}: y a-t-il attraction ou répulsion?`,
+    cats: ["Attraction", "Répulsion"],
+    why: ["Les charges de signes contraires s’attirent.", "Les charges de même signe se repoussent."],
+    items: [["un proton et un électron", 0], ["un corps positif et un corps négatif", 0], ["un ballon frotté (négatif) et les cheveux qui ont servi à le frotter (positifs)", 0], ["le noyau d’un atome et l’un de ses électrons", 0, "Le noyau contient des protons (il est positif) et l’électron est négatif: ils s’attirent."],
+      ["une baguette de verre positive et un électron", 0], ["deux électrons", 1], ["deux protons", 1], ["deux ballons frottés avec de la laine", 1, "Les deux gagnent des électrons: ils portent une charge négative, de même signe."],
+      ["deux baguettes de verre frottées avec de la soie (toutes les deux positives)", 1], ["une règle en plastique négative et un électron", 1], ["les noyaux de deux atomes", 1, "Les noyaux contiennent des protons: ils sont tous les deux positifs."]],
+    find: ["Quel couple s’attire?", "Quel couple se repousse?"],
+  },
+  electroimanes: {
+    q: x => `${cap(x)}: de quel appareil ou de quel phénomène s’agit-il?`,
+    cats: ["Électroaimant", "Moteur électrique", "Générateur (alternateur)", "Boussole"],
+    why: ["Un courant dans une bobine crée un aimant qu’on peut allumer et éteindre.", "Il convertit de l’énergie électrique en mouvement.", "Il convertit du mouvement en énergie électrique.", "Un petit aimant qui s’oriente dans le champ magnétique terrestre."],
+    items: [["La grue qui soulève de la ferraille", 0], ["La sonnette", 0], ["La gâche électrique de la porte d’un immeuble", 0], ["Le ventilateur", 1], ["La voiture électrique quand elle accélère", 1], ["Le mixeur", 1], ["La perceuse", 1], ["Le lave-linge pendant l’essorage", 1],
+      ["La dynamo d’un vélo", 2], ["L’éolienne", 2], ["L’alternateur d’une centrale", 2], ["La lampe de poche qu’on recharge en tournant une manivelle", 2], ["L’aiguille qui indique le nord", 3]],
+    find: null,
+  },
+});
+// ── Les machines simples (textes des générateurs ajoutés) ──
+S.palancas = {
+  q: x => `De quel genre est le levier formé par ${x}?`,
+  cats: ["Du premier genre (inter-appui)", "Du deuxième genre (inter-résistant)", "Du troisième genre (inter-moteur)"],
+  why: ["Le <b>point d’appui</b> est au milieu, entre la force motrice et la force résistante.", "La <b>force résistante</b> est au milieu, entre le point d’appui et la force motrice: ce levier permet toujours de réduire la force à exercer.", "La <b>force motrice</b> est au milieu, entre le point d’appui et la force résistante: ce levier ne réduit pas la force, mais il donne de la précision."],
+  items: [["des ciseaux", 0, "L’axe des ciseaux (le point d’appui) est entre la main (force motrice) et ce que l’on coupe (force résistante): <b>premier genre</b>."], ["des tenailles", 0], ["une balançoire à bascule", 0, "Le point d’appui est au centre, entre les deux enfants: <b>premier genre</b>."],
+    ["une barre pour soulever une pierre, posée sur un appui entre la pierre et la main", 0], ["une brouette", 1, "La roue est le point d’appui, la charge est au milieu et les poignées à l’autre extrémité: <b>deuxième genre</b>."],
+    ["un casse-noix", 1, "La charnière est le point d’appui, la noix est au milieu et la main serre à l’extrémité: <b>deuxième genre</b>."], ["un décapsuleur", 1], ["une pince de cuisine", 2],
+    ["une canne à pêche", 2, "La main du bas est le point d’appui, l’autre main (force motrice) tire au milieu et le poisson est au bout: <b>troisième genre</b>."],
+    ["ton avant-bras", 2, "Le coude est le point d’appui, le biceps tire entre le coude et la main, et la main tient la charge: <b>troisième genre</b>."]],
+  find: ["Lequel de ces objets est un levier du premier genre (le point d’appui au milieu)?", "Lequel de ces objets est un levier du deuxième genre (la force résistante au milieu)?", "Lequel de ces objets est un levier du troisième genre (la force motrice au milieu)?"],
+};
+S.MQ = {
+  bal_q: (P1, b1, P2) => `Sur une balançoire à bascule, une fille dont le poids vaut ${P1} N s’assoit à ${b1} m du point d’appui. À quelle distance du point d’appui, en mètres, un adulte dont le poids vaut ${P2} N doit-il s’asseoir de l’autre côté pour équilibrer la balançoire?`,
+  bal_s: (P1, b1, P2, m, r, ex) => `Loi du levier: ${P1} × ${b1} = ${P2} × d, c’est-à-dire ${m} = ${P2} × d. On divise les deux membres par ${P2}: d = ${m} / ${P2} ${ex ? "=" : "≈"} <b>${r} m</b>. Le plus lourd s’assoit plus près du point d’appui.`,
+  carr_q: (Rr, bR, bP) => `Avec une brouette, tu transportes une charge de poids ${Rr} N placée à ${bR} m de la roue. Si tu tiens les poignées à ${bP} m de la roue, quelle force exerces-tu, en newtons?`,
+  carr_s: (Rr, bR, bP, m, r, ex) => `C’est un levier du deuxième genre: le point d’appui est la roue, d<sub>r</sub> = ${bR} m et d<sub>m</sub> = ${bP} m. Loi du levier: F<sub>m</sub> × ${bP} = ${Rr} × ${bR} = ${m}. ${bP == 1 ? `Comme F<sub>m</sub> × 1 = F<sub>m</sub>: F<sub>m</sub> = <b>${r} N</b>.` : `On divise les deux membres par ${bP}: F<sub>m</sub> = ${m} / ${bP} ${ex ? "=" : "≈"} <b>${r} N</b>.`}`,
+  barra_q: (L, Rr, d) => `Avec une barre de ${L} m utilisée comme levier du premier genre, tu veux soulever une pierre de poids ${Rr} N. Si le point d’appui est à ${d} m de la pierre, quelle force, en newtons, dois-tu exercer à l’autre extrémité?`,
+  barra_s: (L, d, bP, Rr, r, m, ex) => `Les bras de levier se mesurent à partir du point d’appui: d<sub>r</sub> = ${d} m et d<sub>m</sub> = ${L} − ${d} = ${bP} m. Loi du levier: F<sub>m</sub> × ${bP} = ${Rr} × ${d} = ${m}. On divise les deux membres par ${bP}: F<sub>m</sub> = ${m} / ${bP} ${ex ? "=" : "≈"} <b>${r} N</b>.`,
+  polea_q: (Rr, movil) => `Quelle force, en newtons, faut-il exercer pour monter un seau de poids ${Rr} N avec une poulie ${movil ? "mobile" : "fixe"}? (On néglige le poids de la poulie.)`,
+  polea_s: (Rr, movil) => movil ? `La poulie mobile monte avec la charge, qui est suspendue à deux brins de corde; chacun en supporte la moitié: F<sub>m</sub> = ${Rr} / 2 = <b>${Rr / 2} N</b>.` : `La poulie fixe ne réduit pas la force: F<sub>m</sub> = F<sub>r</sub> = <b>${Rr} N</b>. Elle change seulement sa direction (il est plus commode de tirer vers le bas).`,
+  cuerda_q: (Rr, movil, h) => `Tu montes un seau de poids ${Rr} N à ${h} m de hauteur avec une poulie ${movil ? "mobile" : "fixe"}. Combien de mètres de corde dois-tu tirer?`,
+  cuerda_s: (movil, h) => movil ? `Avec la poulie mobile, la force à exercer est deux fois plus petite, mais il faut tirer deux fois plus de corde: 2 × ${h} = <b>${2 * h} m</b>. Ce que l’on gagne en force, on le perd en déplacement.` : `Avec la poulie fixe, la longueur de corde tirée est égale à la hauteur dont monte le seau: <b>${h} m</b>.`,
+  cargas: ["un tonneau", "une caisse à outils", "un lave-linge", "un sac de ciment"],
+  plano_q: (w, Rr, h, L) => `Il faut monter ${w} de poids ${Rr} N jusqu’à une hauteur de ${h} m par une rampe de ${L} m. Sans frottement, quelle force, en newtons, faut-il exercer?`,
+  plano_s: (Rr, h, L, r, ex) => `F = F<sub>r</sub> × h / L = ${Rr} × ${h} / ${L} ${ex ? "=" : "≈"} <b>${r} N</b>. On pousse avec moins de force, mais sur un trajet plus long.`,
+  rampa_q: (Rr, h, F) => `Pour monter une charge de poids ${Rr} N à ${h} m de hauteur, tu ne peux pousser qu’avec une force de ${F} N. Sans frottement, quelle longueur, en mètres, doit avoir la rampe?`,
+  rampa_s: (Rr, h, F, L, m) => `On remplace par les valeurs dans F = F<sub>r</sub> × h / L: ${F} = ${Rr} × ${h} / L, c’est-à-dire ${F} = ${m} / L. Par quel nombre faut-il diviser ${m} pour obtenir ${F}? L = ${m} / ${F} = <b>${L} m</b>. Plus la rampe est longue, moins il faut de force.`,
+  // [question, options (la bonne d’abord), explication]
+  conceptos: [
+    ["À quoi sert une poulie fixe?", ["À changer la direction de la force", "À exercer une force deux fois plus petite", "À créer de l’énergie"], "Avec une poulie fixe, on exerce la <b>même force</b>, mais dans une direction plus commode, par exemple en tirant vers le bas."],
+    ["Si un levier te permet de soulever une charge en exerçant une force plus petite…", ["Ta main doit parcourir un trajet plus long", "Tu économises du travail et de l’énergie", "La charge pèse moins lourd"], "Ce que l’on gagne en force, on le perd en <b>déplacement</b>: les machines ne créent pas d’énergie."],
+    ["Pourquoi les routes de montagne montent-elles en lacets?", ["Parce qu’une rampe plus longue et moins raide demande moins de force", "Parce que le chemin est ainsi plus court", "Parce qu’ainsi il n’y a pas de frottement"], "C’est un plan incliné: plus il est long, <b>moins il faut de force</b> (F = F<sub>r</sub> × h / L), même si le chemin est plus long."],
+    ["Dans un levier, à partir d’où mesure-t-on les bras de levier?", ["À partir du point d’appui", "À partir de l’extrémité de la barre", "À partir du milieu de la barre"], "Chaque bras de levier est la distance entre sa force et le <b>point d’appui</b>."],
+    ["Quelle machine simple est en réalité une vis?", ["Un plan incliné enroulé", "Un levier", "Une poulie"], "Le filet d’une vis est une <b>rampe enroulée</b>: une variante du plan incliné, comme le coin."],
+    ["Dans un levier, que se passe-t-il si tu allonges le bras de levier de la force motrice?", ["Il faut moins de force", "Il faut plus de force", "Rien ne change"], "D’après F<sub>m</sub> × d<sub>m</sub> = F<sub>r</sub> × d<sub>r</sub>: avec un d<sub>m</sub> plus grand, <b>moins de force</b>. C’est pour cela qu’une porte s’ouvre plus facilement quand on pousse loin des gonds."],
+  ],
+};
+// ── Mise en forme de tout l’exercice (appelée par gen/fq8.js après le calcul), hors balises HTML (sauf <b>) ──
+// Entiers de 4 chiffres et plus → 1 000 (sauf une année entre parenthèses : Œrsted (1820)) ; espace insécable entre
+// un nombre et son unité ; « × » à la place du « · » du code ; espace fine avant ; : ! ? et % ; insécable dans « ».
+const g4 = s => s.replace(/(?<![\d√]|\d[.,])\d{4,}(?!\d|<\/sup>)/g, (n, i, str) =>
+  str[i - 1] === "(" && str[i + n.length] === ")" && +n >= 1500 && +n <= 2100 ? n : window.WA.H.n(+n));
+const UNIT = /([\dπ](?:<\/?b>)?) (?=(?:(?:k|h|da|d|c|m|µ)?(?:m|g|L|s|N|J|Wh|W|V|A|Ω|K|cal)[²³]?|°C|€|min|h|ua)(?![\wÀ-ÿ’']))/g;
+const typo = s => g4(s).replace(UNIT, "$1 ").replace(/·/g, "×")
+  .replace(/(?<=\S)(?<!&[a-zA-Z]+|&#\d+);(?=[\s<»]|$)/g, " ;")
+  .replace(/(?<=\S)([:?!])(?=[\s<)»]|$)/g, " $1")
+  .replace(/(\d)\s?%/g, "$1 %")
+  .replace(/«\s?/g, "« ").replace(/\s?»/g, " »");
+const fx = s => typeof s !== "string" ? s : s.replace(/(<\/(?:sup|sub)>)([;:?])(?=[\s<]|$)/g, "$1 $2")
+  .split(/(<(?!\/?b>)[\s\S]*?>)/).map((p, i) => i % 2 ? p : typo(p)).join("");
+S.post = it => {
+  for (const k of ["q", "sol", "hint", "ansHtml"]) if (typeof it[k] === "string") it[k] = fx(it[k]);
+  if (Array.isArray(it.opts)) it.opts = it.opts.map(fx);
+  (it.fields || []).forEach(f => { for (const k of ["label", "ansHtml"]) if (typeof f[k] === "string") f[k] = fx(f[k]); });
+  return it;
+};
+})();

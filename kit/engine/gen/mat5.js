@@ -450,7 +450,7 @@ def("m5.polados", (R, S) => {
   if (R.r() < 0.6) return { q: T(S).po_q(nm), kind: "int", ans: n, sol: T(S).po_s(nm, T(S).po_pre[n], n) };
   const o = [n]; while (o.length < 4) { const x = R.int(3, 10); if (!o.includes(x)) o.push(x); }
   const sh = R.shuffle(o);
-  return { q: T(S).po_q2(n), kind: "choice", opts: sh.map(x => T(S).po_n[x]), correct: sh.indexOf(n), shuffle: false, sol: T(S).po_s(nm, T(S).po_pre[n], n) };
+  return { q: T(S).po_q2(n), kind: "choice", opts: sh.map(x => (T(S).po_o || T(S).po_n)[x]), correct: sh.indexOf(n), shuffle: false, sol: T(S).po_s(nm, T(S).po_pre[n], n) };   // po_o: nombres como opción (en: con mayúscula)
 });
 const lbl5 = (x, y, s, col = C.dark, anchor = "middle") => SVG.txt(x, y, s, 13, col, anchor, "bold");
 const poly5 = pts => `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="${C.light}" stroke="${C.blue}" stroke-width="2"/>`;
@@ -541,7 +541,7 @@ def("m5.millones", (R, S, H, L) => {
   if (k <= 1) return { q: T(S).mi_escr_q(L.words(n)), kind: "int", ans: n, sol: T(S).mi_escr_s(parts, H.n(n)) };
   if (k === 2) {   // ¿cómo se lee? Distractores: un cero de más o de menos en una clase, o «veintiuno millones»
     const w = L.words(n), alt = new Set();
-    const mal = w.replace(/veintiún millones/, "veintiuno millones").replace(/ y un millones/, " y uno millones").replace(/^un millón/, "uno millón");
+    const mal = T(S).mi_mal ? T(S).mi_mal(w) : w.replace(/veintiún millones/, "veintiuno millones").replace(/ y un millones/, " y uno millones").replace(/^un millón/, "uno millón");   // mi_mal: el error típico de cada idioma (fr: «million» sin s)
     if (mal !== w) alt.add(mal);
     [1, 2].forEach(i => { const x = g[i]; const put = y => { if (y < 1000 && y !== x) alt.add(L.words(g.map((v, j) => j === i ? y : v).reduce((a, b) => a * 1000 + b, 0))); }; if (x && x * 10 < 1000) put(x * 10); if (x && x % 10 === 0) put(x / 10); });
     [n + 1e6, n + 10000, n - 100000].filter(y => y > 1e6).forEach(y => alt.add(L.words(y)));
@@ -728,7 +728,7 @@ def("m5.dinero", (R, S, H) => {
   const t = R.int(0, 2), E = x => eur(x, H, true);
   if (t === 0) {
     let n1, n2, u1, u2; do { n1 = R.pick([2, 3, 4, 5, 6, 8, 10, 12]); n2 = R.pick([2, 3, 4, 5, 6, 8, 10, 12]); u1 = 5 * R.int(3, 40); u2 = 5 * R.int(3, 40); } while (n1 === n2 || u1 === u2 || Math.abs(u1 - u2) > 30 || (n1 - n2) * (n1 * u1 - n2 * u2) <= 0);
-    const [pl] = R.pick(T(S).din_prod), P1 = n1 * u1 / 100, P2 = n2 * u2 / 100, best = u1 < u2 ? 0 : 1;
+    const [pl] = R.pick(T(S).din_prod0 || T(S).din_prod), P1 = n1 * u1 / 100, P2 = n2 * u2 / 100, best = u1 < u2 ? 0 : 1;
     return { q: T(S).din_pack_q(n1, E(P1), n2, E(P2), pl), kind: "choice", opts: [T(S).din_el(n1), T(S).din_el(n2)], correct: best, shuffle: false,
       sol: T(S).din_pack_s(E(P1), n1, E(u1 / 100), E(P2), n2, E(u2 / 100), [n1, n2][best], E(Math.abs(u1 - u2) / 100)) };
   }
@@ -736,8 +736,9 @@ def("m5.dinero", (R, S, H) => {
     const A = R.pick([2, 3, 4, 5, 1.5, 2.5]), half = A % 1 !== 0, w = half ? 2 * R.int(2, 8) : R.int(3, 15), F0 = A * w, T0 = R.int(1, 8), P = F0 + T0, obj = R.pick(T(S).din_obj);
     return { q: T(S).din_ah_q(obj, P, T0, half ? E(A) : String(A)), kind: "int", ans: w, sol: half ? T(S).din_ah_s2(P, T0, F0, E(A), String(2 * A), F0 / (2 * A), w) : T(S).din_ah_s(P, T0, F0, A, w) };
   }
-  const [pl] = R.pick(T(S).din_prod), n = R.pick([2, 3, 4, 5, 6, 8]), u = 5 * R.int(3, 60), P = n * u / 100;
-  return { q: T(S).din_u_q(n, pl, E(P)), kind: "num", ans: u / 100, ansHtml: H.money(u / 100, true), sol: decDiv(S, H, n * u, n).join("<br>") + "<br>" + T(S).dd_fin(n, H.money(u / 100, true), H.money(P, true)) };
+  // din_prod: [plural, envase, tamaños, precio máx. por unidad en múltiplos de 5 céntimos] (los tres últimos, opcionales: en, «a carton of 12 eggs»)
+  const [pl, box, ns, um] = R.pick(T(S).din_prod), n = R.pick(ns || [2, 3, 4, 5, 6, 8]), u = 5 * R.int(3, um || 60), P = n * u / 100;
+  return { q: T(S).din_u_q(n, pl, E(P), box), kind: "num", ans: u / 100, ansHtml: H.money(u / 100, true), sol: decDiv(S, H, n * u, n).join("<br>") + "<br>" + T(S).dd_fin(n, H.money(u / 100, true), H.money(P, true)) };
 });
 
 // ── Ángulos: el reloj y el transportador de dos filas ──
@@ -795,10 +796,12 @@ def("m5.ejes", (R, S) => {
 def("m5.poliedros", (R, S) => {
   const n = R.int(3, 8), pir = R.r() < 0.5, adj = T(S).pl_adj[n], nm = T(S).pl_nom(pir, adj);
   if (R.r() < 0.25) {
-    const pol = T(S).pl_pol[n], ok = pir ? T(S).pl_des_pir(pol, n) : T(S).pl_des_pri(pol, n);
-    const alts = [pir ? T(S).pl_des_pri(pol, n) : T(S).pl_des_pir(pol, n), pir ? T(S).pl_des_pir(pol, n + 1) : T(S).pl_des_pri(pol, n + 1), pir ? T(S).pl_des_pir2(pol, n) : T(S).pl_des_pri1(pol, n)];
+    const pol = T(S).pl_pol[n], tri = pir && n === 3;   // pirámide triangular: todas sus caras son triángulos («4 triángulos»)
+    const ok = tri ? T(S).pl_tri(4) : pir ? T(S).pl_des_pir(pol, n) : T(S).pl_des_pri(pol, n);
+    const alts = tri ? [T(S).pl_des_pri(pol, n), T(S).pl_tri(3), T(S).pl_tri(5)]
+      : [pir ? T(S).pl_des_pri(pol, n) : T(S).pl_des_pir(pol, n), pir ? T(S).pl_des_pir(pol, n + 1) : T(S).pl_des_pri(pol, n + 1), pir ? T(S).pl_des_pir2(pol, n) : T(S).pl_des_pri1(pol, n)];
     const opts = R.shuffle([ok, ...alts]);
-    return { q: T(S).pl_des_q(nm), kind: "choice", opts, correct: opts.indexOf(ok), shuffle: false, sol: T(S).pl_des_s(nm, ok, pir) };
+    return { q: T(S).pl_des_q(nm), kind: "choice", opts, correct: opts.indexOf(ok), shuffle: false, sol: tri ? T(S).pl_des_s3 : T(S).pl_des_s(nm, ok, pir) };
   }
   const w = R.int(0, 2), vals = pir ? [n + 1, 2 * n, n + 1] : [n + 2, 3 * n, 2 * n];
   return { q: T(S).pl_q(nm, T(S).pl_que[w]), kind: "int", ans: vals[w], sol: T(S).pl_s(n, pir, w, vals[w]) };
@@ -812,21 +815,21 @@ def("m5.mediana", (R, S, H) => {
     const i = c.indexOf(Math.max(...c));
     return { q: T(S).md_mq(opts.map((o, j) => `${o}: ${c[j]}`).join(", ")), kind: "choice", opts, correct: i, shuffle: false, sol: T(S).md_ms(opts[i], c[i]) };
   }
-  const [ctx, lo, hi, u] = R.pick(T(S).md_ctx);
+  const [ctx, lo, hi, u, st = 1] = R.pick(T(S).md_ctx);   // st: paso de los datos (en: notas en % de 5 en 5)
   if (t === 2) {
-    let xs; do xs = Array.from({ length: R.int(6, 9) }, () => R.int(lo, Math.min(hi, lo + 7))); while ((() => { const f = {}; xs.forEach(x => f[x] = (f[x] || 0) + 1); const mx = Math.max(...Object.values(f)); return mx < 2 || Object.values(f).filter(v => v === mx).length > 1; })());
+    let xs; do xs = Array.from({ length: R.int(6, 9) }, () => st * R.int(lo, Math.min(hi, lo + 7))); while ((() => { const f = {}; xs.forEach(x => f[x] = (f[x] || 0) + 1); const mx = Math.max(...Object.values(f)); return mx < 2 || Object.values(f).filter(v => v === mx).length > 1; })());
     const f = {}; xs.forEach(x => f[x] = (f[x] || 0) + 1); const mo = +Object.keys(f).find(k => f[k] === Math.max(...Object.values(f)));
     return { q: T(S).md_q(ctx, xs.join(", "), T(S).md_que[1]), kind: "int", ans: mo, sol: T(S).md_mod_s(Object.keys(f).map(Number).sort((a, b) => a - b).map(k => `${k} (${f[k]})`).join(", "), mo, f[mo], u) };
   }
   const n = t === 0 ? R.pick([5, 7, 9]) : R.pick([4, 6, 8]);
-  const xs = Array.from({ length: n }, () => R.int(lo, hi)), o = xs.slice().sort((a, b) => a - b);
+  const xs = Array.from({ length: n }, () => st * R.int(lo, hi)), o = xs.slice().sort((a, b) => a - b);
   if (t === 0) { const k = (n - 1) / 2; return { q: T(S).md_q(ctx, xs.join(", "), T(S).md_que[0]), kind: "int", ans: o[k], sol: T(S).md_imp_s(o.map((x, j) => j === k ? `<b>${x}</b>` : x).join(", "), n, k + 1, o[k], u) }; }
   const k = n / 2, a = o[k - 1], b = o[k], m = (a + b) / 2;
   return { q: T(S).md_q(ctx, xs.join(", "), T(S).md_que[0]), kind: "num", ans: m, sol: T(S).md_par_s(o.map((x, j) => j === k - 1 || j === k ? `<b>${x}</b>` : x).join(", "), n, k, a, b, a + b, H.dec(m), u) };
 });
 
 // ═══════════ Grado 5 · lecciones nuevas (2026-11-10): patrones, algoritmos y coordenadas ═══════════
-const pt5 = (x, y) => `(${x}, ${y})`;
+const pt5es = (x, y) => `(${x}, ${y})`;   // el idioma puede escribir el par a su manera: S.m5.pt (fr: «(2 ; 3)»)
 
 // ── Patrones y relaciones (mat5.u1.patrones): series, tablas con regla, patrones que se repiten e igualdades con hueco ──
 // Tabla de dos filas: rows = [[rótulo, v1, v2…], [rótulo, …]]; el «?» va en rojo
@@ -1001,7 +1004,7 @@ function puntos5(R, n, ps = []) {   // n puntos distintos y separados (sin el (0
   return ps;
 }
 def("m5.coordenadas", (R, S, H) => {
-  const t = R.int(0, 5);
+  const t = R.int(0, 5), pt5 = T(S).pt || pt5es;
   if (t === 0) {   // leer las coordenadas de un punto
     let ps; do ps = puntos5(R, 4); while (ps.every(p => p[0] === p[1]));
     const i = R.pick(ps.map((p, j) => p[0] !== p[1] ? j : -1).filter(j => j >= 0)), svg = grid5(P => ps.map((p, j) => dot5(P, p, L4C[j], COLP5[j])).join(""));

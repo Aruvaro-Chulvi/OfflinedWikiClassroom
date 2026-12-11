@@ -511,9 +511,9 @@ function coordSvg(places, names) {
   places.slice().sort((p, q) => p.k - q.k).forEach((p, i) => { b += coordIcon(p.k, lx + 10, y0 + 18 + i * 34) + SVG.txt(lx + 26, y0 + 23 + i * 34, names[p.k], 12, C.dark, "start"); });
   return SVG.svg(lx + 110, Y(0) + 26, b);
 }
-const pt = (x, y) => `(${x}, ${y})`;
+const ptEs = (x, y) => `(${x}, ${y})`;   // el idioma puede escribir el par a su manera: S.m4.CO.pt (fr: «(2 ; 3)»)
 def("m4.coordenadas", (R, S) => {
-  const T = S.m4.CO, k = R.int(0, 2);
+  const T = S.m4.CO, k = R.int(0, 2), pt = T.pt || ptEs;
   if (k === 2) {   // moverse desde un punto
     const x = R.int(0, 4), y = R.int(0, 3), p = R.int(1, CW - x), q = R.int(1, CH - y), from0 = R.r() < 0.4, sx = from0 ? 0 : x, sy = from0 ? 0 : y;
     const ex = sx + p, ey = sy + q;

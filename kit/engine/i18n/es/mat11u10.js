@@ -15,6 +15,7 @@ Object.assign(S, {
   de_set_hint: "Escribe las abscisas separadas por comas. Ejemplo: −2, 2",
   de_ch_s2: (o, od, u, du, d) => `Regla de la cadena. Fuera: ${o}, cuya derivada es ${od}; dentro: u = ${u}, con u′ = ${du}. Se deriva la de fuera dejando u igual y se multiplica por u′: f′(x) = <b>${d}</b>.`,
   dl_t: {
+    si: "si",
     q: (f, c) => `Sea ${f}. Es continua en x = ${c}. Calcula sus derivadas laterales en x = ${c}.`,
     f: ["f′ por la izquierda", "f′ por la derecha"],
     s: (c, L, d1, cuenta, dl, m, ok) => `Los dos trozos valen ${L} en x = ${c}: es continua. Por la izquierda se deriva el primer trozo: f′(x) = ${d1}, que en x = ${c} vale ${cuenta} = ${dl}. Por la derecha, el segundo es una recta de pendiente ${m}. ${ok ? "Coinciden: f es <b>derivable</b> en x = " + c + "." : "Son distintas: hay un pico y f <b>no es derivable</b> en x = " + c + "."}`,
@@ -25,7 +26,7 @@ Object.assign(S, {
     q1: f => `¿En qué abscisas tiene f(x) = ${f} tangente horizontal?`,
     s1: (fp, a2, a) => `Tangente horizontal significa pendiente 0: f′(x) = ${fp} = 0 → x² = ${a2} → <b>x = −${a} y x = ${a}</b>.`,
     q2: (f, a) => `Calcula la ecuación de la recta normal a la gráfica de f(x) = ${f} en el punto de abscisa x = ${a}.`,
-    s2: (a, fa, fp, m, mn, r) => `Punto: (${a}, ${fa}). Pendiente de la tangente: f′(x) = ${fp}, f′(${a}) = ${m}. La normal es perpendicular a la tangente: su pendiente es −1/${m.startsWith("−") ? `(${m})` : m} = ${mn}. Recta: <b>${r}</b>.`,
+    s2: (a, fa, fp, m, mn, r) => `Punto: (${a}, ${fa}). Pendiente de la tangente: f′(x) = ${fp}, f′(${a}) = ${m}. La normal es perpendicular a la tangente: su pendiente es −1/${m.startsWith("−") ? `(${m})` : m}${mn === null ? "" : ` = ${mn}`}. Recta: <b>${r}</b>.`,
     q3: P => `¿Qué rectas tangentes a la parábola y = x² pasan por el punto exterior P${P}?`,
     s3: (p, q, eq, t1, t2, ok) => `El punto P no está en la curva: no conocemos la pendiente. La tangente en un punto (t, t²) es y − t² = 2t(x − t), es decir, y = 2tx − t². Obligamos a que pase por P(${p}, ${q}): ${q} = 2t · ${p.startsWith("−") ? `(${p})` : p} − t², es decir, ${eq} → t = ${t1} o t = ${t2}. Tangentes: <b>${ok}</b>.`,
     s4: (c, k, r) => `Punto: f(0) = e⁰ = 1. Pendiente: f′(x) = ${k}e<sup>${c}x</sup> (regla de la cadena), así que f′(0) = ${k}. Recta: <b>${r}</b>.`,

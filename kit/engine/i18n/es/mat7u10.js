@@ -27,7 +27,7 @@ Object.assign(S, {
     + ` El lado mide <b>${l}</b> cm.`,
   ar_alt_q: (A, b) => `Un triángulo tiene ${A} cm² de área y ${b} cm de base. ¿Cuánto mide su altura, en cm?`,
   ar_alt_s: (A, b, r) => `Área = b · h : 2 → h = 2 · área : base = 2 · ${A} : ${b} = <b>${r}</b> cm.`,
-  ci_hint: "Usa π ≈ 3,14 o la tecla π. Redondea a las centésimas.",
+  ci_hint: "Usa π ≈ 3,14 o la tecla π. Con la tecla π, redondea a las centésimas.",
   ci_long_q: (v, isD) => `Calcula la longitud de una circunferencia de ${v} cm de ${isD ? "diámetro" : "radio"} (en cm).`,
   ci_ans: (a314, api) => `${a314} (con π ≈ 3,14) · ${api} (con la tecla π)`,
   ci_long_s: (v, isD, res, r314) => (isD ? `Con el diámetro: L = π · d. Con π ≈ 3,14: L = 3,14 · ${v} = <b>${r314}</b> cm.` : `Con el radio: L = 2 · π · r. Con π ≈ 3,14: L = 2 · 3,14 · ${v} = <b>${r314}</b> cm.`)

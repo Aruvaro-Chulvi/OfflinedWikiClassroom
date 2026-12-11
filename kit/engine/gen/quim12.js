@@ -24,12 +24,15 @@ const nearR = (a, b) => a === b || Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a
 // científica (4,33 · 10⁶). Los resultados exactos no se redondean (45 000).
 const GRANDE = 1e4, CIENTIFICA = 1e6;
 const cifP = (x, n) => Math.abs(x) >= GRANDE ? n : Math.min(21, Math.max(n, Math.floor(Math.log10(Math.abs(x))) + 1));
-const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +(+x).toPrecision(cifP(x, n));
+// tp: como toPrecision, pero redondeando en decimal (2,925 → «2,93», no «2,92» por la coma flotante); como en fis11.js,
+// con el medio lejos del cero también en los negativos (−2,025 → «−2,03», como toPrecision)
+const tp = (v, n) => { v = +v; if (!v || !isFinite(v)) return v.toPrecision(n); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-12); return (Math.sign(v) * Math.round(Math.abs(+(v * 10 ** d).toPrecision(12))) / 10 ** d).toPrecision(n); };
+const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +tp(x, cifP(x, n));
 // x escrito con n cifras significativas: 22,03 → «22,0»; 0,06071 → «0,0607»; 0,004 → «0,004» (sin ceros que no
 // son medidos); estricto = exactamente n (las de sig y cs: 43 312 → «43 300»)
 const conCifras = (H, x, n = 3, estricto) => {
   if (!x || !isFinite(x)) return H.dec(x);
-  let s = Math.abs(x).toPrecision(estricto ? n : cifP(x, n));
+  let s = tp(Math.abs(x), estricto ? n : cifP(x, n));
   if (+s >= CIENTIFICA) {   // 4,33 · 10⁶
     const e = Math.floor(Math.log10(+s) + 1e-12), m = (+s / 10 ** e).toPrecision(n);   // con sus ceros: 4,00 · 10⁶
     return (x < 0 ? "−" : "") + m.replace(".", H.dec(0.5).replace(/\d/g, "")) + WA.H.sx(true) + "10<sup>" + e + "</sup>";
@@ -45,7 +48,7 @@ const igual = (a, u, v) => (a.estricto ? nearR : near)(u, v);
 const cifrasDe = r => { if (!r) return 0; const s = Math.abs(r).toPrecision(15).replace(/e.*$/, "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Number.isInteger(r) && Math.abs(r) >= 10 ? Math.max(2, s.length) : s.length; };
 const grande = a => !a.estricto && Math.abs(a.x) >= GRANDE;   // redondeado y de 5 cifras enteras o más: en la respuesta, 3 cifras significativas
 const paso = (H, a) => a.estricto ? conCifras(H, a.x, a.n, true) : !a.n || cifrasDe(a.r) >= 3 ? H.dec(a.r, 12) : conCifras(H, a.x, 3);   // un paso intermedio
-const pasoV = a => a.estricto ? +(+a.x).toPrecision(a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
+const pasoV = a => a.estricto ? +tp(a.x, a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
 // Un número grande redondeado que cierra una cuenta sin ser la respuesta ni usarse después (unos 16 500 kg; −151 000 J = −151 kJ):
 // como la respuesta, con 3 cifras significativas. Exacto o pequeño, como H.n.
 const cierra = (H, r) => { const a = typeof r === "number" ? AP.get(r) : null; return a && grande(a) ? marca(conCifras(H.raw || H, a.x, 3)) : H.n(r); };
@@ -53,8 +56,9 @@ const sale = r => { const a = typeof r === "number" ? AP.get(r) : null; return a
 // Signo para las plantillas con «=»/«≈» escrito a mano: x es el valor de verdad y r lo que se escribe (con dc, H.raw
 // o a mano; lo que se escribe con H.dec/H.n ya pone «≈» solo, con «=» en la plantilla): «=» si es exacto, «≈» si se redondeó
 const eq = (x, r) => Math.abs(x - r) <= 1e-9 * Math.max(Math.abs(x), Math.abs(r)) + 1e-12 ? "=" : "≈";
-const rd = (x, k = 2) => { const r = Math.round(x * 10 ** k) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
-const rdD = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
+// rd y rdD: toPrecision(12) quita el ruido de coma flotante antes de redondear (2,925 → 2,93; 0,03375 → 0,0338)
+const rd = (x, k = 2) => { const r = Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
+const rdD = (x, k = 2) => Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k;
 const escribe = (H, x, f) => { const a = typeof x === "number" ? AP.get(x) : null; return a ? (igual(a, pasoV(a), a.x) ? paso(H, a) : marca(paso(H, a))) : f(); };
 const HS = H => Object.assign(Object.create(H), {
   dec: (x, dp) => escribe(H, x, () => typeof x === "number" && isFinite(x) && !near(x, rdD(x, dp == null ? 6 : dp))
@@ -70,7 +74,7 @@ function fin(it, H) {
   const ajusta = (o, todo) => {   // la respuesta: cifras significativas y, si hace falta, más cifras para la tolerancia
     if (o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
     const a = AP.get(o.ans);
-    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +(+b).toPrecision(e ? n : cifP(b, n));   // el valor que escribe conCifras
+    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +tp(b, e ? n : cifP(b, n));   // el valor que escribe conCifras
     if (a && !a.n && !grande(a)) return;
     if (a) {
       let n = a.n || 3;
@@ -129,9 +133,9 @@ const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol
 const sci = (m, e) => `${String(m).replace(".", WA.H.ds)}${WA.H.sx()}10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 const log10 = Math.log10;
 // k cifras significativas (para respuestas y pasos intermedios)
-const cs = (x, k = 3) => { const r = +(+x).toPrecision(k); return apunta(x, r, x, k, true); };
+const cs = (x, k = 3) => { const r = +tp(x, k); return apunta(x, r, x, k, true); };
 // x en notación científica con k cifras: 2,06·10⁶
-const sx = (x, k = 3) => { if (!x) return "0"; const e = Math.floor(log10(Math.abs(x))), m = cs(x / 10 ** e, k), mk = nearR(+(+x).toPrecision(k), x) ? String : marca; return mk(Math.abs(m) >= 10 ? sci(cs(m / 10, k), e + 1) : sci(m, e)); };   // mk: redondeado, «≈» (ver fin)
+const sx = (x, k = 3) => { if (!x) return "0"; const e = Math.floor(log10(Math.abs(x))), m = cs(x / 10 ** e, k), mk = nearR(+tp(x, k), x) ? String : marca; return mk(Math.abs(m) >= 10 ? sci(cs(m / 10, k), e + 1) : sci(m, e)); };   // mk: redondeado, «≈» (ver fin)
 // signo menos tipográfico en números ya escritos con coma
 const ms = s => String(s).replace(/-/g, "−");
 // pH y pOH con dos decimales fijos (2,70, no 2,7), como en las lecciones
@@ -177,8 +181,8 @@ def("quim12.bohr", (R, S, H) => {
 });
 def("quim12.cuanticos", (R, S) => {
   const T = S.quim12, k = R.int(0, 2);
-  if (k === 0) { const [q, ok, why] = R.pick([["2, 1, −1, +½", true, "l < n y |m<sub>l</sub>| ≤ l."], ["3, 3, 0, +½", false, "l debe ser menor que n."], ["4, 2, −3, −½", false, "con l = 2, m<sub>l</sub> va de −2 a +2."],
-      ["5, 0, 0, −½", true, "orbital 5s."], ["3, 2, 2, +½", true, "orbital 3d."], ["2, 0, 0, 1", false, "m<sub>s</sub> solo puede ser ±½."], ["4, 3, 3, −½", true, "orbital 4f."]]);
+  if (k === 0) { const [q, ok, why] = R.pick([["2, 1, −1, +½", true, T.cu_why[0]], ["3, 3, 0, +½", false, T.cu_why[1]], ["4, 2, −3, −½", false, T.cu_why[2]],
+      ["5, 0, 0, −½", true, T.cu_why[3]], ["3, 2, 2, +½", true, T.cu_why[4]], ["2, 0, 0, 1", false, T.cu_why[5]], ["4, 3, 3, −½", true, T.cu_why[6]]]);
     return { q: T.cu_q[0](q), kind: "choice", opts: T.cu_o, correct: ok ? 0 : 1, shuffle: false, sol: T.cu_s[0](ok, why) }; }
   if (k === 1) { const n = R.int(1, 5); return { q: T.cu_q[1](n), kind: "int", ans: 2 * n * n, sol: T.cu_s[1](n, 2 * n * n) }; }
   // [ion, Z, átomo, configuración del átomo, electrones 4s del átomo, electrones 3d que pierde, configuración del ion, electrones d del ion, desapareados]
@@ -192,7 +196,7 @@ def("quim12.periodica", (R, S, H) => {
   // radios de especies isoelectrónicas (la lista del enunciado, barajada: la respuesta no está siempre en un extremo)
   if (u < 0.35) { const sets = [[["O²⁻", 8], ["F⁻", 9], ["Na⁺", 11], ["Mg²⁺", 12]], [["S²⁻", 16], ["Cl⁻", 17], ["K⁺", 19], ["Ca²⁺", 20]], [["N³⁻", 7], ["O²⁻", 8], ["F⁻", 9], ["Na⁺", 11]], [["P³⁻", 15], ["Cl⁻", 17], ["K⁺", 19], ["Ca²⁺", 20]]];
     const s = R.pick(sets), big = R.r() < 0.5, ok = big ? s[0][0] : s[3][0], opts = R.shuffle(s.map(x => x[0]));
-    return { q: T.pe_q(R.shuffle(s.map(x => x[0])).join(", "), big ? "mayor" : "menor"), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.pe_s(s, ok, big) }; }
+    return { q: T.pe_q(R.shuffle(s.map(x => x[0])).join(", "), T.pe_w[big ? 0 : 1]), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.pe_s(s, ok, big) }; }
   // primera energía de ionización de dos elementos, con las anomalías de la lección
   if (u < 0.6) { const [a, b, w, why] = R.pick(T.pe_ei), o = R.r() < 0.5 ? [a, b] : [b, a], ok = w === 0 ? a : b;
     return { q: T.pe_q2(o[0], o[1]), kind: "choice", opts: o, correct: o.indexOf(ok), shuffle: false, sol: T.pe_s2(ok, why) }; }
@@ -220,7 +224,7 @@ def("quim12.bornhaber", (R, S, H) => {
   return num(T.bh_q(s, d), U, T.bh_s(sub_, dis, ei, H.dec(ae), H.dec(hf), sum, H.dec(U)), 1);
 });
 // [molécula, σ, π, desglose]
-const SP = [["CH₄", 4, 0, 0], ["C₂H₄ (eteno)", 5, 1, 1], ["C₂H₂ (etino)", 3, 2, 2], ["CO₂", 2, 2, 3], ["N₂", 1, 2, 4], ["HCN", 2, 2, 5], ["H₂O", 2, 0, 6], ["CH₂O (metanal)", 3, 1, 7], ["C₃H₆ (propeno)", 8, 1, 8], ["O₂", 1, 1, 9]];
+const SP = [["CH₄", 4, 0, 0], ["C₂H₄", 5, 1, 1], ["C₂H₂", 3, 2, 2], ["CO₂", 2, 2, 3], ["N₂", 1, 2, 4], ["HCN", 2, 2, 5], ["H₂O", 2, 0, 6], ["CH₂O", 3, 1, 7], ["C₃H₆", 8, 1, 8], ["O₂", 1, 1, 9]];   // el nombre que se escribe: S.quim12.hi_m[w]
 def("quim12.hibrido", (R, S) => {
   const T = S.quim12;
   const u = R.r();
@@ -228,13 +232,13 @@ def("quim12.hibrido", (R, S) => {
   // la pregunta PAU encadenada: geometría molecular (RPECV) y polaridad
   if (u < 0.55) return B.mixed(T.geometria, R);
   if (u < 0.75) return B.mixed(T.polaridad, R);
-  const [m, a, b, w] = R.pick(SP); return { q: T.hi_q(m), kind: "fields", fields: [{ label: T.hi_f[0], ans: a }, { label: T.hi_f[1], ans: b }], sol: T.hi_s(T.hi_w[w], a, b) };
+  const [m, a, b, w] = R.pick(SP); return { q: T.hi_q(T.hi_m[w]), kind: "fields", fields: [{ label: T.hi_f[0], ans: a }, { label: T.hi_f[1], ans: b }], sol: T.hi_s(T.hi_w[w], a, b) };
 });
 
 /* ── U3 · Termoquímica ── */
 def("quim12.entalpia", (R, S, H) => {
   const T = S.quim12, k = R.int(0, 2);
-  if (k === 0) { const [f, M, dh] = R.pick([["metano", 16, -890], ["propano", 44, -2220], ["etanol", 46, -1367], ["butano", 58, -2878], ["glucosa", 180, -2803]]), m = M * R.pick([0.5, 1, 2, 5]), n = m / M, r = rd(-n * dh, 1);
+  if (k === 0) { const [f, M, dh] = R.pick([[T.en_f[0], 16, -890], [T.en_f[1], 44, -2220], [T.en_f[2], 46, -1367], [T.en_f[3], 58, -2878], [T.en_f[4], 180, -2803]]), m = M * R.pick([0.5, 1, 2, 5]), n = m / M, r = rd(-n * dh, 1);
     return num(T.en_q[0](H.dec(m), f, M, H.dec(dh)), r, T.en_s[0](H.dec(m), M, H.dec(n), H.dec(-dh), H.dec(r))); }
   if (k === 1) { const dh = R.pick([-890, -566, -92, 178]), dn = R.pick([-2, -1, 1, 2]), Tk = 298, x = rd(dn * 8.314e-3 * Tk, 2), r = rd(dh - x, 1);
     return num(T.en_q[1](H.dec(dh), H.dec(dn), Tk), r, T.en_s[1](H.dec(dn), Tk, H.dec(x), H.dec(dh), H.dec(r)), 0.1); }
@@ -242,26 +246,26 @@ def("quim12.entalpia", (R, S, H) => {
   return num(T.en_q[2](m, H.dec(dT), H.dec(n)), r, T.en_s[2](m, H.dec(dT), H.dec(q), H.dec(q / 1000), H.dec(n), H.dec(r)), Math.max(0.1, Math.abs(r) * 0.01));
 });
 // entalpías de combustión (kJ/mol), coherentes con la tabla de formación de la lección
-const HC = { "C(grafito)": -393.5, "H₂": -285.8, "CO": -283.0, "CH₄": -890.3, "C₂H₂": -1299.6, "C₂H₄": -1410.9, "C₂H₆": -1560.0, "C₃H₈": -2219.9, "C₂H₅OH(l)": -1366.7, "C₆H₆(l)": -3267.4, "C₆H₁₂O₆(s)": -2803.0 };
+const HC = { "C(gr)": -393.5, "H₂": -285.8, "CO": -283.0, "CH₄": -890.3, "C₂H₂": -1299.6, "C₂H₄": -1410.9, "C₂H₆": -1560.0, "C₃H₈": -2219.9, "C₂H₅OH(l)": -1366.7, "C₆H₆(l)": -3267.4, "C₆H₁₂O₆(s)": -2803.0 };
 def("quim12.hess", (R, S, H) => {
   const T = S.quim12;
   // combinar ecuaciones (el tipo de la lección): reacción buscada a partir de entalpías de combustión.
   // [reacción, reactivos que arden [coef, especie], productos [coef, especie], ¿es una formación?]
-  if (R.r() < 0.45) { const [eq, re, pr, form] = R.pick([["C(grafito) + 2 H₂ → CH₄", [[1, "C(grafito)"], [2, "H₂"]], [[1, "CH₄"]], 1],
-      ["2 C(grafito) + 3 H₂ + ½ O₂ → C₂H₅OH(l)", [[2, "C(grafito)"], [3, "H₂"]], [[1, "C₂H₅OH(l)"]], 1], ["2 C(grafito) + H₂ → C₂H₂", [[2, "C(grafito)"], [1, "H₂"]], [[1, "C₂H₂"]], 1],
-      ["6 C(grafito) + 3 H₂ → C₆H₆(l)", [[6, "C(grafito)"], [3, "H₂"]], [[1, "C₆H₆(l)"]], 1], ["2 C(grafito) + 2 H₂ → C₂H₄", [[2, "C(grafito)"], [2, "H₂"]], [[1, "C₂H₄"]], 1],
-      ["2 C(grafito) + 3 H₂ → C₂H₆", [[2, "C(grafito)"], [3, "H₂"]], [[1, "C₂H₆"]], 1], ["3 C(grafito) + 4 H₂ → C₃H₈", [[3, "C(grafito)"], [4, "H₂"]], [[1, "C₃H₈"]], 1],
-      ["6 C(grafito) + 6 H₂ + 3 O₂ → C₆H₁₂O₆(s)", [[6, "C(grafito)"], [6, "H₂"]], [[1, "C₆H₁₂O₆(s)"]], 1], ["C(grafito) + ½ O₂ → CO", [[1, "C(grafito)"]], [[1, "CO"]], 1],
+  if (R.r() < 0.45) { const [eq, re, pr, form] = R.pick([["C(gr) + 2 H₂ → CH₄", [[1, "C(gr)"], [2, "H₂"]], [[1, "CH₄"]], 1],
+      ["2 C(gr) + 3 H₂ + ½ O₂ → C₂H₅OH(l)", [[2, "C(gr)"], [3, "H₂"]], [[1, "C₂H₅OH(l)"]], 1], ["2 C(gr) + H₂ → C₂H₂", [[2, "C(gr)"], [1, "H₂"]], [[1, "C₂H₂"]], 1],
+      ["6 C(gr) + 3 H₂ → C₆H₆(l)", [[6, "C(gr)"], [3, "H₂"]], [[1, "C₆H₆(l)"]], 1], ["2 C(gr) + 2 H₂ → C₂H₄", [[2, "C(gr)"], [2, "H₂"]], [[1, "C₂H₄"]], 1],
+      ["2 C(gr) + 3 H₂ → C₂H₆", [[2, "C(gr)"], [3, "H₂"]], [[1, "C₂H₆"]], 1], ["3 C(gr) + 4 H₂ → C₃H₈", [[3, "C(gr)"], [4, "H₂"]], [[1, "C₃H₈"]], 1],
+      ["6 C(gr) + 6 H₂ + 3 O₂ → C₆H₁₂O₆(s)", [[6, "C(gr)"], [6, "H₂"]], [[1, "C₆H₁₂O₆(s)"]], 1], ["C(gr) + ½ O₂ → CO", [[1, "C(gr)"]], [[1, "CO"]], 1],
       ["C₂H₂ + 2 H₂ → C₂H₆", [[1, "C₂H₂"], [2, "H₂"]], [[1, "C₂H₆"]], 0], ["C₂H₂ + H₂ → C₂H₄", [[1, "C₂H₂"], [1, "H₂"]], [[1, "C₂H₄"]], 0],
       ["3 C₂H₂ → C₆H₆(l)", [[3, "C₂H₂"]], [[1, "C₆H₆(l)"]], 0]]);
-    const sp = [...re, ...pr].map(x => x[1]), num_ = (n, x) => n === 1 ? `(${H.dec(HC[x])})` : `${n}·(${H.dec(HC[x])})`, lab = x => `(${sp.indexOf(x) + 1})`;
+    const cg = x => x.split("C(gr)").join(T.he_gr), sp = [...re, ...pr].map(x => x[1]), num_ = (n, x) => n === 1 ? `(${H.dec(HC[x])})` : `${n}·(${H.dec(HC[x])})`, lab = x => `(${sp.indexOf(x) + 1})`;
     const r = rd(re.reduce((a, [n, x]) => a + n * HC[x], 0) - pr.reduce((a, [n, x]) => a + n * HC[x], 0), 1);
     const comb = re.map(([n, x]) => (n === 1 ? "" : n + "·") + lab(x)).join(" + ") + " − " + pr.map(([n, x]) => (n === 1 ? "" : n + "·") + lab(x)).join(" − ");
     const subs = re.map(([n, x]) => num_(n, x)).join(" + ") + " − " + pr.map(([n, x]) => num_(n, x)).join(" − ");
-    return num(T.he_q[2](eq, sp.map((x, i) => `(${i + 1}) ${x} ${H.dec(HC[x])}`).join("; "), form), r, T.he_s[2](re.map(([n, x]) => (n === 1 ? "" : n + " ") + x).join(" y "), pr.map(x => x[1]).join(", "), comb, subs, H.dec(r)), 1); }
+    return num(T.he_q[2](cg(eq), sp.map((x, i) => `(${i + 1}) ${cg(x)} ${H.dec(HC[x])}`).join("; "), form), r, T.he_s[2](re.map(([n, x]) => (n === 1 ? "" : n + " ") + cg(x)).join(T.he_y), pr.map(x => cg(x[1])).join(", "), comb, subs, H.dec(r)), 1); }
   // datos de las tablas de la lección; [ecuación, datos, Σ productos (texto), Σ productos, Σ reactivos (texto), Σ reactivos, ΔH]
   if (R.r() < 0.55) { const [eq, d, sp, P, sr, Rr, r] = R.pick([["CH₄ + 2 O₂ → CO₂ + 2 H₂O(l)", "CH₄ −74,8; CO₂ −393,5; H₂O(l) −285,8", "(−393,5) + 2·(−285,8)", -965.1, "(−74,8) + 2·0", -74.8, -890.3],
-      ["C₂H₅OH(l) + 3 O₂ → 2 CO₂ + 3 H₂O(l)", "etanol −277,7; CO₂ −393,5; H₂O(l) −285,8", "2·(−393,5) + 3·(−285,8)", -1644.4, "(−277,7) + 3·0", -277.7, -1366.7],
+      ["C₂H₅OH(l) + 3 O₂ → 2 CO₂ + 3 H₂O(l)", `${T.he_et} −277,7; CO₂ −393,5; H₂O(l) −285,8`, "2·(−393,5) + 3·(−285,8)", -1644.4, "(−277,7) + 3·0", -277.7, -1366.7],
       ["CaCO₃ → CaO + CO₂", "CaCO₃ −1206,9; CaO −635,1; CO₂ −393,5", "(−635,1) + (−393,5)", -1028.6, "(−1206,9)", -1206.9, 178.3],
       ["C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O(l)", "C₃H₈ −103,8; CO₂ −393,5; H₂O(l) −285,8", "3·(−393,5) + 4·(−285,8)", -2323.7, "(−103,8) + 5·0", -103.8, -2219.9],
       ["2 CO + O₂ → 2 CO₂", "CO −110,5; CO₂ −393,5", "2·(−393,5)", -787, "2·(−110,5) + 0", -221, -566]]);
@@ -302,7 +306,7 @@ def("quim12.orden", (R, S, H) => {
   return num(T.or_q2(H.dec(k), H.dec(A), m, H.dec(Bc), n, H.dec(A), H.dec(Bc)), r, T.or_s2(H.dec(k), H.dec(A), m, H.dec(Bc), n, H.dec(r)), Math.max(1e-5, r * 0.01));
 });
 def("quim12.arrhenius", (R, S, H) => {
-  const T = S.quim12, ea = R.pick([30, 50, 75, 100]), t1 = R.pick([298, 300, 310]), t2 = t1 + R.pick([10, 20, 30]), dT = 1 / t1 - 1 / t2, l = ea * 1000 / 8.314 * dT, r = cs(Math.exp(rd(l, 3)), 3);
+  const T = S.quim12, ea = R.pick([30, 50, 75, 100]), t1 = R.pick([298, 300, 310]), t2 = t1 + R.pick([10, 20, 30]), dT = 1 / t1 - 1 / t2, l = ea * 1000 / 8.314 * dT, r = cs(Math.exp(l), 3);
   return num(T.ar_q(ea, t1, t2), r, T.ar_s(t1, t2, sx(dT, 4), H.n(ea * 1000), H.dec(rd(l, 3)), H.dec(r)), Math.max(0.03, r * 0.02));
 });
 
@@ -317,9 +321,9 @@ def("quim12.kc", (R, S, H) => {
     const xr = (1 - a) / tot, xp = (two ? 2 * a : a) / tot, pr = xr * P, pp = xp * P, kp = two ? pp * pp / pr : pp * pp / pr, r = cs(kp, 3);
     return num(T.kc_q[4](two, H.dec(P), H.n(Math.round(a * 100))), r, T.kc_s[4](two, H.dec(a), H.dec(1 - a), H.dec(two ? 2 * a : a), H.dec(tot), H.dec(cs(xr, 3)), H.dec(cs(xp, 3)), H.dec(P), H.dec(cs(pr, 3)), H.dec(cs(pp, 3)), H.dec(r)), Math.max(1e-4, r * 0.02)); }
   // [ecuación, concentraciones, Kc sustituida, Kc]
-  if (k === 0) { const [eq, conc, sub, val] = R.pick([["N₂O₄ ⇌ 2 NO₂", "[N₂O₄] = 0,08 M y [NO₂] = 0,04 M", "[NO₂]²/[N₂O₄] = 0,04²/0,08", 0.02], ["H₂ + I₂ ⇌ 2 HI", "[H₂] = [I₂] = 0,2 M y [HI] = 1,4 M", "[HI]²/([H₂]·[I₂]) = 1,4²/(0,2·0,2)", 49],
-      ["PCl₅ ⇌ PCl₃ + Cl₂", "[PCl₅] = 0,5 M, [PCl₃] = [Cl₂] = 0,1 M", "[PCl₃]·[Cl₂]/[PCl₅] = 0,1·0,1/0,5", 0.02],
-      ["2 SO₂ + O₂ ⇌ 2 SO₃", "[SO₂] = 0,2 M, [O₂] = 0,1 M y [SO₃] = 0,4 M", "[SO₃]²/([SO₂]²·[O₂]) = 0,4²/(0,2²·0,1)", 40], ["CaCO₃(s) ⇌ CaO(s) + CO₂(g)", "[CO₂] = 0,01 M", "[CO₂] (los sólidos no aparecen)", 0.01]]);
+  if (k === 0) { const [eq, conc, sub, val] = R.pick([["N₂O₄ ⇌ 2 NO₂", `[N₂O₄] = 0,08 M${T.kc_y[0]}[NO₂] = 0,04 M`, "[NO₂]²/[N₂O₄] = 0,04²/0,08", 0.02], ["H₂ + I₂ ⇌ 2 HI", `[H₂] = [I₂] = 0,2 M${T.kc_y[0]}[HI] = 1,4 M`, "[HI]²/([H₂]·[I₂]) = 1,4²/(0,2·0,2)", 49],
+      ["PCl₅ ⇌ PCl₃ + Cl₂", `[PCl₅] = 0,5 M${T.kc_y[1]}[PCl₃] = [Cl₂] = 0,1 M`, "[PCl₃]·[Cl₂]/[PCl₅] = 0,1·0,1/0,5", 0.02],
+      ["2 SO₂ + O₂ ⇌ 2 SO₃", `[SO₂] = 0,2 M, [O₂] = 0,1 M${T.kc_y[2]}[SO₃] = 0,4 M`, "[SO₃]²/([SO₂]²·[O₂]) = 0,4²/(0,2²·0,1)", 40], ["CaCO₃(s) ⇌ CaO(s) + CO₂(g)", "[CO₂] = 0,01 M", `[CO₂] ${T.kc_sol}`, 0.01]]);
     return num(T.kc_q[0](eq, H.esn(conc)), val, T.kc_s[0](H.esn(sub), H.dec(val)), Math.max(0.0011, val * 0.01)); }
   if (k === 1) { const [eq, dn] = R.pick([["N₂ + 3 H₂ ⇌ 2 NH₃", -2], ["N₂O₄ ⇌ 2 NO₂", 1], ["PCl₅ ⇌ PCl₃ + Cl₂", 1], ["2 SO₂ + O₂ ⇌ 2 SO₃", -1]]), kc = R.pick([0.5, 2, 10]), Tk = R.pick([400, 500, 600]), kp = kc * (0.082 * Tk) ** dn;
     // los Kp pequeños se piden «en unidades de 10⁻ᵗ», como en quim12.ks
@@ -341,7 +345,7 @@ def("quim12.ks", (R, S, H) => {
   const ks = km * 10 ** ke, fc = x => x >= 0.001 ? H.dec(x) : sx(x, 2);
   let V1, V2, c1, c2, a, b, q;
   do { V1 = R.pick([10, 20, 25, 50, 100]); V2 = R.pick([10, 20, 25, 50, 100]); c1 = R.pick(cl); c2 = R.pick(cl);
-    a = cs(c1 * V1 / (V1 + V2), 3); b = cs(c2 * V2 / (V1 + V2), 3); q = a * b ** n; } while (Math.abs(log10(q / ks)) < 0.3);
+    a = c1 * V1 / (V1 + V2); b = c2 * V2 / (V1 + V2); q = a * b ** n; } while (Math.abs(log10(q / ks)) < 0.3);
   const ok = q > ks;
   return { q: T.ks_q[1](f, sci(km, ke), V1, r1, fc(c1), V2, r2, fc(c2)), kind: "choice", opts: T.ks_o, correct: ok ? 0 : 1, shuffle: false,
     sol: T.ks_s[1](V1, V2, V1 + V2, i1, fc(c1), fc(a), i2, fc(c2), fc(b), n, sx(q, 2), sci(km, ke), ok) };
@@ -370,7 +374,7 @@ def("quim12.debil", (R, S, H) => {
     const t = -Math.floor(log10(ka)), r = rd(ka * 10 ** t, 2);
     return Object.assign(num(T.db_q[3](H.raw.dec(c), f2(ph), t), r, T.db_s[3](f2(ph), sx(x, 3), H.raw.dec(c), H.dec(cs(c - x, 3)), sx(ka, 3), H.dec(r), t, H.dec(cs(x / c * 100, 2))), Math.max(0.02, r * 0.02)), { hint: T.kc_h(t) }); }
   // Ka de la tabla de la lección; la solución sigue el método de la lección: aproximación y comprobación del 5 %
-  if (k === 0) { const [f, m, e] = R.pick([["ácido acético", 1.8, -5], ["ácido fluorhídrico", 6.8, -4], ["ácido hipocloroso", 3, -8], ["ácido benzoico", 6.3, -5]]), ka = m * 10 ** e, c = R.pick([0.1, 0.05, 0.2]);
+  if (k === 0) { const [f, m, e] = R.pick([[T.db_f[0], 1.8, -5], [T.db_f[1], 6.8, -4], [T.db_f[2], 3, -8], [T.db_f[3], 6.3, -5]]), ka = m * 10 ** e, c = R.pick([0.1, 0.05, 0.2]);
     const xa = Math.sqrt(ka * c), pc = xa / c * 100, ok = pc < 5, x = ok ? xa : (-ka + Math.sqrt(ka * ka + 4 * ka * c)) / 2, r = rd(-log10(x), 2);
     return num(T.db_q[0](f, sci(m, e), H.raw.dec(c)), r, T.db_s[0](sci(m, e), H.raw.dec(c), sx(xa, 2), H.dec(cs(pc, 2)), ok, sx(x, 2), f2(r)), 0.03); }
   if (k === 1) { const c = R.pick([0.1, 0.2, 0.05]), ph = R.pick([2.5, 3, 3.5, 4]), x = 10 ** -ph, r = cs(x / c * 100, 3); return num(T.db_q[1](H.raw.dec(c), H.dec(ph)), r, T.db_s[1](H.dec(ph), sx(x, 3), H.raw.dec(c), H.dec(r)), Math.max(0.005, r * 0.02)); }
@@ -414,14 +418,14 @@ def("quim12.redox", (R, S, H) => {
   if (u < 0.3) { const [sk, med, red, ox, eq, asks] = R.pick(T.rx_aj), [sp, n] = R.pick(asks);
     return { q: T.rx_q[2](sk, med, sp), kind: "int", ans: n, sol: T.rx_s[2](red, ox, eq, sp, n) }; }
   // valoración redox: [valorante, ion o sustancia valorada, moles de valorada por mol de valorante (texto y número), ecuación]
-  if (u < 0.45) { const [vt, vd, rt, f, eq] = R.pick([["KMnO₄", "Fe²⁺", "5", 5, "MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O"], ["K₂Cr₂O₇", "Fe²⁺", "6", 6, "Cr₂O₇²⁻ + 6 Fe²⁺ + 14 H⁺ → 2 Cr³⁺ + 6 Fe³⁺ + 7 H₂O"],
-      ["KMnO₄", "H₂O₂", "5/2", 2.5, "2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O"], ["KMnO₄", "C₂O₄²⁻ (oxalato)", "5/2", 2.5, "2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O"]]);
+  if (u < 0.45) { const [vt, vd, rt, f, eq, nm] = R.pick([["KMnO₄", "Fe²⁺", "5", 5, "MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O"], ["K₂Cr₂O₇", "Fe²⁺", "6", 6, "Cr₂O₇²⁻ + 6 Fe²⁺ + 14 H⁺ → 2 Cr³⁺ + 6 Fe³⁺ + 7 H₂O"],
+      ["KMnO₄", "H₂O₂", "5/2", 2.5, "2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O"], ["KMnO₄", "C₂O₄²⁻", "5/2", 2.5, "2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O", T.rx_ox]]);
     const V = R.pick([10, 20, 25]), c = R.pick([0.01, 0.02, 0.05]), v = R.pick([8, 10, 12.5, 15, 16, 20]), nt = c * v / 1000, nd = nt * f, r = cs(nd / (V / 1000), 3);
-    return num(T.rx_q[3](V, vd, vt, H.dec(c), H.dec(v)), r, T.rx_s[3](eq, vt, vd, rt, H.dec(c), H.dec(v / 1000), sx(nt, 3), sx(nd, 3), H.dec(V / 1000), H.dec(r)), Math.max(1e-4, r * 0.01)); }
+    return num(T.rx_q[3](V, nm ? `${vd} ${nm}` : vd, vt, H.dec(c), H.dec(v)), r, T.rx_s[3](eq, vt, vd, rt, H.dec(c), H.dec(v / 1000), sx(nt, 3), sx(nd, 3), H.dec(V / 1000), H.dec(r)), Math.max(1e-4, r * 0.01)); }
   // [elemento, especie, número de oxidación, suma de la lección con x]
-  if (u < 0.75) { const [el, sp, r, eq] = R.pick([["manganeso", "KMnO₄", 7, "(+1) + x + 4·(−2) = 0"], ["cromo", "K₂Cr₂O₇", 6, "2·(+1) + 2x + 7·(−2) = 0; 2x = 12"], ["azufre", "H₂SO₄", 6, "2·(+1) + x + 4·(−2) = 0"],
-      ["azufre", "H₂S", -2, "2·(+1) + x = 0"], ["nitrógeno", "HNO₃", 5, "(+1) + x + 3·(−2) = 0"], ["nitrógeno", "NH₃", -3, "x + 3·(+1) = 0"], ["cloro", "NaClO", 1, "(+1) + x + (−2) = 0"],
-      ["cloro", "KClO₃", 5, "(+1) + x + 3·(−2) = 0"], ["oxígeno", "H₂O₂", -1, "2·(+1) + 2x = 0 (es un peróxido); 2x = −2"], ["carbono", "CO", 2, "x + (−2) = 0"], ["hierro", "Fe₂O₃", 3, "2x + 3·(−2) = 0; 2x = 6"]]);
+  if (u < 0.75) { const [el, sp, r, eq] = R.pick([[T.el.Mn, "KMnO₄", 7, "(+1) + x + 4·(−2) = 0"], [T.el.Cr, "K₂Cr₂O₇", 6, "2·(+1) + 2x + 7·(−2) = 0; 2x = 12"], [T.el.S, "H₂SO₄", 6, "2·(+1) + x + 4·(−2) = 0"],
+      [T.el.S, "H₂S", -2, "2·(+1) + x = 0"], [T.el.N, "HNO₃", 5, "(+1) + x + 3·(−2) = 0"], [T.el.N, "NH₃", -3, "x + 3·(+1) = 0"], [T.el.Cl, "NaClO", 1, "(+1) + x + (−2) = 0"],
+      [T.el.Cl, "KClO₃", 5, "(+1) + x + 3·(−2) = 0"], [T.el.O, "H₂O₂", -1, `2·(+1) + 2x = 0 ${T.rx_per}; 2x = −2`], [T.el.C, "CO", 2, "x + (−2) = 0"], [T.el.Fe, "Fe₂O₃", 3, "2x + 3·(−2) = 0; 2x = 6"]]);
     return num(T.rx_q[0](el, sp), r, T.rx_s[0](sp, eq, r), 0.01); }
   // [semirreacción: de, a, electrones, elemento, n.º de oxidación inicial y final]
   const [a, b, r, el, o1, o2] = R.pick([["MnO₄⁻", "Mn²⁺", 5, "Mn", 7, 2], ["Cr₂O₇²⁻", "Cr³⁺", 3, "Cr", 6, 3], ["Fe²⁺", "Fe³⁺", 1, "Fe", 2, 3], ["Cu", "Cu²⁺", 2, "Cu", 0, 2], ["NO₃⁻", "NO", 3, "N", 5, 2], ["Cl₂", "Cl⁻", 1, "Cl", 0, -1], ["MnO₄⁻", "MnO₂", 3, "Mn", 7, 4]]);
@@ -431,6 +435,8 @@ const EP = { "Ag⁺/Ag": 0.8, "Cu²⁺/Cu": 0.34, "H⁺/H₂": 0, "Pb²⁺/Pb": 
 // potenciales con signo menos tipográfico y dos decimales, como en la lección (+0,80; −0,13)
 const pv = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", WA.H.ds);
 const potList = () => Object.entries(EP).map(([k, v]) => `${k} ${pv(v)} V`).join("; ");
+// la lista de potenciales que se añade al enunciado; gancho opcional S.quim12.pi_e (fr: « : » con espacio fino)
+const potTxt = T => T.pi_e ? T.pi_e(potList()) : ` (E°: ${potList()})`;
 // semirreacciones y notación de la pila a partir de los pares («Cu²⁺/Cu»)
 const ZC = { "⁺": 1, "²⁺": 2, "³⁺": 3 };
 const half = k => { const [ion, met] = k.split("/"), z = met === "H₂" ? 2 : ZC[ion.replace(/^[A-Za-z]+/, "")];
@@ -440,28 +446,28 @@ const nota = (c, a) => `${half(a).L} ‖ ${half(c).Rt}`;
 def("quim12.pila", (R, S, H) => {
   const T = S.quim12, k = R.int(0, 3), keys = Object.keys(EP);
   if (k === 0) { let [c, a] = R.shuffle(keys.slice()).slice(0, 2); if (EP[c] < EP[a]) [c, a] = [a, c]; const r = rd(EP[c] - EP[a], 2);
-    return num(T.pi_q[0](c, a) + ` (E°: ${potList()})`, r, T.pi_s[0](c, pv(EP[c]), a, pv(EP[a]), pv(r)) + T.pi_n(half(c).red, half(a).ox, nota(c, a)), 0.011); }
+    return num(T.pi_q[0](c, a) + potTxt(T), r, T.pi_s[0](c, pv(EP[c]), a, pv(EP[a]), pv(r)) + T.pi_n(half(c).red, half(a).ox, nota(c, a)), 0.011); }
   // notación de la pila (con sus semirreacciones), sin el electrodo de hidrógeno
   if (k === 3) { let [c, a] = R.shuffle(keys.filter(x => x !== "H⁺/H₂")).slice(0, 2); if (EP[c] < EP[a]) [c, a] = [a, c];
     const hc = half(c), ha = half(a), ok = nota(c, a), opts = [ok, nota(a, c), `${ha.met} | ${hc.ion} ‖ ${ha.ion} | ${hc.met}`];
     return { q: T.pi_q[3](c, pv(EP[c]), a, pv(EP[a])), kind: "choice", opts, correct: 0, sol: T.pi_s[3](a, pv(EP[a]), c, pv(EP[c]), ha.ox, hc.red, ok) }; }
   // [metal, ion, par del ion (se reduciría), par del metal (se oxidaría)]
-  if (k === 1) { const [m, ion, pc, pa] = R.pick([["cinc", "Cu²⁺", "Cu²⁺/Cu", "Zn²⁺/Zn"], ["cobre", "H⁺ (ácido clorhídrico)", "H⁺/H₂", "Cu²⁺/Cu"], ["hierro", "Cu²⁺", "Cu²⁺/Cu", "Fe²⁺/Fe"], ["cobre", "Ag⁺", "Ag⁺/Ag", "Cu²⁺/Cu"],
-      ["plata", "H⁺", "H⁺/H₂", "Ag⁺/Ag"], ["magnesio", "H⁺", "H⁺/H₂", "Mg²⁺/Mg"], ["plomo", "Zn²⁺", "Zn²⁺/Zn", "Pb²⁺/Pb"]]), e = rd(EP[pc] - EP[pa], 2), ok = e > 0;
-    return { q: T.pi_q[1](m, ion) + ` (E°: ${potList()})`, kind: "choice", opts: T.pi_o, correct: ok ? 0 : 1, shuffle: false, sol: T.pi_s[1](pc, pv(EP[pc]), pa, pv(EP[pa]), pv(e), ok) }; }
+  if (k === 1) { const [m, ion, pc, pa] = R.pick([[T.el.Zn, "Cu²⁺", "Cu²⁺/Cu", "Zn²⁺/Zn"], [T.el.Cu, `H⁺ ${T.pi_hcl}`, "H⁺/H₂", "Cu²⁺/Cu"], [T.el.Fe, "Cu²⁺", "Cu²⁺/Cu", "Fe²⁺/Fe"], [T.el.Cu, "Ag⁺", "Ag⁺/Ag", "Cu²⁺/Cu"],
+      [T.el.Ag, "H⁺", "H⁺/H₂", "Ag⁺/Ag"], [T.el.Mg, "H⁺", "H⁺/H₂", "Mg²⁺/Mg"], [T.el.Pb, "Zn²⁺", "Zn²⁺/Zn", "Pb²⁺/Pb"]]), e = rd(EP[pc] - EP[pa], 2), ok = e > 0;
+    return { q: T.pi_q[1](m, ion) + potTxt(T), kind: "choice", opts: T.pi_o, correct: ok ? 0 : 1, shuffle: false, sol: T.pi_s[1](pc, pv(EP[pc]), pa, pv(EP[pa]), pv(e), ok) }; }
   // pilas reales: [reacción, electrones por mol de reacción, E°]
-  const [rx, n, e] = R.pick([["Zn + Cu²⁺ → Zn²⁺ + Cu (pila Daniell)", 2, 1.1], ["Fe + Cu²⁺ → Fe²⁺ + Cu", 2, 0.78], ["Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag", 2, 0.46], ["Zn + 2 Ag⁺ → Zn²⁺ + 2 Ag", 2, 1.56],
+  const [rx, n, e] = R.pick([[`Zn + Cu²⁺ → Zn²⁺ + Cu ${T.pi_dan}`, 2, 1.1], ["Fe + Cu²⁺ → Fe²⁺ + Cu", 2, 0.78], ["Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag", 2, 0.46], ["Zn + 2 Ag⁺ → Zn²⁺ + 2 Ag", 2, 1.56],
     ["Mg + 2 Ag⁺ → Mg²⁺ + 2 Ag", 2, 3.17], ["2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu", 6, 2.0]]), j = rd(-n * 96485 * e, 0), r = rd(j / 1000, 1);
-  return num(T.pi_q[2](rx, n, pv(e)), r, T.pi_s[2](n, H.dec(e), cierra(H, j), H.dec(r)), Math.max(0.5, Math.abs(r) * 0.01));
+  return num(T.pi_q[2](rx, n, pv(e)), r, T.pi_s[2](n, pv(e).slice(1), cierra(H, j), H.dec(r)), Math.max(0.5, Math.abs(r) * 0.01));
 });
 def("quim12.faraday", (R, S, H) => {
   // el aluminio solo se obtiene de la sal fundida (en agua se desprendería H₂)
-  const T = S.quim12, k = R.int(0, 4), [m, M, z] = R.pick([["cobre", 63.5, 2], ["plata", 107.9, 1], ["níquel", 58.7, 2], ["oro", 197, 3], ["cinc", 65.4, 2], ["aluminio", 27, 3]]), fund = m === "aluminio";
+  const T = S.quim12, k = R.int(0, 4), [sy, M, z] = R.pick([["Cu", 63.5, 2], ["Ag", 107.9, 1], ["Ni", 58.7, 2], ["Au", 197, 3], ["Zn", 65.4, 2], ["Al", 27, 3]]), m = T.el[sy], fund = sy === "Al";
   // volumen de gas en la electrólisis del agua (Ejemplo 5): H₂, 2 e⁻ por molécula; O₂, 4 e⁻
   if (k === 3) { const h2 = R.r() < 0.6, I = R.pick([0.5, 1, 2, 5]), t = R.pick([10, 30, 60, 120]), ts = t * 60, Q = I * ts, ne = Q / 96485, e = h2 ? 2 : 4, ng = ne / e, r = cs(ng * 0.082 * 298, 3);
     return num(T.fa_q[3](h2, H.dec(I), t), r, T.fa_s[3](h2, t, H.n(ts), H.dec(I), H.n(Q), nx(H, ne), e, nx(H, ng), H.dec(r)), Math.max(0.002, r * 0.01)); }
   // cubas en serie: la misma carga pasa por las dos
-  if (k === 4) { const ms = [["plata", 107.9, 1, "Ag⁺"], ["cobre", 63.5, 2, "Cu²⁺"], ["níquel", 58.7, 2, "Ni²⁺"], ["oro", 197, 3, "Au³⁺"], ["cinc", 65.4, 2, "Zn²⁺"]], [a1, a2] = R.shuffle(ms.slice()).slice(0, 2);
+  if (k === 4) { const ms = [[T.el.Ag, 107.9, 1, "Ag⁺"], [T.el.Cu, 63.5, 2, "Cu²⁺"], [T.el.Ni, 58.7, 2, "Ni²⁺"], [T.el.Au, 197, 3, "Au³⁺"], [T.el.Zn, 65.4, 2, "Zn²⁺"]], [a1, a2] = R.shuffle(ms.slice()).slice(0, 2);
     const g = R.pick([0.5, 1, 1.5, 2, 3, 5]), n1 = g / a1[1], ne = n1 * a1[2], n2 = ne / a2[2], r = cs(n2 * a2[1], 3);
     return num(T.fa_q[4](a1[3], a2[3], H.dec(g), a1[0], a2[0], H.dec(a1[1]), H.dec(a2[1])), r, T.fa_s[4](H.dec(g), H.dec(a1[1]), nx(H, n1), a1[2], nx(H, ne), a2[2], nx(H, n2), H.dec(a2[1]), H.dec(r)), Math.max(0.002, r * 0.01)); }
   if (k === 0) { const I = R.pick([0.5, 1, 2, 5]), t = R.pick([10, 30, 60, 120]), ts = t * 60, Q = I * ts, ne = Q / 96485, r = cs(ne / z * M, 3);

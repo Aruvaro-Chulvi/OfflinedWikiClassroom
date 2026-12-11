@@ -32,6 +32,10 @@ Object.assign(S, {
   ve_pr_s: (d, m, f, exact, r) => `proy<sub>v</sub> u = (u · v)/|v|. u · v = ${d}; |v| = ${m}. proy<sub>v</sub> u = ${f} ${exact ? "=" : "≈"} <b>${r}</b>${r.startsWith("−") ? " (negativa: el ángulo entre u y v es obtuso)" : ""}.`,
   ve_cop4_q: (A, B, C, D) => `¿Son coplanarios los puntos A${A}, B${B}, C${C} y D${D}?`,
   ve_cop4_s: (ab, ac, ad) => `Basta ver si lo son los vectores AB = ${ab}, AC = ${ac} y AD = ${ad}. `,
+  // final de ve_cop_s que se cambia en los casos «cuatro puntos» y «¿forman base?» (gen: body.replace(ve_cop_rx, …))
+  ve_cop_rx: /<b>(sí|no)<\/b> son coplanarios[^.]*\./,
+  ve_cop4_end: m => m ? "los cuatro puntos <b>no</b> están en un mismo plano." : "los cuatro puntos <b>sí</b> están en un mismo plano.",
+  ve_base_end: m => m ? "<b>sí</b> forman base (no son coplanarios: son linealmente independientes)." : "<b>no</b> forman base (son coplanarios: uno es combinación de los otros dos).",
   ve_base_q: (u, v, w) => `¿Forman una base del espacio los vectores u = ${u}, v = ${v} y w = ${w}?`,
   ve_tet_s: (ab, ac, ad, det, pl, P, mi, M, mm, am, eq, r) => `AB = ${ab}, AC = ${ac} y AD = ${ad}. [AB, AC, AD] = ${det}; Sarrus: suman ${pl} = ${P}; restan ${mi} = ${M}; vale ${mm}. V = (1/6)·|[AB, AC, AD]| = ${am}/6 ${eq} <b>${r}</b> u³.`,
   ve_par_q: (u, v) => `Calcula el área del paralelogramo que determinan u = ${u} y v = ${v} (con dos decimales).`,

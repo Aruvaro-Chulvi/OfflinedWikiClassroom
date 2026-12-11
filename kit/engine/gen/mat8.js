@@ -249,14 +249,14 @@ def("m8.sistema", (R, S) => {
   let a, b, c, d; do { a = rnz(R, -5, 5); b = rnz(R, -5, 5); c = rnz(R, -5, 5); d = rnz(R, -5, 5); } while (a * d - b * c === 0);
   const x = R.int(-6, 6), y = R.int(-6, 6), e1 = a * x + b * y, e2 = c * x + d * y;
   const eq = (p, q, r) => `${lin(p, 0)}${q < 0 ? " − " : " + "}${Math.abs(q) === 1 ? "" : Math.abs(q)}y = ${neg(r)}`;
-  return { q: S.m8.si_q(eq(a, b, e1), eq(c, d, e2)), kind: "fields", fields: [{ label: "x", ans: x }, { label: "y", ans: y }], sol: redSol([[a, b, e1], [c, d, e2]], [x, y], S.m8.SI) };
+  return { q: S.m8.si_q(eq(a, b, e1), eq(c, d, e2)), kind: "fields", fields: [{ label: "x", ans: x }, { label: "y", ans: y }], sol: (S.m8.SI.post || (t => t))(redSol([[a, b, e1], [c, d, e2]], [x, y], S.m8.SI)) };
 });
 // Ecuaciones lineales con dos incógnitas (lección anterior a los métodos): ¿es solución?, calcular y, ¿cuántas soluciones?
 def("m8.sislineal", (R, S) => {
   const T = S.m8.SL, v = R.int(0, 2);
   const eq = (p, q, r) => `${lin(p, 0)}${q < 0 ? " − " : " + "}${Math.abs(q) === 1 ? "" : Math.abs(q)}y = ${neg(r)}`;
   const par = n => n < 0 ? `(${neg(n)})` : String(n);
-  const sub = (c, n, first) => { const a = Math.abs(c), t = a === 1 ? par(n) : `${a} · ${par(n)}`; return first ? (c < 0 ? "−" : "") + t : (c < 0 ? " − " : " + ") + t; };
+  const sub = (c, n, first) => { const a = Math.abs(c), t = a === 1 ? par(n) : `${a} · ${par(n)}`; return first ? (c < 0 && !(a === 1 && n === 0) ? "−" : "") + t : (c < 0 ? " − " : " + ") + t; };   // −x con x = 0 → «0», no «−0»
   if (v === 0) {   // ¿es (x, y) solución?
     const a = rnz(R, -4, 4), b = rnz(R, -3, 3), x0 = R.int(-5, 5), y0 = R.int(-5, 5), c = a * x0 + b * y0;
     let x = x0, y = y0; if (R.r() < 0.5) { do { x = x0 + rnz(R, -2, 2); } while (a * x + b * y === c); }
@@ -922,7 +922,7 @@ const eqSis = (p, q, r) => `${lin(p, 0)}${q < 0 ? " − " : " + "}${Math.abs(q) 
 const kv = (c, v) => (Math.abs(c) === 1 ? (c < 0 ? "−" : "") : neg(c)) + v;                     // −x, 3y
 const tm = (c, v, first) => first ? kv(c, v) : (c < 0 ? " − " : " + ") + kv(Math.abs(c), v);     // « − 3y»
 const nm = (c, first) => first ? neg(c) : (c < 0 ? " − " : " + ") + Math.abs(c);
-const cdot = (c, val) => (c === 1 ? "" : c === -1 ? "−" : `${neg(c)} · `) + pz(val);            // 3 · (−2)
+const cdot = (c, val) => c === -1 && val === 0 ? "0" : (c === 1 ? "" : c === -1 ? "−" : `${neg(c)} · `) + pz(val);   // 3 · (−2); −x con x = 0 → «0», no «−0»
 const subLin = (M, N, val) => M === 0 ? neg(N) : cdot(M, val) + (N ? (N < 0 ? ` − ${-N}` : ` + ${N}`) : "");
 const chk = (E, X, T) => T.comp + " " + E.map(([a, b, e]) => `${cdot(a, X[0])} ${b < 0 ? "−" : "+"} ${cdot(Math.abs(b), X[1])} = ${neg(a * X[0] + b * X[1])} ✓`).join("; ") + ".";
 const solveLin = (A, B, v) => A === 1 ? `${v} = ${neg(B)}` : `${kv(A, v)} = ${neg(B)} → ${v} = ${neg(B)} ${WA.H.div} ${pz(A)} = ${neg(B / A)}`;
@@ -954,7 +954,7 @@ function redSol(E, X, T) {
 function iguSol(E, X, T, ya) {
   const MN = E.map(([a, b, e]) => [-a / b, e / b]);   // y = Mx + N (b = ±1)
   const [[M1, N1], [M2, N2]] = MN, A = M1 - M2, B = N2 - N1;
-  return `${ya ? T.ya : T.desp2} y = ${lin(M1, N1)} ; y = ${lin(M2, N2)}. ${T.iguala} ${lin(M1, N1)} = ${lin(M2, N2)} → ${solveLin(A, B, "x")}. ${T.en1y} y = ${subLin(M1, N1, X[0])} = ${neg(X[1])}. ${ya ? `${T.comp} ${MN.map(([M, N]) => `${subLin(M, N, X[0])} = ${neg(X[1])} ✓`).join("; ")}.` : chk(E, X, T)}`;
+  return `${ya ? T.ya : T.desp2} y = ${lin(M1, N1)}; y = ${lin(M2, N2)}. ${T.iguala} ${lin(M1, N1)} = ${lin(M2, N2)} → ${solveLin(A, B, "x")}. ${T.en1y} y = ${subLin(M1, N1, X[0])} = ${neg(X[1])}. ${ya ? `${T.comp} ${MN.map(([M, N]) => `${subLin(M, N, X[0])} = ${neg(X[1])} ✓`).join("; ")}.` : chk(E, X, T)}`;
 }
 const sisGen = (R, need) => {   // sistema con solución entera y determinante no nulo
   for (let k = 0; k < 400; k++) {
@@ -966,7 +966,7 @@ const sisGen = (R, need) => {   // sistema con solución entera y determinante n
   }
   return null;
 };
-const sisItem = (S, show, X, extra, sol) => ({ q: S.m8.si_q(show[0], show[1]) + (extra ? " " + extra : ""), kind: "fields", fields: [{ label: "x", ans: X[0] }, { label: "y", ans: X[1] }], sol });
+const sisItem = (S, show, X, extra, sol) => ({ q: S.m8.si_q(show[0], show[1]) + (extra ? " " + extra : ""), kind: "fields", fields: [{ label: "x", ans: X[0] }, { label: "y", ans: X[1] }], sol: (S.m8.SI.post || (t => t))(sol) });   // fr: tipografía de la solución armada aquí
 def("m8.sissus", (R, S) => {
   const T = S.m8.SI, s = sisGen(R, E => [0, 1].some(k => [0, 1].some(u => Math.abs(E[k][u]) === 1)));
   if (!s) return null;
@@ -1109,12 +1109,13 @@ def("m8.funcar", (R, S, H) => {
     let ok = true;
     for (const s of pat) { const y = ys[ys.length - 1], ny = s === "0" ? y : s === "+" ? R.int(y + 1, 8) : R.int(0, y - 1); if (ny < 0 || ny > 8 || (s === "+" && y >= 8) || (s === "-" && y <= 0)) { ok = false; break; } ys.push(ny); }
     if (!ok) continue;
-    const P = xs.map((x, i) => [x, ys[i]]), svg = tramosSvg(P), iv = i => `(${xs[i]}, ${xs[i + 1]})`;
+    const ivf = T.iv || ((a, b) => `(${a}, ${b})`), ptf = T.pt || ((a, b) => `(${a}, ${b})`);   // fr: ]a ; b[ y (a ; b)
+    const P = xs.map((x, i) => [x, ys[i]]), svg = tramosSvg(P), iv = i => ivf(xs[i], xs[i + 1]);
     const ymin = Math.min(...ys), ymax = Math.max(...ys);
     if (v === 0) {   // ¿en qué intervalo crece / decrece?
       const sg = R.pick(["+", "-"].filter(s => pat.split(s).length === 2));
       if (!sg) continue;
-      const i = pat.indexOf(sg), other = [0, 1, 2].filter(j => j !== i).map(iv), wrongY = `(${Math.min(ys[i], ys[i + 1])}, ${Math.max(ys[i], ys[i + 1])})`;
+      const i = pat.indexOf(sg), other = [0, 1, 2].filter(j => j !== i).map(iv), wrongY = ivf(Math.min(ys[i], ys[i + 1]), Math.max(ys[i], ys[i + 1]));
       const opts = R.shuffle([...new Set([iv(i), ...other, wrongY])]).slice(0, 4);
       if (!opts.includes(iv(i))) continue;
       return { q: T.int_q(sg === "+") + "<br>" + svg, kind: "choice", opts, correct: opts.indexOf(iv(i)), sol: T.int_s(sg === "+", iv(i), xs[i], ys[i], xs[i + 1], ys[i + 1]) };
@@ -1127,7 +1128,7 @@ def("m8.funcar", (R, S, H) => {
     // máximo: un solo punto más alto, que no esté en un extremo ni en un tramo horizontal
     const im = ys.indexOf(ymax);
     if (ys.filter(y => y === ymax).length !== 1 || im === 0 || im === 3) continue;
-    const good = `(${xs[im]}, ${ymax})`, opts = R.shuffle([good, String(ymax), String(xs[im]), `(${ymax}, ${xs[im]})`].filter((x, i, a) => a.indexOf(x) === i));
+    const good = ptf(xs[im], ymax), opts = R.shuffle([good, String(ymax), String(xs[im]), ptf(ymax, xs[im])].filter((x, i, a) => a.indexOf(x) === i));
     return { q: T.max_q + "<br>" + svg, kind: "choice", opts, correct: opts.indexOf(good), sol: T.max_s(xs[im], ymax) };
   }
   return null;
@@ -1137,7 +1138,7 @@ def("m8.afin", (R, S, H) => {
   const T = S.m8.AF, v = R.int(0, 3);
   if (v === 3) {   // pendiente y ordenada de una fórmula desordenada
     const m = rnz(R, -6, 6), n = rnz(R, -9, 9);
-    return { q: T.mn_q(`y = ${neg(n)} ${m < 0 ? "−" : "+"} ${Math.abs(m) === 1 ? "" : Math.abs(m)}x`), kind: "fields", fields: [{ label: "m", ans: m }, { label: T.mn_n, ans: n }], sol: T.mn_s(lin(m, n), m, n) };
+    return { q: T.mn_q(`y = ${neg(n)} ${m < 0 ? "−" : "+"} ${Math.abs(m) === 1 ? "" : Math.abs(m)}x`), kind: "fields", fields: [{ label: T.mn_m || "m", ans: m }, { label: T.mn_n, ans: n }], sol: T.mn_s(lin(m, n), m, n) };
   }
   const [ctx, n, m] = (() => { const c = R.int(0, 4), d = T.ctx[c]; const n0 = R.pick(d[1]), m0 = R.pick(d[2]); return [c, n0, m0]; })();
   const f = x => n + m * x, E = `y = ${lin(m, n)}`.replace(/(\d)\.(\d)/g, "$1" + WA.H.ds + "$2");
@@ -1186,7 +1187,7 @@ def("m8.tablafrec", (R, S, H) => {
   }
   if (v === 1) {   // datos agrupados
     const a0 = R.pick([145, 150, 155]), w = 5, fs = [R.int(1, 4), R.int(3, 7), R.int(4, 9), R.int(2, 6), R.int(1, 3)], cls = fs.map((f, i) => [a0 + i * w, a0 + (i + 1) * w]);
-    const lab = c => `[${c[0]}, ${c[1]})`, tabla = cls.map((c, i) => `${lab(c)}: ${fs[i]}`).join("; "), k = R.int(0, 3);
+    const lab = T.lab || (c => `[${c[0]}, ${c[1]})`), tabla = cls.map((c, i) => `${lab(c)}: ${fs[i]}`).join("; "), k = R.int(0, 3);
     if (k === 0) { const j = R.int(1, 4), acc = fs.slice(0, j).reduce((a, b) => a + b, 0); return { q: T.ag_q(tabla) + " " + T.menos_q(cls[j][0]), kind: "int", ans: acc, sol: T.menos_s(cls[j][0], cls.slice(0, j).map(lab).join(", "), fs.slice(0, j).join(" + "), acc) }; }
     if (k === 1) { const mx = Math.max(...fs); if (fs.filter(f => f === mx).length > 1) return null; const opts = cls.map(lab); return { q: T.ag_q(tabla) + " " + T.modal_q, kind: "choice", opts, correct: fs.indexOf(mx), shuffle: false, sol: T.modal_s(lab(cls[fs.indexOf(mx)]), mx) }; }
     if (k === 2) { const j = R.int(0, 4); return { q: T.ag_q(tabla) + " " + T.marca_q(lab(cls[j])), kind: "num", ans: (cls[j][0] + cls[j][1]) / 2, tol: 0.001, sol: T.marca_s(cls[j][0], cls[j][1], H.dec((cls[j][0] + cls[j][1]) / 2)) }; }
@@ -1221,7 +1222,8 @@ def("m8.central", (R, S, H) => {
     for (let g = 0; g < 100; g++) {
       const n = R.int(3, 6), m = R.pick([5, 5.5, 6, 6.5, 7, 7.5]), m2 = m + R.pick([0.5, 1]), need = (n + 1) * m2 - n * m;
       if (need < 5 || need > 10 || !Number.isInteger(need * 2)) continue;
-      return { q: T.nota_q(R.pick(S.m8.NAMES), n, H.dec(m), H.dec(m2)), kind: "num", ans: need, tol: 0.001, sol: T.nota_s(n, H.dec(m), H.dec(n * m), H.dec(m2), n + 1, H.dec((n + 1) * m2), H.dec(need)) };
+      const K = T.nota_k || 1;   // fr: notas sobre 20 (todo ×2)
+      return { q: T.nota_q(R.pick(S.m8.NAMES), n, H.dec(K * m), H.dec(K * m2)), kind: "num", ans: K * need, tol: 0.001, sol: T.nota_s(n, H.dec(K * m), H.dec(n * K * m), H.dec(K * m2), n + 1, H.dec((n + 1) * K * m2), H.dec(K * need)) };
     }
     return null;
   }
@@ -1256,10 +1258,11 @@ def("m8.dispersion", (R, S, H) => {
 });
 
 // ═════ Probabilidad de 2.º ═════
-const setTxt = s => s.length ? `{${s.join(", ")}}` : "∅";
+const setTxt0 = s => s.length ? `{${s.join(", ")}}` : "∅";
 // ── Sucesos: unión, intersección, contrario, compatibles ──
 def("m8.sucesos", (R, S) => {
   const T = S.m8.SU, [exp, n] = R.pick([[0, 6], [0, 6], [1, 10], [2, 12]]), om = Array.from({ length: n }, (_, i) => i + 1);
+  const setTxt = T.set || setTxt0;   // fr: {2 ; 4 ; 6}
   const isP = x => x > 1 && [2, 3, 5, 7, 11].includes(x);
   const props = [[0, x => x % 2 === 0], [1, x => x % 2 === 1], [2, x => x % 3 === 0], [3, isP], ...[3, 4, 5].map(k => [4, x => x > k, k]), ...[3, 4].map(k => [5, x => x < k, k])];
   for (let g = 0; g < 100; g++) {
@@ -1297,8 +1300,9 @@ def("m8.laplace", (R, S) => {
     const k = R.int(0, 3), all = ["CCC", "CCX", "CXC", "XCC", "CXX", "XCX", "XXC", "XXX"], fav = all.filter(w => w.split("C").length - 1 === k), r = res(fav.length, 8);
     return { q: T.mon_q(k), kind: "frac", ans: r.ans, simplest: true, sol: T.mon_s(all.map(T.mon_w).join(", "), fav.map(T.mon_w).join(", "), fav.length, r.txt) };
   }
-  const [txt, f, why, contra] = R.pick(T.bar), r = res(f, 40);
-  if (contra) { const c = F.make(40 - f, 40); return { q: T.bar_q(txt), kind: "frac", ans: c, simplest: true, sol: T.bar_s(why, f, r.txt) + " " + T.no_s(ft(r.ans), ft(c)) }; }
+  const N = T.cartas || 40;   // cartas de la baraja (i18n: 40 la española, 52 la estándar)
+  const [txt, f, why, contra] = R.pick(T.bar), r = res(f, N);
+  if (contra) { const c = F.make(N - f, N); return { q: T.bar_q(txt), kind: "frac", ans: c, simplest: true, sol: T.bar_s(why, f, r.txt) + " " + T.no_s(ft(r.ans), ft(c)) }; }
   return { q: T.bar_q(txt), kind: "frac", ans: r.ans, simplest: true, sol: T.bar_s(why, f, r.txt) };
 });
 })();

@@ -34,6 +34,8 @@ Object.assign(S, {
     q5: (m, V) => `Un objeto macizo de ${m} g ocupa ${V} cm³. Según la tabla de densidades de la lección, ¿de qué material puede ser?`,
     s5: (m, V, d, n) => `ρ = m / V = ${m} / ${V} = ${d} g/cm³. En la tabla, esa densidad es la del <b>${n}</b>.`,
   },
+  // sustancias de fq8.estadoT, en este orden: agua, etanol, mercurio, hierro, oxígeno, plomo, acetona
+  et_n: ["agua", "etanol", "mercurio", "hierro", "oxígeno", "plomo", "acetona"],
   et_q: (name, f, e, t) => `${name === "acetona" ? "La" : "El"} ${name} funde a ${neg(f)} °C y hierve a ${neg(e)} °C (a la presión atmosférica normal). ¿En qué estado está a ${neg(t)} °C?`,
   et_o: ["Sólido", "Líquido", "Gas"],
   et_s: (t, f, e, k) => { t = neg(t); f = neg(f); e = neg(e); return [`${t} °C está por debajo de la temperatura de fusión (${f} °C): <b>sólido</b>.`, `${t} °C está entre la temperatura de fusión (${f} °C) y la de ebullición (${e} °C): <b>líquido</b>.`, `${t} °C está por encima de la temperatura de ebullición (${e} °C): <b>gas</b>.`][k]; },
@@ -49,6 +51,8 @@ Object.assign(S, {
     (w, mx, s, r) => w == 100 ? `En 100 g de agua caben como máximo 36 g de sal. Quedan sin disolver ${s} − 36 = <b>${r} g</b>: la disolución está saturada.`
       : `En ${w} g de agua caben como máximo 36 · ${w} / 100 = ${mx} g de sal. Quedan sin disolver ${s} − ${mx} = <b>${r} g</b>: la disolución está saturada.`],
   co_vol: [["un frasco de alcohol del botiquín", [96], "alcohol puro"], ["un refresco", [5, 8, 10, 12], "zumo de fruta"], ["un frasco de colonia", [70, 75, 80], "alcohol"]],
+  // parejas de elementos de fq8.lavoisier (proporciones en masa en el código: 7:4, 3:8, 3:2, 2:1, 1:8, 46:71)
+  la_n: [["hierro", "azufre"], ["carbono", "oxígeno"], ["magnesio", "oxígeno"], ["cobre", "azufre"], ["hidrógeno", "oxígeno"], ["sodio", "cloro"]],
   la_q: [(a, b, A, B) => `${a} g de ${A} ${a == 1 ? "reacciona" : "reaccionan"} exactamente con ${b} g de ${B}. ¿Qué masa de producto se obtiene?`,
     (a, p, A, B) => `${a} g de ${A} ${a == 1 ? "reacciona" : "reaccionan"} con ${B} y se obtienen ${p} g de producto. ¿Cuántos gramos de ${B} han reaccionado?`,
     (eq, el) => `En la reacción ${eq}, ¿cuántos átomos de ${el} hay a cada lado de la flecha?`],
@@ -143,8 +147,9 @@ Object.assign(S, {
   ju_s: [(k, r) => `1 kWh = 3 600 000 J, así que ${k} kWh = ${k} · 3 600 000 = <b>${r} J</b>`,
     (k, cal, r) => `${k} kcal = ${k} · 1000 = ${cal} cal. ${cal} · 4,18 = <b>${r} J</b>`,
     (W, kW, h, E) => `Pasamos la potencia a kilovatios: ${W} W = ${kW} kW. E = P · t = ${kW} · ${h} = <b>${E} kWh</b>`,
-    (W, kW, h, hh, E, c4, c, ex) => `${W} W = ${kW} kW. Tiempo: ${h} · 30 = ${hh} h. E = P · t = ${kW} · ${hh} = ${E} kWh. Coste: ${E} · 0,15 = ${ex ? "" : c4 + " ≈ "}<b>${c} €</b>`,
+    (W, kW, h, hh, E, c4, c, ex, cm) => `${W} W = ${kW} kW. Tiempo: ${h} · 30 = ${hh} h. E = P · t = ${kW} · ${hh} = ${E} kWh. Coste: ${E} · 0,15 = ${ex ? "" : c4 + " ≈ "}<b>${cm}</b>`,
     (Eu, Ein, r, rest) => `Rendimiento = E útil / E consumida · 100 = ${Eu} / ${Ein} · 100 = <b>${r} %</b>. El resto, ${rest} J, se convierte sobre todo en calor.`],
+  ju_kwh: 0.15,   // precio del kWh en ju_q[3]/ju_s[3] (el texto lo escribe a mano: «0,15 €»)
   ju_comida: [["un yogur", [80, 100, 120]], ["una manzana", [50, 60, 70, 80]], ["un plátano", [90, 100, 110]], ["un vaso de leche", [120, 130, 150]], ["una barrita de cereales", [90, 120, 150]], ["un bocadillo", [250, 300, 350, 400]]],
   // [aparato, potencias en W, horas de uso razonables]
   ju_aparatos: [["un secador", [1500, 2000], [0.25, 0.5]], ["un horno", [2000, 2500], [0.5, 1, 1.5, 2]], ["un microondas", [800, 1000], [0.25, 0.5]], ["un ordenador", [200, 300], [2, 3, 4, 5]],
@@ -160,8 +165,9 @@ Object.assign(S, {
   oh_q: [(V, R) => `Una resistencia de ${R} Ω se conecta a ${V} V. ¿Qué intensidad circula (A)?`, (I, R) => `¿Qué tensión (V) hace falta para que ${I == 1 ? "pase" : "pasen"} ${I} A por ${R} Ω?`,
     (V, I) => `Por un aparato conectado a ${V} V ${I == 1 ? "pasa" : "pasan"} ${I} A. ¿Cuál es su resistencia (Ω)?`, (R1, R2, V) => `Dos resistencias de ${R1} Ω y ${R2} Ω se conectan en serie a ${V} V. ¿Qué intensidad circula, en amperios?`,
     (mA, R) => `¿Qué tensión, en voltios, hace falta para que pasen ${mA} mA por una resistencia de ${R} Ω?`,
-    (R, V) => `Dos bombillas iguales de ${R} Ω se conectan en paralelo a una pila de ${V} V. ¿Qué intensidad pasa por cada bombilla? ¿Y cuánta sale de la pila? (En amperios.)`],
+    (R, V) => `Dos bombillas iguales de ${R} Ω se conectan en paralelo a una pila de ${V} V (suponemos que se comportan como resistencias fijas). ¿Qué intensidad pasa por cada bombilla? ¿Y cuánta sale de la pila? (En amperios.)`],
   oh_f: ["Por cada bombilla", "De la pila"],
+  oh_red: 230,   // tensión del enchufe, en V (un aparato conectado a la red en fq8.ohm)
   oh_s: [(V, R, r) => `Ley de Ohm: I = V / R = ${V} / ${R} = <b>${r} A</b>`, (I, R, r) => `Ley de Ohm: V = I · R = ${I} · ${R} = <b>${r} V</b>`, (V, I, r) => `Ley de Ohm: R = V / I = ${V} / ${I} = <b>${r} Ω</b>`,
     (R1, R2, Rt, V, I) => `En serie, las resistencias se suman: resistencia total = ${R1} + ${R2} = ${Rt} Ω. I = V / R = ${V} / ${Rt} = <b>${I} A</b>`,
     (mA, I, R, V) => `Primero, la intensidad en amperios: ${mA} mA = ${I} A. V = I · R = ${I} · ${R} = <b>${V} V</b>`,
@@ -191,6 +197,8 @@ Object.assign(S, {
     q3el: (el, f, nom) => `¿Cuántos átomos de ${el} hay en la fórmula ${nom}, ${f}?`,
     s3el: (el, c) => `Lo indica el subíndice que va detrás del símbolo del ${el} (si no lleva, es 1): <b>${c}</b>.`,
   },
+  am_g: [100, 110, 120, 130, 150, 180],   // g de CO₂ por km (coches españoles)
+  am_km: [50, 100, 200, 250, 500, 1000, 15000],   // 15 000 km: lo que recorre un coche en un año
   am_q: (g, km) => `Un coche emite ${g} g de CO₂ por kilómetro. ¿Cuántos kilogramos de CO₂ emite en ${km} km?`,
   am_s: (g, km, t, kg) => `Masa en gramos: ${g} · ${km} = ${t} g. Pasamos a kilogramos: ${t} : 1000 = <b>${kg} kg</b>`,
   ca_q: [(p, e) => `Un cuerpo tiene ${pl(p, "protón", "protones")} y ${pl(e, "electrón", "electrones")}. ¿Cuál es su carga, en cargas elementales y con su signo? (Si es neutro, escribe 0.)`,

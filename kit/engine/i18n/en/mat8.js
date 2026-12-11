@@ -8,6 +8,7 @@ const d = x => window.WA.H.jsn(String(x));   // decimal point (no grouping)
 const nn = x => window.WA.H.n(x);   // 1,000 · 10,500
 const num8 = s => +String(s).replace(/,/g, "");   // "5,000" → 5000
 const pr8 = r => d(Math.round(num8(r) * 1e4) / 1e6);   // interest rate as a decimal: 2.5 → 0.025 (I = Prt)
+const fr8 = s => String(s).replace(/\d{4,}/g, t => nn(+t));   // handwritten fraction with a thousands comma: 2885/990 → 2,885/990 (as H.frac)
 Object.assign(S, {
   NAMES: ["Lucy", "Henry", "Sarah", "Leo", "Nora", "Matt", "Abby", "Omar", "Iris", "Ben", "Aisha", "Isaac"],
   lista: l => l.length < 3 ? l.join(" and ") : l.slice(0, -1).join(", ") + ", and " + l[l.length - 1],   // "2, 4, and 6"
@@ -93,7 +94,7 @@ Object.assign(S, {
   sg_q: p => `Solve the equation <b>${p} = 0</b>.`,
   sg_hint: "Write the solutions separated by commas or spaces.",
   sg0_s: (r2, r) => `Incomplete, with no x-term: solve for x², x² = ${r2}, so x = ±√${r2}: <b>${r} and −${r}</b>.`,
-  sgi0_s: (ax2, a, ar2, r2, r) => `Incomplete, with no x-term: solve for x². Move the constant to the other side: ${ax2} = ${ar2}.${a ? ` Divide by ${a}: x² = ${r2}.` : ""} Take the square root, without forgetting the ±: x = ±√${r2} = ±${r}. Solutions: <b>${r} and −${r}</b>.`,
+  sgi0_s: (ax2, a, ar2, r2, r) => `Incomplete, with no x-term: solve for x². Get the constant alone on the other side (add or subtract it on both sides): ${ax2} = ${ar2}.${a ? ` Divide both sides by ${a}: x² = ${r2}.` : ""} Take the square root, without forgetting the ±: x = ±√${r2} = ±${r}. Solutions: <b>${r} and −${r}</b>.`,
   sg1_s: (f, r) => `Incomplete, with no constant term: factor out x: x(${f}) = 0. Either x = 0 or ${f} = 0 → x = ${r}. Solutions: <b>0 and ${r}</b>.`,
   si_q: (e1, e2) => `Solve the system: <b>${e1}</b>; <b>${e2}</b>`,
   sp_q: [
@@ -135,7 +136,7 @@ Object.assign(S, {
   p3_q: (a, b, c) => `How long is the diagonal of ${/^(8|1[18](\D|$))/.test(String(a)) ? "an" : "a"} ${a} cm × ${b} cm × ${c} cm box (rectangular prism)?`,
   p3_s: (a, b, c, s, r) => `Pythagorean Theorem in three dimensions: D² = ${a}² + ${b}² + ${c}² = ${a * a} + ${b * b} + ${c * c} = ${s}, so D = √${s} = <b>${r} cm</b>.`,
   ta_q: (a, b, a2) => `Two lines intersect at a point O, and two parallel lines cut across them (as in the drawing in the lesson). On one line, OA = ${a} cm and AB = ${b} cm; on the other, OA′ = ${a2} cm. How long is A′B′?`,
-  ta_s: (a, b, a2, r, k) => `Intercept theorem: the segments on one line are proportional to the segments on the other. Ratio: OA′/OA = ${a2}/${a} = ${k}. So A′B′ = AB · ${k} = ${b} · ${k} = <b>${r} cm</b>.`,
+  ta_s: (a, b, a2, r, k) => `Triangle Proportionality Theorem: the segments on one line are proportional to the segments on the other. Ratio: OA′/OA = ${a2}/${a} = ${k}. So A′B′ = AB · ${k} = ${b} · ${k} = <b>${r} cm</b>.`,
   ta2_q: (h, s, S2) => `A ${h} m pole casts ${/^(8|1[18](\D|$))/.test(String(s)) ? "an" : "a"} ${s} m shadow. At the same time, a tree casts ${/^(8|1[18](\D|$))/.test(String(S2)) ? "an" : "a"} ${S2} m shadow. How tall is the tree?`,
   ta2_s: (h, s, S2, r, k) => `The two triangles (object, shadow, and sun ray) are similar, so the height/shadow ratio is the same. Pole: ${h} ÷ ${s} = ${k}. Tree: x = ${S2} · ${k} = <b>${r} m</b>.`,
   se_q: [(l, l2) => `Two figures are similar. A side of the first one measures ${l} cm, and the corresponding side of the second one measures ${l2} cm. What is the scale factor (second/first)?`, (k, A, red) => `A figure with an area of ${A} cm² is ${red ? "reduced" : "enlarged"} with a scale factor of ${k}. What is the area of the new figure?`, (k, V, red) => `A solid with a volume of ${V} cm³ is ${red ? "reduced" : "enlarged"} with a scale factor of ${k}. What is the volume of the new solid?`],
@@ -326,8 +327,8 @@ const bar8 = x => {   // «0.2727…» → 0.27 with a bar over the repeating bl
 };
 S.PE = {
   q: x => `Write the repeating decimal <b>${bar8(x)}</b> (${x}) as a fraction in simplest form.`,
-  puro_s: (x, k, p10, xb, big, E, M, diff, ans) => `Let x = ${x} The repeating block has ${k} ${k > 1 ? "digits" : "digit"}, so multiply by ${nn(p10)}: ${nn(p10)}x = ${xb} Subtract so that the endless tail cancels out: ${nn(p10)}x − x = ${E ? `${big} − ${E} = ` : ""}${diff}, that is, ${M}x = ${diff}. x = ${diff}/${M}${`${diff}/${M}` === ans ? "" : ` = ${ans}`}. Answer: <b>${ans}</b>.`,
-  mixto_s: (x, x10, p, xb, k, nb, n10, M, diff, ans) => `Let x = ${x} First, move the non-repeating part to the left of the decimal point: 10x = ${x10} Now the repeating block has ${k} ${k > 1 ? "digits" : "digit"}, so multiply 10x by ${p / 10}: ${nn(p)}x = ${xb} Subtract: ${nn(p)}x − 10x = ${nb} − ${n10}, that is, ${M}x = ${diff}. x = ${diff}/${M}${`${diff}/${M}` === ans ? "" : ` = ${ans}`}. Answer: <b>${ans}</b>.`,
+  puro_s: (x, k, p10, xb, big, E, M, diff, ans) => `Let x = ${x} The repeating block has ${k} ${k > 1 ? "digits" : "digit"}, so multiply by ${nn(p10)}: ${nn(p10)}x = ${xb} Subtract so that the endless tail cancels out: ${nn(p10)}x − x = ${E ? `${big} − ${E} = ` : ""}${diff}, that is, ${M}x = ${diff}. x = ${nn(diff)}/${nn(M)}${`${diff}/${M}` === ans ? "" : ` = ${fr8(ans)}`}. Answer: <b>${fr8(ans)}</b>.`,
+  mixto_s: (x, x10, p, xb, k, nb, n10, M, diff, ans) => `Let x = ${x} First, move the non-repeating part to the left of the decimal point: 10x = ${x10} Now the repeating block has ${k} ${k > 1 ? "digits" : "digit"}, so multiply 10x by ${p / 10}: ${nn(p)}x = ${xb} Subtract: ${nn(p)}x − 10x = ${nb} − ${n10}, that is, ${M}x = ${diff}. x = ${nn(diff)}/${nn(M)}${`${diff}/${M}` === ans ? "" : ` = ${fr8(ans)}`}. Answer: <b>${fr8(ans)}</b>.`,
   tipos: ["Terminating", "Pure repeating", "Mixed repeating"],
   tipo_q: f => `Without dividing, what kind of decimal does the fraction <b>${f}</b> give?`,
   tipo_s: (f, b, k, dtxt, c, dec) => `Simplify first! ${f} = ${b} (dividing by ${k}). Now the denominator is ${dtxt}: ${["it has no prime factors other than 2 and 5 → <b>terminating</b>", "it has neither 2 nor 5 as a factor → <b>pure</b> repeating", "it has 2 or 5 and also another prime factor → <b>mixed</b> repeating"][c]} (${b} = ${bar8(dec)}). If you don't simplify, the ${k} in the denominator can fool you.`,
@@ -398,17 +399,17 @@ S.CO = {
 const cx1 = k => k === 1 ? "" : String(k);
 S.FO = {
   fs_abc: (a, b, c) => `a = ${a}, b = ${b}, c = ${c}.`,
-  fs_D: (pb, pa, pc, b2, ac4, D) => `Discriminant: Δ = b² − 4ac = ${pb}² − 4 · ${pa} · ${pc} = ${nn(b2)} ${ac4 < 0 ? "+" : "−"} ${nn(Math.abs(ac4))} = ${nn(D)}.`,
-  fs_doble: (nb, den, r) => `Δ = 0, so there is only one solution (a double root): x = −b/(2a) = ${nb}/${den} = <b>${r}</b>.`,
-  fs_x: (nb, sD, den, f1, r1, f2, r2) => `√Δ = ${sD}. x = (−b ± √Δ)/(2a) = (${nb} ± ${sD})/${den}: x₁ = (${nb} + ${sD})/${den} = ${f1} = <b>${r1}</b>; x₂ = (${nb} − ${sD})/${den} = ${f2} = <b>${r2}</b>.`,
+  fs_D: (pb, pa, pc, b2, ac4, D) => `Discriminant: D = b² − 4ac = ${pb}² − 4 · ${pa} · ${pc} = ${nn(b2)} ${ac4 < 0 ? "+" : "−"} ${nn(Math.abs(ac4))} = ${nn(D)}.`,
+  fs_doble: (nb, den, r) => `D = 0, so there is only one solution (a double root): x = −b/(2a) = ${nb}/${den} = <b>${r}</b>.`,
+  fs_x: (nb, sD, den, f1, r1, f2, r2) => `√D = ${sD}. x = (−b ± √D)/(2a) = (${nb} ± ${sD})/${den}: x₁ = (${nb} + ${sD})/${den} = ${f1} = <b>${r1}</b>; x₂ = (${nb} − ${sD})/${den} = ${f2} = <b>${r2}</b>.`,
   fs_neg: p => `Since a is negative, multiply the whole equation by −1, which doesn't change the solutions: ${p} = 0.`,
   fs_simp: (g, p) => `All the coefficients are multiples of ${g}, so divide by ${g}: ${p} = 0.`,
   r_q: (p, dec) => `Solve the equation <b>${p} = 0</b>.${dec ? " (One solution is not a whole number: write it as a decimal, and separate the two solutions with a semicolon.)" : ""}`,
   hint_pc: "Write the solutions separated by a semicolon, for example 1.5; −3.",
   n_q: p => `How many solutions does the equation <b>${p} = 0</b> have? (Find the discriminant.)`,
   n_o: ["Two different solutions", "One solution (a double root)", "No solution"],
-  n_s: (a, b, c, pb, pa, pc, b2, ac4, D, caso) => `a = ${a}, b = ${b}, c = ${c}. Δ = b² − 4ac = ${pb}² − 4 · ${pa} · ${pc} = ${nn(b2)} ${ac4 < 0 ? "+" : "−"} ${nn(Math.abs(ac4))} = ${nn(D)}. ` +
-    [`Δ is positive: <b>two different solutions</b> (you can both add and subtract √Δ).`, `Δ = 0: <b>one solution</b> (a double root), because adding or subtracting √0 gives the same result.`, `Δ is negative: <b>no solution</b>, because no real number is the square root of a negative number.`][caso],
+  n_s: (a, b, c, pb, pa, pc, b2, ac4, D, caso) => `a = ${a}, b = ${b}, c = ${c}. D = b² − 4ac = ${pb}² − 4 · ${pa} · ${pc} = ${nn(b2)} ${ac4 < 0 ? "+" : "−"} ${nn(Math.abs(ac4))} = ${nn(D)}. ` +
+    [`D is positive: <b>two different solutions</b> (you can both add and subtract √D).`, `D = 0: <b>one solution</b> (a double root), because adding or subtracting √0 gives the same result.`, `D is negative: <b>no solution</b>, because no real number is the square root of a negative number.`][caso],
 };
 // m8.ecden
 S.ED = {
@@ -421,11 +422,11 @@ S.EP = {
   ed_q: (k, n, m) => `A father is ${k} times as old as his son. In ${n} years, he will be ${m === 2 ? "twice" : m === 3 ? "three times" : `${m} times`} as old as his son will be then. How old is the son now?`,
   ed_s: (k, n, m, km, d, x, kx) => `Let x = the son's age now; the father is ${k}x. In ${n} years, the son will be x + ${n} and the father ${k}x + ${n}. Equation: ${k}x + ${n} = ${m}(x + ${n}). Solve: ${k}x + ${n} = ${m}x + ${m * n} → ${cx1(km)}x = ${m * n} − ${n} = ${d} → x = <b>${x}</b> years. Check: now they are ${x} and ${kx} years old; in ${n} years, ${x + n} and ${kx + n}, and ${kx + n} = ${m} · ${x + n}. ✓`,
   re_q: (A, d) => `A rectangular garden has an area of ${nn(A)} m², and its length is ${d} m more than its width. What is its width, in meters?`,
-  re_s: (d, A, D, sD, x, _n, x2, L) => `Let x = the width; the length is x + ${d}. Equation: x(x + ${d}) = ${nn(A)}, that is, x² + ${cx1(d)}x − ${nn(A)} = 0. Δ = ${d}² + 4 · ${nn(A)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (−${d} ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (negative: a side can't have that length, so it doesn't work). Width: <b>${x} m</b> (and length, ${L} m). Check: ${x} · ${L} = ${nn(A)}. ✓`,
+  re_s: (d, A, D, sD, x, _n, x2, L) => `Let x = the width; the length is x + ${d}. Equation: x(x + ${d}) = ${nn(A)}, that is, x² + ${cx1(d)}x − ${nn(A)} = 0. b² − 4ac = ${d}² + 4 · ${nn(A)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (−${d} ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (negative: a side can't have that length, so it doesn't work). Width: <b>${x} m</b> (and length, ${L} m). Check: ${x} · ${L} = ${nn(A)}. ✓`,
   co_q: P => `The product of two consecutive whole numbers is ${nn(P)}. What is the smaller number?`,
-  co_s: (P, D, sD, x, x2) => `Let x = the smaller number; the next one is x + 1. Equation: x(x + 1) = ${nn(P)}, that is, x² + x − ${nn(P)} = 0. Δ = 1 + 4 · ${nn(P)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (−1 ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (not a whole number, so it doesn't work). The smaller number is <b>${x}</b>. Check: ${x} · ${x + 1} = ${nn(P)}. ✓`,
+  co_s: (P, D, sD, x, x2) => `Let x = the smaller number; the next one is x + 1. Equation: x(x + 1) = ${nn(P)}, that is, x² + x − ${nn(P)} = 0. b² − 4ac = 1 + 4 · ${nn(P)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (−1 ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (not a whole number, so it doesn't work). The smaller number is <b>${x}</b>. Check: ${x} · ${x + 1} = ${nn(P)}. ✓`,
   cu_q: (k, N) => `If you subtract ${k === 1 ? "the number itself" : k === 2 ? "twice the number" : "three times the number"} from the square of a whole number, you get ${nn(N)}. What is the number?`,
-  cu_s: (k, N, D, sD, x, x2) => `Let x = the number. Equation: x² − ${cx1(k)}x = ${nn(N)}, that is, x² − ${cx1(k)}x − ${nn(N)} = 0. Δ = ${k}² + 4 · ${nn(N)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (${k} ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (not a whole number, so it doesn't work). The number is <b>${x}</b>. Check: ${x}² − ${k === 1 ? "" : `${k} · `}${x} = ${x * x} − ${k * x} = ${nn(N)}. ✓`,
+  cu_s: (k, N, D, sD, x, x2) => `Let x = the number. Equation: x² − ${cx1(k)}x = ${nn(N)}, that is, x² − ${cx1(k)}x − ${nn(N)} = 0. b² − 4ac = ${k}² + 4 · ${nn(N)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (${k} ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (not a whole number, so it doesn't work). The number is <b>${x}</b>. Check: ${x}² − ${k === 1 ? "" : `${k} · `}${x} = ${x * x} − ${k * x} = ${nn(N)}. ✓`,
 };
 // m8.sistema, m8.sissus, m8.sisigu, m8.sisred
 S.SI = {
@@ -483,7 +484,7 @@ S.TS = {
   lad_q: (p, q) => `Is a triangle with sides of ${and3(p)} cm similar to a triangle with sides of ${and3(q)} cm?`,
   lad_s: (l, yes) => `Divide each side of the second triangle by the matching side of the first (largest with largest…): ${l}. ${yes ? "The three ratios are equal: the sides are proportional, so <b>yes</b>, the triangles are similar." : "The ratios are not equal: <b>no</b>, the triangles are not similar."}`,
   tal_q: (AD, DB, AE) => `In triangle ABC, a line parallel to BC crosses AB at D and AC at E. If AD = ${AD} cm, DB = ${DB} cm, and AE = ${AE} cm, what is EC?`,
-  tal_s: (AD, DB, AE, k, EC) => `By the intercept theorem, AE/AD = EC/DB. Ratio: AE ÷ AD = ${AE} ÷ ${AD} = ${k}. So EC = DB · ${k} = ${DB} · ${k} = <b>${EC} cm</b>.`,
+  tal_s: (AD, DB, AE, k, EC) => `By the Triangle Proportionality Theorem, AE/AD = EC/DB. Ratio: AE ÷ AD = ${AE} ÷ ${AD} = ${k}. So EC = DB · ${k} = ${DB} · ${k} = <b>${EC} cm</b>.`,
   de_q: (AD, DB, BC) => `In triangle ABC, a line parallel to BC crosses AB at D and AC at E. If AD = ${AD} cm, DB = ${DB} cm, and BC = ${BC} cm, what is DE?`,
   de_s: (AD, DB, AB, BC, DE) => `Triangles ADE and ABC are similar (one is nested inside the other, with DE parallel to BC). Careful: the side that matches AD is all of AB, AB = ${AD} + ${DB} = ${AB} cm, not DB. DE/BC = AD/AB, so DE = ${BC} · ${AD}/${AB} = <b>${DE} cm</b>.`,
 };
@@ -549,7 +550,7 @@ S.AF = {
   y_q: (c, x) => `What is the value of y when x = ${x}?`,
   y_s: (E, x, m, n, y, c) => `The equation is ${E}. Substitute x = ${x}: y = ${m} · ${x} + ${n} = <b>${y}</b>.`,
   x_q: (c, y) => `For what value of x is y = ${y}?`,
-  x_s: (E, y, m, n, d, x, c) => `The equation is ${E}. Set y = ${y}: ${y} = ${m}x + ${n} → ${m}x = ${y} − ${n} = ${d} → x = ${d} ÷ ${m.startsWith("−") ? `(${m})` : m} = <b>${x}</b>.`,
+  x_s: (E, y, m, n, d, x, c) => { const k = m === "1" ? "" : m === "−1" ? "−" : m; return `The equation is ${E}. Set y = ${y}: ${y} = ${k}x + ${n} → ${k}x = ${y} − ${n} = ${k ? `${d} → x = ${d} ÷ ${m.startsWith("−") ? `(${m})` : m} = ` : ""}<b>${x}</b>.`; },
   mn_q: e => `What are the slope (m) and the y-intercept (b) of the line <b>${e}</b>?`,
   mn_s: (e, m, n) => `First, write it in the form y = mx + b: y = ${e}. The slope is the number that multiplies x: <b>m = ${neg(m)}</b>; the y-intercept is the constant term: <b>b = ${neg(n)}</b>. (Careful: the first number you see is not always the slope.)`,
 };
@@ -609,15 +610,15 @@ S.TF = {
 // m8.central
 S.CE = {
   med_y: (a, b) => `${a} and ${b}`,
-  ctx: [["the number of siblings they have", [0, 1, 2, 3, 4]], ["their score on a test (from 4 to 9)", [4, 5, 6, 7, 8, 9]], ["the number of pets they have", [0, 1, 2, 3]], ["the number of books they read over the summer", [0, 1, 2, 3, 4, 5]]],
+  ctx: [["the number of siblings they have", [0, 1, 2, 3, 4]], ["their score on a 10-point quiz (from 4 to 9)", [4, 5, 6, 7, 8, 9]], ["the number of pets they have", [0, 1, 2, 3]], ["the number of books they read over the summer", [0, 1, 2, 3, 4, 5]]],
   media_q: (ctx, N, tab) => `A survey asks ${N} students about ${ctx}. Value: number of students → ${tab}. Find the mean (as a decimal).`,
   media_s: (pr, s, fs, N, m) => `Multiply each value by its frequency and add: ${pr} = ${nn(s)}. Total number of data values: N = ${fs} = ${N}. Mean = ${nn(s)} ÷ ${N} = <b>${m}</b>. (Divide by ${N}, the total number of data values, not by the number of different values.)`,
   med_q: (ctx, N, tab) => `A survey asks ${N} students about ${ctx}. Value: number of students → ${tab}. Find the median.`,
   med_s: (N, odd, k, acc, vals, me, o) => odd
     ? `There are ${N} data values (an odd number): the median is the value in position ${k} (it leaves ${k - 1} on each side). Cumulative frequencies: ${acc}. The ${window.WA.H.ord(k)} value is ${vals}: <b>median = ${me}</b>.`
     : `There are ${N} data values (an even number): the middle ones are the ${window.WA.H.ord(k)} and the ${window.WA.H.ord(k + 1)}. Cumulative frequencies: ${acc}. Those two values are ${vals}: <b>median = ${me}</b> (the mean of the two).`,
-  nota_q: (nm, n, m, m2) => `The mean of ${nm}'s ${n} test scores is ${m} (out of 10). What score does ${nm} need on the next test to raise the mean to ${m2}?`,
-  nota_s: (n, m, s, m2, n1, s2, x) => `Right now, the scores add up to ${n} · ${m} = ${s}. With ${n1} tests and a mean of ${m2}, they must add up to ${n1} · ${m2} = ${s2}. Score needed: ${s2} − ${s} = <b>${x}</b>.`,
+  nota_q: (nm, n, m, m2) => `The mean of ${nm}'s ${n} quiz scores is ${m} points (each quiz is out of 10 points). What score does ${nm} need on the next quiz to raise the mean to ${m2}?`,
+  nota_s: (n, m, s, m2, n1, s2, x) => `Right now, the scores add up to ${n} · ${m} = ${s}. With ${n1} quizzes and a mean of ${m2}, they must add up to ${n1} · ${m2} = ${s2}. Score needed: ${s2} − ${s} = <b>${x}</b>.`,
   cual: [["The favorite color of the students in a class."], ["The brand of cell phone the teachers at a school have."], ["The favorite sport of the members of a club."]],
   datos: d => `The number of minutes it takes some friends to get to school: ${d}.`,
   el_q: t => `${t} Which measure best describes the typical value?`,
@@ -658,12 +659,13 @@ S.LP = {
   no_s: (p, c) => `The question asks for the complement: 1 − ${p} = <b>${c}</b>.`,
   mon_q: k => `You toss three coins. What is the probability of getting ${k === 0 ? "no heads" : `exactly ${k === 1 ? "one head" : `${k} heads`}`}? (Write the fraction in simplest form.)`,
   mon_s: (all, fav, f, r) => `A tree diagram gives 2 · 2 · 2 = 8 equally likely outcomes: ${all}. Favorable outcomes: ${fav || "none"} (${f}). P = <b>${r}</b>.`,
+  cartas: 52,   // a standard deck (U.S. adaptation, 2026-11-17)
   // [event, favorable outcomes, why, is the complement asked?]
-  bar: [["it is an ace", 4, "there are 4 aces, one in each suit", false], ["it is a face card (jack, knight, or king)", 12, "there are 3 face cards in each of the 4 suits: 12", false],
-    ["it is a coins card", 10, "each suit has 10 cards", false], ["it is an ace or a king", 8, "4 aces and 4 kings: 8", false], ["it is a face card from the coins suit", 3, "the jack, knight, and king of coins: 3", false],
-    ["it is <b>not</b> a face card", 12, "there are 3 face cards in each suit: 12 face cards", true], ["it is <b>not</b> a cups card", 10, "there are 10 cups cards", true], ["it is <b>not</b> an ace", 4, "there are 4 aces", true]],
-  bar_q: t => `You draw a card from a Spanish deck of 40 cards: 4 suits — coins, cups, swords, and clubs — each numbered 1–7 (the 1 is the ace) plus a jack, a knight, and a king. What is the probability that ${t}? (Write the fraction in simplest form.)`,
-  bar_s: (w, f, r) => `Possible outcomes: 40. Favorable outcomes: ${w}. P = ${r}.`,
+  bar: [["it is an ace", 4, "there are 4 aces, one in each suit", false], ["it is a face card (jack, queen, or king)", 12, "there are 3 face cards in each of the 4 suits: 12", false],
+    ["it is a heart", 13, "each suit has 13 cards", false], ["it is an ace or a king", 8, "4 aces and 4 kings: 8", false], ["it is a face card from the hearts suit", 3, "the jack, queen, and king of hearts: 3", false],
+    ["it is <b>not</b> a face card", 12, "there are 3 face cards in each suit: 12 face cards", true], ["it is <b>not</b> a spade", 13, "there are 13 spades", true], ["it is <b>not</b> an ace", 4, "there are 4 aces", true]],
+  bar_q: t => `You draw a card from a standard deck of 52 cards: 4 suits — hearts, diamonds, clubs, and spades — each with an ace, the cards 2 through 10, a jack, a queen, and a king. What is the probability that ${t}? (Write the fraction in simplest form.)`,
+  bar_s: (w, f, r) => `Possible outcomes: 52. Favorable outcomes: ${w}. P = ${r}.`,
 };
 // Integers of 4+ digits that reach the texts unformatted (squares, products, sums…) get a thousands comma:
 // 1681 − 81 = 1600 → 1,681 − 81 = 1,600; 2601.0101… → 2,601.0101…. Fractions (2575/990), decimal digits and

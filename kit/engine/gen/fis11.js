@@ -25,12 +25,15 @@ const nearR = (a, b) => a === b || Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a
 // científica (4,33 · 10⁶). Los resultados exactos no se redondean (45 000).
 const GRANDE = 1e4, CIENTIFICA = 1e6;
 const cifP = (x, n) => Math.abs(x) >= GRANDE ? n : Math.min(21, Math.max(n, Math.floor(Math.log10(Math.abs(x))) + 1));
-const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +(+x).toPrecision(cifP(x, n));
+// tp: como toPrecision, pero redondeando en decimal (2,025 → «2,03», no «2,02» por la coma flotante); como en fq10.js,
+// y con el medio lejos del cero también en los negativos (−2,025 → «−2,03», como toPrecision; aquí sig recibe velocidades con signo)
+const tp = (v, n) => { v = +v; if (!v || !isFinite(v)) return v.toPrecision(n); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-12); return (Math.sign(v) * Math.round(Math.abs(+(v * 10 ** d).toPrecision(12))) / 10 ** d).toPrecision(n); };
+const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +tp(x, cifP(x, n));
 // x escrito con n cifras significativas: 22,03 → «22,0»; 0,06071 → «0,0607»; 0,004 → «0,004» (sin ceros que no
 // son medidos); estricto = exactamente n (las de sig y cs: 43 312 → «43 300»)
 const conCifras = (H, x, n = 3, estricto) => {
   if (!x || !isFinite(x)) return H.dec(x);
-  let s = Math.abs(x).toPrecision(estricto ? n : cifP(x, n));
+  let s = tp(Math.abs(x), estricto ? n : cifP(x, n));
   if (+s >= CIENTIFICA) {   // 4,33 · 10⁶
     const e = Math.floor(Math.log10(+s) + 1e-12), m = (+s / 10 ** e).toPrecision(n);   // con sus ceros: 4,00 · 10⁶
     return (x < 0 ? "−" : "") + m.replace(".", H.dec(0.5).replace(/\d/g, "")) + WA.H.sx(true) + "10<sup>" + e + "</sup>";
@@ -46,7 +49,7 @@ const igual = (a, u, v) => (a.estricto ? nearR : near)(u, v);
 const cifrasDe = r => { if (!r) return 0; const s = Math.abs(r).toPrecision(15).replace(/e.*$/, "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Number.isInteger(r) && Math.abs(r) >= 10 ? Math.max(2, s.length) : s.length; };
 const grande = a => !a.estricto && Math.abs(a.x) >= GRANDE;   // redondeado y de 5 cifras enteras o más: en la respuesta, 3 cifras significativas
 const paso = (H, a) => a.estricto ? conCifras(H, a.x, a.n, true) : !a.n || cifrasDe(a.r) >= 3 ? H.dec(a.r, 12) : conCifras(H, a.x, 3);   // un paso intermedio
-const pasoV = a => a.estricto ? +(+a.x).toPrecision(a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
+const pasoV = a => a.estricto ? +tp(a.x, a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
 // Un número grande redondeado que cierra una cuenta sin ser la respuesta ni usarse después (unos 16 500 kg; −151 000 J = −151 kJ):
 // como la respuesta, con 3 cifras significativas. Exacto o pequeño, como H.n.
 const cierra = (H, r) => { const a = typeof r === "number" ? AP.get(r) : null; return a && grande(a) ? marca(conCifras(H.raw || H, a.x, 3)) : H.n(r); };
@@ -54,8 +57,9 @@ const sale = r => { const a = typeof r === "number" ? AP.get(r) : null; return a
 // Signo para las plantillas con «=»/«≈» escrito a mano: x es el valor de verdad y r lo que se escribe (con dc, H.raw
 // o a mano; lo que se escribe con H.dec/H.n ya pone «≈» solo, con «=» en la plantilla): «=» si es exacto, «≈» si se redondeó
 const eq = (x, r) => Math.abs(x - r) <= 1e-9 * Math.max(Math.abs(x), Math.abs(r)) + 1e-12 ? "=" : "≈";
-const rd = (x, k = 2) => { const r = Math.round(x * 10 ** k) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
-const rdD = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
+// rd y rdD: toPrecision(12) quita el ruido de coma flotante antes de redondear (0,03375 → 0,0338)
+const rd = (x, k = 2) => { const r = Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
+const rdD = (x, k = 2) => Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k;
 const escribe = (H, x, f) => { const a = typeof x === "number" ? AP.get(x) : null; return a ? (igual(a, pasoV(a), a.x) ? paso(H, a) : marca(paso(H, a))) : f(); };
 const HS = H => Object.assign(Object.create(H), {
   dec: (x, dp) => escribe(H, x, () => typeof x === "number" && isFinite(x) && !near(x, rdD(x, dp == null ? 6 : dp))
@@ -71,7 +75,7 @@ function fin(it, H) {
   const ajusta = (o, todo) => {   // la respuesta: cifras significativas y, si hace falta, más cifras para la tolerancia
     if (o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
     const a = AP.get(o.ans);
-    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +(+b).toPrecision(e ? n : cifP(b, n));   // el valor que escribe conCifras
+    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +tp(b, e ? n : cifP(b, n));   // el valor que escribe conCifras
     if (a && !a.n && !grande(a)) return;
     if (a) {
       let n = a.n || 3;
@@ -126,7 +130,7 @@ function fin(it, H) {
   return it;
 }
 const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
-const sig = (x, n = 3) => { const r = x === 0 ? 0 : +(+x).toPrecision(n); return apunta(x, r, x, n, true); };   // n cifras significativas
+const sig = (x, n = 3) => { const r = x === 0 ? 0 : +tp(x, n); return apunta(x, r, x, n, true); };   // n cifras significativas
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const rad = a => a * Math.PI / 180;
 const deg = x => x * 180 / Math.PI;
@@ -315,7 +319,7 @@ def("fis11.circular", (R, S, H) => {
   const T = S.fis11, f = fx(H), k = R.int(0, 5);
   // fondo del bucle (Ejemplo 4): N − mg = mv²/R
   if (k === 4) { const m = R.pick([50, 55, 60, 70, 80]), Rr = R.pick([5, 6, 8, 10]), v = R.pick([8, 10, 12, 15]), r = sig(m * (g + v * v / Rr));
-    return num(T.ci_q[4](m, Rr, v), r, T.ci_s[4](m, v, Rr, f.s(v * v / Rr), f.d(r), f.s(r / (m * g)))); }
+    return num(T.ci_q[4](m, Rr, v), r, T.ci_s[4](m, v, Rr, f.s(v * v / Rr), f.d(r), f.s((g + v * v / Rr) / g))); }
   // lo alto de un badén: mg − N = mv²/R (con v² < gR, no despega)
   if (k === 5) { const m = R.pick([800, 1000, 1200, 1500]), Rr = R.pick([20, 30, 40, 50]), v = R.pick([5, 8, 10, 12, 15].filter(x => x * x < 0.85 * g * Rr)), r = sig(m * (g - v * v / Rr));
     return num(T.ci_q[5](H.n(m), Rr, v), r, T.ci_s[5](H.n(m), v, Rr, f.s(v * v / Rr), f.d(r), f.s(Math.sqrt(g * Rr)))); }
@@ -465,7 +469,7 @@ def("fis11.calorimetria", (R, S, H) => {
     if (te >= 2) { const r = sig(te); return num(T.ca_q[5](mh, mw, tw), r, T.ca_s[5](mh, mw, tw, H.dec(rd(Lq)), H.dec(rd(A, 1)), H.dec(rd(B, 1)), H.dec(rd(B * tw)), H.dec(rd(A + B, 1)), H.dec(rd(B * tw - Lq)), f.d(r)), 0.15); } }
   if (k === 0) { const m1 = R.pick([100, 200, 300]), t1 = R.pick([60, 70, 80, 90]), m2 = R.pick([100, 200, 300, 400]), t2 = R.pick([10, 15, 20]), r = rd((m1 * t1 + m2 * t2) / (m1 + m2), 1);
     return num(T.ca_q[0](m1, t1, m2, t2), r, T.ca_s[0](m1, t1, m2, t2, H.n(m1 * t1 + m2 * t2), m1 + m2, f.d(r)), 0.15); }
-  if (k === 1) { const [c, name] = R.pick([[440, "hierro"], [900, "aluminio"], [385, "cobre"]]), m = R.pick([100, 200]), t1 = 100, mw = R.pick([200, 300, 400]), t2 = 20;
+  if (k === 1) { const c = R.pick([440, 900, 385]) /* hierro, aluminio, cobre (el enunciado no los nombra) */, m = R.pick([100, 200]), t1 = 100, mw = R.pick([200, 300, 400]), t2 = 20;
     const te = rdD((m / 1000 * c * t1 + mw / 1000 * 4180 * t2) / (m / 1000 * c + mw / 1000 * 4180), 1), q = mw / 1000 * 4180 * (te - t2), cc = sig(q / (m / 1000 * (t1 - te)));
     return num(T.ca_q[1](m, t1, mw, t2, f.d(te)), cc, T.ca_s[1](f.d(mw / 1000), f.d(te), f.s(q), f.d(m / 1000), f.d(rd(t1 - te, 1)), f.d(cc)), Math.max(5, cc * 0.03)); }
   if (k === 2) { const L0 = R.pick([10, 20, 25, 50]), dT = R.pick([20, 30, 40, 50]), dl = 1.2e-5 * L0 * dT, r = rd(dl * 1000, 2); return num(T.ca_q[2](L0, dT), r, T.ca_s[2](L0, dT, f.d(rd(dl, 6)), f.d(r))); }

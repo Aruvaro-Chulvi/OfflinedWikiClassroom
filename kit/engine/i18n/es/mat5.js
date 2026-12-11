@@ -380,6 +380,8 @@ Object.assign(S, {
   pl_des_pri1: (pol, n) => `1 ${pol[0]} y ${n} rectángulos`,
   pl_des_pir: (pol, n) => `1 ${pol[0]} y ${n} triángulos`,
   pl_des_pir2: (pol, n) => `2 ${pol[1]} y ${n} triángulos`,
+  pl_tri: k => `${k} triángulos`,
+  pl_des_s3: "La base es un triángulo y hay una cara triangular por cada lado de la base: 1 + 3 = <b>4 triángulos</b>.",
   pl_des_q: nm => `¿Qué figuras forman el desarrollo plano de ${nm}?`,
   pl_des_s: (nm, ok, pir) => pir ? `Una pirámide tiene una sola base y una cara triangular por cada lado de la base: <b>${ok}</b>.` : `Un prisma tiene dos bases iguales y una cara rectangular por cada lado de la base: <b>${ok}</b>.`,
   pl_que: ["caras", "aristas", "vértices"],

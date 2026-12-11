@@ -35,7 +35,7 @@ const andList = s => s.replace(/, ([^,]*)$/, ", and $1");
 S.PA = {
   que: ["triangles", "squares", "houses"],
   fig: n => `figure ${n}`,
-  intro: (q, ps) => `You make a row of ${q} with toothpicks, each one joined to the next: with 1, 2, and 3 ${q} you use ${andList(ps)} toothpicks.`,
+  intro: (q, ps) => `You make a row of ${q} with toothpicks, each one sharing a side with the next: with 1, 2, and 3 ${q} you use ${andList(ps)} toothpicks.`,
   cuantos_q: (n, q) => `How many toothpicks do you need for a row of ${n} ${q}?`,
   cuantos_s: (f, p, n, r, q) => `The first figure uses ${f} toothpicks, and each new one shares a toothpick with the one before it, so it only adds ${p}. Rule: 1 starting toothpick and ${p} for each figure: 1 + ${p} × ${n} = <b>${r}</b>. (Or: ${f} + ${p} × ${n - 1} = ${r}.)`,
   cuantas_q: (P, q) => `With ${P} toothpicks, how many ${q} can you make in the row?`,
@@ -353,11 +353,11 @@ S.FP = {
 S.DD = {
   q: (D, n) => `Find <b>${D} ÷ ${n}</b>.`,
   vasos_q: (d, D) => `How many ${d}-liter cups can you fill with ${D} liters of juice?`,
-  caso: ["The division doesn't come out even: put the decimal point in the quotient and keep adding zeros to the remainder.", "The dividend has a decimal point: put the decimal point in the quotient when you bring down the first decimal digit.", "The divisor has a decimal point: multiply both numbers by 10 or by 100 until it goes away."],
+  caso: ["The division doesn't come out even: put the decimal point in the quotient, write zeros after the decimal point in the dividend, and keep bringing them down.", "The dividend has a decimal point: put the decimal point in the quotient when you bring down the first decimal digit.", "The divisor has a decimal point: multiply both numbers by 10 or by 100 until it goes away."],
   mult: (kd, p, D, Dp, d, n) => `The divisor has ${kd} ${kd === 1 ? "decimal place" : "decimal places"}: multiply both numbers by ${p}: ${D} × ${p} = ${Dp} and ${d} × ${p} = ${N(n)}. Now divide ${Dp} ÷ ${N(n)}:`,
   ds_ent: (ip, n, q, r) => `${ip} ÷ ${N(n)} = ${q}, remainder ${N(r)}.`,
   ds_cero: (ip, n) => `${N(n)} doesn't go into ${ip}: write 0 in the quotient.`,
-  ds_paso: (first, isDec, dig, cur, n, qi, r) => `${isDec ? `Bring down the ${dig}${first ? " (the first decimal digit) and put the decimal point in the quotient" : ""}` : `${first ? "Put the decimal point in the quotient and add" : "Add"} a 0 to the remainder`}: ${N(cur)} ÷ ${N(n)} = ${qi}, remainder ${N(r)}.`,
+  ds_paso: (first, isDec, dig, cur, n, qi, r) => `${isDec ? `Bring down the ${dig}${first ? " (the first decimal digit) and put the decimal point in the quotient" : ""}` : `${first ? "Put the decimal point in the quotient and bring down" : "Bring down"} a 0`}: ${N(cur)} ÷ ${N(n)} = ${qi}, remainder ${N(r)}.`,
   fin: (D, n, q) => `${D} ÷ ${N(n)} = <b>${q}</b>.`,
 };
 
@@ -467,10 +467,10 @@ S.AU = {
 };
 S.OR = {
   objs: ["a book", "a board game", "a T-shirt", "a pair of sneakers", "a backpack", "a ball"],
-  q: (pay, obj, p) => `I paid $${pay} for ${obj} that was ${p}% off. How much did it cost before the sale?`,
-  s10: (p, q, pay, k, d10, O, dsc) => `I paid 100 − ${p} = ${q}% of the price: $${pay} is ${q}%. 10% is ${pay} ÷ ${k} = $${d10}, and 100% is 10 × ${d10} = <b>$${O}</b>. Check: ${p}% of ${O} is $${dsc}, and ${O} − ${dsc} = $${pay} ✔`,
-  s25: (pay, q4, O, dsc) => `I paid 100 − 25 = 75%, that is, three-fourths of the price. One-fourth (25%) is ${pay} ÷ 3 = $${q4}, and the whole price is 4 × ${q4} = <b>$${O}</b>. Check: ${O} − ${dsc} = $${pay} ✔`,
-  s75: (pay, O, dsc) => `I paid 100 − 75 = 25%, that is, one-fourth of the price: the whole price is 4 × ${pay} = <b>$${O}</b>. Check: 75% of ${O} is $${dsc}, and ${O} − ${dsc} = $${pay} ✔`,
+  q: (pay, obj, p) => `You paid $${pay} for ${obj} that was ${p}% off. How much did it cost before the sale?`,
+  s10: (p, q, pay, k, d10, O, dsc) => `You paid 100 − ${p} = ${q}% of the price: $${pay} is ${q}%. 10% is ${pay} ÷ ${k} = $${d10}, and 100% is 10 × ${d10} = <b>$${O}</b>. Check: ${p}% of ${O} is $${dsc}, and ${O} − ${dsc} = $${pay} ✔`,
+  s25: (pay, q4, O, dsc) => `You paid 100 − 25 = 75%, that is, three-fourths of the price. One-fourth (25%) is ${pay} ÷ 3 = $${q4}, and the whole price is 4 × ${q4} = <b>$${O}</b>. Check: ${O} − ${dsc} = $${pay} ✔`,
+  s75: (pay, O, dsc) => `You paid 100 − 75 = 25%, that is, one-fourth of the price: the whole price is 4 × ${pay} = <b>$${O}</b>. Check: 75% of ${O} is $${dsc}, and ${O} − ${dsc} = $${pay} ✔`,
 };
 
 // m6.dinero
@@ -497,7 +497,8 @@ S.DN = {
 // m6.horario (12-hour clock with a.m./p.m.; the 24-hour clock exercise is kept, with its a.m./p.m. pair)
 S.HO = {
   h12: true,
-  f: ["Hour", "Minutes"],
+  f: ["Hour", "Minutes", "a.m. or p.m."],
+  ap: ["a.m.", "p.m."],   // third box: the student writes a.m. or p.m. (am, AM, a.m. are all accepted)
   dur: (h, m) => h ? `${h} h ${m} min` : `${m} min`,
   ctx: [(s, d) => `A train leaves at ${s}, and the trip takes ${d}. What time does it arrive?`, (s, d) => `A movie starts at ${s} and lasts ${d}. What time does it end?`,
     (s, d) => `You leave home at ${s}, and it takes you ${d} to get to your grandparents' house. What time do you get there?`, (s, d) => `A game starts at ${s} and lasts ${d}, including halftime. What time does it end?`],
@@ -568,8 +569,8 @@ S.PO = {
 // m6.romboide, m6.compuesta, m6.regular
 S.AR = {
   q: f => `Find the area of ${f} (in cm²).`,
-  fig: ["this rhomboid", "this rhombus", "this figure"],
-  romb_s: (b, h, r, side) => `Area of the rhomboid = base × height = ${b} × ${h} = <b>${r} cm²</b>. (The height, not the slanted side of ${side} cm!)`,
+  fig: ["this parallelogram", "this rhombus", "this figure"],
+  romb_s: (b, h, r, side) => `Area of the parallelogram = base × height = ${b} × ${h} = <b>${r} cm²</b>. (The height, not the slanted side of ${side} cm!)`,
   rombo_s: (D, d, Dd, r) => `Area of the rhombus = longer diagonal × shorter diagonal ÷ 2 = ${D} × ${d} ÷ 2 = ${Dd} ÷ 2 = <b>${r} cm²</b>.`,
   comp_s: (W, w1, H1, a1, w, h2, a2, r) => `Split it into two rectangles. The one on the left: ${w1} × ${H1} = ${a1} cm². The one on the right is ${W} − ${w1} = ${w} cm wide and ${h2} cm high: ${w} × ${h2} = ${a2} cm². Total: ${a1} + ${a2} = <b>${r} cm²</b>.`,
   nreg: { 5: "pentagon", 6: "hexagon", 8: "octagon" },
@@ -633,12 +634,12 @@ S.MV = {
 
 // m6.media, m6.rango, m6.tipovar
 S.ME = {
-  ctx: [["Goals the team scored in each game", 0, 6, " goals"], ["Lucy's test scores (out of 10)", 4, 10, ""], ["Points a basketball player scored in each game", 2, 24, " points"], ["Minutes it takes Henry to get to school each day", 8, 25, " minutes"], ["Books each student in the group read this term", 0, 9, " books"]],
+  ctx: [["Goals the team scored in each game", 0, 6, " goals"], ["Lucy's quiz scores (in percent)", 40, 100, "%"], ["Points a basketball player scored in each game", 2, 24, " points"], ["Minutes it takes Henry to get to school each day", 8, 25, " minutes"], ["Books each student in the group read this term", 0, 9, " books"]],
   q: (c, d) => `${c}: <b>${d}</b>. What is the mean?`,
   s: (sum, s, n, m, u) => `Add all the values: ${sum} = ${s}. Divide by how many there are (${n}): ${s} ÷ ${n} = <b>${m}</b>${u}.`,
 };
 S.RG = {
-  ctx: [["Goals scored in each game at recess", 0, 8, " goals"], ["The class's scores on a test (out of 10)", 1, 10, ""], ["Heights of a group of friends, in cm", 128, 165, " cm"], ["A team's points in each game", 10, 60, " points"]],
+  ctx: [["Goals scored in each game at recess", 0, 8, " goals"], ["The class's scores on a quiz (in percent)", 30, 100, "%"], ["Heights of a group of friends, in cm", 128, 165, " cm"], ["A team's points in each game", 10, 60, " points"]],
   q: (c, d) => `${c}: <b>${d}</b>. What is the range?`,
   s: (mx, mn, r, u) => `The greatest value is ${mx} and the least is ${mn}: range = ${mx} − ${mn} = <b>${r}</b>${u}.`,
   temp_q: d => `Low temperatures for one week in a mountain town, in °C: <b>${d}</b>. What is the range?`,
@@ -657,7 +658,7 @@ S.FR = {
   ctx: [["favorite fruit", ["apple", "banana", "orange", "strawberry"]], ["favorite sport", ["soccer", "basketball", "swimming", "tennis"]],
     ["number of siblings", ["none", "one", "two", "three"]], ["pet", ["dog", "cat", "fish", "none"]], ["favorite color", ["blue", "red", "green", "yellow"]]],
   lista: (c, l) => `Some people were asked about their ${c}. These are the answers: ${l}.`,
-  tabla: (c, n, t) => `We asked ${n} people about their ${c}. Tally: ${t}.`,
+  tabla: (c, n, t) => `In a survey, ${n} people were asked about their ${c}. Tally: ${t}.`,
   abs_q: v => `What is the absolute frequency of “${v}”?`,
   abs_s: (v, f) => `The absolute frequency is how many times a value appears: count how many times “${v}” comes up: <b>${f}</b>.`,
   rel_q: v => `What is the relative frequency of “${v}”, as a decimal?`,
@@ -673,9 +674,9 @@ S.ES = {
     [N => `You draw a ball ${N} times from a bag with 2 red balls and 3 blue balls (and put it back each time)`, 2, 5, "to draw a red ball", o => `you draw a red ball ${o} times`],
     [N => `You roll a number cube ${N} times`, 1, 3, "to roll a 1 or a 2", o => `a 1 or a 2 comes up ${o} times`]].map(([a, n, d, w, g]) => [{ a, w, g }, n, d]),
   q: (e, N) => `${e.a(N)}. About how many times do you expect ${e.w}?`,
-  s: (p, n, d, N, r) => `By Laplace's rule, the probability is ${p}: it comes up ${n === 1 ? "1" : n} out of every ${d} times. In ${N} tries: ${N} ÷ ${d}${n > 1 ? ` × ${n}` : ""} = <b>${r}</b>, approximately. (It may come up a few more or a few fewer times; the more times you do it, the closer the relative frequency gets to ${p}.)`,
+  s: (p, n, d, N, r) => `The theoretical probability is ${p}: it comes up ${n === 1 ? "1" : n} out of every ${d} times. In ${N} tries: ${N} ÷ ${d}${n > 1 ? ` × ${n}` : ""} = <b>${r}</b>, approximately. (It may come up a few more or a few fewer times; the more times you do it, the closer the relative frequency gets to ${p}.)`,
   fr_q: (e, M, o) => `${e.a(M)}, and ${e.g(o)}. What is the relative frequency of that outcome, as a decimal?`,
-  fr_s: (o, M, r, p, pd) => `Relative frequency = ${o} ÷ ${M} = <b>${r}</b>. It is close to the probability given by Laplace's rule, ${p} ≈ ${pd}: with more tries, it would get even closer.`,
+  fr_s: (o, M, r, p, pd) => `Relative frequency = ${o} ÷ ${M} = <b>${r}</b>. It is close to the theoretical probability, ${p} ≈ ${pd}: with more tries, it would get even closer.`,
 };
 
 // m6.casos and m6.suceso

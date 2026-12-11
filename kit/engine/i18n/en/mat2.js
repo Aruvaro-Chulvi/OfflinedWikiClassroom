@@ -129,12 +129,12 @@ Object.assign(S, {
   quesuma_q: (k, n) => `Which addition is the same as <b>${k} × ${n}</b>?`,
   quesuma_s: (k, n, s, r) => `${k} × ${n} means “${k} groups of ${n}”: ${n} is added ${k} times. <b>${s}</b> = ${r}.`,
   objs: [["candies", 0], ["marbles", 1], ["trading cards", 0], ["cookies", 1], ["stickers", 1], ["pencils", 0]],
-  rep2_q: (n, obj, k, fem) => `We share ${n} ${obj} equally among ${k} friends. How many does each friend get?`,
+  rep2_q: (n, obj, k, fem) => `You share ${n} ${obj} equally among ${k} friends. How many does each friend get?`,
   rep2_s: (n, k, r) => `${k} times what number makes ${n}? Say the ${k}s table: ${Array.from({ length: r }, (_, i) => `${k} × ${i + 1} = ${k * (i + 1)}`).join(", ")}. Each friend gets <b>${r}</b>. (You can also hand them out one at a time to each friend, round after round: ${r} rounds.)`,
-  rep3_q: (n, obj, k, fem) => `We share ${n} ${obj} equally among ${k} friends. How many does each friend get? How many are left over?`,
+  rep3_q: (n, obj, k, fem) => `You share ${n} ${obj} equally among ${k} friends. How many does each friend get? How many are left over?`,
   rep3_f: ["Each friend", "Left over"],
   rep3_s: (n, k, e, r) => `Say the ${k}s table without going past ${n}: …, ${k} × ${e} = ${k * e}, and ${k} × ${e + 1} = ${k * (e + 1)} is already too much. Each friend gets <b>${e}</b>, and ${n} − ${k * e} = <b>${r}</b> ${r === 1 ? "is" : "are"} left over.`,
-  grp_q: (n, obj, g, fem) => `We have ${n} ${obj} and put them in bags of ${g}. How many bags do we fill?`,
+  grp_q: (n, obj, g, fem) => `You have ${n} ${obj} and put them in bags of ${g}. How many bags do you fill?`,
   grp_s: (n, g, k) => `Count by ${g}s up to ${n}: ${Array.from({ length: k }, (_, i) => g * (i + 1)).join(", ")}. That is <b>${k}</b> bags, because ${k} × ${g} = ${n}.`,
   fr_pl: ["halves", "thirds", "fourths"],
   fr_igual: "They are the same size",
@@ -225,7 +225,7 @@ Object.assign(S, {
     + (r === 100 ? `, that is, <b>$1</b>.` : r >= 100 ? `, that is, <b>${S.precio(r)}</b> (100 cents = $1).` : `: you get back <b>${r} cents</b>.`),
   lin_q: "What kind of line is it?",
   lin_o: ["Straight", "Curved", "Broken", "Mixed"],
-  lin_s: ["It never bends: it is a <b>straight</b> line.", "It bends smoothly, with no corners: it is a <b>curved</b> line.", "It is made of straight pieces joined together: it is a <b>broken</b> line.", "It has a straight part and a curved part: it is a <b>mixed</b> line."],
+  lin_s: ["It never bends: it is a <b>straight</b> line.", "It bends smoothly, with no corners: it is a <b>curved</b> line.", "It is made of straight pieces connected end to end: it is a <b>broken</b> line.", "It has a straight part and a curved part: it is a <b>mixed</b> line."],
   lados_q: "How many sides does this polygon have?",
   lados_s: n => `Count the sides one by one, without counting any twice: ${Array.from({ length: n }, (_, i) => i + 1).join(", ")}. It has <b>${n}</b>.`,
   abce_q: "Is it an open line or a closed line?",
@@ -250,7 +250,7 @@ Object.assign(S, {
   azar_mucho: (m, o, many) => many ? `There are lots of ${m} balls, but there is also one ${o} ball that you could pick: it is <b>possible</b>, not certain.` : `There is only one ${o} ball, but it is in the bag and you could pick it: it is <b>possible</b>, but you are more likely to pick a ${m} one.`,
   colores: ["red", "blue", "green", "yellow", "orange", "purple"],
   pal_q: "How many votes do these tally marks show?",
-  // 5–9 marks: the Spanish solution stops after the group of 5 (see traduccion/errores_originales.md); here it gives the total
+  // 5–9 marks: the total is given, as in the Spanish solution (fixed there 2026-11-17, see traduccion/errores_originales.md)
   pal_s: n => n < 5 ? `Count the tally marks one by one: <b>${n}</b>.` : n < 10 ? `There is one crossed-out group, which is 5.` + (n % 5 ? ` Then ${n % 5} single ${n % 5 === 1 ? "mark" : "marks"}: 5 + ${n % 5} = <b>${n}</b>.` : ` There are no single marks: <b>${n}</b>.`) : `Each crossed-out group is 5: ${Array.from({ length: Math.floor(n / 5) }, (_, i) => 5 * (i + 1)).join(", ")}.` + (n % 5 ? ` Then ${n % 5} single ${n % 5 === 1 ? "mark" : "marks"}: ${5 * Math.floor(n / 5)} + ${n % 5} = <b>${n}</b>.` : ` There are no single marks: <b>${n}</b>.`),
   paltot_q: "This is how a class voted for its favorite color. How many children voted in all?",
   paltot_s: (rows, sum, r) => `First turn the tally marks into numbers (by 5s and then the single marks): ${rows}. Then add: ${sum} = <b>${r}</b>.`,
@@ -317,8 +317,8 @@ S.PB = {
     (N, fN, M, fM, a, b, o, fo) => `${N} has ${a} ${o}, and ${M} has ${b}. How many ${o} do they have in all?`,
     (N, fN, M, fM, a, b, o, fo) => `${N} has ${a} ${o} and gives ${b} to ${M}. How many does ${heshe(fN)} have left?`,
     (N, fN, M, fM, a, b, o, fo) => `${N} has ${a} ${o}, and ${M} has ${b}. How many more ${o} does ${N} have than ${M}?`,
-    // the container goes with the thing (in Spanish, always "un álbum", also for marbles: see errores_originales.md)
-    (N, fN, M, fM, a, b, o, fo) => `${o === "marbles" ? "A marble case" : o === "stickers" ? "A sticker book" : "An album"} has ${a} spaces for ${o}. ${N} has already put in ${b}. How many more does ${heshe(fN)} need to fill it?`,
+    // only trading cards and stickers (gen/mat2.js, fixed 2026-11-17 in both languages: see errores_originales.md)
+    (N, fN, M, fM, a, b, o, fo) => `${o === "stickers" ? "A sticker book" : "An album"} has ${a} spaces for ${o}. ${N} has already put in ${b}. How many more does ${heshe(fN)} need to fill it?`,
     (N, fN, M, fM, a, b, o, fo) => `${N} has ${a} ${o}, and ${M} has ${b} more than ${himher(fN)}. How many ${o} does ${M} have?`],
   s: [
     (a, b, r, o) => `Plan: you are putting them together, so add. Solve: ${a} + ${b} = ${r}. They have <b>${r}</b> ${o} in all.`,

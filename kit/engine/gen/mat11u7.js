@@ -3,7 +3,8 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: (x ; y)), fijada al empezar cada generador
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;
 const { rnz, F } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
@@ -27,7 +28,7 @@ def("m11.co.circcr", (R, S, H) => {
     const t = R.int(0, 2), r2 = [R.pick([4, 9, 16, 25]), 0, -R.pick([1, 4, 9])][t], D = -2 * a, E = -2 * b, Fc = a * a + b * b - r2;
     const eq = `x² + y²${sg(D, "x")}${sg(E, "y")}${sg(Fc, "")} = 0`;
     return { q: S.m11.co_es_q(eq), kind: "choice", opts: S.m11.co_es_opts, correct: t, shuffle: false,
-      sol: S.m11.co_es_s(`${grp("x", D)} + ${grp("y", E)} = ${neg(-Fc)}`, `${sqm("x", a)} + ${sqm("y", b)} = ${neg(-Fc)}`, `${sqc("x", a)} + ${sqc("y", b)} = ${neg(r2)}`, t, `(${neg(a)}, ${neg(b)})`) };
+      sol: S.m11.co_es_s(`${grp("x", D)} + ${grp("y", E)} = ${neg(-Fc)}`, `${sqm("x", a)} + ${sqm("y", b)} = ${neg(-Fc)}`, `${sqc("x", a)} + ${sqc("y", b)} = ${neg(r2)}`, t, P2(neg(a), neg(b))) };
   }
   const r = R.int(1, 8), D = -2 * a, E = -2 * b, Fc = a * a + b * b - r * r;
   return { q: S.m11.co_cr_q(circGen(a, b, r)), kind: "fields", fields: [{ label: S.m11.co_cr_f[0], ans: a }, { label: S.m11.co_cr_f[1], ans: b }, { label: S.m11.co_cr_f[2], kind: "num", ans: r }],
@@ -39,7 +40,7 @@ def("m11.co.circec", (R, S, H) => {
   const alts = [circGen(-a || 1, b, r), circGen(a, -b || 1, r), circGen(a, b, r + 1), `x² + y²${sg(-2 * a, "x")}${sg(-2 * b, "y")}${sg(a * a + b * b + r * r, "")} = 0`];
   const opts = R.shuffle([ok, ...[...new Set(alts)].filter(x => x !== ok).slice(0, 3)]);
   const dev = `${a ? `x²${sg(-2 * a, "x")} + ${a * a}` : "x²"} + ${b ? `y²${sg(-2 * b, "y")} + ${b * b}` : "y²"} = ${r * r}`;
-  return { q: S.m11.co_ce_q(`(${neg(a)}, ${neg(b)})`, r), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.co_ce_s(`${sqc("x", a)} + ${sqc("y", b)} = ${r * r}`, dev, ok) };
+  return { q: S.m11.co_ce_q(P2(neg(a), neg(b)), r), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.co_ce_s(`${sqc("x", a)} + ${sqc("y", b)} = ${r * r}`, dev, ok) };
 });
 // Posiciones y tangentes (lo nuevo de 1.º): posición de una recta, circunferencia tangente a una recta y tangentes
 // desde un punto exterior a x² + y² = r².
@@ -57,9 +58,9 @@ def("m11.co.circpos", (R, S, H) => {
     const s = R.r() < 0.5 ? 1 : -1, C = s * dist * n - A * a - B * b;   // |A a + B b + C| / n = dist
     if (t === 0 && dist >= r) return null;
     const num = `|${neg(A)} · ${pd(a)} ${B < 0 ? "−" : "+"} ${Math.abs(B)} · ${pd(b)}${C ? ` ${C < 0 ? "−" : "+"} ${Math.abs(C)}` : ""}| / ${n} = ${dist * n}/${n} = ${dist}`;
-    if (k === 1) return { q: T.q1(`(${neg(a)}, ${neg(b)})`, lineTxt(A, B, C)), kind: "fields", fields: [{ label: T.f1, ans: dist }],
+    if (k === 1) return { q: T.q1(P2(neg(a), neg(b)), lineTxt(A, B, C)), kind: "fields", fields: [{ label: T.f1, ans: dist }],
       sol: T.s1(num, `${sqc("x", a)} + ${sqc("y", b)} = ${dist * dist}`, dist) };
-    return { q: T.q0(lineTxt(A, B, C), `(${neg(a)}, ${neg(b)})`, r), kind: "choice", opts: T.opts, correct: t, shuffle: false, sol: T.s0(num, dist, r, t) };
+    return { q: T.q0(lineTxt(A, B, C), P2(neg(a), neg(b)), r), kind: "choice", opts: T.opts, correct: t, shuffle: false, sol: T.s0(num, dist, r, t) };
   }
   // tangentes desde P(x₀, y₀) a x² + y² = r²: (x₀² − r²)m² − 2x₀y₀m + y₀² − r² = 0, con x₀² + y₀² − r² = s²
   const C2 = [];
@@ -73,13 +74,13 @@ def("m11.co.circpos", (R, S, H) => {
   }
   const [x0, y0, r, m1, m2, A2, B2] = R.pick(C2), C0 = y0 * y0 - r * r;
   const tg = m => lineTxtNorm(m[0], -m[1], m[1] * y0 - m[0] * x0);   // m x − y + (y₀ − m x₀) = 0, por m[1]
-  const ok = `${tg(m1)} ; ${tg(m2)}`;
+  const ok = `${tg(m1)}${T.sep}${tg(m2)}`;
   const swapRoles = m => lineTxtNorm(m[0], -m[1], m[1] * x0 - m[0] * y0);
-  const opts0 = [ok, `${tg(m1)} ; ${swapRoles(m2)}`, `${swapRoles(m1)} ; ${swapRoles(m2)}`, `${lineTxtNorm(m1[0], -m1[1], 0)} ; ${lineTxtNorm(m2[0], -m2[1], 0)}`];
+  const opts0 = [ok, `${tg(m1)}${T.sep}${swapRoles(m2)}`, `${swapRoles(m1)}${T.sep}${swapRoles(m2)}`, `${lineTxtNorm(m1[0], -m1[1], 0)}${T.sep}${lineTxtNorm(m2[0], -m2[1], 0)}`];
   const opts = R.shuffle([...new Set(opts0)]);
   if (opts.length < 3) return null;
   const quad = `${A2 === 1 ? "" : A2 === -1 ? "−" : neg(A2)}m²${sg(B2, "m")}${sg(C0, "")} = 0`, mt = m => `${m[0] < 0 ? "−" : ""}${Math.abs(m[0])}${m[1] === 1 ? "" : "/" + m[1]}`;
-  return { q: T.q2(`(${x0}, ${neg(y0)})`, r * r), kind: "choice", opts, correct: opts.indexOf(ok),
+  return { q: T.q2(P2(x0, neg(y0)), r * r), kind: "choice", opts, correct: opts.indexOf(ok),
     sol: T.s2(`y ${y0 < 0 ? "+" : "−"} ${Math.abs(y0)} = m(x − ${x0})`.replace("y − 0", "y").replace("y + 0", "y"), `|${neg(y0)} − ${x0 === 1 ? "" : x0}m| / √(m² + 1) = ${r}`, quad, mt(m1), mt(m2), ok) };
 });
 function lineTxtNorm(A, B, C) {   // entre el m.c.d. y con A > 0
@@ -93,14 +94,14 @@ def("m11.co.elipse", (R, S, H) => {
   if (t < 0.4) {   // los focos, también de elipses verticales
     const [a, b, c] = R.pick(ELL.filter(x => Number.isInteger(x[2]))), vert = R.r() < 0.5;
     const e = vert ? `x²/${b * b} + y²/${a * a} = 1` : `x²/${a * a} + y²/${b * b} = 1`;
-    const ok = vert ? `(0, ±${c})` : `(±${c}, 0)`, opts = R.shuffle([ok, vert ? `(±${c}, 0)` : `(0, ±${c})`, vert ? `(0, ±${a})` : `(±${a}, 0)`, vert ? `(0, ±${b})` : `(±${b}, 0)`].filter((v, i, A) => A.indexOf(v) === i));
+    const ok = vert ? P2("0", `±${c}`) : P2(`±${c}`, "0"), opts = R.shuffle([ok, vert ? P2(`±${c}`, "0") : P2("0", `±${c}`), vert ? P2("0", `±${a}`) : P2(`±${a}`, "0"), vert ? P2("0", `±${b}`) : P2(`±${b}`, "0")].filter((v, i, A) => A.indexOf(v) === i));
     return { q: S.m11.co_fo_q(e), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.co_fo_s(a * a, vert ? "y²" : "x²", a, b, c, ok) };
   }
   if (t < 0.6) {   // escribir la ecuación a partir de los focos y el semieje mayor
     const [a, b, c] = R.pick(ELL.filter(x => Number.isInteger(x[2]))), vert = R.r() < 0.4;
     const ok = vert ? `x²/${b * b} + y²/${a * a} = 1` : `x²/${a * a} + y²/${b * b} = 1`;
     const opts = R.shuffle([ok, vert ? `x²/${a * a} + y²/${b * b} = 1` : `x²/${b * b} + y²/${a * a} = 1`, vert ? `x²/${c * c} + y²/${a * a} = 1` : `x²/${a * a} + y²/${c * c} = 1`, vert ? `x²/${b} + y²/${a} = 1` : `x²/${a} + y²/${b} = 1`]);
-    return { q: S.m11.co_ee_q(vert ? `(0, ±${c})` : `(±${c}, 0)`, a), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.co_ee_s(a, c, b * b, vert, ok) };
+    return { q: S.m11.co_ee_q(vert ? P2("0", `±${c}`) : P2(`±${c}`, "0"), a), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.co_ee_s(a, c, b * b, vert, ok) };
   }
   const [a, b, c] = R.pick(ELL), vertical = R.r() < 0.3;
   const e = vertical ? `x²/${b * b} + y²/${a * a} = 1` : `x²/${a * a} + y²/${b * b} = 1`;
@@ -127,15 +128,15 @@ def("m11.co.parabola", (R, S, H) => {
   const q2 = rnz(R, -6, 6) * 2, p = q2 / 2, k = R.int(0, 1), h = R.r() < 0.3 ? rnz(R, -4, 4) : 0, kk = h ? R.int(-4, 4) : 0;   // 30 %: vértice desplazado
   const pd = v => v < 0 ? `(${H.dec(v)})` : H.dec(v);
   const dx = (v, c) => c ? `(${v} ${c < 0 ? "+" : "−"} ${Math.abs(c)})` : v;
-  const pt = (x, y) => `(${H.dec(x)}${Number.isInteger(x) && Number.isInteger(y) ? ", " : "; "}${H.dec(y)})`;
+  const pt = (x, y) => NT && NT.pt ? NT.pt(H.dec(x), H.dec(y)) : `(${H.dec(x)}${Number.isInteger(x) && Number.isInteger(y) ? ", " : H.ds === "," ? "; " : ", "}${H.dec(y)})`;
   if (k === 0) {
     const fx = h + p / 2, fy = kk;
     return { q: S.m11.co_pa_q(`${dx("y", kk)}² = ${neg(q2)}${dx("x", h)}`), kind: "fields", fields: [{ label: S.m11.co_pa_f[0], kind: "num", ans: fx }, { label: S.m11.co_pa_f[1], kind: "num", ans: fy }],
-      sol: S.m11.co_pa_s(`${neg(q2)} = 2 · ${pd(p)}`, H.dec(p), pt(h, kk), "x", pt(fx, fy), `x = ${H.dec(h - p / 2)}`, p > 0 ? "derecha" : "izquierda", !!h) };
+      sol: S.m11.co_pa_s(`${neg(q2)} = 2 · ${pd(p)}`, H.dec(p), pt(h, kk), "x", pt(fx, fy), `x = ${H.dec(h - p / 2)}`, S.m11.co_pa_dir[p > 0 ? 0 : 1], !!h) };
   }
   const fx = h, fy = kk + p / 2;
   return { q: S.m11.co_pa_q(`${dx("x", h)}² = ${neg(q2)}${dx("y", kk)}`), kind: "fields", fields: [{ label: S.m11.co_pa_f[0], kind: "num", ans: fx }, { label: S.m11.co_pa_f[1], kind: "num", ans: fy }],
-    sol: S.m11.co_pa_s(`${neg(q2)} = 2 · ${pd(p)}`, H.dec(p), pt(h, kk), "y", pt(fx, fy), `y = ${H.dec(kk - p / 2)}`, p > 0 ? "arriba" : "abajo", !!h) };
+    sol: S.m11.co_pa_s(`${neg(q2)} = 2 · ${pd(p)}`, H.dec(p), pt(h, kk), "y", pt(fx, fy), `y = ${H.dec(kk - p / 2)}`, S.m11.co_pa_dir[p > 0 ? 2 : 3], !!h) };
 });
 def("m11.co.tipo", (R, S, H) => {
   const k = R.int(0, 3), a = R.int(1, 6), b = R.int(1, 6), c = R.int(1, 30);

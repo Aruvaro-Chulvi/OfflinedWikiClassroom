@@ -318,8 +318,8 @@ const lst = xs => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y
 Object.assign(S, {
   // m4.jerarquia
   JE: {
-    lead: { md: "Primero las multiplicaciones y divisiones; después, las sumas y restas", par: "Primero el paréntesis", lr: "Solo hay sumas y restas: se hacen de izquierda a derecha",
-      mdlr: "Primero la multiplicación; después, la suma y la resta, de izquierda a derecha", pmd: "Primero el paréntesis; después, la multiplicación, y al final, la resta", mdiz: "La división y la multiplicación son del mismo nivel: se hacen de izquierda a derecha" },
+    lead: { md: "Primero las multiplicaciones y divisiones; después, las sumas y restas", par: "Primero el paréntesis", lr: "Solo hay sumas y restas, así que se hacen de izquierda a derecha",
+      mdlr: "Primero la multiplicación; después, la suma y la resta, de izquierda a derecha", pmd: "Primero el paréntesis; después, la multiplicación, y al final, la resta", mdiz: "La división y la multiplicación son del mismo nivel, así que se hacen de izquierda a derecha" },
     s: (k, st) => `${S.JE.lead[k]}:<br>${st.slice(0, -1).join("<br>")}${st.length > 1 ? "<br>" : ""}${st[st.length - 1].replace(/= (\d+)$/, "= <b>$1</b>")}.`,
   },
   // m4.propdiv: tachar ceros
@@ -422,7 +422,7 @@ S.RD = {
     return `${head}Como es 5 o más, la cifra de ${pos[p]} sube, pero es un 9: pasa a 10, así que escribo 0 y llevo 1 a ${pos[p + 1]}${mid}; ${d ? `la cifra de ${pos[q]} pasa de ${d} a ${d + 1}` : `en ${pos[q]} aparece un 1`}. Las de la derecha pasan a ser ceros: <b>${r}</b>.`;
   },
   est_q: (p, e) => `Estima redondeando cada número a ${p}: <b>${e}</b>.`,
-  est_s: (a, A, la, b, B, lb, add, r, ex) => `${a} ≈ ${A} (la cifra vecina es ${la}) y ${b} ≈ ${B} (la cifra vecina es ${lb}). Estimación: ${A} ${add ? "+" : "−"} ${B} = <b>${r}</b>. (La cuenta exacta da ${ex}: muy cerca.)`,
+  est_s: (a, A, la, b, B, lb, add, r, ex) => `${a} ≈ ${A} (la cifra vecina es ${la}) y ${b} ≈ ${B} (la cifra vecina es ${lb}). Estimación: ${A} ${add ? "+" : "−"} ${B} = <b>${r}</b>. (La cuenta exacta da ${ex}: la estimación es razonable.)`,
 };
 // m4.mental
 S.ME = {
@@ -528,7 +528,7 @@ S.MA = {
 // m4.areacuad
 S.AQ = {
   fil_s: (w, h, n) => `Es un rectángulo: ${h} filas de ${w} cuadraditos. ${w} × ${h} = <b>${n} cm²</b>.`,
-  cnt_s: (n, w, h, c) => `Si estuviera completo serían ${w} × ${h} = ${w * h} cuadraditos, pero falta una esquina de ${c}: ${w * h} − ${c} = <b>${n} cm²</b>. (También se pueden contar uno a uno.)`,
+  cnt_s: (n, w, h, c) => `Si estuviera completo serían ${w} × ${h} = ${w * h} cuadraditos, pero ${c === 1 ? "falta 1 cuadradito" : `faltan ${c} cuadraditos`} de una esquina: ${w * h} − ${c} = <b>${n} cm²</b>. (También se pueden contar uno a uno.)`,
   arr_s: (l, w, r) => `Caben ${w} filas de ${l} cuadrados de 1 cm de lado: ${l} × ${w} = <b>${r} cm²</b>.`,
   med_q: "¿Cuál es el área de la figura, en cuadraditos? Los triángulos amarillos son medios cuadraditos.",
   med_s: (e, m, q, r) => `Cuento los cuadraditos enteros (azules): ${e}. Los medios (amarillos): ${m}, que forman ${m} : 2 = ${q} ${q === 1 ? "entero" : "enteros"}. Área: ${e} + ${q} = <b>${r}</b> cuadraditos.`,
@@ -542,8 +542,8 @@ S.SM = {
   figs: [["un cuadrado", 4, "sq", "se dobla bien por la mitad vertical, por la horizontal y por las dos diagonales"], ["un rectángulo que no es cuadrado", 2, "rect", "se dobla bien por la mitad vertical y por la horizontal; por las diagonales, no"],
     ["un triángulo equilátero", 3, "eq", "se dobla bien por la recta que va de cada vértice al centro del lado de enfrente"], ["un triángulo isósceles", 1, "iso", "solo se dobla bien por la recta que va del vértice de arriba al centro de la base"],
     ["un triángulo escaleno", 0, "esc", "tiene los tres lados distintos y ningún doblez hace coincidir las mitades"], ["un rombo que no es cuadrado", 2, "rombo", "se dobla bien por sus dos diagonales"],
-    ["un trapecio con los dos lados inclinados iguales", 1, "trap", "solo se dobla bien por la recta que pasa por el centro de las dos bases"], ["un pentágono regular", 5, "pent", "es un polígono regular: tiene tantos ejes como lados"],
-    ["un hexágono regular", 6, "hex", "es un polígono regular: tiene tantos ejes como lados"], ["la letra H", 2, "H", "se dobla bien por una línea vertical y por una horizontal"],
+    ["un trapecio con los dos lados inclinados iguales", 1, "trap", "solo se dobla bien por la recta que pasa por el centro de las dos bases"], ["un pentágono regular", 5, "pent", "es un polígono regular, así que tiene tantos ejes como lados"],
+    ["un hexágono regular", 6, "hex", "es un polígono regular, así que tiene tantos ejes como lados"], ["la letra H", 2, "H", "se dobla bien por una línea vertical y por una horizontal"],
     ["la letra A", 1, "A", "solo se dobla bien por una línea vertical"], ["la letra E", 1, "E", "solo se dobla bien por una línea horizontal"], ["la letra F", 0, "F", "no se dobla bien por ninguna línea: ningún doblez hace coincidir sus dos mitades"],
     ["la letra X", 2, "X", "se dobla bien por una línea vertical y por una horizontal"], ["la letra N", 0, "N", "no se dobla bien por ninguna línea: ningún doblez hace coincidir sus dos mitades"]],
   ejes_q: n => `¿Cuántos ejes de simetría tiene ${n}?`,
@@ -566,6 +566,6 @@ S.RC = {
   pic_s: (f, v, w, half, N) => `La leyenda dice que cada dibujo vale ${v} votos. ${f}: ${w === 1 ? "1 dibujo" : `${w} dibujos`} (${w} × ${v} = ${w * v})${half ? ` y medio dibujo (la mitad de ${v} = ${v / 2}) → ${w * v} + ${v / 2} = ` : " → "}<b>${N}</b> votos.`,
   dib: (n, half) => `${n === 1 ? "1 dibujo" : `${n} dibujos`}${half ? " y medio" : ""}`,
   con_q: (v, f, N) => `En un pictograma, cada dibujo vale ${v} votos. La fila «${f}» tiene ${N} votos. ¿Cuántos dibujos hay que poner?`,
-  con_s: (N, v, w, half) => half ? `${N} : ${v} da ${w} y ${v / 2 === 1 ? "sobra 1" : `sobran ${v / 2}`}, que es medio dibujo (la mitad de ${v}): <b>${w} dibujos y medio</b>.` : `${N} : ${v} = ${w}: <b>${w === 1 ? "1 dibujo" : `${w} dibujos`}</b>.`,
+  con_s: (N, v, w, half) => half ? `${N} : ${v} da ${w} y ${v / 2 === 1 ? "sobra 1" : `sobran ${v / 2}`}, que es medio dibujo (la mitad de ${v}): <b>${w === 1 ? "1 dibujo" : `${w} dibujos`} y medio</b>.` : `${N} : ${v} = ${w}: <b>${w === 1 ? "1 dibujo" : `${w} dibujos`}</b>.`,
 };
 })();

@@ -93,12 +93,14 @@ Object.assign(S, {
   pe_s: (w, why) => `<b>${w}</b>. ${why}`,
   pe_per: (p, right) => `Los dos están en el periodo ${p}; el ${right.toLowerCase()} está más a la derecha.`,
   pe_gru: (up) => `Los dos están en el mismo grupo; el ${up.toLowerCase()} está más arriba.`,
-  pe_why: { "radio atómico": "El radio crece hacia abajo (más capas) y hacia la izquierda (menos carga nuclear efectiva).", "energía de ionización": "La energía de ionización crece hacia arriba y hacia la derecha: más carga nuclear efectiva y electrones más cerca del núcleo.", electronegatividad: "La electronegatividad crece hacia arriba y hacia la derecha." },
-  // excepciones de la energía de ionización (pares ordenados alfabéticamente): ganador real y explicación
+  // las tres propiedades, en este orden (el generador las elige por número)
+  pe_prop: ["radio atómico", "energía de ionización", "electronegatividad"],
+  pe_why: ["El radio crece hacia abajo (más capas) y hacia la izquierda (menos carga nuclear efectiva).", "La energía de ionización crece hacia arriba y hacia la derecha: más carga nuclear efectiva y electrones más cerca del núcleo.", "La electronegatividad crece hacia arriba y hacia la derecha."],
+  // excepciones de la energía de ionización (pares de símbolos ordenados alfabéticamente): ganador real y explicación
   pe_anom: {
-    "aluminio|magnesio": ["magnesio", "Es una excepción: el electrón que pierde el aluminio es un 3p, de más energía y apantallado por los 3s (Mg 738 > Al 578 kJ/mol)."],
-    "nitrógeno|oxígeno": ["nitrógeno", "Es una excepción: en el oxígeno, el cuarto electrón 2p comparte orbital con otro y la repulsión lo hace más fácil de arrancar (N 1402 > O 1314 kJ/mol)."],
-    "azufre|fósforo": ["fósforo", "Es una excepción, como la del N y el O: el azufre (3p⁴) tiene un electrón p emparejado, más fácil de arrancar (P 1012 > S 1000 kJ/mol)."],
+    "Al|Mg": ["Mg", "Es una excepción: el electrón que pierde el aluminio es un 3p, de más energía y apantallado por los 3s (Mg 738 > Al 578 kJ/mol)."],
+    "N|O": ["N", "Es una excepción: en el oxígeno, el cuarto electrón 2p comparte orbital con otro y la repulsión lo hace más fácil de arrancar (N 1402 > O 1314 kJ/mol)."],
+    "P|S": ["P", "Es una excepción, como la del N y el O: el azufre (3p⁴) tiene un electrón p emparejado, más fácil de arrancar (P 1012 > S 1000 kJ/mol)."],
   },
   pe_q2: (ei) => `Un elemento tiene energías de ionización sucesivas (kJ/mol): ${ei}. ¿Cuántos electrones de valencia tiene?`,
   pe_s2: (k, a, b) => `El gran salto está entre la ${k}.ª (${a}) y la ${k + 1}.ª (${b}): a partir de ahí se arrancan electrones de una capa interna. Tiene <b>${k}</b> ${pl(k, "electrón", "electrones")} de valencia.`,
@@ -297,5 +299,22 @@ Object.assign(S, {
     ["CH₃–CH₂–CH₂–CHO", "butanal", "–CHO en un extremo; 4 C contando el del CHO: butanal.", ["CH₃–CH₂–CO–CH₃", "CH₃–CH₂–CHO", "CH₃–CH₂–CH₂–CH₂OH"], ["butanona", "propanal", "butan-1-ol"]],
     ["CH₃–CH₂Br", "bromoetano", "Derivado halogenado: el Br se nombra como prefijo, bromo-, sobre el etano (el localizador no hace falta).", ["CH₃Br", "CH₃–CH₂–CH₂Br", "CH₂Br–CH₂Br"], ["bromometano", "1-bromopropano", "dibromoetano"], ["1-bromoetano"]],
     ["CH₃–CHCl–CH₃", "2-cloropropano", "Derivado halogenado: cloro- como prefijo, en el C2 del propano.", ["CH₃–CH₂–CH₂Cl", "CH₃–CHCl–CH₂–CH₃", "CH₂Cl–CHCl–CH₃"], ["1-cloropropano", "3-cloropropano", "2-clorobutano"]]],
+  // nombres de los elementos por su símbolo (el código los usa así)
+  el: { H: "hidrógeno", Li: "litio", Be: "berilio", C: "carbono", N: "nitrógeno", O: "oxígeno", F: "flúor", Na: "sodio", Mg: "magnesio", Al: "aluminio", Si: "silicio",
+    P: "fósforo", S: "azufre", Cl: "cloro", K: "potasio", Ca: "calcio", Ti: "titanio", Mn: "manganeso", Fe: "hierro", Co: "cobalto", Ni: "níquel", Zn: "cinc", As: "arsénico",
+    Se: "selenio", Br: "bromo", Rb: "rubidio", Sr: "estroncio", Te: "teluro", I: "yodo", Ba: "bario", Th: "torio", Pa: "protactinio", U: "uranio", Np: "neptunio" },
+  // quim11.config: por qué es posible o no cada conjunto de números cuánticos (mismo orden que en el código)
+  co_why: ["n = 2 vale; l = 1 está entre 0 y n − 1 = 1; mₗ = 0 está entre −1 y +1; mₛ = +½ vale.", "l = 2 (un orbital d) está entre 0 y 2; mₗ va de −2 a +2; mₛ = −½ vale.", "con n = 2, l solo puede ser 0 o 1.",
+    "con l = 0, mₗ solo puede ser 0.", "l = 3 (un orbital 4f) está entre 0 y 3; mₗ = −3 está entre −3 y +3; mₛ = +½ vale.", "con l = 1, mₗ va de −1 a +1.", "n empieza en 1."],
+  // quim11.ionico: por qué gana cada pareja (NaF/NaI, MgO/NaCl, CaO/KCl, LiF/CsF, Al₂O₃/Na₂O)
+  io_why: ["el F⁻ es más pequeño que el I⁻.", "sus iones tienen carga doble.", "cargas 2+ y 2− frente a 1+ y 1−.", "el Li⁺ es mucho más pequeño que el Cs⁺.", "el Al³⁺ tiene más carga y menor radio."],
+  le_vap: eq => `${eq} (vapor)`,   // quim11.leyes: el agua sale como gas
+  // quim11.empirica: nombre de cada fórmula molecular
+  em_nm: { "C₂H₄O₂": "ácido etanoico", "C₃H₆O₃": "ácido láctico", "C₆H₁₂O₆": "glucosa", "C₂H₄": "eteno", "C₃H₆": "propeno", "C₄H₈": "buteno", "C₅H₁₀": "penteno", "C₆H₁₂": "ciclohexano",
+    "C₂H₂": "etino", "C₆H₆": "benceno", "C₈H₈": "estireno", "C₄H₁₀": "butano", "N₂O₄": "tetraóxido de dinitrógeno", "C₄H₈O₂": "ácido butanoico" },
+  // quim11.concentracion y quim11.coligativa: sustancias con nombre (las demás se escriben con su fórmula)
+  sus: { H2SO4: "ácido sulfúrico", HCl: "ácido clorhídrico", HNO3: "ácido nítrico", NH3: "amoniaco", glc: "glucosa", urea: "urea", eg: "etilenglicol" },
+  // quim11.industria: la reacción y el producto que interesa
+  in_desc: ["En CaCO₃ → CaO + CO₂ solo interesa la cal (CaO).", "En N₂ + 3 H₂ → 2 NH₃ todo acaba en amoniaco.", "En C₂H₄ + H₂O → C₂H₅OH se obtiene etanol.", "En 2 NaCl + 2 H₂O → 2 NaOH + H₂ + Cl₂ interesa el NaOH."],
 });
 })();

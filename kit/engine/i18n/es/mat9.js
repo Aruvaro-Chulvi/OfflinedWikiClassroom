@@ -121,7 +121,7 @@ Object.assign(S, {
   pa2_q: (i, ai, j, aj) => `En una progresión aritmética, a<sub>${i}</sub> = ${ai} y a<sub>${j}</sub> = ${aj}. Calcula la diferencia d y el primer término a<sub>1</sub>.`,
   pa2_s: (aj, ai, k, d, a1, i, id) => `Entre los dos términos hay ${k} saltos: d = (${aj} − ${ai.startsWith("−") ? "(" + ai + ")" : ai}) / ${k} = <b>${d}</b>. Retrocediendo hasta el primero: de a<sub>${i}</sub> a a<sub>1</sub> hay ${i - 1} ${i === 2 ? "salto" : "saltos"}, así que a<sub>1</sub> = ${ai} − ${i - 1} · ${d.startsWith("−") ? "(" + d + ")" : d} = ${ai} ${id < 0 ? "+" : "−"} ${Math.abs(id)} = <b>${a1}</b>.`,
   pg_q: (a1, r, n) => `En una progresión geométrica, a<sub>1</sub> = ${a1} y la razón es r = ${r}. Calcula a<sub>${n}</sub>.`,
-  pg_s: (n, a1, r, e, v) => `a<sub>n</sub> = a<sub>1</sub> · r<sup>n−1</sup> → a<sub>${n}</sub> = ${a1} · (${r})<sup>${e}</sup> = <b>${v}</b>.`,
+  pg_s: (n, a1, r, e, v) => `a<sub>n</sub> = a<sub>1</sub> · r<sup>n−1</sup> → a<sub>${n}</sub> = ${a1} · ${/^\d+$/.test(r) ? r : "(" + r + ")"}<sup>${e}</sup> = <b>${v}</b>.`,
   pg2_q: s => `La sucesión ${s}, … es una progresión geométrica. Calcula la razón y el siguiente término.`,
   pg2_s: (b, a, r, n) => `r = ${b} : ${a.startsWith("−") ? "(" + a + ")" : a} = <b>${r}</b>. El siguiente término es <b>${n}</b>.`,
   sa_q: (a1, d, n) => `Calcula la suma de los ${n} primeros términos de la progresión aritmética con a<sub>1</sub> = ${a1} y d = ${d}.`,
@@ -226,7 +226,7 @@ Object.assign(S, {
   sp_s: [
     (x, y, t, j, f) => `Con x = edad de la madre e y = la del hijo: hoy, x = ${t}y. Dentro de ${j} años: x + ${j} = ${f}(y + ${j}). Sustituimos la primera en la segunda: ${t}y + ${j} = ${f}y + ${f * j}, así que ${t - f === 1 ? "" : `${t - f}y = ${f * j - j} e `}y = ${y}. Entonces x = ${t} · ${y} = ${x}. Madre <b>${x}</b> años, hijo <b>${y}</b> años. Comprobación: dentro de ${j} años, ${x + j} = ${f} · ${y + j} ✓.`,
     (a, b, n, T) => `Con x = billetes de 5 € e y = billetes de 10 €: x + y = ${n}; 5x + 10y = ${T}. Restamos a la segunda 5 veces la primera: 5y = ${T} − ${5 * n} = ${T - 5 * n}, así que y = ${b}; x = ${n} − ${b} = ${a}. Hay <b>${a}</b> billetes de 5 € y <b>${b}</b> de 10 €.`,
-    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc) => `Con x = precio del café e y = precio de la tostada: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Reducción: ${u === 1 ? "dejamos la primera" : `multiplicamos la primera por ${u}`} y multiplicamos la segunda por ${p}, para que la x tenga el mismo coeficiente: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. Restamos: ${BY(neg(dv))} = ${dE}, así que y = ${t}. En la primera: ${p}x = ${A} − ${qt} = ${pc}, así que x = ${c}. Café <b>${c} €</b>, tostada <b>${t} €</b>.`,
+    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc) => `Con x = precio del café e y = precio de la tostada: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Reducción: ${u === 1 ? "dejamos la primera" : `multiplicamos la primera por ${u}`} y multiplicamos la segunda por ${p}, para que la x tenga el mismo coeficiente: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. Restamos: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, así que y = ${t}. En la primera: ${p}x = ${A} − ${qt} = ${pc}, así que x = ${c}. Café <b>${c} €</b>, tostada <b>${t} €</b>.`,
   ],
 
   pb_q: [
@@ -240,7 +240,7 @@ Object.assign(S, {
   pb_s: [
     (nb, a2, h, k, s, v) => `${nb === 0 ? "Como b = 0, x<sub>v</sub> = −b/(2a) = <b>0</b>" : `x<sub>v</sub> = −b/(2a) = ${neg(nb)}/${a2 < 0 ? "(" + neg(a2) + ")" : a2} = <b>${h}</b>`}; sustituimos x = ${h} (con paréntesis si es negativo): y<sub>v</sub> = ${s} = ${v} = <b>${k}</b>.`,
     c => `Al hacer x = 0 queda y = c = <b>${c}</b>.`,
-    (p, r, mb, D, sq, a2, dbl) => `Se resuelve ${p} = 0 con la fórmula: x = (${mb} ± √${D}) / ${a2.startsWith("−") ? "(" + a2 + ")" : a2} = (${mb} ± ${sq}) / ${a2.startsWith("−") ? "(" + a2 + ")" : a2}: x = <b>${r}</b>${dbl ? " (solución doble: la parábola toca el eje en el vértice)" : ""}.`,
+    (p, r, mb, D, sq, a2, dbl) => `Se resuelve ${p} = 0 con la fórmula: x = (${mb} ± √${D}) / ${a2.startsWith("−") ? "(" + a2 + ")" : a2} = (${mb} ± ${sq}) / ${a2.startsWith("−") ? "(" + a2 + ")" : a2}: x = <b>${r.split(" y ").join(" y x = ")}</b>${dbl ? " (solución doble: la parábola toca el eje en el vértice)" : ""}.`,
     a => `El coeficiente de x² es ${neg(a)}, ${a > 0 ? "positivo: las ramas van <b>hacia arriba</b>" : "negativo: las ramas van <b>hacia abajo</b>"}.`,
   ],
   pm_q: [
@@ -264,7 +264,7 @@ Object.assign(S, {
   ],
   rc_hint: "Escribe solo lo que va detrás de «y =», por ejemplo: −3x + 11",
   rc_par: m => `Paralela: misma pendiente, m = ${m}. `,
-  rc_s: (y0, m, xx, mx, res, m2, x0, n, y02) => `Punto-pendiente: y − ${P_(y0)} = ${m === "1" ? "" : m === "−1" ? "−" : m}(${xx}), es decir, y = ${mx} ${y0.startsWith("−") ? "− " + y0.slice(1) : "+ " + y0}, o sea, y = <b>${res}</b>. Comprobación: para x = ${x0}, y = ${m2 === "1" ? "" : m2 === "−1" ? "−" : m2 + " · "}${P_(x0)}${n ? (n < 0 ? " − " : " + ") + Math.abs(n) : ""} = ${y02} ✓.`,
+  rc_s: (y0, m, xx, mx, res, m2, x0, n, y02) => `Punto-pendiente: y − ${P_(y0)} = ${m === "1" ? "" : m === "−1" ? "−" : m}(${xx}), es decir, y = ${mx} ${y0.startsWith("−") ? "− " + y0.slice(1) : "+ " + y0}, o sea, y = <b>${res}</b>. Comprobación: para x = ${x0}, ${!n && (m2 === "1" || m2 === "−1") ? `sale y = ${y02}` : `y = ${m2 === "1" ? "" : m2 === "−1" ? "−" : m2 + " · "}${P_(x0)}${n ? (n < 0 ? " − " : " + ") + Math.abs(n) : ""} = ${y02}`}, que es la y del punto ✓.`,
   rc_s2: (r, q, T, rq, F) => `Es una función afín: pendiente ${r} (€ por unidad) y pasa por el punto (${q}, ${T}). Punto-pendiente: y − ${T} = ${r}(x − ${q}), es decir, y = ${r}x − ${rq} + ${T} = ${r}x + ${F}. La parte fija (x = 0) es <b>${F} €</b>.`,
   fe_q: [
     "Mira la gráfica de la función. ¿Cuál es su dominio?",
@@ -300,7 +300,7 @@ Object.assign(S, {
   iv2_s: (k, x, v) => `y = ${fin(`${k}/${x.startsWith("−") ? "(" + x + ")" : x}`, v)}.`,
 
   // [pregunta, índice de la respuesta en lg_n, porqué]
-  lg_n: () => ["La mediatriz del segmento AB", "La bisectriz del ángulo", "Una circunferencia", "Dos rectas paralelas", "La paralela media"],
+  lg_n: () => ["La mediatriz de un segmento", "La bisectriz de un ángulo","Una circunferencia", "Dos rectas paralelas", "La paralela media"],
   lg: (r, d) => [
     ["¿Qué figura forman los puntos del plano que están a la misma distancia de dos puntos A y B?", 0, "Cada punto de la <b>mediatriz</b> de AB (la perpendicular a AB por su punto medio) está a la misma distancia de A que de B, y no hay otros."],
     ["¿Qué figura forman los puntos del interior de un ángulo que están a la misma distancia de sus dos lados?", 1, "Los puntos que equidistan de los dos lados forman la <b>bisectriz</b>, la semirrecta que divide el ángulo en dos iguales."],
@@ -375,7 +375,7 @@ Object.assign(S, {
   or_f: ["Orden", "Ángulo (°)"],
   or_s: (f, n, a) => `Al dar una vuelta completa alrededor de su centro, ${f} coincide consigo mismo ${n} veces: su orden de giro es <b>${n}</b>, y el menor ángulo es 360° : ${n} = <b>${a}°</b>.`,
   oc_q: (a, b, same) => `Se aplica un giro de ${a}° en sentido antihorario y después otro de ${b}° en sentido ${same ? "antihorario" : "horario"}, con el mismo centro. ¿De cuántos grados es el giro que equivale a los dos?`,
-  oc_s: (a, b, same, t) => same ? `Dos giros con el mismo centro equivalen a un giro de la suma de los ángulos: ${a + b > 360 ? `${a}° + ${b}° = ${a + b}°, que es una vuelta completa más ${a + b - 360}°: <b>${a + b - 360}°</b>` : `${a}° + ${b}° = <b>${a + b}°</b>`}.` : `El segundo giro va en sentido contrario: se restan, ${a}° − ${b}° = ${t}°. Equivale a un giro de <b>${Math.abs(t)}°</b> en sentido ${t > 0 ? "antihorario" : "horario"}.`,
+  oc_s: (a, b, same, t) => same ? `Dos giros con el mismo centro equivalen a un giro de la suma de los ángulos: ${a + b > 360 ? `${a}° + ${b}° = ${a + b}°, que es una vuelta completa más ${a + b - 360}°: <b>${a + b - 360}°</b>` : `${a}° + ${b}° = <b>${a + b}°</b>`}.` : `El segundo giro va en sentido contrario: se restan, ${a}° − ${b}° = ${neg(t)}°. Equivale a un giro de <b>${Math.abs(t)}°</b> en sentido ${t > 0 ? "antihorario" : "horario"}.`,
   mo_n: ["", "", "", "triángulo equilátero", "cuadrado", "pentágono regular", "hexágono regular", "heptágono regular", "octógono regular", "eneágono regular", "decágono regular", "endecágono regular", "dodecágono regular"],
   mo_o: ["Sí", "No"],
   mo_q: [
@@ -426,6 +426,8 @@ Object.assign(S, {
     [[[2, 5], [5, 4]], 3, "un prisma pentagonal"], [[[8, 6], [6, 4]], 3, "un octaedro truncado"],
   ],
   ph_c: (c, n) => `${c} caras ${["", "", "", "triangulares", "cuadradas", "pentagonales", "hexagonales"][n]}`,
+  ph_and: l => l.join(" y "),
+  pe_n: ["un tetraedro", "un octaedro", "un dodecaedro", "un icosaedro"],
   ph_q: (f, k) => `Un poliedro tiene ${f}, y en cada vértice se juntan ${k} caras. ¿Cuántas aristas y cuántos vértices tiene?`,
   ph_f: ["Aristas", "Vértices"],
   ph_s: (l, L, A, k, V, C, name) => `Lados de todas las caras: ${l} = ${L}. Cada arista es lado de 2 caras: A = ${L} : 2 = <b>${A}</b>. Cada vértice es de ${k} caras: V = ${L} : ${k} = <b>${V}</b>. Comprobación con Euler: C + V = ${C} + ${V} = ${C + V} = A + 2 ✓. (Es ${name}.)`,
@@ -441,6 +443,7 @@ Object.assign(S, {
     (C, V, A, n) => `Euler: C + V = A + 2 → ${C} + V = ${A} + 2 → V = ${A + 2} − ${C} = <b>${V}</b> vértices. (Puede ser ${n}.)`,
     (C, V, A, n) => `Euler: C + V = A + 2 → ${C} + ${V} = A + 2 → A = ${C + V} − 2 = <b>${A}</b> aristas. (Puede ser ${n}.)`,
   ],
+  pa_n: ["tetraedro", "octaedro", "icosaedro"],
   pa_q3: (n, L) => `¿Cuál es el área total de un ${n} regular de ${L} cm de arista? (Una cifra decimal.)`,
   pa_s3: (L, m, h, a1, n, A) => `Cada cara es un triángulo equilátero de lado ${L}. Su altura, por Pitágoras: √(${L}² − ${m}²) ≈ ${h} cm. Área de una cara: ${L} · ${h} / 2 ≈ ${a1} cm². Hay ${n} caras: ${n} · ${a1} ≈ <b>${A}</b> cm².`,
   cp_q: [
@@ -461,7 +464,7 @@ Object.assign(S, {
   ds_f: ["Media", "Varianza", "Desviación típica"],
   ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Media = (${sum}) / ${n} = ${tot} / ${n} = ${m}. Desviaciones al cuadrado: ${sq}; suman ${ssq}. Varianza = ${ssq} / ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Desviación típica = √(${ssq} / ${n}) ≈ <b>${s}</b>.`,
   cv_q: (d, s) => `Los datos ${d} tienen una desviación típica de ${s}. Calcula el coeficiente de variación, en porcentaje. (Una cifra decimal.)`,
-  cv_s: (s, m, cv) => `CV = desviación típica / media = ${s} / ${m} ≈ <b>${cv} %</b>.`,
+  cv_s: (s, m, cv) => `CV = (desviación típica / media) · 100 = (${s} / ${m}) · 100 ≈ <b>${cv} %</b>.`,
   dt2_q: t => `Calcula la media, la varianza y la desviación típica de los datos de esta tabla, con la fórmula abreviada (dos decimales):${t}`,
   dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Media: (${xf}) / ${N} = ${sx} / ${N} = <b>${m}</b>. Fórmula abreviada: varianza = Σx<sub>i</sub>²f<sub>i</sub> / N − x̄². Σx<sub>i</sub>²f<sub>i</sub> = ${x2f} = ${sx2}; ${sx2} / ${N} ≈ ${a} y x̄² ≈ ${b}: varianza ≈ <b>${v}</b>. Desviación típica ≈ <b>${s}</b>.`,
   ft_table: (vals, fs) => {
@@ -504,6 +507,7 @@ Object.assign(S, {
     ["Para estimar cuántas horas de deberes hacen los alumnos de un instituto, se elige a la mitad de una clase de 3.º.", 1, "<b>Sí</b>: una sola clase de un solo curso no representa a todos los cursos del instituto."],
     ["En un instituto con un 60 % de alumnos de ESO y un 40 % de Bachillerato, se eligen al azar 30 alumnos de ESO y 20 de Bachillerato.", 0, "<b>No</b>: es un muestreo estratificado proporcional; cada grupo está representado según su tamaño."],
   ],
+  cu_me: "Me",
   cu_q: d => `Calcula los cuartiles y la mediana de los datos: ${d}.`,
   cq_pos: (name, frac, n, pos, ip, ent, v) => `${name}: posición ${n} · ${frac} = ${pos}, ${ent ? `entera: media de los datos ${ip}.º y ${ip + 1}.º, <b>${v}</b>` : `no entera: el dato ${ip}.º, <b>${v}</b>`}.`,
   at_q: d => `Con los datos ${d}, ¿hay algún valor atípico? Si lo hay, escríbelo; si no, escribe 0.`,
@@ -548,8 +552,9 @@ Object.assign(S, {
   pt_s: (ev, a, y, pa, a2, z, pb, t) => `Árbol: primero, si ${ev[0]} (${a}) o si ${ev[1]} (${a2}); después, ${ev[2]} o no. Dos caminos acaban en «${ev[2]}»: ${a} · ${y} = ${pa} y ${a2} · ${z} = ${pb}. Se suman: P = ${pa} + ${pb} = <b>${t}</b>.`,
   un_q: (N, a, b) => `Se elige al azar un número del 1 al ${N}. Sean A = «múltiplo de ${a}» y B = «múltiplo de ${b}». Calcula P(A ∪ B), la probabilidad de que sea múltiplo de ${a} o de ${b}.`,
   un_s: (N, a, b, nA, nB, both, l, raw, v) => `P(A) = ${nA}/${N} y P(B) = ${nB}/${N}. Los que son múltiplos de los dos (múltiplos de ${l}) se contarían dos veces: A ∩ B = {${both.join(", ")}}, P(A ∩ B) = ${both.length}/${N}. P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = (${nA} + ${nB} − ${both.length})/${N} = ${fin(raw, v)}.`,
-  un_bar: [["oros", 10, "una figura (sota, caballo o rey)", 12, 3], ["copas", 10, "un as", 4, 1], ["espadas", 10, "un 7", 4, 1], ["una figura", 12, "un as", 4, 0], ["bastos", 10, "un rey", 4, 1], ["un as", 4, "un 7", 4, 0], ["copas", 10, "una sota", 4, 1]],
-  ub_q: (x, y) => `Se saca una carta de una baraja española de 40 cartas. ¿Cuál es la probabilidad de que sea ${x} o ${y}?`,
+  un_deck: 40,
+  un_bar: [["oros", 10, "una figura", 12, 3], ["copas", 10, "un as", 4, 1], ["espadas", 10, "un 7", 4, 1], ["una figura", 12, "un as", 4, 0], ["bastos", 10, "un rey", 4, 1], ["un as", 4, "un 7", 4, 0], ["copas", 10, "una sota", 4, 1]],
+  ub_q: (x, y) => `Se saca una carta de una baraja española de 40 cartas (las figuras son la sota, el caballo y el rey). ¿Cuál es la probabilidad de que sea ${x} o ${y}?`,
   ub_s: (x, nx, y, ny, nxy, raw, v) => `P(${x}) = ${nx}/40 y P(${y}) = ${ny}/40. ${nxy ? `Hay ${nxy} ${nxy === 1 ? "carta que es" : "cartas que son"} las dos cosas a la vez: no se pueden contar dos veces. P = ${nx}/40 + ${ny}/40 − ${nxy}/40 = ${fin(raw, v)}.` : `Son sucesos incompatibles (ninguna carta es las dos cosas): P = ${nx}/40 + ${ny}/40 = ${fin(raw, v)}.`}`,
   co_table: (a, b, c, d) => {
     const B = 'style="border:1px solid #a2a9b1;padding:4px 10px;text-align:center"';

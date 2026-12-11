@@ -33,12 +33,12 @@ def("m11.ap.extremos", (R, S, H) => {
 });
 
 def("m11.ap.crec", (R, S, H) => {
-  const { a, p, q, cs } = cubic(R), m = H.dec((p + q) / 2), sm = Number.isInteger((p + q) / 2) ? ", " : "; ";   // con decimales, punto y coma: (−0,5; +∞)
-  const P = neg(p), Q = neg(q);
-  const A = S.m11.ap_cr_o(`(−∞, ${P}) ∪ (${Q}, +∞)`, `(${P}, ${Q})`), B = S.m11.ap_cr_o(`(${P}, ${Q})`, `(−∞, ${P}) ∪ (${Q}, +∞)`);
-  const C = S.m11.ap_cr_o(`(−∞${sm}${m})`, `(${m}${sm}+∞)`), Dd = S.m11.ap_cr_o(`(${m}${sm}+∞)`, `(−∞${sm}${m})`);
+  const { a, p, q, cs } = cubic(R), m = H.dec((p + q) / 2), sm = Number.isInteger((p + q) / 2) ? ", " : S.m11.ap_cr_sm;   // con decimales, el separador del idioma: (−0,5; +∞), (−0.5, +∞)
+  const P = neg(p), Q = neg(q), N = S.m11.nota, io = (l, r, s) => N && N.iv ? N.iv(l, false, r, false) : `(${l}${s || ", "}${r})`;   // intervalo abierto (fr: ]a ; b[)
+  const A = S.m11.ap_cr_o(`${io("−∞", P)} ∪ ${io(Q, "+∞")}`, io(P, Q)), B = S.m11.ap_cr_o(io(P, Q), `${io("−∞", P)} ∪ ${io(Q, "+∞")}`);
+  const C = S.m11.ap_cr_o(io("−∞", m, sm), io(m, "+∞", sm)), Dd = S.m11.ap_cr_o(io(m, "+∞", sm), io("−∞", m, sm));
   const ok = a > 0 ? A : B, opts = R.shuffle([A, B, C, Dd]);
-  const out = `(−∞, ${P}) ∪ (${Q}, +∞)`, ins = `(${P}, ${Q})`;
+  const out = `${io("−∞", P)} ∪ ${io(Q, "+∞")}`, ins = io(P, Q);
   return { q: S.m11.ap_cr_q(polyHtml(cs)), kind: "choice", opts, correct: opts.indexOf(ok),
     sol: S.m11.ap_cr_s(polyHtml(dpoly(cs)), P, Q, tests(H, a, p, q), a > 0 ? out : ins, a > 0 ? ins : out) };
 });
@@ -56,8 +56,8 @@ def("m11.ap.param", (R, S, H) => {
   } else if (k === 1) {   // ax³ + bx
     p = R.pick([-2, -1, 1, 2]); A = rnz(R, -2, 2); y = -2 * A * p ** 3; B = -3 * A * p * p;
     f = "ax³ + bx"; d = "3ax² + b";
-    e1 = `3a · ${par(p)}² + b = ${cf(3 * p * p, "a")} + b = 0, es decir, b = ${cf(-3 * p * p, "a")}`;
-    e2 = `a · ${par(p)}³ + b · ${par(p)} = ${neg(y)}; sustituyendo b: ${cf(p ** 3, "a")}${st(-3 * p ** 3, "a")} = ${cf(-2 * p ** 3, "a")} = ${neg(y)} → <b>a = ${neg(A)}</b>, y b = ${neg(-3 * p * p)} · ${par(A)} = <b>${neg(B)}</b>`;
+    e1 = `3a · ${par(p)}² + b = ${cf(3 * p * p, "a")} + b = 0${S.m11.ap_pa_w[0]}b = ${cf(-3 * p * p, "a")}`;
+    e2 = `a · ${par(p)}³ + b · ${par(p)} = ${neg(y)}${S.m11.ap_pa_w[1]}${cf(p ** 3, "a")}${st(-3 * p ** 3, "a")} = ${cf(-2 * p ** 3, "a")} = ${neg(y)} → <b>a = ${neg(A)}</b>${S.m11.ap_pa_w[2]}b = ${neg(-3 * p * p)} · ${par(A)} = <b>${neg(B)}</b>`;
     d2 = `6ax = ${cf(6 * A, "x")}`; v2 = 6 * A * p;
   } else {   // x² + ax + b
     p = rnz(R, -5, 5); A = -2 * p; y = R.int(-8, 8); B = y + p * p;
@@ -66,8 +66,9 @@ def("m11.ap.param", (R, S, H) => {
     e2 = `${par(p)}² + ${par(A)} · ${par(p)} + b = ${neg(y)} → ${p * p}${st(-2 * p * p, "")} + b = ${neg(y)} → <b>b = ${neg(B)}</b>`;
     d2 = "2"; v2 = 2;
   }
-  return { q: S.m11.ap_pa_q(f, `(${neg(p)}, ${neg(y)})`), kind: "fields", fields: [{ label: "a =", ans: A }, { label: "b =", ans: B }],
-    sol: S.m11.ap_pa_s(neg(p), neg(y), d, e1, `(${neg(p)}, ${neg(y)})`, e2, d2, neg(v2), v2 < 0) };
+  const N = S.m11.nota, P = N && N.pt ? N.pt(neg(p), neg(y)) : `(${neg(p)}, ${neg(y)})`;   // el punto (fr: (x ; y))
+  return { q: S.m11.ap_pa_q(f, P), kind: "fields", fields: [{ label: "a =", ans: A }, { label: "b =", ans: B }],
+    sol: S.m11.ap_pa_s(neg(p), neg(y), d, e1, P, e2, d2, neg(v2), v2 < 0) };
 });
 
 def("m11.ap.inflexion", (R, S, H) => {

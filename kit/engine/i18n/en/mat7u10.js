@@ -29,7 +29,7 @@ Object.assign(S, {
     + ` The side is <b>${l}</b> cm long.`,
   ar_alt_q: (A, b) => `A triangle has an area of ${A} cm² and a base of ${b} cm. What is its height, in cm?`,
   ar_alt_s: (A, b, r) => `Area = b · h ÷ 2 → h = 2 · area ÷ base = 2 · ${A} ÷ ${b} = <b>${r}</b> cm.`,
-  ci_hint: "Use π ≈ 3.14 or the π key. Round to the nearest hundredth.",
+  ci_hint: "Use π ≈ 3.14 or the π key. With the π key, round to the nearest hundredth.",
   ci_long_q: (v, isD) => `Find the circumference of a circle with a ${isD ? "diameter" : "radius"} of ${v} cm (in cm).`,
   ci_ans: (a314, api) => `${a314} (with π ≈ 3.14) · ${api} (with the π key)`,
   ci_long_s: (v, isD, res, r314) => (isD ? `With the diameter: C = π · d. With π ≈ 3.14: C = 3.14 · ${v} = <b>${r314}</b> cm.` : `With the radius: C = 2 · π · r. With π ≈ 3.14: C = 2 · 3.14 · ${v} = <b>${r314}</b> cm.`)
@@ -39,10 +39,10 @@ Object.assign(S, {
   ci_rdesde_q: L => `A circle has a circumference of ${L} cm. What is its radius (in cm)?`,
   ci_rdesde_s: (L, r) => `C = 2 · π · r, so the radius is the circumference divided by 2 · π. With π ≈ 3.14: 2 · 3.14 = 6.28, and r = ${L} ÷ 6.28 = <b>${r}</b> cm. Check: 6.28 · ${r} = ${L} ✓`,
   ci_corona_q: (R, r) => `Find the area of an annulus (a ring) with radii of ${R} cm and ${r} cm (in cm²).`,
-  ci_corona_s: (R, r, g, p, c, res) => `The annulus is the large disk minus the small one. With π ≈ 3.14: large disk, 3.14 · ${R}² = 3.14 · ${N(R * R)} = ${g} cm²; small disk, 3.14 · ${r}² = 3.14 · ${N(r * r)} = ${p} cm². Annulus: ${g} − ${p} = <b>${c}</b> cm². (With the π key, you get ${res}. Both answers are correct.)`,
+  ci_corona_s: (R, r, g, p, c, res) => `The annulus is the large circle minus the small one. With π ≈ 3.14: large circle, 3.14 · ${R}² = 3.14 · ${N(R * R)} = ${g} cm²; small circle, 3.14 · ${r}² = 3.14 · ${N(r * r)} = ${p} cm². Annulus: ${g} − ${p} = <b>${c}</b> cm². (With the π key, you get ${res}. Both answers are correct.)`,
   ci_sector_q: (r, a) => `Find the area of a sector with a radius of ${r} cm and a central angle of ${a}° (in cm²).`,
-  ci_sector_s: (r, a, C0, p, q, s, aprox, res) => `Whole disk, with π ≈ 3.14: 3.14 · ${r}² = 3.14 · ${N(r * r)} = ${C0} cm². `
-    + `The sector is ${a}/360 of the disk, which simplifies to ${p === 1 ? `1/${q}` : `${p}/${q}`}: `
+  ci_sector_s: (r, a, C0, p, q, s, aprox, res) => `Whole circle, with π ≈ 3.14: 3.14 · ${r}² = 3.14 · ${N(r * r)} = ${C0} cm². `
+    + `The sector is ${a}/360 of the circle, which simplifies to ${p === 1 ? `1/${q}` : `${p}/${q}`}: `
     + (p === 1 ? `${C0} ÷ ${q}` : `${C0} · ${p} ÷ ${q}`) + ` ${aprox ? "≈" : "="} <b>${s}</b> cm². (With the π key, you get ${res}. Both answers are correct.)`,
   // Land-area units: 1 ha = 1 hm² = 10,000 m²; 1 a = 1 dam² = 100 m²; 1 ha = 100 a
   un_agr_s: (a, b, k, mult, v, r) => ({ "ha|m²": "1 ha = 1 hm² = 10,000 m²", "a|m²": "1 a = 1 dam² = 100 m²", "ha|a": "1 ha = 100 a", "m²|ha": "1 ha = 1 hm² = 10,000 m²" })[a + "|" + b]

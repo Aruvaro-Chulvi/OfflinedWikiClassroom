@@ -6,6 +6,7 @@ const S = G.fis12 = G.fis12 || {};
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const G11 = "6,67·10<sup>−11</sup>", K9 = "9·10<sup>9</sup>", MU0 = "4π·10<sup>−7</sup>", QE = "1,6·10<sup>−19</sup>";
 Object.assign(S, {
+  pl_n: ["la Tierra", "Marte", "la Luna", "Júpiter", "Venus"],
   cg_q: [(n, M, R) => `Calcula la intensidad del campo gravitatorio (N/kg) en la superficie de ${n} (M = ${M} kg; R = ${R} m; G = 6,67·10<sup>−11</sup>).`,
     (k) => `¿Cuánto vale g (N/kg) a una altura igual a ${k} radio${k > 1 ? "s" : ""} terrestre${k > 1 ? "s" : ""} sobre la superficie? (g₀ = 9,8 N/kg)`,
     (m1, m2, d) => `Dos masas de ${m1} kg y ${m2} kg están separadas ${d} m. ¿A qué distancia (m) de la primera se anula el campo entre ellas?`],
@@ -19,8 +20,8 @@ Object.assign(S, {
   sa_q: [(h) => `¿A qué velocidad (km/s) gira un satélite en órbita circular a ${h} km de altura sobre la Tierra? (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
     (h) => `¿Cuál es el periodo (min) de un satélite en órbita circular a ${h} km de altura? (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
     (rp, vp, ra) => `Un cometa pasa a ${rp} UA del Sol a ${vp} km/s. ¿A qué velocidad (km/s) pasa por su afelio, a ${ra} UA?`],
-  sa_s: [(h, r, vms, v) => `r = R + h = 6370 km + ${h} km = ${r} m (al <b>centro</b> de la Tierra y en metros). v = √(GM/r) = √(3,98·10<sup>14</sup> / ${r}) ≈ ${vms} m/s = <b>${v} km/s</b>`,
-    (h, r, ts, t) => `r = R + h = 6370 km + ${h} km = ${r} m. T = 2π√(r³/GM) = 2π√((${r})³ / 3,98·10<sup>14</sup>) ≈ ${ts} s; ${ts} / 60 = <b>${t} min</b>`,
+  sa_s: [(h, r, vms, v) => `r = R + h = 6370 km + ${h} km = ${r} m (al <b>centro</b> de la Tierra y en metros). v = √(GM/r) = √(3,98·10<sup>14</sup> / ${r}) ≈ ${vms} m/s ≈ <b>${v} km/s</b>`,
+    (h, r, ts, t) => `r = R + h = 6370 km + ${h} km = ${r} m. T = 2π√(r³/GM) = 2π√((${r})³ / 3,98·10<sup>14</sup>) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
     (rp, vp, ra, r) => `En el perihelio y el afelio la velocidad es perpendicular al radio y se conserva el momento angular: r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub> ⇒ v<sub>a</sub> = r<sub>p</sub>v<sub>p</sub>/r<sub>a</sub> = ${rp} · ${vp} / ${ra} = <b>${r} km/s</b> (las UA se simplifican).`],
   hu_q: [(d, h) => `Con H₀ = ${h} (km/s)/Mpc, ¿a qué velocidad (km/s) se aleja una galaxia situada a ${d} Mpc?`, (v) => `Con H₀ = 70 (km/s)/Mpc, ¿a qué distancia (Mpc) está una galaxia que se aleja a ${v} km/s?`],
   hu_s: [(h, d, r) => `v = H₀·d = ${h} · ${d} = <b>${r} km/s</b>`, (v, r) => `d = v/H₀ = ${v} / 70 ≈ <b>${r} Mpc</b>`],
@@ -54,6 +55,7 @@ Object.assign(S, {
   ga_s: [(q, F, r) => `Teorema de Gauss: Φ = Q/ε₀ = ${q}·10<sup>−6</sup> / 8,85·10<sup>−12</sup> ≈ ${F} N·m²/C = <b>${r}·10⁵ N·m²/C</b>, sea cual sea la forma de la superficie.`,
     (inside, q, r, e) => inside ? `Dentro de un conductor en equilibrio el campo es <b>0</b>: la carga está en la superficie.` : `Fuera, la esfera actúa como una carga puntual en su centro: E = KQ/r² = ${K9} · ${q}·10<sup>−9</sup> / ${r}² ≈ <b>${e} N/C</b>`,
     (l, r, e) => `Con un cilindro coaxial (Gauss): E = λ/(2πε₀r) = ${l}·10<sup>−9</sup> / (2π · 8,85·10<sup>−12</sup> · ${r}) ≈ <b>${e} N/C</b>, perpendicular al hilo.`],
+  lo_p: ["protón", "electrón"],
   lo_q: [(p, v, B) => `Un ${p} entra a ${v}·10⁶ m/s perpendicular a un campo de ${B} T. ¿Qué radio (cm) describe?`,
     (E, B) => `En un selector de velocidades, E = ${E} N/C y B = ${B} T. ¿Qué velocidad (km/s) tienen las partículas que no se desvían?`,
     (v, B) => `¿Qué fuerza (en fN; 1 fN = 1 femtonewton = 10<sup>−15</sup> N) sufre un protón que se mueve a ${v}·10⁵ m/s perpendicular a un campo de ${B} T?`],
@@ -76,6 +78,7 @@ Object.assign(S, {
   fa_s: [(B, S, dphi, N, t, r) => `Flujo inicial por espira: Φ = BS = ${B} · ${S} = ${dphi} Wb (S en m²); al final, 0. |ε| = N·|ΔΦ|/Δt = ${N} · ${dphi} / ${t} = <b>${r} V</b>`,
     (B, L, v, r) => `|ε| = BLv = ${B} · ${L} · ${v} = <b>${r} V</b>`,
     (B, L, v, e, R, r) => `ε = BLv = ${B} · ${L} · ${v} = ${e} V; I = ε/R = ${e} / ${R} = <b>${r} A</b>`],
+  tr_v1: [120, 230, 400], tr_red: 230, tr_v2: [5, 12, 23, 46], tr_n1: [460, 920, 2300], tr_f: 50,   // tensiones (V), espiras y frecuencia (Hz) de la red
   tr_q: [(N1, N2, V1) => `Un transformador tiene ${N1} espiras en el primario y ${N2} en el secundario. Si entran ${V1} V, ¿qué tensión (V) sale?`,
     (V1, V2, N1) => `Un transformador baja de ${V1} V a ${V2} V y su primario tiene ${N1} espiras. ¿Cuántas tiene el secundario?`,
     (V1, V2, I2) => `Un transformador ideal pasa de ${V1} V a ${V2} V y el secundario da ${I2} A. ¿Qué intensidad (A) consume el primario?`,
@@ -123,6 +126,7 @@ Object.assign(S, {
   sn_s: [(i, n, s, r) => `n₁·sen i = n₂·sen r ⇒ sen r = 1 · sen ${i}° / ${n} = ${s} ⇒ r = <b>${r}°</b> (calculadora en grados)`,
     (n, s, r) => `sen L = n₂/n₁ = 1/${n} = ${s} ⇒ L = <b>${r}°</b>`,
     (n, r) => `v = c/n = 3·10<sup>8</sup> / ${n} = <b>${r}·10⁸ m/s</b>`],
+  es_t: ["cóncavo", "convexo"],
   es_q: [(tipo, f, s, d) => `Un objeto está ${d} cm delante de un espejo ${tipo} de distancia focal f = ${f} cm (criterio DIN: s = ${s} cm). ¿Dónde se forma la imagen? Escribe s' (cm) con su signo.`,
     (tipo, f, s, d) => `Un objeto está ${d} cm delante de un espejo ${tipo} de distancia focal f = ${f} cm (criterio DIN: s = ${s} cm). ¿Cuál es el aumento lateral? (con signo)`],
   es_s: [(f, s, r, real) => `1/s' = 1/f − 1/s = 1/(${f}) − 1/(${s}) ⇒ s' = <b>${r} cm</b>. ${real ? "s' < 0: la imagen está delante del espejo, es real." : "s' > 0: la imagen está detrás del espejo, es virtual."}`,
@@ -155,6 +159,9 @@ Object.assign(S, {
     (T, p) => `Un isótopo tiene T½ = ${T} años. ¿Cuántos años tardará en quedar el ${p} % de la muestra?`,
     (A, T, t) => `Una muestra tiene ${A} Bq. Si T½ = ${T} días, ¿qué actividad (Bq) tendrá a los ${t} días?`,
     (iso, tipo) => `${iso} emite una partícula ${tipo}. Escribe el número másico A y el atómico Z del núcleo resultante.`],
+  de_el: (iso, Z) => `El ${iso} (Z = ${Z})`,
+  de_iso: [["uranio-238", "torio"], ["radio-226", "radón"], ["polonio-210", "plomo"], ["radón-222", "polonio"], ["carbono-14", "nitrógeno"], ["cobalto-60", "níquel"],
+    ["torio-234", "protactinio"], ["estroncio-90", "itrio"], ["yodo-131", "xenón"], ["flúor-18", "oxígeno"]],   // [isótopo, núcleo hijo]
   de_f: ["A", "Z"],
   de_tipo: ["alfa", "beta menos", "beta más (un positrón)"],
   de_s: [(n, p, r) => `Cada periodo queda la mitad: (1/2)<sup>${n}</sup> = 1/${p} ⇒ <b>${r} %</b>`,
@@ -296,6 +303,7 @@ S.TR = {
   inst_s: (e0, t, ph, s, r) => `ε = ε₀·sen ωt, con ε₀ = NBSω ≈ ${e0} V y ω = 100π rad/s. En t = ${t} ms: ωt = 100π · ${t}·10<sup>−3</sup> ≈ ${ph} rad (¡calculadora en radianes!), sen ωt ≈ ${s}; ε ≈ ${e0} · ${s} ≈ <b>${r} V</b>`,
   ef_q: (N, S, B) => `Una bobina de ${N} espiras y ${S} m² gira a 50 Hz en un campo de ${B} T. ¿Cuál es el valor eficaz (V) de la fem?`,
   ef_s: (N, B, S, e0, r) => `ε₀ = NBSω = ${N} · ${B} · ${S} · 100π ≈ ${e0} V; ε<sub>ef</sub> = ε₀/√2 = ${e0} / 1,414 ≈ <b>${r} V</b>`,
+  lin_v: [10, 20, 66, 132, 220, 400],   // tensiones de las líneas (kV)
   lin_q: (P, V, R) => `Una línea de ${R} Ω transporta ${P} MW a ${V} kV. Calcula la intensidad (A) y la potencia que se pierde en los cables (kW).`,
   fi: "I (A)", fp: "P pérdidas (kW)",
   lin_s: (P, V, I, R, pp, pc) => `I = P/V = ${P}·10<sup>6</sup> / ${V}·10<sup>3</sup> = <b>${I} A</b>. P<sub>pérd</sub> = I²R = ${I}² · ${R} = <b>${pp} kW</b>, un ${pc} % de la potencia transportada. A más tensión, menos intensidad y muchas menos pérdidas.`,
@@ -332,6 +340,7 @@ S.FE = {
 
 // fis12.snell: dos medios, longitud de onda en el medio y lámina
 S.SN = {
+  med: ["vidrio", "agua", "diamante", "aceite"],
   dos_q: (m1, n1, m2, n2, i) => `Un rayo pasa del ${m1} (n = ${n1}) al ${m2} (n = ${n2}) con un ángulo de incidencia de ${i}°. ¿Con qué ángulo (°) se refracta?`,
   dos_s: (n1, i, n2, s, r, aleja) => `n₁·sen i = n₂·sen r ⇒ sen r = ${n1} · sen ${i}° / ${n2} ≈ ${s} ⇒ r ≈ <b>${r}°</b>: ${aleja ? "se aleja de la normal (pasa a un medio de menor índice)" : "se acerca a la normal (pasa a un medio de mayor índice)"}.`,
   lam_q: (l, n) => `Una luz de ${l} nm en el vacío entra en un medio de n = ${n}. ¿Qué longitud de onda (nm) tiene dentro?`,
@@ -389,6 +398,7 @@ S.LP = {
   im_q: (N, S, B, M) => `Una bobina de ${N} espiras y ${S} cm² tiene su plano paralelo a un campo de ${B} T. ¿Qué corriente (en A) produce un par de ${M} N·m?`,
   im_s: (M, N, S, B, r) => `Plano paralelo al campo: θ = 90°. I = M / (N·S·B) = ${M} / (${N} · ${S} · ${B}) = <b>${r} A</b> (S en m²).`,
   cambio: (i, x) => `${{ 2: "se duplica", 3: "se triplica", 0.5: "se reduce a la mitad" }[x]} ${["la intensidad", "la longitud del hilo dentro del campo", "el campo magnético"][i]}`,
+  lista: cs => cs.length > 1 ? cs.slice(0, -1).join(", ") + " y " + cs[cs.length - 1] : cs[0],
   prop_q: c => `Un hilo con corriente está dentro de un campo magnético. Si ${c}, ¿por cuánto se multiplica la fuerza sobre el hilo?`,
   prop_s: (fs, r, many) => `F = I·L·B·sen α es proporcional a I, a L y a B: se multiplica por ${many ? `${fs} = ` : ""}<b>${r}</b>.`,
 };
@@ -428,13 +438,13 @@ S.OJ = {
 S.OE = {
   fm_q: f => `¿Qué longitud de onda (en m) tiene una emisora de FM de ${f} MHz? (c = 3·10<sup>8</sup> m/s)`,
   fm_s: (f, l) => `λ = c / f = 3·10<sup>8</sup> / (${f}·10<sup>6</sup>) ≈ <b>${l} m</b>.`,
-  ghz: [["el wifi", 2.4], ["el wifi de 5 GHz", 5], ["un horno de microondas", 2.45], ["el bluetooth", 2.4], ["un radar de tráfico", 24]],
+  ghz: [["el wifi", 2.4], ["el wifi en su banda alta", 5], ["un horno de microondas", 2.45], ["el bluetooth", 2.4], ["un radar de tráfico", 24]],
   ghz_q: (w, f) => `${w.charAt(0).toUpperCase() + w.slice(1)} funciona a ${f} GHz. ¿Qué longitud de onda (en cm) tiene esa radiación? (c = 3·10<sup>8</sup> m/s)`,
   ghz_s: (f, l) => `λ = c / f = 3·10<sup>8</sup> / (${f}·10<sup>9</sup>) m = 30 / ${f} cm ≈ <b>${l} cm</b>.`,
   luz_q: l => `¿Qué frecuencia tiene la luz de ${l} nm? Da el resultado en unidades de 10<sup>14</sup> Hz.`,
   luz_s: (l, f) => `f = c / λ = 3·10<sup>8</sup> / (${l}·10<sup>−9</sup>) ≈ <b>${f}·10<sup>14</sup> Hz</b>.`,
   b_q: E => `El campo eléctrico de una onda electromagnética en el vacío tiene una amplitud de ${E} V/m. ¿Qué amplitud tiene el campo magnético? Da el resultado en unidades de 10<sup>−8</sup> T.`,
-  b_s: (E, b) => `En una onda electromagnética, E = c·B: B₀ = E₀ / c = ${E} / 3·10<sup>8</sup> ≈ <b>${b}·10<sup>−8</sup> T</b>. Es diminuto: las antenas detectan sobre todo el campo eléctrico.`,
+  b_s: (E, b, n) => `En una onda electromagnética, E = c·B: B₀ = E₀ / c = ${E} / 3·10<sup>8</sup> ≈ <b>${b}·10<sup>−8</sup> T</b>${n ? ` = ${n} T` : ""}. Es diminuto: las antenas detectan sobre todo el campo eléctrico.`,
   // [trayecto, distancia (mantisa, exponente), en minutos]
   viajes: [["del Sol a la Tierra", 1.5, 11, true], ["de la Luna a la Tierra", 3.84, 8, false], ["de Júpiter a la Tierra, cuando están más cerca", 6.3, 11, true], ["de un satélite GPS a la Tierra", 2.02, 7, false]],
   t_q: (w, d, min) => `¿Cuánto tarda la luz en llegar ${w} (distancia ${d} m)? Da el resultado en ${min ? "minutos, con una cifra decimal" : "segundos"}.`,

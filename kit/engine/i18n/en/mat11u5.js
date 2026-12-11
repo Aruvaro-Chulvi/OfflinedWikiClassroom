@@ -1,0 +1,50 @@
+/* WikiAula — texts for gen/mat11u5.js (Grade 11 · Unit 5: Vectors), in English (US). */
+"use strict";
+(function () {
+const G = window.WA.I18N.en.gen;
+const S = G.m11 = G.m11 || {};
+Object.assign(S, {
+  ve_f: ["x-component", "y-component"],
+  ve_comp_q: (A, B) => `Find the components of vector <b>AB</b>, with A${A} and B${B}.`,
+  ve_comp_s: (r) => `Subtract the coordinates, terminal point minus initial point: AB = B − A = ${r.replace(/= (\([^()]*\))$/, "= <b>$1</b>")}.`,
+  ve_mod_q: v => `Find the magnitude of vector <b>v = ${v}</b> (round to the nearest hundredth if needed).`,
+  ve_mod_s: (a, b, r) => `|v| = √(${a}² + ${b}²) = <b>${r}</b>.`,
+  ve_comb_q: e => `Find <b>${e}</b>.`,
+  ve_comb_d: (e, u, v) => `${e}</b>, given <b>u = ${u}</b> and <b>v = ${v}`,
+  ve_comb_s: (mul, sum) => `${mul ? `Multiply each vector by its scalar: ${mul}. ` : ""}Add component by component: ${sum}.`,
+  ve_pm_q: (A, B) => `Find the midpoint of the segment with endpoints A${A} and B${B}.`,
+  ve_pm_s: (e, r) => `Average the coordinates: M = ${e} = <b>${r}</b>.`,
+  ve_esc_q: (u, v) => `Find the dot product of <b>u = ${u}</b> and <b>v = ${v}</b>.`,
+  ve_esc_s: (e, r) => `u · v = u₁v₁ + u₂v₂ = ${e} = <b>${r}</b>.`,
+  ve_ang_q: (u, v) => `Find the angle between <b>u = ${u}</b> and <b>v = ${v}</b>, in degrees (round to the nearest hundredth).`,
+  ve_ang_s: (dot, m1, m2, c, r, ex) => `cos α = (u · v)/(|u| · |v|) = ${dot}/(${m1} · ${m2}) ${ex ? "=" : "≈"} ${c} → α ${/\./.test(r) ? "≈" : "="} <b>${r}°</b>.`,
+  ve_perp_q: (u, v) => `Find k so that <b>u = ${u}</b> and <b>v = ${v}</b> are perpendicular.`,
+  ve_perp_s: (eq, r) => `Two vectors are perpendicular when their dot product is 0: ${eq} → <b>k = ${r}</b>.`,
+  ve_par_q: (u, v) => `Find k so that <b>u = ${u}</b> and <b>v = ${v}</b> are parallel.`,
+  ve_par_s: (eq, r) => `Two vectors are parallel when their components are proportional: ${eq} → <b>k = ${r}</b>.`,
+  ve_proy_q: (u, v) => `Find the scalar projection (with its sign) of <b>u = ${u}</b> onto <b>v = ${v}</b> (round to the nearest hundredth).`,
+  ve_proy_s: (dot, m, r, ex) => `comp<sub>v</sub> u = (u · v)/|v| = ${dot}/${m} ${ex ? "=" : "≈"} <b>${r}</b>.`,
+  ve_hint: "Example: k = −3/2 → write −3/2",
+  ve_pf: ["x-coordinate", "y-coordinate"],
+  ve_un_q: v => `Find the unit vector in the same direction as <b>v = ${v}</b> (round to the nearest hundredth).`,
+  ve_un_s: (a, b, h, fr, r) => `Divide the vector by its magnitude: |v| = √(${a}² + ${b}²) = ${h}, so v/|v| = ${fr} = <b>${r}</b> (its magnitude is 1).`,
+  ve_tri_q: (A, B, two) => `Divide the segment with endpoints A${A} and B${B} into three equal parts. Which division point is closer to <b>${two ? "B" : "A"}</b>?`,
+  ve_tri_s: (v, fr, part, sum) => `AB = ${v}. You get the division points by adding one third and two thirds of AB to A; the one you want is A + ${fr} · AB, with ${fr} · AB = ${part}: ${sum}.`,
+  ve_angt_q: (A, B, C) => `Find the angle at vertex A of the triangle with vertices A${A}, B${B}, and C${C}, in degrees (round to the nearest hundredth).`,
+  ve_angt_s: (u, v, dot) => `The angle at A is the angle between the vectors that start at A: AB = ${u} and AC = ${v}. AB · AC = ${dot}.`,
+  ve_al_q: (A, B, C) => `Are the points A${A}, B${B}, and C${C} collinear?`,
+  ve_al_opts: ["Yes", "No"],
+  ve_al_s: (u, w, det, ok) => `They are collinear if AB = ${u} and AC = ${w} are parallel, that is, if u₁v₂ − u₂v₁ = 0: ${det}. ${ok ? "They <b>are</b> collinear." : "It isn't 0: they are <b>not</b> collinear."}`,
+  ve_pv_q: (u, v) => `Find the vector projection of <b>u = ${u}</b> onto <b>v = ${v}</b> (round to the nearest hundredth).`,
+  ve_pv_s: (dot, m2, v, r) => `The vector projection is (u · v / |v|²) · v. Here u · v = ${dot} and |v|² = ${m2}: (${dot}/${m2}) · ${v} = <b>${r}</b>.`,
+  vb_t: {
+    ctx: ["A ball is launched at {r} m/s", "A force of {r} N pulls on an object", "A boat is sailing at {r} km/h"],
+    q0: (ctx, r, th) => `${ctx.replace("{r}", r)} in a direction that makes an angle of ${th}° with the positive x-axis. Find the components of the vector (round to the nearest hundredth).`,
+    s0: (r, th, vx, vy, v) => `A vector with magnitude r that makes an angle θ with the positive x-axis is (r cos θ, r sin θ): ${r} · cos ${th}° ${vx} and ${r} · sin ${th}° ${vy}. Vector: <b>${v}</b>.`,
+    q1: v => `What angle does the vector <b>v = ${v}</b> make with the positive x-axis? (In degrees, between 0° and 360°; round to the nearest hundredth.)`,
+    s1: (b, a, calc, add, r) => `tan θ = v₂/v₁ = ${b}/${a}; the calculator gives ${calc}°. ${add ? `The signs of the components put the vector in a different quadrant from the calculator's angle, so add ${add}°: ${calc}° + ${add}° = ` : "Both components are positive (Quadrant I): "}<b>${r}°</b>.`,
+    q2: (w, u, v) => `The vectors u = ${u} and v = ${v} form a basis. Write <b>w = ${w}</b> as w = a · u + b · v.`,
+    s2: (u, v, e1, e2, a, b) => `a · ${u} + b · ${v} = w. Setting the components equal gives a system: ${e1} and ${e2}. Solving it: <b>a = ${a}, b = ${b}</b>.`,
+  },
+});
+})();

@@ -14,8 +14,8 @@ function saltos(h, m, d) {
   const out = [];
   let H = h, M = m, left = d;
   while (left >= 60) { H++; left -= 60; out.push(`Sumo 1 hora: ${hm(H, M)}.`); }
-  if (left && M + left >= 60 && M) { const a = 60 - M; H++; M = 0; left -= a; out.push(`Sumo ${a} minutos: ${hm(H, M)}.`); }
-  if (left) { M += left; out.push(`Sumo ${left === d ? left : `los ${left}`} minutos${left === d ? "" : " que faltan"}: ${hm(H, M)}.`); }
+  if (left && M + left >= 60 && M) { const a = 60 - M; H++; M = 0; left -= a; out.push(`Sumo ${a} ${a === 1 ? "minuto" : "minutos"}: ${hm(H, M)}.`); }
+  if (left) { M += left; out.push(`Sumo ${left === d ? left : left === 1 ? "el" : `los ${left}`} ${left === 1 ? "minuto" : "minutos"}${left === d ? "" : left === 1 ? " que falta" : " que faltan"}: ${hm(H, M)}.`); }
   return out.join(" ");
 }
 Object.assign(S, {
@@ -87,7 +87,7 @@ Object.assign(S, {
   },
   resta_s: (steps, a, b, r) => `Restamos en columna, empezando por las unidades. Cuando arriba hay menos, le ponemos un 1 delante y nos llevamos una, que se suma a la cifra de abajo de la columna siguiente.<br>${steps.join("<br>")}<br>${a} − ${b} = <b>${r}</b>. Prueba: ${r} + ${b} = ${a}.`,
   est_q: (e, p) => `Estima <b>${e}</b> redondeando cada número a ${p}.`,
-  est_s: (a, b, add, e, exact) => `Redondeamos: ${a} ${add ? "+" : "−"} ${b} = <b>${e}</b>. (El resultado exacto es ${exact}: la estimación está cerca.)`,
+  est_s: (a, b, add, e, exact) => `Redondeamos: ${a} ${add ? "+" : "−"} ${b} = <b>${e}</b>. (El resultado exacto es ${exact}: ${e === exact ? "¡la estimación coincide!" : "la estimación está cerca."})`,
   pb_q: [
     (N, a, b, c) => `Una biblioteca tiene ${a} libros. Presta ${b} el lunes y ${c} el martes. ¿Cuántos libros quedan en las estanterías?`,
     (N, n, p, pay) => `${N} compra ${n} entradas de cine a ${p} € cada una y paga con ${pay} €. ¿Cuántos euros le devuelven?`,
@@ -293,7 +293,7 @@ S.SR = {
   doble2_s: (t, r) => `Cada número es el doble del anterior: ${t[0]} + ${t[0]} = ${t[1]}, ${t[1]} + ${t[1]} = ${t[2]}, ${t[2]} + ${t[2]} = ${t[3]}. El siguiente es el doble de ${t[3]}: ${t[3]} + ${t[3]} = <b>${r}</b>.`,
   cols: ["roja", "azul", "verde", "amarilla"],
   pulsera_q: n => `Tu hermana hace una pulsera repitiendo siempre el mismo trocito. ¿De qué color será la cuenta número <b>${n}</b>?`,
-  pulsera_s: (nuc, L, ends, n, r, c) => `El núcleo tiene ${L} cuentas (${nuc}) y se repite. ${ends ? `Los núcleos terminan en las cuentas ${ends}. ` : ""}La cuenta ${n} es la ${ord3(r)} de un núcleo: es <b>${c}</b>.`,
+  pulsera_s: (nuc, L, ends, n, r, c) => `El núcleo tiene ${L} cuentas (${nuc}) y se repite. ${ends ? `Los núcleos terminan en las cuentas ${ends}. ` : ""}La cuenta ${n} es la ${ord3(r)}${r === L ? " (la última)" : ""} de un núcleo: es <b>${c}</b>.`,
   torre_q: k => `Mira cómo crecen las torres. Si siguen igual, ¿cuántos cubos tendrá la torre número ${k}?`,
   torre_s: (d, list, k, r) => `Cada torre tiene ${d} ${d === 1 ? "cubo" : "cubos"} más que la anterior: ${list}. La torre ${k} tiene <b>${r}</b> cubos.`,
   esc_q: e => `¿Qué número va en el hueco? <b>${e}</b>`,
@@ -352,7 +352,7 @@ S.SI = {
   ejes_q: n => `¿Cuántos ejes de simetría tiene ${n}?`,
   ejes_s: (n, a, why) => `${n.charAt(0).toUpperCase() + n.slice(1)} tiene <b>${a}</b> ${a === 1 ? "eje" : "ejes"} de simetría: ${why}.`,
   punto_q: c => `El punto azul está en la columna ${c} y el eje de simetría es la línea roja. ¿En qué columna está su punto simétrico?`,
-  punto_s: (c, e, d, tc) => `Del punto al eje hay ${d} ${d === 1 ? "cuadrito" : "cuadritos"} (de la columna ${c} a la ${e}). Su simétrico está a ${d === 1 ? "1 cuadrito" : `los mismos ${d} cuadritos`} al otro lado del eje, en la misma fila: columna <b>${tc}</b>.`,
+  punto_s: (c, e, d, tc) => `Del punto al eje hay ${d === 1 ? `1 cuadrito (la columna ${c})` : `${d} cuadritos (de la columna ${c} a la ${e})`}. Su simétrico está a ${d === 1 ? "1 cuadrito" : `los mismos ${d} cuadritos`} al otro lado del eje, en la misma fila: columna <b>${tc}</b>.`,
   hor_q: "¿Es simétrico el dibujo respecto a la línea roja tumbada (horizontal)?",
   hor_o: ["Sí", "No"],
   hor_s: ["Si doblas por la línea roja, la mitad de arriba cae justo encima de la de abajo: <b>sí</b> es simétrico.", "Si doblas por la línea roja, hay algún cuadrito que no tiene su pareja al otro lado: <b>no</b> es simétrico."],

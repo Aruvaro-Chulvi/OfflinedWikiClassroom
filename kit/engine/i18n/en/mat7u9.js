@@ -65,16 +65,17 @@ Object.assign(S, {
     "The altitudes meet at the <b>orthocenter</b>, which is outside the triangle if the triangle is obtuse.",
   ],
   // [properties, names that apply (indexes of cu_opts), reasoning with the rule from the lesson]
+  // (US: no "rhomboid"; option 3 is "Parallelogram", which also applies to squares, rectangles, and rhombuses)
   cu_props: [
-    ["Its four sides are equal, and its four angles are right angles.", [0, 1, 2], "Two pairs of parallel sides → parallelogram. Four right angles → it is a rectangle. Four equal sides → it is a rhombus. Both at once → it is a square"],
-    ["Its opposite sides are equal and parallel, and its four angles are right angles, but its sides are not all equal.", [1], "Two pairs of parallel sides → parallelogram. Four right angles → rectangle. Its four sides are not all equal, so it is not a square or a rhombus"],
-    ["Its four sides are equal, but its angles are not right angles.", [2], "Four equal sides → rhombus. It has no right angles, so it is not a square or a rectangle"],
-    ["Its opposite sides are parallel and equal, but its angles are not right angles and its four sides are not all equal.", [3], "Two pairs of parallel sides → parallelogram. No right angles, and the four sides are not all equal → rhomboid"],
+    ["Its four sides are equal, and its four angles are right angles.", [0, 1, 2, 3], "Two pairs of parallel sides → parallelogram. Four right angles → it is a rectangle. Four equal sides → it is a rhombus. Both at once → it is a square"],
+    ["Its opposite sides are equal and parallel, and its four angles are right angles, but its sides are not all equal.", [1, 3], "Two pairs of parallel sides → parallelogram. Four right angles → rectangle. Its four sides are not all equal, so it is not a square or a rhombus"],
+    ["Its four sides are equal, but its angles are not right angles.", [2, 3], "Four equal sides → rhombus (and every rhombus is a parallelogram). It has no right angles, so it is not a square or a rectangle"],
+    ["Its opposite sides are parallel and equal, but its angles are not right angles and its four sides are not all equal.", [3], "Two pairs of parallel sides → parallelogram. No right angles, and the four sides are not all equal, so it is not a rectangle, a rhombus, or a square: it is just a parallelogram"],
     ["It has only one pair of parallel sides.", [4], "Only one pair of parallel sides → trapezoid"],
     ["It has no pairs of parallel sides.", [5], "No pairs of parallel sides → quadrilateral with no parallel sides"],
   ],
   cu_q: p => `Which names describe this quadrilateral? Select all that apply.<br><i>${p}</i>`,
-  cu_opts: ["Square", "Rectangle", "Rhombus", "Rhomboid", "Trapezoid", "Quadrilateral with no parallel sides"],
+  cu_opts: ["Square", "Rectangle", "Rhombus", "Parallelogram", "Trapezoid", "Quadrilateral with no parallel sides"],
   cu_s: (why, names) => `${why}. ${names.length > 1 ? `It is ${andList(names.map(n => `${art(n)} <b>${n}</b>`))} (the most precise name is “${names[0]}”).` : `It is ${art(names[0])} <b>${names[0]}</b>.`}`,
   cu_ang_q: a => `One angle of a parallelogram measures <b>${a}°</b>. What is the measure of a consecutive angle (the one next to it), in degrees?`,
   cu_ang_s: (a, r) => `In a parallelogram, consecutive angles are supplementary: 180° − ${a}° = <b>${r}°</b> (and opposite angles are equal).`,

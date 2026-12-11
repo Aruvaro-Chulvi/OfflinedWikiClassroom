@@ -404,11 +404,12 @@ def("m1.picto", (R, S) => {
   const fr = R.shuffle(S.m1.frutas.map((f, i) => [f, i])).slice(0, R.int(3, 4));
   let ns; do ns = fr.map(() => R.int(1, 8)); while (new Set(ns).size < ns.length);
   const KS = ["apple", "pear", "banana", "orange"], CS = [C.red, C.green, C.amber, C.purple];   // en el orden de S.m1.frutas
-  const rows = fr.map(([f, i], j) => ({ label: f, n: ns[j], k: KS[i], c: CS[i] }));
+  const FO = S.m1.frutas_o || S.m1.frutas;   // opciones (en inglés, con mayúscula)
+  const rows = fr.map(([f, i], j) => ({ label: f, o: FO[i], n: ns[j], k: KS[i], c: CS[i] }));
   const pic = "<br>" + SVG.picto(rows), v = R.int(0, rows.length === 3 ? 3 : 2);
   if (v === 3) { const tot = ns.reduce((s, x) => s + x, 0); return { q: S.m1.ptot_q + pic, kind: "int", ans: tot, sol: S.m1.ptot_s(rows.map(r => [r.label, r.n]), tot) }; }   // ¿cuántos en total? (solo con 3 filas)
   if (v === 0) { const j = R.int(0, rows.length - 1); return { q: S.m1.picto_q(rows[j].label) + pic, kind: "int", ans: ns[j], sol: S.m1.picto_s(rows[j].label, ns[j]) }; }
-  if (v === 1) { const big = R.r() < 0.6, j = ns.indexOf(big ? Math.max(...ns) : Math.min(...ns)); return { q: (big ? S.m1.pmas_q : S.m1.pmenos_q) + pic, kind: "choice", opts: rows.map(r => r.label), correct: j, shuffle: false, sol: S.m1.pmas_s(rows[j].label, ns[j], big) }; }
+  if (v === 1) { const big = R.r() < 0.6, j = ns.indexOf(big ? Math.max(...ns) : Math.min(...ns)); return { q: (big ? S.m1.pmas_q : S.m1.pmenos_q) + pic, kind: "choice", opts: rows.map(r => r.o), correct: j, shuffle: false, sol: S.m1.pmas_s(rows[j].label, ns[j], big) }; }
   let a, b; do { a = R.int(0, rows.length - 1); b = R.int(0, rows.length - 1); } while (ns[a] <= ns[b]);
   return { q: S.m1.pdif_q(rows[a].label, rows[b].label) + pic, kind: "int", ans: ns[a] - ns[b], sol: S.m1.pdif_s(ns[a], ns[b], ns[a] - ns[b], rows[a].label, rows[b].label) };
 });
@@ -443,14 +444,14 @@ def("m1.ordinal", (R, S, H, L) => {
   const T = S.m1.OC, O = T.ord, k = R.int(0, 5);
   if (k === 0) {   // la carrera
     const n = R.int(4, 6), idx = R.shuffle([0, 1, 2, 3, 4, 5]).slice(0, n), names = idx.map(i => T.col[i]);
-    const p = R.int(0, n - 1), pic = "<br>" + race(idx.map(i => CARC[i]), T.meta);
-    const sol = T.carrera_s(names.slice(0, p + 1).map((c, i) => T.paso(c, O[i])).join("; "), names[p], O[p]);
+    const p = R.int(0, n - 1), pic = "<br>" + race(idx.map(i => CARC[i]), T.meta), OC = T.ordC || O;   // ordC: los ordinales de la carrera, si cambian (fr: la voiture → première)
+    const sol = T.carrera_s(names.slice(0, p + 1).map((c, i) => T.paso(c, OC[i])).join("; "), names[p], OC[p]);
     if (R.r() < 0.6) {
-      const { opts, correct } = choose(R, cap1(O[p]), [cap1(O[p > 0 ? p - 1 : p + 2]), cap1(O[p + 1]), cap1(L.words(p + 1))]);
+      const { opts, correct } = choose(R, cap1(OC[p]), [cap1(OC[p > 0 ? p - 1 : p + 2]), cap1(OC[p + 1]), cap1(L.words(p + 1))]);
       return { q: T.lugar_q(names[p]) + pic, kind: "choice", opts, correct, sol };
     }
     const { opts, correct } = choose(R, cap1(names[p]), R.shuffle(names.filter((_, i) => i !== p)).map(cap1));
-    return { q: T.color_q(O[p]) + pic, kind: "choice", opts, correct, sol };
+    return { q: T.color_q(OC[p]) + pic, kind: "choice", opts, correct, sol };
   }
   if (k === 1) {   // leer 4.º
     const n = R.int(1, 10);

@@ -4,8 +4,8 @@
 const G = window.WA.I18N.en.gen;
 const S = G.m7 = G.m7 || {};
 // Helper: a list with the serial comma ("a, b, and c"; "a and b")
-// The temperature graphs have a 0–24 hour axis: "hour 15 (3 p.m.)"
-const hr = h => `hour ${h} (${h % 24 === 0 ? "midnight" : h === 12 ? "noon" : window.WA.H.time(h, 0).replace(":00", "")})`;
+// The temperature graphs have a 12-hour time axis, like the lesson figure: 12 a.m., 3 a.m., 6 a.m., 9 a.m., noon, 3 p.m.…
+const hr = h => h % 24 === 0 ? "12 a.m." : h === 12 ? "noon" : window.WA.H.time(h, 0).replace(":00", "");
 const andList = l => l.length < 3 ? l.join(" and ") : l.slice(0, -1).join(", ") + ", and " + l[l.length - 1];
 Object.assign(S, {
   fn_coord_q: "What are the coordinates of point P?",
@@ -42,20 +42,22 @@ Object.assign(S, {
   fn_es_s: (ok, why) => (ok ? `Yes: ${why}. Each input goes with <b>exactly one</b> output, so it <b>is a function</b>.`
     : `No: ${why}. In a function, each input has <b>exactly one</b> output, so it <b>is not a function</b>.`),
   // m7.fn.describir: the temperature during one day
-  fn_temp_ejes: ["hour", "°C"],
+  fn_temp_ejes: ["time", "°C"],
   fn_temp: {
+    tick: hr,
+    tramo: (a, b) => `From ${a} to ${b}`,
     q: [
-      "The graph shows the temperature during one day. At what hour was the temperature highest? (Write only the hour on the axis, as a number from 0 to 24.)",
+      "The graph shows the temperature during one day. At what time was the temperature highest?",
       "The graph shows the temperature during one day. What was the lowest temperature, in °C?",
-      "The graph shows the temperature during one day. Between which hours was the temperature increasing?",
+      "The graph shows the temperature during one day. Between which times was the temperature increasing?",
       "The graph shows the temperature during one day. How many degrees did the temperature rise from the minimum to the maximum?",
       h => `The graph shows the temperature during one day. What was the temperature at ${hr(h)}, in °C?`,
     ],
-    f: ["From hour", "To hour"],
+    f: ["From", "To"],
     s: [
-      (h, M) => `The maximum is the highest point of the graph: ${M} °C. Go straight down to the horizontal axis: hour <b>${h}</b> (${hr(h).replace(/^hour \d+ \(|\)$/g, "")}). (Careful: the hour is the x-value; the temperature is the y-value.)`,
+      (h, M) => `The maximum is the highest point of the graph: ${M} °C. Go straight down to the horizontal axis: <b>${hr(h)}</b>${hr(h).endsWith(".") ? "" : "."} (Careful: the time is the x-value; the temperature is the y-value.)`,
       (h, m) => `The minimum is the lowest point of the graph, at ${hr(h)}. Go straight across to the vertical axis: <b>${m}</b> °C.`,
-      (a, b, m, M) => `The graph is increasing where the line goes up as you read it from left to right: from the minimum (${m} °C, at hour ${a}) to the maximum (${M} °C, at hour ${b}). From hour <b>${a}</b> to hour <b>${b}</b> (${hr(a).replace(/^hour \d+ \(|\)$/g, "")} to ${hr(b).replace(/^hour \d+ \(|\)$/g, "")}).`,
+      (a, b, m, M) => `The graph is increasing where the line goes up as you read it from left to right: from the minimum (${m} °C, at ${hr(a)}) to the maximum (${M} °C, at ${hr(b)}). From <b>${hr(a)}</b> to <b>${hr(b)}</b>${hr(b).endsWith(".") ? "" : "."}`,
       (M, mt, m, r) => `Maximum: ${M} °C. Minimum: ${mt} °C. Change: ${M} − ${m < 0 ? "(" + mt + ")" : mt}${m < 0 ? ` = ${M} + ${-m}` : ""} = <b>${r}</b> ${r === 1 ? "degree" : "degrees"}.`,
       (h, t) => `Find ${hr(h)} on the horizontal axis and go up (or down) to the graph: <b>${t}</b> °C.`,
     ],

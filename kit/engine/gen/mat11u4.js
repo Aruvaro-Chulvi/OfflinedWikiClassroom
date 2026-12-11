@@ -3,7 +3,9 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: [a ; b], (x ; y)), fijada al empezar cada generador
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;
+const IVC = (a, b) => NT && NT.iv ? NT.iv(a, true, b, true) : `[${a}, ${b}]`;   // intervalo cerrado
 const { F, gcd } = WA.MATH;
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
 const RAD = Math.PI / 180;
@@ -29,7 +31,7 @@ def("m11.tr.exacto", (R, S, H) => {
   const pool = ALL.filter(x => x !== ok);
   const opts = R.shuffle([ok, ...R.shuffle(pool).slice(0, 3)]);
   const [ref, q] = refAngle(a);
-  const ax = { 90: ["el semieje positivo de ordenadas", "(0, 1)"], 180: ["el semieje negativo de abscisas", "(−1, 0)"], 270: ["el semieje negativo de ordenadas", "(0, −1)"] }[a];
+  const ax = { 90: [S.m11.tr_ax[0], P2("0", "1")], 180: [S.m11.tr_ax[1], P2("−1", "0")], 270: [S.m11.tr_ax[2], P2("0", "−1")] }[a];
   return { q: S.m11.tr_ex_q(S.m11.tr_fn[f], a), kind: "choice", opts, correct: opts.indexOf(ok),
     sol: ax ? S.m11.tr_ex_eje(S.m11.tr_fn[f], a, ax[0], ax[1], f, ok) : S.m11.tr_ex_s(S.m11.tr_fn[f], a, ref, S.m11.tr_cuad[quadOf(a)], ok) };
 });
@@ -60,7 +62,7 @@ def("m11.tr.pitagorica", (R, S, H) => {
   const fg = giveSin ? "sen" : "cos", fw = giveSin ? "cos" : "sen";
   const rel = `${fw}²α = 1 − (${given[0] < 0 ? "−" + -given[0] : given[0]}/${h})² = ${h * h - given[0] ** 2}/${h * h} → ${fw} α = ±${Math.abs(want[0])}/${h}`;
   return { q: S.m11.tr_pit_q(fg, F.html(F.make(given[0], given[1]), H), S.m11.tr_cuad[quad], fw), kind: "frac", ans: F.make(want[0], want[1]),
-    sol: S.m11.tr_pit_s(rel, S.m11.tr_cuad[quad], fw === "sen" ? "seno" : "coseno", want[0] > 0, F.html(F.make(want[0], want[1]), H)) };
+    sol: S.m11.tr_pit_s(rel, S.m11.tr_cuad[quad], S.m11.tr_pit_fn[fw], want[0] > 0, F.html(F.make(want[0], want[1]), H)) };
 });
 def("m11.tr.doble", (R, S, H) => {
   // α en el 1.º cuadrante la mitad de las veces; si no, en otro (el signo del coseno importa)
@@ -128,12 +130,12 @@ const QUADS = { sin: [[0, 1], [2, 3]], cos: [[0, 3], [1, 2]], tan: [[0, 2], [1, 
 function solveElem(S, f, v) {   // v texto de un valor notable; devuelve [soluciones, explicación]
   const fn = S.m11.tr_fn[f], sols = [];
   for (let a = 0; a < 360; a += 15) if (exact(f, a) === v) sols.push(a);
-  if (v === "0" || v === "1" || v === "−1") return [sols, S.m11.tr_ec_axis(fn, v, sols.map(x => x + "°").join(" y "))];
+  if (v === "0" || v === "1" || v === "−1") return [sols, S.m11.tr_ec_axis(fn, v, sols.map(x => x + "°").join(S.m11.tr_y))];
   const neg = v.startsWith("−"), pos = neg ? v.slice(1) : v;
   let al = 0; for (let a = 1; a < 90; a++) if (exact(f, a) === pos) al = a;
-  const q = QUADS[f][neg ? 1 : 0].map(i => S.m11.tr_ord[i]).join(" y el ");
+  const q = QUADS[f][neg ? 1 : 0].map(i => S.m11.tr_ord[i]).join(S.m11.tr_yel);
   const two = twoSols(f, neg, al, String(al));
-  return [sols, S.m11.tr_ec_ref(fn, pos, al, neg, q, two.map(([x, t]) => t ? `${t} = ${x}°` : `${x}°`).join(" y "))];
+  return [sols, S.m11.tr_ec_ref(fn, pos, al, neg, q, two.map(([x, t]) => t ? `${t} = ${x}°` : `${x}°`).join(S.m11.tr_y))];
 }
 def("m11.tr.ecuacion", (R, S, H) => {
   const f = R.pick(["sin", "cos", "tan"]), fn = S.m11.tr_fn[f], t = R.r();
@@ -148,10 +150,10 @@ def("m11.tr.ecuacion", (R, S, H) => {
     const neg = m < 0, mm = Math.abs(m);
     const al = Math.round((f === "sin" ? Math.asin(mm) : f === "cos" ? Math.acos(mm) : Math.atan(mm)) / RAD * 100) / 100;
     const two = twoSols(f, neg, al, H.dec(al, 2)).map(([x, tt]) => [Math.round(x * 100) / 100, tt]);
-    const q = QUADS[f][neg ? 1 : 0].map(i => S.m11.tr_ord[i]).join(" y el ");
+    const q = QUADS[f][neg ? 1 : 0].map(i => S.m11.tr_ord[i]).join(S.m11.tr_yel);
     const key = { sin: "sen⁻¹", cos: "cos⁻¹", tan: "tg⁻¹" }[f];
     return { q: S.m11.tr_ec_q(`${fn} x = ${H.dec(m)}`) + S.m11.tr_ec_dec, kind: "set", sep: ";", ans: two.map(([x]) => x), tol: 0.02, hint: S.m11.tr_ec_hint2,
-      sol: S.m11.tr_ec_calc(fn, H.dec(mm), key, H.dec(al, 2), neg, q, two.map(([x, tt]) => tt ? `${tt} = ${H.dec(x, 2)}°` : `${H.dec(x, 2)}°`).join(" y "), two.map(([x]) => H.dec(x, 2) + "°").join(", ")) };
+      sol: S.m11.tr_ec_calc(fn, H.dec(mm), key, H.dec(al, 2), neg, q, two.map(([x, tt]) => tt ? `${tt} = ${H.dec(x, 2)}°` : `${H.dec(x, 2)}°`).join(S.m11.tr_y), two.map(([x]) => H.dec(x, 2) + "°").join(", ")) };
   }
   const vals = f === "tan" ? ["0", "1", "−1", "√3", "−√3", "√3/3", "−√3/3"] : ["0", "1/2", "−1/2", "√2/2", "−√2/2", "√3/2", "−√3/2", "1", "−1"];
   const v = R.pick(vals), [sols, expl] = solveElem(S, f, v);
@@ -181,7 +183,7 @@ def("m11.tr.ecuacion2", (R, S, H) => {
     const e = `${a === 1 ? "" : a + " "}${fn}²x${sg(b, tt)}${sg(c, "")} = 0`;
     const [sols, txt] = solveList(f, [r1, r2]);
     const how = c === 0 ? T.fc(tt) : T.t2(tt);
-    return { q: S.m11.tr_ec_q(e), kind: "set", ans: sols, hint: S.m11.tr_ec_hint, sol: T.s(how, `${tt} = ${RTXT(r1)} o ${tt} = ${RTXT(r2)}`, txt.join(" "), sols.map(x => x + "°").join(", ")) };
+    return { q: S.m11.tr_ec_q(e), kind: "set", ans: sols, hint: S.m11.tr_ec_hint, sol: T.s(how, T.or(`${tt} = ${RTXT(r1)}`, `${tt} = ${RTXT(r2)}`), txt.join(" "), sols.map(x => x + "°").join(", ")) };
   }
   if (k === 1) {   // sen 2x = k · cos x  →  cos x (2 sen x − k) = 0 ; o sen 2x = k · sen x → sen x (2 cos x − k) = 0
     const kk = R.pick([["1", "1/2"], ["−1", "−1/2"], ["√2", "√2/2"], ["−√2", "−√2/2"], ["√3", "√3/2"], ["−√3", "−√3/2"]]);
@@ -200,7 +202,7 @@ def("m11.tr.ecuacion2", (R, S, H) => {
     ["2 sen²x + cos x = 1", "hp", "2(1 − cos²x) + cos x = 1 → 2 cos²x − cos x − 1 = 0", "cos", [1, 1], [-1, 2]],
     ["cos 2x = 3 sen x + 2", "hs", "1 − 2 sen²x = 3 sen x + 2 → 2 sen²x + 3 sen x + 1 = 0", "sin", [-1, 2], [-1, 1]]]);
   const [sols, txt] = solveList(f, [r1, r2]), tt = `${S.m11.tr_fn[f]} x`;
-  return { q: S.m11.tr_ec_q(e), kind: "set", ans: sols, hint: S.m11.tr_ec_hint, sol: T.c2(T[how], eq, `${tt} = ${RTXT(r1)} o ${tt} = ${RTXT(r2)}`, txt.join(" "), sols.map(x => x + "°").join(", ")) };
+  return { q: S.m11.tr_ec_q(e), kind: "set", ans: sols, hint: S.m11.tr_ec_hint, sol: T.c2(T[how], eq, T.or(`${tt} = ${RTXT(r1)}`, `${tt} = ${RTXT(r2)}`), txt.join(" "), sols.map(x => x + "°").join(", ")) };
 });
 
 // ── Triángulos ────────────────────────────────────────────────────────
@@ -212,11 +214,11 @@ def("m11.tr.seno", (R, S, H) => {
     if (t === "one" || t === "angle") a = b + R.int(1, 5);
     else if (t === "two") { const lo = Math.floor(hgt) + 1; if (lo >= b) return null; a = R.int(lo, b - 1); if (Math.abs(a - hgt) < 0.3) return null; }
     else { if (hgt < 3) return null; a = R.int(2, Math.ceil(hgt) - 1); if (hgt - a < 0.3) return null; }
-    const sB = b * Math.sin(A * RAD) / a, data = `a = ${a}, b = ${b} y A = ${A}°`;
+    const sB = b * Math.sin(A * RAD) / a, data = S.m11.tr_d3(`a = ${a}`, `b = ${b}`, `A = ${A}°`);
     const eq = `sen B = b · sen A / a = ${b} · sen ${A}° / ${a} ≈ ${H.dec(sB, 4)}`;
     if (sB > 1) return { q: T.q(data), kind: "choice", opts: T.opts, correct: 0, shuffle: false, sol: T.none(eq) };
     const B1 = rd(Math.asin(sB) / RAD, 2), B2 = rd(180 - Math.asin(sB) / RAD, 2), two = A + B2 < 180;
-    if (t === "angle") return { q: S.m11.tr_tri_q(data, "el ángulo B, en grados"), kind: "num", ans: B1, tol: 0.02,
+    if (t === "angle") return { q: S.m11.tr_tri_q(data, S.m11.tr_ask.B), kind: "num", ans: B1, tol: 0.02,
       sol: T.ang(eq, H.dec(B1), H.dec(B2), A, H.dec(rd(A + B2, 2))) };
     return { q: T.q(data), kind: "choice", opts: T.opts, correct: two ? 2 : 1, shuffle: false,
       sol: T.sol(eq, H.dec(B1), H.dec(B2), A, H.dec(rd(A + B1, 2)), H.dec(rd(A + B2, 2)), two) };
@@ -224,23 +226,23 @@ def("m11.tr.seno", (R, S, H) => {
   const A = R.int(25, 80), B = R.int(25, 100), C = 180 - A - B;
   if (C < 15) return null;
   const a = R.int(4, 20), b = rd(a * Math.sin(B * RAD) / Math.sin(A * RAD), 2);
-  return { q: S.m11.tr_tri_q(`a = ${a}, A = ${A}° y B = ${B}°`, "el lado b"), kind: "num", ans: b, tol: 0.02,
+  return { q: S.m11.tr_tri_q(S.m11.tr_d3(`a = ${a}`, `A = ${A}°`, `B = ${B}°`), S.m11.tr_ask.b), kind: "num", ans: b, tol: 0.02,
     sol: S.m11.tr_seno_s(`b = a · sen B / sen A = ${a} · sen ${B}° / sen ${A}°`, H.dec(b)) };
 });
 def("m11.tr.coseno", (R, S, H) => {
   const a = R.int(4, 20), b = R.int(4, 20), C = R.int(20, 140);
   if (R.r() < 0.6) {
     const c2 = a * a + b * b - 2 * a * b * Math.cos(C * RAD), c = rd(Math.sqrt(c2), 2), pr = rd(2 * a * b * Math.cos(C * RAD), 2);
-    return { q: S.m11.tr_tri_q(`a = ${a}, b = ${b} y C = ${C}°`, "el lado c"), kind: "num", ans: c, tol: 0.02,
-      sol: S.m11.tr_cos_s(`c² = a² + b² − 2ab · cos C = ${a}² + ${b}² − 2 · ${a} · ${b} · cos ${C}° = ${a * a + b * b} − ${2 * a * b} · cos ${C}° ≈ ${a * a + b * b} ${pr < 0 ? "+" : "−"} ${H.dec(Math.abs(pr))} = ${H.dec(rd(a * a + b * b - pr, 2))}. Entonces c ≈ √${H.dec(rd(a * a + b * b - pr, 2))}`, H.dec(c)) };
+    return { q: S.m11.tr_tri_q(S.m11.tr_d3(`a = ${a}`, `b = ${b}`, `C = ${C}°`), S.m11.tr_ask.c), kind: "num", ans: c, tol: 0.02,
+      sol: S.m11.tr_cos_s(`c² = a² + b² − 2ab · cos C = ${a}² + ${b}² − 2 · ${a} · ${b} · cos ${C}° = ${a * a + b * b} − ${2 * a * b} · cos ${C}° ≈ ${a * a + b * b} ${pr < 0 ? "+" : "−"} ${H.dec(Math.abs(pr))} = ${H.dec(rd(a * a + b * b - pr, 2))}${S.m11.tr_cos_c(H.dec(rd(a * a + b * b - pr, 2)))}`, H.dec(c)) };
   }
   const c = R.int(Math.abs(a - b) + 1, a + b - 1), ang = rd(Math.acos((a * a + b * b - c * c) / (2 * a * b)) / RAD, 2);
-  return { q: S.m11.tr_tri_q(`a = ${a}, b = ${b} y c = ${c}`, "el ángulo C, en grados"), kind: "num", ans: ang, tol: 0.02,
+  return { q: S.m11.tr_tri_q(S.m11.tr_d3(`a = ${a}`, `b = ${b}`, `c = ${c}`), S.m11.tr_ask.C), kind: "num", ans: ang, tol: 0.02,
     sol: S.m11.tr_cos_s(`cos C = (a² + b² − c²)/(2ab) = (${a * a} + ${b * b} − ${c * c})/${2 * a * b} ≈ ${H.dec((a * a + b * b - c * c) / (2 * a * b), 4)} → C = arccos(${H.dec((a * a + b * b - c * c) / (2 * a * b), 4)})`, H.dec(ang) + "°") };
 });
 def("m11.tr.area", (R, S, H) => {
   const a = R.int(3, 20), b = R.int(3, 20), C = R.int(15, 165), A = rd(0.5 * a * b * Math.sin(C * RAD), 2);
-  return { q: S.m11.tr_tri_q(`a = ${a}, b = ${b} y el ángulo que forman, C = ${C}°`, "su área"), kind: "num", ans: A, tol: 0.02,
+  return { q: S.m11.tr_tri_q(S.m11.tr_area_d(a, b, C), S.m11.tr_area_w), kind: "num", ans: A, tol: 0.02,
     // Con C obtuso, el paso de la lección de 4.º: el seno del exterior, sen C = sen(180° − C)
     sol: (C > 90 ? S.m11.tr_area_obt(C, 180 - C) : "") + S.m11.tr_area_s(`½ · ${a} · ${b} · sen ${C > 90 ? 180 - C : C}°`, H.dec(A)) };
 });
@@ -278,8 +280,8 @@ def("m11.tr.funcion", (R, S, H) => {
       sol: T.s0(S.m11.tr_fn[f], base === 2 ? "2π" : "π", kx, ok, k === 1) };
   }
   const a = R.pick([1, 2, 3, 4, -2, -3]), b = R.int(-4, 4), f = R.pick(["sin", "cos"]);
-  const lo = b - Math.abs(a), hi = b + Math.abs(a), ok = `[${lo < 0 ? "−" + -lo : lo}, ${hi < 0 ? "−" + -hi : hi}]`;
-  const iv = (u, v) => `[${u < 0 ? "−" + -u : u}, ${v < 0 ? "−" + -v : v}]`;
+  const iv = (u, v) => IVC(u < 0 ? "−" + -u : String(u), v < 0 ? "−" + -v : String(v));
+  const lo = b - Math.abs(a), hi = b + Math.abs(a), ok = iv(lo, hi);
   const opts = R.shuffle([ok, ...[...new Set([iv(-1, 1), iv(b - 1, b + 1), iv(Math.min(a + b, b), Math.max(a + b, b)), iv(-Math.abs(a), Math.abs(a))])].filter(x => x !== ok)].slice(0, 4));
   const ax = a === 1 ? "" : a === -1 ? "−" : `${a < 0 ? "−" + -a : a} `;
   const e = `y = ${ax}${S.m11.tr_fn[f]} x${b ? ` ${b < 0 ? "−" : "+"} ${Math.abs(b)}` : ""}`;

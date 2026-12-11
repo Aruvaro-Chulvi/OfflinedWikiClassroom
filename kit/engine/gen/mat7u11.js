@@ -21,7 +21,7 @@ function axes(xmin, xmax, ymin, ymax, opts = {}) {
   const x0 = xmin <= 0 && xmax >= 0 ? 0 : xmin, y0 = ymin <= 0 && ymax >= 0 ? 0 : ymin;
   g += `<line x1="${X(xmin)}" y1="${Y(y0)}" x2="${X(xmax) + 8}" y2="${Y(y0)}" stroke="${C.dark}" stroke-width="1.6"/><line x1="${X(x0)}" y1="${Y(ymin)}" x2="${X(x0)}" y2="${Y(ymax) - 8}" stroke="${C.dark}" stroke-width="1.6"/>`;
   const lx = opts.labelX || sx1, ly = opts.labelY || sy1;
-  for (let v = xmin; v <= xmax; v += lx) if (v !== x0 || x0 === xmin) g += SV.txt(X(v), Y(y0) + 15, neg(v), 10, "#54595d");
+  for (let v = xmin; v <= xmax; v += lx) if (v !== x0 || (x0 === xmin && !opts.fmtX)) g += SV.txt(X(v), Y(y0) + 15, opts.fmtX ? opts.fmtX(v) : neg(v), 10, "#54595d");
   for (let v = ymin; v <= ymax; v += ly) if (v !== y0) g += SV.txt(X(x0) - 5, Y(v) + 4, neg(v), 10, "#54595d", "end");
   if (opts.nameX) g += SV.txt(X(xmax), Y(y0) - 6, opts.nameX, 11, C.dark, "end");
   if (opts.nameY) g += SV.txt(X(x0) + 6, Y(ymax) - 2, opts.nameY, 11, C.dark, "start");
@@ -93,7 +93,12 @@ def("m7.fn.interpretar", (R, S, H) => {
   const body = `<polyline points="${pts.map(p => `${A.X(p[0])},${A.Y(p[1])}`).join(" ")}" fill="none" stroke="${C.blue}" stroke-width="2.5"/>` + pts.map(p => `<circle cx="${A.X(p[0])}" cy="${A.Y(p[1])}" r="3" fill="${C.blue}"/>`).join("");
   const k = R.int(0, 2), pic = A.svg(body);
   // Tramos horizontales (paradas), para decir en la solución cuáles son
-  const stops = []; for (let i = 1; i < pts.length; i++) if (pts[i][1] === pts[i - 1][1]) stops.push([pts[i - 1][0], pts[i][0]]);
+  // (dos paradas seguidas son un solo tramo)
+  const stops = [];
+  for (let i = 1; i < pts.length; i++) if (pts[i][1] === pts[i - 1][1]) {
+    const last = stops[stops.length - 1];
+    if (last && last[1] === pts[i - 1][0]) last[1] = pts[i][0]; else stops.push([pts[i - 1][0], pts[i][0]]);
+  }
   if (k === 0) return { q: S.m7.fn_int_q[0]() + "<br>" + pic, kind: "int", ans: stop, sol: S.m7.fn_int_s[0](stop, stops) };
   if (k === 1) return { q: S.m7.fn_int_q[1]() + "<br>" + pic, kind: "int", ans: dMax, sol: S.m7.fn_int_s[1](dMax) };
   const p = R.pick(pts.slice(1, -1));
@@ -111,15 +116,26 @@ def("m7.fn.describir", (R, S, H) => {
     else if (i <= iMax) v.push(c + R.int(up, Math.max(up, Math.min(5, Math.floor((16 - c) / rem)))));
     else v.push(c - R.int(1, Math.max(1, Math.min(4, Math.floor((c - v[iMin] - 1) / rem)))));
   }
-  const A = axes(0, 24, -4, 16, { w: 340, h: 300, stepX: 3, stepY: 1, labelX: 3, labelY: 2, nameX: S.m7.fn_temp_ejes[0], nameY: S.m7.fn_temp_ejes[1] });
+  // Si el idioma da la hora en 12 horas (T.tick, p. ej. en: «3 p.m.»), el eje la rotula así y las preguntas de hora son de opciones
+  const tick = S.m7.fn_temp.tick;
+  const A = axes(0, 24, -4, 16, { w: tick ? 420 : 340, h: 300, stepX: 3, stepY: 1, labelX: 3, labelY: 2, nameX: S.m7.fn_temp_ejes[0], nameY: S.m7.fn_temp_ejes[1], fmtX: tick });
   const body = `<polyline points="${hs.map((h, i) => `${A.X(h)},${A.Y(v[i])}`).join(" ")}" fill="none" stroke="${C.red}" stroke-width="2.5"/>`
     + hs.map((h, i) => `<circle cx="${A.X(h)}" cy="${A.Y(v[i])}" r="3" fill="${C.red}"/>`).join("");
   const pic = A.svg(body), T = S.m7.fn_temp, hMin = hs[iMin], hMax = hs[iMax], m = v[iMin], M = v[iMax], k = R.int(0, 4);
+  if (k === 0 && tick) {
+    const hrs = [hMax, ...R.shuffle(hs.slice(1, 8).filter(h => h !== hMax)).slice(0, 3)].sort((a, b) => a - b);
+    return { q: T.q[0] + "<br>" + pic, kind: "choice", opts: hrs.map(tick), correct: hrs.indexOf(hMax), shuffle: false, sol: T.s[0](hMax, M) };
+  }
   if (k === 0) return { q: T.q[0] + "<br>" + pic, kind: "int", ans: hMax, sol: T.s[0](hMax, M) };
   if (k === 1) return { q: T.q[1] + "<br>" + pic, kind: "int", ans: m, sol: T.s[1](hMin, neg(m)) };
+  if (k === 2 && tick) {
+    const pairs = [[hMin, hMax], [0, hMin], [hMax, 24], [hMin, 24]];
+    const ord = R.shuffle([0, 1, 2, 3]);
+    return { q: T.q[2] + "<br>" + pic, kind: "choice", opts: ord.map(i => T.tramo(tick(pairs[i][0]), tick(pairs[i][1]))), correct: ord.indexOf(0), shuffle: false, sol: T.s[2](hMin, hMax, neg(m), M) };
+  }
   if (k === 2) return { q: T.q[2] + "<br>" + pic, kind: "fields", fields: [{ label: T.f[0], ans: hMin }, { label: T.f[1], ans: hMax }], sol: T.s[2](hMin, hMax, neg(m), M) };
   if (k === 3) return { q: T.q[3] + "<br>" + pic, kind: "int", ans: M - m, sol: T.s[3](M, neg(m), m, M - m) };
-  const i = R.int(1, hs.length - 1);
+  const i = R.int(1, tick ? hs.length - 2 : hs.length - 1);   // con la hora en 12 horas, sin las 12 a.m. del final (ambiguo)
   return { q: T.q[4](hs[i]) + "<br>" + pic, kind: "int", ans: v[i], sol: T.s[4](hs[i], neg(v[i])) };
 });
 

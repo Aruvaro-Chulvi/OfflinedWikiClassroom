@@ -20,6 +20,7 @@ Object.assign(S, {
   ga_pos_s: ["Los coeficientes de x e y no son proporcionales: se cortan en un punto, son <b>secantes</b>.", "Los coeficientes de x e y son proporcionales pero los términos independientes no: son <b>paralelas</b>.", "Todos los coeficientes son proporcionales: son la misma recta, <b>coincidentes</b>."],
   ga_corte_q: (r, s) => `Calcula el punto de corte de las rectas <b>${r}</b> y <b>${s}</b>.`,
   ga_corte_mul: (a, b) => `Resolvemos el sistema por reducción. Para eliminar la y, multiplicamos ${a} y ${b}, y restamos`,
+  ga_corte_e: (i, k, nk) => k === 1 ? `la ${i}.ª tal cual` : k === -1 ? `la ${i}.ª por −1` : `la ${i}.ª por ${nk}`,
   ga_corte_s: (st1, st2, x, y) => `${st1}. Sustituimos en la 1.ª: ${st2}. Punto de corte: <b>(${x}, ${y})</b>.`,
   ga_dpar_q: (r, s) => `Calcula la distancia entre las rectas paralelas <b>${r}</b> y <b>${s}</b> (redondea a las centésimas).`,
   ga_dpar_s: (P, sub, r, short) => `Tomamos un punto de la primera (damos a x un valor y despejamos y): ${P}. Su distancia a la segunda: d = ${sub} = <b>${r}</b>. (Atajo, porque tienen los mismos A y B: ${short}.)`,
@@ -34,6 +35,7 @@ Object.assign(S, {
   ga_dpr_s: (e, r, ex) => `d = |Ax₀ + By₀ + C| / √(A² + B²) = ${e} ${ex ? "=" : "≈"} <b>${r}</b>.`,
   ga_ang_q: (r, s) => `Calcula el ángulo que forman las rectas <b>${r}</b> y <b>${s}</b>, en grados (redondea a las centésimas).`,
   ga_ang_s: (n, e, r, ex) => `Con los vectores normales (A, B) = ${n} (el ángulo es el mismo que con los directores): ${e} → α ${ex ? "=" : "≈"} <b>${r}°</b>.`,
+  ga_ang_n: (u, v) => `${u} y ${v}`,
   ga_med_q: (A, B) => `Escribe la ecuación explícita de la mediatriz del segmento de extremos A${A} y B${B}.`,
   ga_med_s: (eq, gen, r, M, m, mp) => `Un punto P(x, y) de la mediatriz está a la misma distancia de A y de B: ${eq}. Al desarrollar, x² e y² se van y queda ${gen}. Despejando y: <b>${r}</b>. Comprobación: pasa por el punto medio M${M} y su pendiente, ${mp}, es la de las perpendiculares a AB (pendiente ${m}).`,
   gf_t: {
@@ -54,6 +56,7 @@ Object.assign(S, {
     q0: (r, s) => `¿Cuáles son las bisectrices de los ángulos que forman las rectas <b>${r}</b> y <b>${s}</b>?`,
     s0: (eq, e1, e2, r1, r2) => `Los puntos de las bisectrices están a la misma distancia de las dos rectas: ${eq}. Dos valores absolutos son iguales si lo de dentro es igual o opuesto: ${e1}, o bien ${e2}. Simplificando: <b>${r1}</b> y <b>${r2}</b> (perpendiculares entre sí).`,
     q1: e => `Halla el centro (a, b) y el radio r de la circunferencia <b>${e}</b>.`,
+    pair: (a, b) => `${a} y ${b}`,
     f: ["a (centro)", "b (centro)", "r (radio)"],
     s1: (cs, red, C, r) => `Completamos cuadrados (mitad del coeficiente, al cuadrado, y lo restamos): ${cs}. Pasando los números a la derecha: ${red}. Centro <b>${C}</b> y radio <b>${r}</b>.`,
   },

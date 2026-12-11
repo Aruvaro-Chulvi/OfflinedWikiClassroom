@@ -14,18 +14,18 @@ const wr = s => /^−?[0-9]*x?$/.test(s) ? s : `(${s})`;                  // x, 
 const fr = (p, q) => `${wr(p)} / ${wr(q)}`;
 const fac = vs => { const fs = vs.map(xm); return [...fs.filter(f => f === "x"), ...fs.filter(f => f !== "x").map(f => `(${f})`)].join(""); };   // x(x − 2)(x + 1)
 const br = s => /^\(?[^()]*\)?$/.test(s) && !/\)\(|x\(/.test(s) ? s : `[${s}]`;   // producto de factores entre corchetes: [(x − 2)(x + 1)]
-const piece = (f1, c, f2, strict2) => `<span style="white-space:nowrap">f(x) = ${f1} si x &lt; ${neg(c)}</span>; <span style="white-space:nowrap">f(x) = ${f2} si x ${strict2 ? "&gt;" : "≥"} ${neg(c)}</span>`;
+const piece = (S, f1, c, f2, strict2) => `<span style="white-space:nowrap">f(x) = ${f1} ${S.m11.li_si} x &lt; ${neg(c)}</span>; <span style="white-space:nowrap">f(x) = ${f2} ${S.m11.li_si} x ${strict2 ? "&gt;" : "≥"} ${neg(c)}</span>`;
 
 def("m11.li.lateral", (R, S, H) => {
   if (R.r() < 0.25) {   // k/(x − c): los laterales son infinitos de signo distinto
     const c = R.int(-3, 3), k = rnz(R, -6, 6), ok = k > 0 ? S.m11.li_lat_inf[0] : S.m11.li_lat_inf[1];
     const opts = R.shuffle(S.m11.li_lat_inf);
-    return { q: S.m11.li_lat_q2(`${k}/(${xm(c)})`, neg(c)), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.li_lat_s2(neg(c), xm(c), k > 0) };
+    return { q: S.m11.li_lat_q2(`${neg(k)}/(${xm(c)})`, neg(c)), kind: "choice", opts, correct: opts.indexOf(ok), sol: S.m11.li_lat_s2(neg(c), xm(c), k > 0) };
   }
   const c = R.int(-3, 3), a = rnz(R, -3, 3), b = R.int(-5, 5), d = rnz(R, -3, 3);
   const L = a * c + b, same = R.r() < 0.4, e = same ? L - d * c : R.int(-6, 6), Rr = d * c + e;
   if (d === a && e === b) return null;   // dos trozos iguales: no hay nada que estudiar
-  return { q: S.m11.li_lat_q(piece(lin(a, b), c, lin(d, e)), neg(c)), kind: "fields",
+  return { q: S.m11.li_lat_q(piece(S, lin(a, b), c, lin(d, e)), neg(c)), kind: "fields",
     fields: [{ label: S.m11.li_lat_f[0], ans: L }, { label: S.m11.li_lat_f[1], ans: Rr }],
     sol: S.m11.li_lat_s(neg(c), neg(L), neg(Rr), L === Rr) };
 });
@@ -112,23 +112,23 @@ def("m11.li.asint", (R, S, H) => {
   let p, q, c;
   do { p = R.int(-6, 6); q = R.int(-8, 8); c = R.int(-4, 4); } while (c * c + p * c + q === 0);
   const n = p + c;
-  return { q: S.m11.li_ob_q(fr(polyHtml([1, p, q]), xm(c))), kind: "fields", fields: [{ label: "m", ans: 1 }, { label: "n", ans: n }],
+  return { q: S.m11.li_ob_q(fr(polyHtml([1, p, q]), xm(c))), kind: "fields", fields: [{ label: S.m11.li_ob_f[0], ans: 1 }, { label: S.m11.li_ob_f[1], ans: n }],
     sol: S.m11.li_ob_s(polyHtml([1, p, q]), xm(c), lin(1, n), c * c + p * c + q, wr(polyHtml([1, p, q])), wr(xm(c))) };
 });
 
 def("m11.li.continua", (R, S, H) => {
   if (R.r() < 0.3) {   // tres trozos y dos parámetros: x + a (x < 0); x² + b (0 ≤ x < c); m·x (x ≥ c)
     const c = R.int(1, 3), m = R.int(2, 5), b = m * c - c * c, a = b;
-    const f = `<span style="white-space:nowrap">f(x) = x + a si x &lt; 0</span>; <span style="white-space:nowrap">f(x) = x² + b si 0 ≤ x &lt; ${c}</span>; <span style="white-space:nowrap">f(x) = ${m}x si x ≥ ${c}</span>`;
+    const f = `<span style="white-space:nowrap">f(x) = x + a ${S.m11.li_si} x &lt; 0</span>; <span style="white-space:nowrap">f(x) = x² + b ${S.m11.li_si} 0 ≤ x &lt; ${c}</span>; <span style="white-space:nowrap">f(x) = ${m}x ${S.m11.li_si} x ≥ ${c}</span>`;
     return { q: S.m11.li_ct2_q(f), kind: "fields", fields: [{ label: "a", ans: a }, { label: "b", ans: b }], sol: S.m11.li_ct2_s(c, c * c, m * c, neg(b)) };
   }
   const c = R.int(-3, 3), a = rnz(R, -4, 4), b = R.int(-6, 6), L = a * c + b;
   if (R.r() < 0.5) {   // x² + k (x < c) y ax + b (x ≥ c)
     const k = L - c * c;
-    return { q: S.m11.li_ct_q(piece("x² + k", c, lin(a, b))), kind: "int", ans: k, sol: S.m11.li_ct_s(neg(c), c ? `${c * c} + k` : "k", neg(L), neg(k), `${neg(a)} · ${c < 0 ? `(${neg(c)})` : c}${b ? ` ${b < 0 ? "−" : "+"} ${Math.abs(b)}` : ""}`) };
+    return { q: S.m11.li_ct_q(piece(S, "x² + k", c, lin(a, b))), kind: "int", ans: k, sol: S.m11.li_ct_s(neg(c), c ? `${c * c} + k` : "k", neg(L), neg(k), `${neg(a)} · ${c < 0 ? `(${neg(c)})` : c}${b ? ` ${b < 0 ? "−" : "+"} ${Math.abs(b)}` : ""}`) };
   }
   const m = rnz(R, -3, 3), n = L - m * c;   // kx + m·… : mx + k (x < c) y ax + b (x ≥ c)
-  return { q: S.m11.li_ct_q(piece(`${m === 1 ? "" : m === -1 ? "−" : neg(m)}x + k`, c, lin(a, b))), kind: "int", ans: n,
+  return { q: S.m11.li_ct_q(piece(S, `${m === 1 ? "" : m === -1 ? "−" : neg(m)}x + k`, c, lin(a, b))), kind: "int", ans: n,
     sol: S.m11.li_ct_s(neg(c), c ? `${neg(m * c)} + k` : "k", neg(L), neg(n), `${neg(a)} · ${c < 0 ? `(${neg(c)})` : c}${b ? ` ${b < 0 ? "−" : "+"} ${Math.abs(b)}` : ""}`) };
 });
 
@@ -137,11 +137,11 @@ def("m11.li.discont", (R, S, H) => {
   let f;
   if (k === 0 && R.r() < 0.3) {   // evitable también si f(a) existe pero vale otra cosa
     const v = 2 * a + rnz(R, -3, 3);
-    f = `<span style="white-space:nowrap">f(x) = ${fr(`x² − ${a * a}`, xm(a))} si x ≠ ${neg(a)}</span>; f(${neg(a)}) = ${neg(v)}`;
+    f = `<span style="white-space:nowrap">f(x) = ${fr(`x² − ${a * a}`, xm(a))} ${S.m11.li_si} x ≠ ${neg(a)}</span>; f(${neg(a)}) = ${neg(v)}`;
     return { q: S.m11.li_dc_q(f, neg(a)), kind: "choice", opts: S.m11.li_dc_o, correct: 0, shuffle: false, sol: S.m11.li_dc_s2(neg(2 * a), neg(v)) };
   }
   if (k === 0) f = `f(x) = ${fr(`x² − ${a * a}`, xm(a))}`;
-  else if (k === 1) { const b = R.int(-4, 4); f = piece(lin(1, b), a, lin(1, b + rnz(R, -4, 4))); }
+  else if (k === 1) { const b = R.int(-4, 4); f = piece(S, lin(1, b), a, lin(1, b + rnz(R, -4, 4))); }
   else f = `f(x) = ${R.int(1, 9)}/(${xm(a)})`;
   return { q: S.m11.li_dc_q(f, neg(a)), kind: "choice", opts: S.m11.li_dc_o, correct: k, shuffle: false, sol: S.m11.li_dc_s[k] };
 });
@@ -185,7 +185,7 @@ def("m11.li.grafica", (R, S, H) => {
     return { q: T.qg(pic, T.ask[3](neg(a))), kind: "choice", opts, correct: ok, shuffle: false, sol: T.sg(neg(a), neg(L1), neg(L2), defined ? neg(V) : null, L1 === L2) };
   }
   if (ask === 2 && !defined) {
-    return { q: T.qg(pic, T.ask[2](neg(a))), kind: "choice", opts: T.nodef(neg(L1)), correct: 0, shuffle: false, sol: T.sg(neg(a), neg(L1), neg(L2), null, true) };
+    return { q: T.qg(pic, T.ask[2](neg(a))), kind: "choice", opts: T.nodef(neg(L1)).map((o, i) => i === 2 && L1 === 0 ? "1" : o), correct: 0, shuffle: false, sol: T.sg(neg(a), neg(L1), neg(L2), null, true) };
   }
   const ans = [L1, L2, V][ask];
   return { q: T.qg(pic, T.ask[ask](neg(a))), kind: "int", ans, sol: T.sg(neg(a), neg(L1), neg(L2), defined ? neg(V) : null, L1 === L2) };
@@ -215,7 +215,7 @@ def("m11.li.asint2", (R, S, H) => {
   const T = S.m11.la_t, k = R.int(0, 2);
   if (k === 0) {   // k/(x² − b²): dos verticales, horizontal y = 0
     const b = R.int(1, 5), kk = rnz(R, -6, 6), ok = T.o0(b), opts = R.shuffle([ok, T.o1(b), T.o2(b), T.o3(b * b)]);
-    return { q: T.q(`${kk}/(x² − ${b * b})`), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s0(b * b, b) };
+    return { q: T.q(`${neg(kk)}/(x² − ${b * b})`), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s0(b * b, b) };
   }
   if (k === 1) {   // (x − a)/(x² − a²) = 1/(x + a): en x = a hay un agujero, no una asíntota
     const a = rnz(R, -5, 5), ok = T.v1(neg(-a)), opts = R.shuffle([ok, T.v2(neg(a), neg(-a)), T.v1(neg(a)), T.v0]);

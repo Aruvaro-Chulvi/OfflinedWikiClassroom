@@ -6,6 +6,8 @@ const S = G.m12 = G.m12 || {};
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const p = n => n < 0 ? `(−${-n})` : String(n);
 Object.assign(S, {
+  row_l: "F",   // letra de las filas en las operaciones (F₂ → F₂ − 2F₁)
+  tr_l: "t",    // exponente de la traspuesta (Aᵗ)
   ma_tipo_q: A => `¿Cuál es el nombre más preciso para la matriz ${A}?`,
   ma_tipo_o: ["Fila", "Columna", "Nula", "Identidad", "Diagonal", "Triangular superior", "Simétrica", "Cuadrada (sin más)", "Escalar", "Antisimétrica", "Triangular inferior"],
   ma_tipo_s: [
@@ -40,7 +42,7 @@ Object.assign(S, {
   ma_cm_s: (ax, xa, e1, z, e2, t, X) => `Se calculan los dos productos (basta la primera fila): ${ax} y ${xa}. Igualando el elemento (1, 1): ${e1} → <b>z = ${z}</b>. Igualando el (1, 2): ${e2} → <b>t = ${t}</b>. Con ${X}, la segunda fila de AX y de XA también coincide (compruébalo).`,
   ma_pot_q: (A, i, j, An) => `Si ${A}, ¿cuánto vale el elemento de la fila ${i} y la columna ${j} de ${An}?`,
   ma_pot_s: (pw, pat, An, i, j, v) => `Se calculan las primeras potencias: ${pw}. ${pat} Por tanto, ${An}, y el elemento (${i}, ${j}) vale <b>${v}</b>.`,
-  ma_pot_lin: (k, An) => `En cada potencia el ${k} se suma una vez más (A² lleva 2·${k}, A³ lleva 3·${k}): el patrón es $A^{n} = ${An}$ (y pasa de n a n + 1 al multiplicar por A).`,
+  ma_pot_lin: (k, An) => `En cada potencia el ${k} se suma una vez más (A² lleva 2·${k[0] === "−" ? `(${k})` : k}, A³ lleva 3·${k[0] === "−" ? `(${k})` : k}): el patrón es $A^{n} = ${An}$ (y pasa de n a n + 1 al multiplicar por A).`,
   ma_pot_dos: n => `A² = 2A, así que A³ = 2A·A = 2A² = 4A, y cada potencia dobla la anterior: Aⁿ = 2ⁿ⁻¹·A. Con n = ${n}, todos los elementos valen 2<sup>${n - 1}</sup> = ${2 ** (n - 1)}.`,
   ma_pot_inv: (n, odd) => `Como A² = I, las potencias se repiten de 2 en 2: las pares valen I y las impares, A. ${n} es ${odd ? `impar: A<sup>${n}</sup> = (A²)<sup>${(n - 1) / 2}</sup>·A = I·A = A` : `par: A<sup>${n}</sup> = (A²)<sup>${n / 2}</sup> = I`}.`,
   ma_pot_giro: (n, q, r) => `Como A⁴ = I, las potencias se repiten de 4 en 4. ${n} = 4·${q}${r ? ` + ${r}` : ""}, así que A<sup>${n}</sup> = (A⁴)<sup>${q}</sup>${r ? `·A<sup>${r}</sup> = I·A<sup>${r}</sup> = A<sup>${r}</sup>` : " = I"}.`,
@@ -92,9 +94,9 @@ Object.assign(S, {
   si_rf_d: (sar, r) => `|A| por Sarrus: ${sar}; |A| = ${r} ≠ 0. `,
   si_rf_0: (mn, c, orl, r, v1, v2) => `|A| = 0 (la tercera fila es combinación de las otras dos). El menor ${mn} = ${c} ≠ 0 (filas 1 y 2, columnas de ${v1} ${v2 === "y" ? "e" : "y"} ${v2}), así que rg A = 2. Lo orlamos con la tercera fila y la columna B: ${orl}; Sarrus: ${r}. `,
   si_dis_q: s => `Discute el sistema ${s} según los valores de a. ¿Para qué valores de a <b>no</b> es compatible determinado? (Escríbelos separados por una coma.)`,
-  si_dis_det: (r, r2, K, a1, a2) => `|A| por Sarrus: suman 1·a·a + 1·${r}·1 + 1·1·${r}; restan 1·a·1 + 1·1·a + 1·${r}·${r}. |A| = a² + 2·${r} − 2a − ${r2} = a² − 2a ${K < 0 ? "−" : "+"} ${Math.abs(K)}, que se anula para <b>a = ${a1}</b> y <b>a = ${a2}</b> (ecuación de segundo grado).`,
-  si_dis_ca: (r, sci, b2, b3) => `Si a = ${r}: en A, las filas 2 y 3 son iguales, (1 ${r} ${r}), y no son proporcionales a la 1: rg A = 2. En A* esas filas terminan en ${b2} y ${b3}: ${sci ? "son iguales, rg A* = 2 &lt; 3 incógnitas: <b>compatible indeterminado</b>." : "son distintas, rg A* = 3 ≠ rg A: <b>incompatible</b>."}`,
-  si_dis_cb: (r2, sci, b1, b2, b3) => `Si a = ${r2}: en A, F₂ + F₃ = (2 2 2) = 2F₁, así que rg A = 2. En A*, la suma de los términos de F₂ y F₃ es ${b2} + ${b3 < 0 ? `(${b3})` : b3} = ${b2 + b3} y el doble del de F₁ es ${2 * b1}: ${sci ? "coinciden, rg A* = 2: <b>compatible indeterminado</b>." : "no coinciden, rg A* = 3: <b>incompatible</b>."}`,
+  si_dis_det: (r, r2, K, a1, a2) => `|A| por Sarrus: suman 1·a·a + 1·${r}·1 + 1·1·${r}; restan 1·a·1 + 1·1·a + 1·${r}·${r}. |A| = a² + 2·${r} − 2a − ${r2} = a² − 2a${K ? ` ${K < 0 ? "−" : "+"} ${Math.abs(K)}` : ""}, que se anula para <b>a = ${a1}</b> y <b>a = ${a2}</b> (ecuación de segundo grado).`,
+  si_dis_ca: (r, sci, b2, b3) => `Si a = ${r}: en A, las filas 2 y 3 son iguales, (1 ${r} ${r}), y no son proporcionales a la 1: rg A = 2. En A* esas filas terminan en ${neg(b2)} y ${neg(b3)}: ${sci ? "son iguales, rg A* = 2 &lt; 3 incógnitas: <b>compatible indeterminado</b>." : "son distintas, rg A* = 3 ≠ rg A: <b>incompatible</b>."}`,
+  si_dis_cb: (r2, sci, b1, b2, b3) => `Si a = ${r2}: en A, F₂ + F₃ = (2 2 2) = 2F₁, así que rg A = 2. En A*, la suma de los términos de F₂ y F₃ es ${neg(b2)} + ${p(b3)} = ${neg(b2 + b3)} y el doble del de F₁ es ${neg(2 * b1)}: ${sci ? "coinciden, rg A* = 2: <b>compatible indeterminado</b>." : "no coinciden, rg A* = 3: <b>incompatible</b>."}`,
   si_dis_other: (a1, a2) => `Para a ≠ ${a1} y a ≠ ${a2}, |A| ≠ 0 y rg A = rg A* = 3: compatible determinado.`,
   si_dis_v: v => `Para a = ${v}, |A| ≠ 0: rg A = rg A* = 3, igual al número de incógnitas: <b>compatible determinado</b>.`,
   si_dis_sq: (s, a) => `El sistema ${s} es compatible indeterminado para a = ${a}. Resuélvelo tomando z = t como parámetro: escribe x e y en función de t (por ejemplo, 3 − 2t).`,

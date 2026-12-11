@@ -24,12 +24,15 @@ const nearR = (a, b) => a === b || Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a
 // científica (4,33 · 10⁶). Los resultados exactos no se redondean (45 000).
 const GRANDE = 1e4, CIENTIFICA = 1e6;
 const cifP = (x, n) => Math.abs(x) >= GRANDE ? n : Math.min(21, Math.max(n, Math.floor(Math.log10(Math.abs(x))) + 1));
-const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +(+x).toPrecision(cifP(x, n));
+// tp: como toPrecision, pero redondeando en decimal (2,025 → «2,03», no «2,02» por la coma flotante); como en fis11.js,
+// con el medio lejos del cero también en los negativos (−2,025 → «−2,03», como toPrecision)
+const tp = (v, n) => { v = +v; if (!v || !isFinite(v)) return v.toPrecision(n); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-12); return (Math.sign(v) * Math.round(Math.abs(+(v * 10 ** d).toPrecision(12))) / 10 ** d).toPrecision(n); };
+const cifras = (x, n = 3) => (!x || !isFinite(x)) ? x : +tp(x, cifP(x, n));
 // x escrito con n cifras significativas: 22,03 → «22,0»; 0,06071 → «0,0607»; 0,004 → «0,004» (sin ceros que no
 // son medidos); estricto = exactamente n (las de sig y cs: 43 312 → «43 300»)
 const conCifras = (H, x, n = 3, estricto) => {
   if (!x || !isFinite(x)) return H.dec(x);
-  let s = Math.abs(x).toPrecision(estricto ? n : cifP(x, n));
+  let s = tp(Math.abs(x), estricto ? n : cifP(x, n));
   if (+s >= CIENTIFICA) {   // 4,33 · 10⁶
     const e = Math.floor(Math.log10(+s) + 1e-12), m = (+s / 10 ** e).toPrecision(n);   // con sus ceros: 4,00 · 10⁶
     return (x < 0 ? "−" : "") + m.replace(".", H.dec(0.5).replace(/\d/g, "")) + WA.H.sx(true) + "10<sup>" + e + "</sup>";
@@ -45,7 +48,7 @@ const igual = (a, u, v) => (a.estricto ? nearR : near)(u, v);
 const cifrasDe = r => { if (!r) return 0; const s = Math.abs(r).toPrecision(15).replace(/e.*$/, "").replace(".", "").replace(/^0+/, "").replace(/0+$/, ""); return Number.isInteger(r) && Math.abs(r) >= 10 ? Math.max(2, s.length) : s.length; };
 const grande = a => !a.estricto && Math.abs(a.x) >= GRANDE;   // redondeado y de 5 cifras enteras o más: en la respuesta, 3 cifras significativas
 const paso = (H, a) => a.estricto ? conCifras(H, a.x, a.n, true) : !a.n || cifrasDe(a.r) >= 3 ? H.dec(a.r, 12) : conCifras(H, a.x, 3);   // un paso intermedio
-const pasoV = a => a.estricto ? +(+a.x).toPrecision(a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
+const pasoV = a => a.estricto ? +tp(a.x, a.n) : !a.n || cifrasDe(a.r) >= 3 ? a.r : cifras(a.x, 3);   // su valor
 // Un número grande redondeado que cierra una cuenta sin ser la respuesta ni usarse después (unos 16 500 kg; −151 000 J = −151 kJ):
 // como la respuesta, con 3 cifras significativas. Exacto o pequeño, como H.n.
 const cierra = (H, r) => { const a = typeof r === "number" ? AP.get(r) : null; return a && grande(a) ? marca(conCifras(H.raw || H, a.x, 3)) : H.n(r); };
@@ -53,8 +56,9 @@ const sale = r => { const a = typeof r === "number" ? AP.get(r) : null; return a
 // Signo para las plantillas con «=»/«≈» escrito a mano: x es el valor de verdad y r lo que se escribe (con dc, H.raw
 // o a mano; lo que se escribe con H.dec/H.n ya pone «≈» solo, con «=» en la plantilla): «=» si es exacto, «≈» si se redondeó
 const eq = (x, r) => Math.abs(x - r) <= 1e-9 * Math.max(Math.abs(x), Math.abs(r)) + 1e-12 ? "=" : "≈";
-const rd = (x, k = 2) => { const r = Math.round(x * 10 ** k) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
-const rdD = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
+// rd y rdD: toPrecision(12) quita el ruido de coma flotante antes de redondear (0,03375 → 0,0338)
+const rd = (x, k = 2) => { const r = Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k; return apunta(x, r, x, k > 0 ? 3 : 0); };   // n = 0: redondeo a enteros (o más), se escribe tal cual
+const rdD = (x, k = 2) => Math.round(+(x * 10 ** k).toPrecision(12)) / 10 ** k;
 const escribe = (H, x, f) => { const a = typeof x === "number" ? AP.get(x) : null; return a ? (igual(a, pasoV(a), a.x) ? paso(H, a) : marca(paso(H, a))) : f(); };
 const HS = H => Object.assign(Object.create(H), {
   dec: (x, dp) => escribe(H, x, () => typeof x === "number" && isFinite(x) && !near(x, rdD(x, dp == null ? 6 : dp))
@@ -70,7 +74,7 @@ function fin(it, H) {
   const ajusta = (o, todo) => {   // la respuesta: cifras significativas y, si hace falta, más cifras para la tolerancia
     if (o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
     const a = AP.get(o.ans);
-    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +(+b).toPrecision(e ? n : cifP(b, n));   // el valor que escribe conCifras
+    const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +tp(b, e ? n : cifP(b, n));   // el valor que escribe conCifras
     if (a && !a.n && !grande(a)) return;
     if (a) {
       let n = a.n || 3;
@@ -125,21 +129,21 @@ function fin(it, H) {
   return it;
 }
 const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
-const sig = (x, n = 3) => { const r = +(+x).toPrecision(n); return apunta(x, r, x, n, true); };   // n cifras significativas
+const sig = (x, n = 3) => { const r = x === 0 ? 0 : +tp(x, n); return apunta(x, r, x, n, true); };   // n cifras significativas
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const sci = (m, e) => `${String(m).replace(".", WA.H.ds)}${WA.H.sx()}10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 const rad = a => a * Math.PI / 180, deg = r => r * 180 / Math.PI;
 const G0 = 6.67e-11, K = 9e9, MU = 4 * Math.PI * 1e-7, E = 1.6e-19, ME = 9.1e-31, MP = 1.67e-27, GM = 3.98e14, RT = 6.37e6;
-const PL = [["la Tierra", 5.97, 24, 6.37, 6], ["Marte", 6.42, 23, 3.39, 6], ["la Luna", 7.35, 22, 1.74, 6], ["Júpiter", 1.9, 27, 6.99, 7], ["Venus", 4.87, 24, 6.05, 6]];
+const PL = [[0, 5.97, 24, 6.37, 6], [1, 6.42, 23, 3.39, 6], [2, 7.35, 22, 1.74, 6], [3, 1.9, 27, 6.99, 7], [4, 4.87, 24, 6.05, 6]];   // [astro (S.fis12.pl_n), M, R (mantisa y exponente)]
 // Números intermedios de las soluciones: coma decimal, signo menos «−» y notación científica fuera de 0,01–9999
 const dc = x => String(x).replace("-", "−").replace(".", WA.H.ds);
 const sx = (x, n = 3) => {
   if (!x) return "0";
-  const mk = nearR(+(+x).toPrecision(n), x) ? String : marca;   // redondeado: «≈» (ver fin)
+  const mk = nearR(+tp(x, n), x) ? String : marca;   // redondeado: «≈» (ver fin)
   const e = Math.floor(Math.log10(Math.abs(x)) + 1e-9);
-  if (e >= -2 && e <= 3) return mk(dc(+x.toPrecision(n)));
-  let m = +(x / 10 ** e).toPrecision(n), k = e;
-  if (Math.abs(m) >= 10) { m = +(m / 10).toPrecision(n); k++; }
+  if (e >= -2 && e <= 3) return mk(dc(+tp(x, n)));
+  let m = +tp(x / 10 ** e, n), k = e;
+  if (Math.abs(m) >= 10) { m = +tp(m / 10, n); k++; }
   return mk(`${dc(m)}${WA.H.sx()}10<sup>${k < 0 ? "−" + -k : k}</sup>`);
 };
 const pin = c => (c === 1 ? "" : dc(c)) + "π";   // 1π → π
@@ -164,7 +168,7 @@ def("fis12.particulas", (R, S, H) => {
 /* ── U1 · Gravitación ── */
 def("fis12.campog", (R, S, H) => {
   const T = S.fis12, k = R.int(0, 2);
-  if (k === 0) { const [n, m, me, r, re] = R.pick(PL), M = m * 10 ** me, Rr = r * 10 ** re, g = sig(G0 * M / (Rr * Rr)); return num(T.cg_q[0](n, sci(m, me), sci(r, re)), g, T.cg_s[0](sci(m, me), sci(r, re), H.dec(g))); }
+  if (k === 0) { const [n, m, me, r, re] = R.pick(PL), M = m * 10 ** me, Rr = r * 10 ** re, g = sig(G0 * M / (Rr * Rr)); return num(T.cg_q[0](T.pl_n[n], sci(m, me), sci(r, re)), g, T.cg_s[0](sci(m, me), sci(r, re), H.dec(g))); }
   if (k === 1) { const n = R.int(1, 4), g = sig(9.8 / (n + 1) ** 2); return num(T.cg_q[1](n), g, T.cg_s[1](n, H.dec(g))); }
   const m1 = R.pick([100, 400, 900]), m2 = R.pick([100, 400, 900, 1600].filter(x => x !== m1)), d = R.pick([1, 2, 3, 4, 6]), s = Math.sqrt(m2 / m1), x = sig(d / (1 + s));
   return num(T.cg_q[2](m1, m2, d), x, T.cg_s[2](m1, m2, H.dec(rd(s, 3)), d, H.dec(rd(1 + s, 3)), H.dec(x)), 0.01);
@@ -186,8 +190,8 @@ def("fis12.dosmasas", (R, S, H) => {
 });
 def("fis12.energiag", (R, S, H) => {
   const T = S.fis12, [n, m, me, r, re] = R.pick(PL), M = m * 10 ** me, Rr = r * 10 ** re;
-  if (R.r() < 0.6) { const vms = Math.sqrt(2 * G0 * M / Rr), v = sig(vms / 1000); return num(T.eg_q[0](n, sci(m, me), sci(r, re)), v, T.eg_s[0](sci(m, me), sci(r, re), cierra(H, rd(vms, 0)), H.dec(v))); }
-  const V = sig(-G0 * M / Rr / 1e6); return num(T.eg_q[1](n, sci(m, me), sci(r, re)), V, T.eg_s[1](sci(m, me), sci(r, re), sx(-G0 * M / Rr), Math.abs(V) >= 1000 ? `${dc(sig(V / 1000))}${WA.H.sx()}10<sup>3</sup>` : H.dec(V)));
+  if (R.r() < 0.6) { const vms = Math.sqrt(2 * G0 * M / Rr), v = sig(vms / 1000); return num(T.eg_q[0](T.pl_n[n], sci(m, me), sci(r, re)), v, T.eg_s[0](sci(m, me), sci(r, re), cierra(H, rd(vms, 0)), H.dec(v))); }
+  const V = sig(-G0 * M / Rr / 1e6); return num(T.eg_q[1](T.pl_n[n], sci(m, me), sci(r, re)), V, T.eg_s[1](sci(m, me), sci(r, re), sx(-G0 * M / Rr), Math.abs(V) >= 1000 ? `${dc(sig(V / 1000))}${WA.H.sx()}10<sup>3</sup>` : H.dec(V)));
 });
 def("fis12.trabajog", (R, S, H) => {   // potencial de dos masas en dos puntos y trabajo del campo entre ellos
   const T = S.fis12.TG, m1 = R.pick([500, 1000, 2000, 3000]), m2 = R.pick([500, 1000, 2000, 3000]), { a, h, P, sobreA } = dosPuntos(R), m = R.pick([1, 2, 5, 10]);
@@ -203,8 +207,9 @@ def("fis12.satelite", (R, S, H) => {
   const T = S.fis12, k = R.int(0, 2);
   if (k < 2) { const h = R.pick([300, 400, 600, 800, 1000, 2000, 20200]), r = RT + h * 1000;
     const rs = sci(rd(r / 1e6, 3), 6);
-    if (k === 0) { const vms = rd(Math.sqrt(GM / r), 0), v = rd(vms / 1000); return num(T.sa_q[0](H.n(h)), v, T.sa_s[0](H.n(h), rs, H.n(vms), H.dec(v))); }
-    const ts = rd(2 * Math.PI * Math.sqrt(r ** 3 / GM), 0), t = rd(ts / 60, 1); return num(T.sa_q[1](H.n(h)), t, T.sa_s[1](H.n(h), rs, H.n(ts), H.dec(t)), Math.max(0.5, t * 0.01)); }
+    // los km/s y los minutos se sacan del valor sin redondear (no del paso ya redondeado: 7724,6 m/s → 7,72, no 7725 → 7,73)
+    if (k === 0) { const ve = Math.sqrt(GM / r), vms = rdD(ve, 1), v = rd(ve / 1000); return num(T.sa_q[0](H.n(h)), v, T.sa_s[0](H.n(h), rs, H.dec(vms), H.dec(v))); }
+    const Ts = 2 * Math.PI * Math.sqrt(r ** 3 / GM), ts = rd(Ts, 0), t = rd(Ts / 60, 1); return num(T.sa_q[1](H.n(h)), t, T.sa_s[1](H.n(h), rs, H.n(ts), H.dec(t)), Math.max(0.5, t * 0.01)); }
   // v_p no se elige al azar: la fijan r_p y r_a (energía + momento angular): v_p = 29,78·√(2r_a / (r_p(r_p + r_a))) km/s, r en UA
   const rp = R.pick([0.5, 0.6, 1]), ra = R.pick([5, 10, 20, 30]), vp = rd(29.78 * Math.sqrt(2 * ra / (rp * (rp + ra))), 1), r = rd(rp * vp / ra, 3);
   return num(T.sa_q[2](H.dec(rp), H.dec(vp), ra), r, T.sa_s[2](H.dec(rp), H.dec(vp), ra, H.dec(r)), Math.max(0.011, r * 0.01));
@@ -311,7 +316,7 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const dirOf = v => DIRV.findIndex(d => d[0] === Math.sign(v[0]) && d[1] === Math.sign(v[1]) && d[2] === Math.sign(v[2]));
 def("fis12.lorentz", (R, S, H) => {
   const T = S.fis12, k = R.int(0, 4);
-  if (k === 0) { const [p, m] = R.pick([["protón", MP], ["electrón", ME]]), v = R.pick([1, 2, 3, 5]), Bb = R.pick(p === "protón" ? [0.1, 0.2, 0.5] : [0.001, 0.002, 0.005]), r = rd(m * v * 1e6 / (E * Bb) * 100, 2);
+  if (k === 0) { const [ip, m] = R.pick([[0, MP], [1, ME]]), p = T.lo_p[ip], v = R.pick([1, 2, 3, 5]), Bb = R.pick(ip === 0 ? [0.1, 0.2, 0.5] : [0.001, 0.002, 0.005]), r = rd(m * v * 1e6 / (E * Bb) * 100, 2);
     return num(T.lo_q[0](p, v, H.dec(Bb)), r, T.lo_s[0](sx(m), v, H.dec(Bb), sx(r / 100), H.dec(r))); }
   if (k === 1) { const Ee = R.pick([1e4, 2e4, 5e4]), Bb = R.pick([0.05, 0.1, 0.2]), r = rd(Ee / Bb / 1000); return num(T.lo_q[1](H.n(Ee), H.dec(Bb)), r, T.lo_s[1](H.n(Ee), H.dec(Bb), H.n(Ee / Bb), H.n(r))); }
   if (k === 2) { const v = R.pick([1, 2, 5]), Bb = R.pick([0.1, 0.5, 1]), F = E * v * 1e5 * Bb, r = rd(F / 1e-15, 2); return num(T.lo_q[2](v, H.dec(Bb)), r, T.lo_s[2](v, H.dec(Bb), sx(F), H.dec(r))); }   // en fN
@@ -385,10 +390,10 @@ def("fis12.varilla", (R, S, H) => {   // varilla sobre raíles: fem, corriente, 
 });
 def("fis12.transformador", (R, S, H) => {
   const T = S.fis12, k = R.int(0, 6);
-  if (k === 0) { const N1 = R.pick([200, 500, 1000]), N2 = R.pick([50, 100, 2000, 5000]), V1 = R.pick([120, 230, 400]), r = rd(V1 * N2 / N1); return num(T.tr_q[0](N1, H.n(N2), V1), r, T.tr_s[0](V1, H.n(N2), N1, H.dec(r))); }
-  if (k === 1) { const V1 = 230, V2 = R.pick([5, 12, 23, 46]), N1 = R.pick([460, 920, 2300]), r = rd(N1 * V2 / V1); return num(T.tr_q[1](V1, V2, N1), r, T.tr_s[1](N1, V2, V1, H.n(r)), 0.6); }
-  if (k === 2) { const V1 = 230, V2 = R.pick([5, 12, 24]), I2 = R.pick([1, 2, 3, 5]), r = rd(V2 * I2 / V1, 3); return num(T.tr_q[2](V1, V2, I2), r, T.tr_s[2](V2, I2, V1, H.dec(r)), 0.002); }
-  const N = R.pick([50, 100, 200]), Sm = R.pick([0.01, 0.02, 0.05]), Bb = R.pick([0.1, 0.2, 0.5]), f = 50, w = 2 * Math.PI * f, e0 = N * Bb * Sm * w;
+  if (k === 0) { const N1 = R.pick([200, 500, 1000]), N2 = R.pick([50, 100, 2000, 5000]), V1 = R.pick(T.tr_v1), r = rd(V1 * N2 / N1); return num(T.tr_q[0](N1, H.n(N2), V1), r, T.tr_s[0](V1, H.n(N2), N1, H.dec(r))); }
+  if (k === 1) { const V1 = T.tr_red, V2 = R.pick(T.tr_v2), N1 = R.pick(T.tr_n1), r = rd(N1 * V2 / V1); return num(T.tr_q[1](V1, V2, N1), r, T.tr_s[1](N1, V2, V1, H.n(r)), 0.6); }
+  if (k === 2) { const V1 = T.tr_red, V2 = R.pick([5, 12, 24]), I2 = R.pick([1, 2, 3, 5]), r = rd(V2 * I2 / V1, 3); return num(T.tr_q[2](V1, V2, I2), r, T.tr_s[2](V2, I2, V1, H.dec(r)), 0.002); }
+  const N = R.pick([50, 100, 200]), Sm = R.pick([0.01, 0.02, 0.05]), Bb = R.pick([0.1, 0.2, 0.5]), f = T.tr_f, w = 2 * Math.PI * f, e0 = N * Bb * Sm * w;
   if (k === 3) { const r = rd(e0, 1); return num(T.tr_q[3](N, H.dec(Sm), H.dec(Bb), f), r, T.tr_s[3](N, H.dec(Bb), H.dec(Sm), H.dec(r))); }
   const X = T.TR;
   if (k === 4) {   // valor de la fem en un instante
@@ -396,7 +401,7 @@ def("fis12.transformador", (R, S, H) => {
     return num(X.inst_q(N, H.dec(Sm), H.dec(Bb), tm), r, X.inst_s(H.dec(rd(e0, 1)), tm, H.dec(rd(ph, 3)), H.dec(rd(Math.sin(ph), 3)), H.dec(r)), Math.max(0.2, Math.abs(r) * 0.01));
   }
   if (k === 5) { const r = rd(e0 / Math.SQRT2, 1); return num(X.ef_q(N, H.dec(Sm), H.dec(Bb)), r, X.ef_s(N, H.dec(Bb), H.dec(Sm), H.dec(rd(e0, 1)), H.dec(r)), Math.max(0.2, r * 0.01)); }   // valor eficaz
-  const P = R.pick([5, 10, 20, 50]), V = R.pick([10, 20, 66, 132, 220, 400]), Rl = R.pick([2, 5, 10]), I = P * 1e3 / V, pp = I * I * Rl / 1000, pc = pp / (P * 10);   // pérdidas en la línea
+  const P = R.pick([5, 10, 20, 50]), V = R.pick(X.lin_v), Rl = R.pick([2, 5, 10]), I = P * 1e3 / V, pp = I * I * Rl / 1000, pc = pp / (P * 10);   // pérdidas en la línea
   return multi(X.lin_q(P, V, Rl), [fn(X.fi, rd(I, 1), 0.01, 0.1), fn(X.fp, rd(pp, 2), 0.02, 0.01)], X.lin_s(P, V, H.dec(rd(I, 1)), Rl, H.dec(rd(pp, 2)), H.dec(rd(pc, 3))));
 });
 
@@ -467,7 +472,7 @@ def("fis12.snell", (R, S, H) => {
   if (k === 2) { const r = rd(3 / n, 3); return num(T.sn_q[2](H.dec(n)), r, T.sn_s[2](H.dec(n), H.dec(r)), 0.006); }
   const X = T.SN;
   if (k === 3) {   // entre dos medios
-    const [[m1, n1], [m2, n2]] = R.pick([[["vidrio", 1.5], ["agua", 1.33]], [["agua", 1.33], ["vidrio", 1.5]], [["diamante", 2.42], ["agua", 1.33]], [["vidrio", 1.5], ["aceite", 1.47]], [["agua", 1.33], ["diamante", 2.42]]]);
+    const [[j1, n1], [j2, n2]] = R.pick([[[0, 1.5], [1, 1.33]], [[1, 1.33], [0, 1.5]], [[2, 2.42], [1, 1.33]], [[0, 1.5], [3, 1.47]], [[1, 1.33], [2, 2.42]]]), m1 = X.med[j1], m2 = X.med[j2];   // X.med: vidrio, agua, diamante, aceite
     const i = R.pick([20, 25, 30, 40]), s = n1 * Math.sin(rad(i)) / n2;
     if (s >= 1) return num(X.dos_q(m1, H.dec(n1), m2, H.dec(n2), 15), rd(deg(Math.asin(n1 * Math.sin(rad(15)) / n2)), 1), X.dos_s(H.dec(n1), 15, H.dec(n2), H.dec(rd(n1 * Math.sin(rad(15)) / n2, 3)), H.dec(rd(deg(Math.asin(n1 * Math.sin(rad(15)) / n2)), 1)), n2 < n1), 0.3);
     const r = rd(deg(Math.asin(s)), 1); return num(X.dos_q(m1, H.dec(n1), m2, H.dec(n2), i), r, X.dos_s(H.dec(n1), i, H.dec(n2), H.dec(rd(s, 3)), H.dec(r), n2 < n1), 0.3);
@@ -479,8 +484,8 @@ def("fis12.snell", (R, S, H) => {
 def("fis12.espejo", (R, S, H) => {
   const T = S.fis12, conc = R.r() < 0.6, f = conc ? -R.pick([10, 15, 20]) : R.pick([10, 20, 50]);
   const s = -R.pick(conc ? [5, 30, 40, 45, 60] : [10, 20, 30, 50]);
-  if (s === f) return num(T.es_q[0]("cóncavo", "−10", "−30", 30), -15, T.es_s[0]("−10", "−30", "−15", true));
-  const spx = 1 / (1 / f - 1 / s), sp = rd(spx, 2), A = rd(-spx / s, 3), tipo = conc ? "cóncavo" : "convexo";   // A con s' sin redondear
+  if (s === f) return num(T.es_q[0](T.es_t[0], "−10", "−30", 30), -15, T.es_s[0]("−10", "−30", "−15", true));
+  const spx = 1 / (1 / f - 1 / s), sp = rd(spx, 2), A = rd(-spx / s, 3), tipo = T.es_t[conc ? 0 : 1];   // A con s' sin redondear
   if (R.r() < 0.6) return num(T.es_q[0](tipo, dc(f), dc(s), -s), sp, T.es_s[0](dc(f), dc(s), H.dec(sp), sp < 0), Math.max(0.1, Math.abs(sp) * 0.01));
   return num(T.es_q[1](tipo, dc(f), dc(s), -s), A, T.es_s[1](dc(f), dc(s), H.dec(sp), H.dec(A), sp < 0, A < 0, Math.sign(Math.abs(A) - 1)), 0.02);
 });
@@ -548,17 +553,17 @@ def("fis12.enlace", (R, S, H) => {
   const [name, Z, A, mn] = R.pick(T.EN.nucleos), dm = rd(Z * 1.00728 + (A - Z) * 1.00866 - mn, 5), e = dm * 931.5, ea = rd(e / A, 2);   // defecto de masa a partir de las masas
   return multi(T.EN.q(name, Z, A, H.dec(mn)), [fn(T.EN.fm, dm, 0.01, 0.0003), fn(T.EN.fe, ea, 0.01, 0.03)], T.EN.s(Z, A - Z, H.dec(mn), H.dec(dm), H.dec(rd(e, 1)), A, H.dec(ea)));
 });
-// [nombre, A, Z, emisión real (0 = α, 1 = β⁻, 2 = β⁺), nombre del núcleo hijo]
-const ISOS = [["uranio-238", 238, 92, 0, "torio"], ["radio-226", 226, 88, 0, "radón"], ["polonio-210", 210, 84, 0, "plomo"], ["radón-222", 222, 86, 0, "polonio"],
-  ["carbono-14", 14, 6, 1, "nitrógeno"], ["cobalto-60", 60, 27, 1, "níquel"], ["torio-234", 234, 90, 1, "protactinio"], ["estroncio-90", 90, 38, 1, "itrio"],
-  ["yodo-131", 131, 53, 1, "xenón"], ["flúor-18", 18, 9, 2, "oxígeno"]];
+// [nombre y núcleo hijo (S.fis12.de_iso), A, Z, emisión real (0 = α, 1 = β⁻, 2 = β⁺)]
+const ISOS = [[0, 238, 92, 0], [1, 226, 88, 0], [2, 210, 84, 0], [3, 222, 86, 0],
+  [4, 14, 6, 1], [5, 60, 27, 1], [6, 234, 90, 1], [7, 90, 38, 1],
+  [8, 131, 53, 1], [9, 18, 9, 2]];
 def("fis12.desintegracion", (R, S, H) => {
   const T = S.fis12, k = R.int(0, 3);
   if (k === 0) { const n = R.int(1, 5), r = rd(100 / 2 ** n, 3); return num(T.de_q[0](n), r, T.de_s[0](n, 2 ** n, H.dec(r)), 0.01); }
   if (k === 1) { const Tm = R.pick([5730, 30, 1600, 8]), p = R.pick([10, 20, 40, 60, 80]), r = rd(Tm * Math.log(100 / p) / Math.log(2), 1); return num(T.de_q[1](H.n(Tm), p), r, T.de_s[1](H.n(Tm), p, H.dec(rd(Math.log(100 / p), 3)), H.dec(r)), Math.max(0.1, r * 0.01)); }
   if (k === 2) { const A = R.pick([1600, 8000, 6400, 12800]), Tm = R.pick([2, 5, 8]), n = R.int(1, 4), r = A / 2 ** n; return num(T.de_q[2](H.n(A), Tm, n * Tm), r, T.de_s[2](n * Tm, Tm, n, H.n(A), 2 ** n, H.n(r))); }
-  const [iso, A, Z, m, hijo] = R.pick(ISOS), A2 = m === 0 ? A - 4 : A, Z2 = Z + [-2, 1, -1][m];
-  return { q: T.de_q[3](`El ${iso} (Z = ${Z})`, T.de_tipo[m]), kind: "fields", fields: [{ label: T.de_f[0], ans: A2 }, { label: T.de_f[1], ans: Z2 }], sol: T.de_s[3](m, A, Z, A2, Z2, hijo) };
+  const [j, A, Z, m] = R.pick(ISOS), [iso, hijo] = T.de_iso[j], A2 = m === 0 ? A - 4 : A, Z2 = Z + [-2, 1, -1][m];
+  return { q: T.de_q[3](T.de_el(iso, Z), T.de_tipo[m]), kind: "fields", fields: [{ label: T.de_f[0], ans: A2 }, { label: T.de_f[1], ans: Z2 }], sol: T.de_s[3](m, A, Z, A2, Z2, hijo) };
 });
 /* ── Generadores añadidos: fuerza sobre corrientes, el ojo y los instrumentos, ondas
    electromagnéticas, dualidad e incertidumbre, reacciones nucleares ── */
@@ -593,7 +598,7 @@ def("fis12.laplace", (R, S, H) => {
   }
   const fs = [[R.pick([2, 3]), 0], [R.pick([2, 0.5]), 1], [R.pick([2, 3, 0.5]), 2]].filter(() => R.r() < 0.7);   // proporcionalidad
   const ch = fs.length ? fs : [[2, 0]], f = ch.reduce((p, [x]) => p * x, 1);
-  const cs = ch.map(([x, i]) => T.cambio(i, x)), txt = cs.length > 1 ? cs.slice(0, -1).join(", ") + " y " + cs[cs.length - 1] : cs[0];
+  const cs = ch.map(([x, i]) => T.cambio(i, x)), txt = T.lista(cs);
   return numr(T.prop_q(txt), f, T.prop_s(ch.map(([x]) => H.dec(x)).join(" · "), H.dec(f), ch.length > 1), 0.001);
 });
 
@@ -625,8 +630,13 @@ def("fis12.ondasem", (R, S, H) => {
     const [w, f] = R.pick(T.ghz), l = rd(30 / f, 2); return num(T.ghz_q(w, H.dec(f)), l, T.ghz_s(H.dec(f), H.dec(l)), 0.05);
   }
   if (k === 1) { const l = R.pick([400, 450, 500, 550, 600, 650, 700]), f = rd(3e8 / (l * 1e-9) / 1e14, 2); return num(T.luz_q(l), f, T.luz_s(l, H.dec(f)), 0.02); }   // f = c / λ
-  if (k === 2) { const E0 = R.pick([3, 6, 15, 20, 30, 60, 90]), b = rd(E0 / 3, 2); return num(T.b_q(E0), b, T.b_s(E0, H.dec(b)), 0.02); }   // B₀ = E₀ / c
-  if (k === 3) { const [w, d, de, inMin] = R.pick(T.viajes), t = d * 10 ** de / CL, r = inMin ? rd(t / 60, 1) : rd(t, 2); return num(T.t_q(w, sci(d, de), inMin), r, T.t_s(sci(d, de), H.dec(sig(t, 3)), inMin, H.dec(r)), inMin ? 0.06 : Math.max(0.006, r * 0.01)); }   // tiempo de viaje
+  if (k === 2) { const E0 = R.pick([3, 6, 15, 20, 30, 60, 90]), b = rd(E0 / 3, 2); return num(T.b_q(E0), b, T.b_s(E0, H.dec(b), b >= 10 ? sci(rd(b / 10, 3), -7) : ""), 0.02); }   // B₀ = E₀ / c
+  if (k === 3) {   // tiempo de viaje; en minutos, con una cifra decimal (como pide el enunciado): 8,3 min, 35,0 min
+    const [w, d, de, inMin] = R.pick(T.viajes), t = d * 10 ** de / CL;
+    if (!inMin) { const r = rd(t, 2); return num(T.t_q(w, sci(d, de), inMin), r, T.t_s(sci(d, de), H.dec(sig(t, 3)), inMin, H.dec(r)), Math.max(0.006, r * 0.01)); }
+    const r = apunta(t / 60, rdD(t / 60, 1), t / 60, 0), s = Number.isInteger(r) ? H.raw.dec(r) + WA.H.ds + "0" : H.dec(r);   // n = 0: se escribe tal cual, sin pasar a 3 cifras
+    return Object.assign(num(T.t_q(w, sci(d, de), inMin), r, T.t_s(sci(d, de), H.dec(sig(t, 3)), inMin, s), 0.06), { ansHtml: s.split(MK).join("") });
+  }
   if (k === 4) { const P = R.pick([40, 60, 100]), r = R.pick([1, 2, 3, 4, 5]), I = sig(P / (4 * Math.PI * r * r)); return numr(T.int_q(P, r), I, T.int_s(P, r, H.dec(I))); }   // intensidad
   if (k === 5) { const j = R.int(0, 6), lt = R.pick(T.espectro[j][1]); return { q: T.tipo_q(lt), kind: "choice", opts: T.espectro.map(x => x[0]), correct: j, shuffle: false, sol: T.tipo_s(lt, T.espectro[j]) }; }   // ¿qué radiación es?
   const idx = R.shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, 3), hi = R.r() < 0.5, j = hi ? Math.max(...idx) : Math.min(...idx);   // ¿cuál tiene más frecuencia?

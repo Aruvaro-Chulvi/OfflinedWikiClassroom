@@ -252,7 +252,7 @@ S.mc_q.push(
   (p0, w, t) => `Un punto parte de φ₀ = ${p0} rad y gira a ω = ${w} rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los ${t} s?`);
 S.mc_s.push(
   (w, t, dphi, turns) => `Ángulo girado: Δφ = ω·t = ${w} · ${t} = ${dphi} rad. Vueltas = Δφ/2π = <b>${turns}</b> (φ₀ no cuenta: solo dice dónde empieza)`,
-  (p0, w, t, phi, n, red, r, donde) => `φ = φ₀ + ω·t = ${p0} + ${w} · ${t} = ${phi} rad. ${n ? `Quitamos ${n} vuelta${n > 1 ? "s" : ""} completa${n > 1 ? "s" : ""} (2π cada una): ` : "Ya está entre 0 y 2π: "}φ = ${red} rad ≈ <b>${r} rad</b>${donde}`);
+  (p0, w, t, phi, n, red, r, donde) => `φ = φ₀ + ω·t = ${p0} + ${w} · ${t} = ${phi} rad. ${n ? `Quitamos ${n} vuelta${n > 1 ? "s" : ""} completa${n > 1 ? "s" : ""} (2π cada una): ` : "Ya está entre 0 y 2π: "}${red === "0" ? "φ = <b>0 rad</b>" : `φ = ${red} rad ≈ <b>${r} rad</b>`}${donde}`);
 S.ma_q.push(
   (al, R, t) => `Una centrifugadora arranca desde el reposo con α = ${al} rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a ${R} m del eje a los ${t} s?`,
   (v, t, R) => `Un coche pasa de 0 a ${v} m/s en ${t} s con ruedas de ${R} m de radio que ruedan sin deslizar. ¿Cuál es la aceleración angular (rad/s²) de las ruedas?`);

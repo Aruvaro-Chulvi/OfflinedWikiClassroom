@@ -841,7 +841,10 @@ def("m6.horario", (R, S, H) => {
       const h = R.int(6, 19), m = 5 * R.int(1, 11), dh = R.int(0, 3), dm = 5 * R.int(2, 11), carry = m + dm >= 60;
       if ((!carry && R.r() < 0.7) || h + dh + (carry ? 1 : 0) > 23 || (h === 10 && m === 40 && dh === 1 && dm === 35) || (h === 11 && m === 50 && dh === 2 && dm === 25) || (h === 13 && m === 15 && dm === 50)) continue;
       const H2 = h + dh + (carry ? 1 : 0), M2 = (m + dm) % 60, C = R.pick(T.ctx), tm = H.time;
-      return { q: C(tm(h, m), T.dur(dh, dm)), kind: "fields", fields: [{ label: T.f[0], ans: T.h12 ? H2 % 12 || 12 : H2 }, { label: T.f[1], ans: M2 }],
+      // T.ap (en: ["a.m.", "p.m."]): con el reloj de 12 horas, una tercera casilla pide a.m. o p.m.
+      const fl = [{ label: T.f[0], ans: T.h12 ? H2 % 12 || 12 : H2 }, { label: T.f[1], ans: M2 }];
+      if (T.h12 && T.ap) fl.push({ label: T.f[2], kind: "text", ans: T.ap[H2 < 12 ? 0 : 1] });
+      return { q: C(tm(h, m), T.dur(dh, dm)), kind: "fields", fields: fl,
         sol: (dh ? T.mas_h(tm(h, m), dh, tm(h + dh, m)) + " " : "") + (carry ? T.mas_m_c(tm(h + dh, m), dm, h + dh, m + dm, m + dm - 60, tm(H2, M2)) : T.mas_m(tm(h + dh, m), dm, tm(H2, M2))) };
     }
     return null;

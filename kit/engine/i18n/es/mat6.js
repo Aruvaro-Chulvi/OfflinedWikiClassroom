@@ -370,7 +370,7 @@ S.FD = {
 S.RD = {
   lugar: ["las unidades", "las décimas", "las centésimas"],
   q: (x, l) => `Redondea <b>${x}</b> a ${l}.`,
-  ctx: [(x, l) => `El cronómetro marca ${x} segundos. Redondea a ${l}.`, (x, l) => `Una botella tiene ${x} litros de agua. Redondea a ${l}.`, (x, l) => `Un paquete pesa ${x} kg. Redondea a ${l}.`],
+  ctx: [(x, l) => `El cronómetro marca ${x} segundos. Redondea a ${l}.`, (x, l) => `Un recipiente tiene ${x} litros de agua. Redondea a ${l}.`, (x, l) => `Un paquete pesa ${x} kg. Redondea a ${l}.`],
   s: (l, td, nd, res, unid) => `La cifra de ${l} es ${td}; miro la de su derecha, ${nd}: ${nd >= 5 ? (td === 9 ? "como es 5 o más, el 9 sube: se convierte en 10 y me llevo una a la izquierda, como en las sumas" : `como es 5 o más, el ${td} sube a ${td + 1}`) : `como es menor que 5, el ${td} se queda igual`}. Las cifras de su derecha desaparecen${unid ? " (y la coma también)" : ""}: <b>${res}</b>.`,
 };
 

@@ -13,7 +13,7 @@ def("m11.es.regresion", (R, S, H) => {
   const m = R.pick([0.5, 1.5, 2, 2.5, 3, -0.5, -1.5, -2, 0.8, -0.4, 1.2]);
   const sx2 = R.pick([4, 5, 8, 10, 20, 25]), sxy = rd(m * sx2, 2), xb = R.int(2, 12), yb = R.int(5, 40), n = rd(yb - m * xb, 2);
   if (R.r() < 0.5) return { q: S.m11.es_rg_q(H.dec(xb), H.dec(yb), H.dec(sx2), H.dec(sxy)), kind: "fields",
-    fields: [{ label: "m", kind: "num", ans: m, tol: 0.011 }, { label: "n", kind: "num", ans: n, tol: 0.011 }],
+    fields: [{ label: S.m11.es_rg_f[0], kind: "num", ans: m, tol: 0.011 }, { label: S.m11.es_rg_f[1], kind: "num", ans: n, tol: 0.011 }],
     sol: S.m11.es_rg_s(H.dec(sxy), H.dec(sx2), H.dec(m), `${H.dec(yb)} − ${m < 0 ? `(${H.dec(m)})` : H.dec(m)} · ${H.dec(xb)} = ${H.dec(yb)} ${m < 0 ? "+" : "−"} ${H.dec(rd(Math.abs(m * xb), 2))}`, H.dec(n)) };
   const x0 = xb + R.int(1, 5), y0 = rd(yb + m * (x0 - xb), 2);
   return { q: S.m11.es_est_q(H.dec(xb), H.dec(yb), H.dec(sx2), H.dec(sxy), x0), kind: "num", ans: y0, tol: 0.011,
@@ -33,7 +33,8 @@ def("m11.es.cov", (R, S, H) => {
   const ex = v => Number.isInteger(rd(v, 6)) || Number.isInteger(rd(v * 10, 6)) || Number.isInteger(rd(v * 100, 6));   // ¿cabe en dos decimales?
   const sub = `${H.dec(rd(mxy, 2))} − ${H.dec(rd(mx, 2))} · ${my < 0 ? `(${H.dec(rd(my, 2))})` : H.dec(rd(my, 2))}`;
   return { q: S.m11.es_cov_q(xs.map(ng).join(", "), ys.map(ng).join(", ")), kind: "num", ans: cov, tol: 0.011,
-    sol: S.m11.es_cov_s(H.dec(rd(mx, 2)), H.dec(rd(my, 2)), H.dec(rd(mxy, 2)), H.dec(cov), Math.sign(cov), sub, ex(mx) && ex(my) && ex(mxy)) };
+    sol: S.m11.es_cov_s(H.dec(rd(mx, 2)), H.dec(rd(my, 2)), H.dec(rd(mxy, 2)), H.dec(cov), Math.sign(cov), sub, ex(mx) && ex(my) && ex(mxy),
+      ex(mx) && ex(my) && ex(mxy) && Math.abs(mxy - mx * my - cov) < 1e-9) };   // último: la covarianza sale exacta («=», no «≈»)
 });
 
 def("m11.es.correl", (R, S, H) => {
@@ -89,8 +90,9 @@ def("m11.es.correl2", (R, S, H) => {
     const sx = R.pick([1.5, 2, 2.5, 3, 4, 5]), sy = R.pick([1.5, 2, 2.5, 3, 4, 5, 6]), r0 = R.pick([0.95, 0.9, 0.85, 0.8, 0.6, 0.5, 0.4, 0.2, 0.15]) * (R.r() < 0.6 ? 1 : -1);
     const sxy = rd(r0 * sx * sy, 2), r = rd(sxy / (sx * sy), 2), r2 = rd((sxy / (sx * sy)) ** 2, 2);
     return { q: T.q0(H.dec(sxy), H.dec(sx), H.dec(sy)), kind: "fields",
-      fields: [{ label: "r", kind: "num", ans: r, tol: 0.011 }, { label: "R²", kind: "num", ans: r2, tol: 0.011 }],
-      sol: T.s0(H.dec(sxy), H.dec(sx), H.dec(sy), H.dec(rd(sx * sy, 4)), H.dec(r), T.f[fuerza(r)], r > 0, H.dec(r2), Math.round(r2 * 100)) };
+      fields: [{ label: "r", kind: "num", ans: r, tol: 0.011 }, { label: T.r2 || "R²", kind: "num", ans: r2, tol: 0.011 }],
+      sol: T.s0(H.dec(sxy), H.dec(sx), H.dec(sy), H.dec(rd(sx * sy, 4)), H.dec(r), T.f[fuerza(r)], r > 0, H.dec(r2), Math.round(r2 * 100),
+        Math.abs(sxy / (sx * sy) - r) < 1e-9, Math.abs((sxy / (sx * sy)) ** 2 - r2) < 1e-9) };   // r y r² exactos: «=», no «≈»
   }
   let xs, ys;
   do {

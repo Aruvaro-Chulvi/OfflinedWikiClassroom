@@ -3,11 +3,12 @@
 "use strict";
 (function () {
 const WA = window.WA;
-const def = WA.def;
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m11 && S.m11.nota) || null; return fn(R, S, ...more); });   // notación del idioma (S.m11.nota, opcional; fr: (x ; y)), fijada al empezar cada generador
+const P2 = (x, y) => NT && NT.pt ? NT.pt(x, y) : `(${x}, ${y})`;
 const { rnz, F, gcd } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
-const pt = (a, b) => `(${neg(a)}, ${neg(b)})`;
+const pt = (a, b) => P2(neg(a), neg(b));
 const ft = f => f[1] === 1 ? String(f[0]) : `${f[0]}/${f[1]}`;   // fracción en texto para "expr"
 
 // y = m x + n con m, n fracciones exactas → HTML y texto para comparar
@@ -84,7 +85,7 @@ def("m11.ga.corte", (R, S, H) => {
   // reducción: E₁ · B₂ − E₂ · B elimina la y; después se sustituye x en la 1.ª
   const g = gcd(Math.abs(B), Math.abs(B2)), k1 = B2 / g, k2 = B / g;   // E₁·k1 − E₂·k2
   const cx = A * k1 - A2 * k2, cc = C * k1 - C2 * k2;
-  const mul = (k, i) => k === 1 ? `la ${i}.ª tal cual` : k === -1 ? `la ${i}.ª por −1` : `la ${i}.ª por ${neg(k)}`;
+  const mul = (k, i) => S.m11.ga_corte_e(i, k, neg(k));
   const by = B === 1 ? "y" : B === -1 ? "−y" : `${neg(B)}y`, byT = `${B < 0 ? " − " : " + "}${Math.abs(B) === 1 ? "" : Math.abs(B)}y`;
   const st1 = `${S.m11.ga_corte_mul(mul(k1, 1), mul(k2, 2))}: ${cx === 1 ? "x" : cx === -1 ? "−x" : neg(cx) + "x"}${cc ? ` ${cc < 0 ? "−" : "+"} ${Math.abs(cc)}` : ""} = 0 → x = ${neg(x)}`;
   const st2 = `${neg(A)} · ${x < 0 ? `(${neg(x)})` : x}${byT}${C ? ` ${C < 0 ? "−" : "+"} ${Math.abs(C)}` : ""} = 0 → ${B === 1 ? `y = ${neg(y)}` : `${by} = ${neg(-(A * x + C))} → y = ${neg(y)}`}`;
@@ -143,7 +144,7 @@ def("m11.ga.angulo", (R, S, H) => {
   const A = rnz(R, -5, 5), B = rnz(R, -5, 5), A2 = rnz(R, -5, 5), B2 = rnz(R, -5, 5);
   const c = Math.abs(A * A2 + B * B2) / (Math.hypot(A, B) * Math.hypot(A2, B2)), a = rd(Math.acos(Math.min(1, c)) * 180 / Math.PI, 2);
   return { q: S.m11.ga_ang_q(general(A, B, R.int(-5, 5)), general(A2, B2, R.int(-5, 5))), kind: "num", ans: a, tol: 0.02,
-    sol: S.m11.ga_ang_s(`(${neg(A)}, ${neg(B)}) y (${neg(A2)}, ${neg(B2)})`, `cos α = |${neg(A)} · ${A2 < 0 ? "(" + neg(A2) + ")" : A2} + ${B < 0 ? "(" + neg(B) + ")" : B} · ${B2 < 0 ? "(" + neg(B2) + ")" : B2}| / (√${A * A + B * B} · √${A2 * A2 + B2 * B2}) = ${Math.abs(A * A2 + B * B2)}/(√${A * A + B * B} · √${A2 * A2 + B2 * B2}) ${Math.abs(c - rd(c, 4)) < 1e-12 ? "= " + H.dec(c) : "≈ " + rd(c, 4).toFixed(4).replace(".", WA.H.ds)}`, Number.isInteger(a) ? String(a) : f2(a), Number.isInteger(a)) };
+    sol: S.m11.ga_ang_s(S.m11.ga_ang_n(pt(A, B), pt(A2, B2)), `cos α = |${neg(A)} · ${A2 < 0 ? "(" + neg(A2) + ")" : A2} + ${B < 0 ? "(" + neg(B) + ")" : B} · ${B2 < 0 ? "(" + neg(B2) + ")" : B2}| / (√${A * A + B * B} · √${A2 * A2 + B2 * B2}) = ${Math.abs(A * A2 + B * B2)}/(√${A * A + B * B} · √${A2 * A2 + B2 * B2}) ${Math.abs(c - rd(c, 4)) < 1e-12 ? "= " + H.dec(c) : "≈ " + rd(c, 4).toFixed(4).replace(".", WA.H.ds)}`, Number.isInteger(a) ? String(a) : f2(a), Number.isInteger(a)) };
 });
 def("m11.ga.mediatriz", (R, S, H) => {
   let A, B;
@@ -154,7 +155,7 @@ def("m11.ga.mediatriz", (R, S, H) => {
   const sqv = (v, a) => a ? `(${v} ${a < 0 ? "+" : "−"} ${Math.abs(a)})²` : `${v}²`;
   const [gA, gB, gC] = genNorm(2 * (B[0] - A[0]), 2 * (B[1] - A[1]), A[0] ** 2 + A[1] ** 2 - B[0] ** 2 - B[1] ** 2);
   return { q: S.m11.ga_med_q(pt(...A), pt(...B)), kind: "expr", ans: e.text, ansHtml: e.html, hint: S.m11.ga_hint_eq,
-    sol: S.m11.ga_med_s(`${sqv("x", A[0])} + ${sqv("y", A[1])} = ${sqv("x", B[0])} + ${sqv("y", B[1])}`, general(gA, gB, gC), e.html, `(${F.html(M[0], H)}, ${F.html(M[1], H)})`, F.html(m, H), F.html(mp, H)) };
+    sol: S.m11.ga_med_s(`${sqv("x", A[0])} + ${sqv("y", A[1])} = ${sqv("x", B[0])} + ${sqv("y", B[1])}`, general(gA, gB, gC), e.html, P2(F.html(M[0], H), F.html(M[1], H)), F.html(m, H), F.html(mp, H)) };
 });
 // Lo nuevo de 1.º en la recta: de punto y vector a la general, ¿pertenece un punto a unas paramétricas?, rectas verticales
 // y paramétricas por dos puntos.
@@ -211,7 +212,7 @@ def("m11.ga.lugar", (R, S, H) => {
     const lin1 = (sg, a, b) => genNorm(a * r[0] + sg * b * s[0], a * r[1] + sg * b * s[1], a * C1 + sg * b * C2);
     const ok1 = lin1(-1, s[2], r[2]), ok2 = lin1(1, s[2], r[2]);
     if ((!ok1[0] && !ok1[1]) || (!ok2[0] && !ok2[1])) continue;
-    const pair = (a, b) => `${general(...a)} y ${general(...b)}`;
+    const pair = (a, b) => T.pair(general(...a), general(...b));
     const ok = pair(ok1, ok2);
     const alts = [pair(lin1(-1, 1, 1), lin1(1, 1, 1)), pair(lin1(-1, r[2], s[2]), lin1(1, r[2], s[2])), pair(ok1, lin1(1, 1, 1)), pair(lin1(-1, 1, 1), ok2)];
     const c = choiceOf(R, ok, alts.filter(x => x !== pair(ok2, ok1)));

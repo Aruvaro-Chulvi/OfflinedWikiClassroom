@@ -4,6 +4,7 @@
 const G = window.WA.I18N.es.gen;
 const S = G.m11 = G.m11 || {};
 Object.assign(S, {
+  li_si: "si",
   li_lat_q: (f, c) => `Sea ${f}. Calcula los límites laterales en x = ${c}.`,
   li_lat_f: ["Por la izquierda", "Por la derecha"],
   li_lat_s: (c, l, r, eq) => `Por la izquierda (x &lt; ${c}) se usa el primer trozo: ${l}. Por la derecha, el segundo: ${r}. ` +
@@ -36,6 +37,7 @@ Object.assign(S, {
   li_as_f: ["Vertical: x =", "Horizontal: y ="],
   li_as_s: (c, a) => `El denominador se anula en x = ${c} y el numerador no: asíntota vertical <b>x = ${c}</b>. Numerador y denominador tienen grado 1: el límite en ±∞ es el cociente de coeficientes, asíntota horizontal <b>y = ${a}</b>.`,
   li_ob_q: f => `La función <b>f(x) = ${f}</b> tiene una asíntota oblicua y = mx + n. Calcula m y n.`,
+  li_ob_f: ["m", "n"],
   li_ob_s: (p, d, r, resto, pw, dw) => `El numerador tiene un grado más que el denominador. Dividiendo ${pw} : ${dw} se obtiene cociente ${r} y resto ${resto < 0 ? "−" + -resto : resto}, así que f(x) = ${r} ${resto < 0 ? "−" : "+"} ${Math.abs(resto)}/${dw}. La asíntota oblicua es <b>y = ${r}</b>.`,
   li_ct_q: f => `Sea ${f}. ¿Qué valor debe tener k para que f sea continua en todo ℝ?`,
   li_ct_s: (c, izq, der, k, cuenta) => `Cada trozo es continuo en su intervalo; solo hay que vigilar x = ${c}. Por la izquierda, el límite es ${izq}. Por la derecha y en el punto, con el segundo trozo: f(${c}) = ${cuenta} = ${der}. Para que sea continua, los tres valores deben coincidir: ${izq === "k" ? "" : `${izq} = ${der}, así que `}<b>k = ${k}</b>.`,

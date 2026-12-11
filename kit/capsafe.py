@@ -15,6 +15,13 @@ MHz eV keV MeV GeV ha € ct cts ppm""".split())
 UNIT_WORDS = {"ha", "cal", "min", "ct", "Pa", "t", "h", "s", "m", "g", "l", "L", "N", "K", "J", "W", "V", "A"}
 # palabras de una letra del castellano (las demás letras sueltas son variables o puntos)
 WORD1 = set("aeouyAEOUY")
+# …y del francés que nunca son un símbolo, ni junto a un signo («à −3»): sin esto, «LE PULL à 40 €» (2026-11-20)
+WORD1_SIEMPRE = {"à", "À"}
+# francés (caps_safe(…, "fr")): palabras que aquí serían símbolos y solo lo son junto a un signo: «du» (no la
+# diferencial du), «Ce», «Ne», «Au», «Ta» (al empezar la frase; no el cerio, el neón, el oro ni el tántalo)
+PALABRAS_FR = {"du", "Du", "Ce", "Ne", "Au", "Ta"}
+# elisión francesa delante de mayúscula: «d’Ilona», «l’Europe», «qu’Anna» (sin esto, «d’Ilona» se tomaba por NaCl)
+_ELISION = re.compile(r"^(?:[cdjlmnstCDJLMNST]|[Qq]u|[Jj]usqu|[Ll]orsqu|[Pp]uisqu)[’']")
 # nombres de funciones y símbolos con minúsculas que importan
 NAMES = {"log", "ln", "sen", "cos", "tan", "tg", "lim", "pH", "pOH", "pKa", "Kw", "Ka", "Kb", "Kc", "Kp", "Ks",
          "Kps", "Ksp", "máx", "mín", "dx", "dt", "dy", "dv", "du", "ab", "bd", "mx", "sp", "udd", "uud", "fem"}
@@ -39,9 +46,15 @@ def _op(w: str, end: bool) -> bool:
     return c in OPS - {"-"}
 
 
-def _protect(core: str, prev: str, nxt: str) -> bool:
-    if not core or not re.search(r"[A-Za-zÀ-ÿͰ-Ͽ]", core):
+def _protect(core: str, prev: str, nxt: str, lang: str = "") -> bool:
+    if not core or not re.search(r"[A-Za-zÀ-ÿͰ-Ͽ]", core) or core in WORD1_SIEMPRE:
         return False
+    if lang == "fr":
+        m = _ELISION.match(core)
+        if m and core[m.end():][:1].isalpha():
+            return _protect(core[m.end():], "", nxt, lang)
+        if core in PALABRAS_FR:
+            return _op(prev, True) or _op(nxt, False)
     if core in NAMES or core.split("(")[0] in NAMES or core in ELEMENTS:
         return True
     if SPECIAL.search(core):
@@ -67,7 +80,7 @@ def _protect(core: str, prev: str, nxt: str) -> bool:
     return False
 
 
-def _text(seg: str) -> str:
+def _text(seg: str, lang: str = "") -> str:
     toks = re.split(r"(\s+)", seg)
     words = [i for i, t in enumerate(toks) if t and not t.isspace()]
     out = list(toks)
@@ -85,14 +98,15 @@ def _text(seg: str) -> str:
         m = _PROB.match(core)
         if m:      # en P(azul) la palabra va en mayúsculas como el resto: solo se protege la P
             out[i] = t[:lead] + f'<span class="nc">{m.group(1)}</span>' + t[lead + 1:]
-        elif _protect(core, prev, nxt):
+        elif _protect(core, prev, nxt, lang):
             out[i] = t[:lead] + f'<span class="nc">{core}</span>' + t[lead + len(core):]
     return "".join(out)
 
 
-def caps_safe(html: str) -> str:
+def caps_safe(html: str, lang: str = "") -> str:
+    """lang: el idioma del pie («fr» añade las reglas del francés; es y en, las de siempre)."""
     parts = _SPLIT.split(html)
-    return "".join(p if i % 2 else _text(p) for i, p in enumerate(parts))
+    return "".join(p if i % 2 else _text(p, lang) for i, p in enumerate(parts))
 
 
 if __name__ == "__main__":

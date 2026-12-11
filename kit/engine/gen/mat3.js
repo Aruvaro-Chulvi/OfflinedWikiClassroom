@@ -29,7 +29,9 @@ def("m3.millares", (R, S, H) => {
 });
 def("m3.decmillar", (R, S, H, L) => {
   const n = R.int(10000, 99999), k = R.int(0, 2);
-  if (k === 0) { let p; do p = R.int(0, 4); while (!digitAt(n, p)); const d = digitAt(n, p), v = d * 10 ** p; return { q: S.m3.valor_q(H.n(n), d, p), kind: "int", ans: v, sol: S.m3.valor_s(d, S.m3.pos[p], H.n(v)) }; }
+  // la cifra preguntada no puede repetirse en el número («44 274, ¿cuánto vale la cifra 4?» sería ambiguo)
+  if (k === 0) { const uniq = q => digitAt(n, q) && String(n).split(String(digitAt(n, q))).length === 2; if (![0, 1, 2, 3, 4].some(uniq)) return WA.GEN["m3.decmillar"](R, S, H, L);
+    let p; do p = R.int(0, 4); while (!uniq(p)); const d = digitAt(n, p), v = d * 10 ** p; return { q: S.m3.valor_q(H.n(n), d, p), kind: "int", ans: v, sol: S.m3.valor_s(d, S.m3.pos[p], H.n(v)) }; }
   if (k === 1) return { q: S.m3.letras_q(L.words(n)), kind: "int", ans: n, sol: S.m3.letras_s(L.words(n), H.n(n)) };
   const set = new Set([n]); [n + 10000 > 99999 ? n - 10000 : n + 10000, n + 1000 > 99999 ? n - 1000 : n + 1000, n + 100 > 99999 ? n - 100 : n + 100].forEach(x => set.add(x));
   const opts = R.shuffle([...set].map(x => L.words(x)));
@@ -130,7 +132,10 @@ def("m3.sumaresta", (R, S, H) => {
   let carry = 0;
   for (let p = 0; p < L; p++) {
     const top = digitAt(a, p), b0 = digitAt(b, p), has = p < Lb, bot = b0 + carry, borrow = top < bot, res = (borrow ? top + 10 : top) - bot;
-    steps.push(S.m3.rs_col(p, top, b0, has, carry, borrow, res, p > 0 && p >= Lr));
+    // para explicar de una vez el reagrupamiento a través de ceros (en: «There are 0 tens, so regroup 1 hundred»):
+    // cuántos ceros hay arriba justo a la izquierda y la cifra que presta (los textos que no los usan los ignoran)
+    let z = 0; if (borrow) while (p + 1 + z < L && digitAt(a, p + 1 + z) === 0) z++;
+    steps.push(S.m3.rs_col(p, top, b0, has, carry, borrow, res, p > 0 && p >= Lr, z, digitAt(a, p + 1 + z)));
     carry = borrow ? 1 : 0;
   }
   return { q: S.m3.op_q(`${H.n(a)} − ${H.n(b)}`), kind: "int", ans: r, sol: S.m3.resta_s(steps, H.n(a), H.n(b), H.n(r)) };
@@ -415,14 +420,19 @@ def("m3.tiempo", (R, S) => {
   // T.h12: el idioma escribe estas horas con el reloj de 12 horas (en: 7:30 p.m.), así que la hora de la respuesta es 1–12
   const hh = x => T.h12 ? x % 12 || 12 : x;
   if (k < 0.86) return { q: T.dur_q(h, m, dur, ctx), kind: "fields", fields: hmF(hh(Math.floor(t / 60)), t % 60), sol: T.dur_s(h, m, dur, Math.floor(t / 60), t % 60) };
-  return { q: T.cuanto_q(h, m, Math.floor(t / 60), t % 60, ctx), kind: "fields", fields: hmF(Math.floor(dur / 60), dur % 60), sol: T.cuanto_s(h, m, Math.floor(t / 60), t % 60, dur) };   // ¿cuánto dura?
+  // ¿cuánto dura? T.minSolo: el idioma no pide «Horas: 0» cuando dura menos de una hora (en: solo la casilla de los minutos)
+  const fl = T.minSolo && dur < 60 ? hmF(0, dur).slice(1) : hmF(Math.floor(dur / 60), dur % 60);
+  return { q: T.cuanto_q(h, m, Math.floor(t / 60), t % 60, ctx), kind: "fields", fields: fl, sol: T.cuanto_s(h, m, Math.floor(t / 60), t % 60, dur) };
 });
 def("m3.dinero", (R, S, H) => {
   // precios creíbles por objeto (S.m3.papeleria y S.m3.juguetes: [nombre, mínimo, máximo] en céntimos)
-  const k = R.int(0, 1), eu = c => H.money(c / 100), price = ([, lo, hi]) => R.int(lo / 5, hi / 5) * 5;
+  // S.m3.cents1: el idioma escribe en centavos los importes de menos de una unidad (en: «35¢», no «$0.35»)
+  const k = R.int(0, 1), eu = c => S.m3.cents1 && c < 100 ? H.cents(c) : H.money(c / 100), price = ([, lo, hi]) => R.int(lo / 5, hi / 5) * 5;
+  // casillas de la respuesta: con cents1, si es menos de una unidad, solo la de los centavos (sin «Dollars: 0»)
+  const campos = v => (S.m3.cents1 && v < 100 ? [] : [{ label: S.m3.eur_f, ans: Math.floor(v / 100) }]).concat([{ label: S.m3.cent, ans: v % 100 }]);
   if (k === 0) {
     const [x, y] = R.shuffle(S.m3.papeleria).slice(0, 2), a = price(x), b = price(y), s = a + b;
-    return { q: S.m3.din_q(x[0], eu(a), y[0], eu(b)), kind: "fields", fields: [{ label: S.m3.eur_f, ans: Math.floor(s / 100) }, { label: S.m3.cent, ans: s % 100 }], sol: S.m3.din_s(a, b, s, eu(s)) };
+    return { q: S.m3.din_q(x[0], eu(a), y[0], eu(b)), kind: "fields", fields: campos(s), sol: S.m3.din_s(a, b, s, eu(s)) };
   }
   const t = R.pick(S.m3.juguetes), a = price(t), pay = [500, 1000, 2000, 5000].find(x => x > a), c = pay - a;
   // las vueltas, como en la lección: contando hacia delante desde el precio, a saltos (hasta los 10 c, el euro y lo que pagas).
@@ -434,7 +444,7 @@ def("m3.dinero", (R, S, H) => {
   if (at % 100) { const to = at + 100 - at % 100; jumps.push([at, to]); at = to; }
   if (at < pay) jumps.push([at, pay]);
   const fmt = v => eu(v), amt = v => v >= 100 ? H.money(v / 100, v % 100 !== 0) : H.cents(v);
-  return { q: S.m3.vuelta_q(t[0], eu(a), pay / 100), kind: "fields", fields: [{ label: S.m3.eur_f, ans: Math.floor(c / 100) }, { label: S.m3.cent, ans: c % 100 }],
+  return { q: S.m3.vuelta_q(t[0], eu(a), pay / 100), kind: "fields", fields: campos(c),
     sol: S.m3.vuelta_s(jumps.map(([x, y]) => S.m3.vsalto(fmt(x), fmt(y), amt(y - x))), jumps.map(([x, y]) => amt(y - x)).join(" + "), Math.floor(c / 100), c % 100, eu(c)) };
 });
 
@@ -678,7 +688,7 @@ def("m3.patron", (R, S) => {
     for (let i = 0; i < shown; i++) b += `<circle cx="${20 + i * 26}" cy="24" r="10" fill="${BEAD[cs[nuc[i % L]]]}" stroke="${C.dark}" stroke-width="1.2"/>` + SVG.txt(20 + i * 26, 50, i + 1, 10, C.grey);
     b += SVG.txt(20 + shown * 26 + 8, 29, "…", 18, C.dark);
     const names = T.cols.map(cap3);   // siempre los cuatro colores: con dos opciones se acertaría la mitad al azar
-    const ends = Array.from({ length: Math.floor((N - 1) / L) }, (_, i) => (i + 1) * L);
+    const ends = Array.from({ length: Math.floor(N / L) }, (_, i) => (i + 1) * L);   // hasta N incluida: si N cierra un núcleo, también sale
     return { q: T.pulsera_q(N) + "<br>" + SVG.svg(20 + shown * 26 + 30, 56, b), kind: "choice", opts: names, correct: names.indexOf(cap3(T.cols[col])), shuffle: false,
       sol: T.pulsera_s(nuc.map(j => T.cols[cs[j]]).join(", "), L, ends.join(", "), N, r + 1, T.cols[col]) };
   }
@@ -686,7 +696,7 @@ def("m3.patron", (R, S) => {
   let t1, d; do { t1 = R.int(1, 6); d = R.int(1, 4); } while (t1 + 3 * d > 14);
   const k = R.int(5, 10), ans = t1 + (k - 1) * d, tw = [0, 1, 2, 3].map(i => t1 + i * d);
   let b = "";
-  tw.forEach((h, i) => { for (let j = 0; j < h; j++) b += `<rect x="${12 + i * 46}" y="${8 + (14 - j - 1) * 11}" width="20" height="11" fill="${C.amber}" stroke="${C.dark}" stroke-width="1"/>`; b += SVG.txt(22 + i * 46, 8 + 14 * 11 + 16, WA.H.ord(i + 1, true), 12); });
+  tw.forEach((h, i) => { for (let j = 0; j < h; j++) b += `<rect x="${12 + i * 46}" y="${8 + (14 - j - 1) * 11}" width="20" height="11" fill="${C.amber}" stroke="${C.dark}" stroke-width="1"/>`; b += SVG.txt(22 + i * 46, 8 + 14 * 11 + 16, WA.H.ord(i + 1, true).replace(/<[^>]+>/g, ""), 12); });   // sin <sup> en el SVG (fr: 1<sup>re</sup>)
   const list = Array.from({ length: k }, (_, i) => t1 + i * d);
   return { q: T.torre_q(k) + "<br>" + SVG.svg(12 + 4 * 46, 8 + 14 * 11 + 24, b), kind: "int", ans, sol: T.torre_s(d, list.join(", "), k, ans) };
 });
@@ -934,7 +944,7 @@ def("m3.encuesta", (R, S) => {
   let ns; do ns = cats.map(() => R.int(2, 14)); while (new Set(ns).size < m);
   const pic = "<br>" + tallyTable(cats, ns), j = R.int(0, m - 1);
   const read = i => T.leer(cats[i], Math.floor(ns[i] / 5), ns[i] % 5, ns[i]);
-  if (k === 0) return { q: T.frec_q(topic, cats[j]) + pic, kind: "int", ans: ns[j], sol: read(j) };
+  if (k === 0) return { q: T.frec_q(topic, cats[j]) + pic, kind: "int", ans: ns[j], sol: read(j) + "." };
   if (k === 1) { const tot = ns.reduce((a, b) => a + b, 0); return { q: T.total_q(topic) + pic, kind: "int", ans: tot, sol: T.total_s(ns.join(" + "), tot) }; }
   if (k === 2) {
     const more = R.r() < 0.6, i = ns.indexOf(more ? Math.max(...ns) : Math.min(...ns));

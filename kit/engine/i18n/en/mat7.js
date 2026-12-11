@@ -182,10 +182,10 @@ Object.assign(WA.I18N.en.gen, {
     mcx_s_mcd: p => `You need to ${p}, with nothing left over: look for the greatest number that divides both amounts. It is a <b>GCF</b> problem (the answer is less than or equal to the given numbers).`,
     mcx_s_mcm: p => `You need to ${p}: look for the first common multiple of the two numbers. It is an <b>LCM</b> problem (the answer is greater than or equal to the given numbers).`,
     // Computational thinking (m7.algo)
-    algo_euc_q: (a, b) => `Find <b>GCF(${a}, ${b})</b> with the Euclidean algorithm. How many turns does the loop take?`,
-    algo_euc_f: ["GCF", "Turns"],
-    algo_euc_s: rows => rows.map(([a, b, q, r], i) => `Turn ${i + 1}: a = ${a}, b = ${b}. Since ${a} = ${q} · ${b} + ${r}, ${r ? `the remainder is ${r}, not 0. Now a = ${b} and b = ${r}.` : `the remainder is 0. The algorithm writes b = <b>${b}</b>.`}`).join("<br>") +
-      `<br>The GCF is <b>${rows[rows.length - 1][1]}</b>, and the loop takes <b>${rows.length} turns</b> (one for each division).`,
+    algo_euc_q: (a, b) => `Find <b>GCF(${a}, ${b})</b> with the Euclidean algorithm. How many passes does the loop take?`,
+    algo_euc_f: ["GCF", "Passes"],
+    algo_euc_s: rows => rows.map(([a, b, q, r], i) => `Pass ${i + 1}: a = ${a}, b = ${b}. Since ${a} = ${q} · ${b} + ${r}, ${r ? `the remainder is ${r}, not 0. Now a = ${b} and b = ${r}.` : `the remainder is 0. The algorithm writes b = <b>${b}</b>.`}`).join("<br>") +
+      `<br>The GCF is <b>${rows[rows.length - 1][1]}</b>, and the loop takes <b>${rows.length} passes</b> (one for each division).`,
     algo_bucle_q: (n0, mul, k, lim, until) => `Follow this algorithm: “Start with n = ${n0}. Repeat: write n; n takes the value n ${mul ? "·" : "+"} ${k}; ${until ? `until n is greater than ${lim}` : `while n is less than ${lim}`}.” What is the last number it writes?`,
     algo_bucle_s: (out, n, lim, until) => `Trace: it writes ${andL(out.slice(0, -1).concat([`<b>${out[out.length - 1]}</b>`]))}. Then n is ${n}, which ${until ? `is already greater than ${lim}` : `is no longer less than ${lim}`}, so the loop ends. The last number it writes is <b>${out[out.length - 1]}</b>.`,
     algo_cifras_q: n => `An algorithm adds the digits of a number and repeats with the result until only one digit is left. What digit is left for <b>${n}</b>?`,
