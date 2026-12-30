@@ -31,7 +31,7 @@ Object.assign(S, {
   ar_alt_s: (A, b, r) => `Area = b · h ÷ 2 → h = 2 · area ÷ base = 2 · ${A} ÷ ${b} = <b>${r}</b> cm.`,
   ci_hint: "Use π ≈ 3.14 or the π key. With the π key, round to the nearest hundredth.",
   ci_long_q: (v, isD) => `Find the circumference of a circle with a ${isD ? "diameter" : "radius"} of ${v} cm (in cm).`,
-  ci_ans: (a314, api) => `${a314} (with π ≈ 3.14) · ${api} (with the π key)`,
+  ci_ans: (a314, api) => a314 === api ? a314 : `${a314} (with π ≈ 3.14) · ${api} (with the π key)`,
   ci_long_s: (v, isD, res, r314) => (isD ? `With the diameter: C = π · d. With π ≈ 3.14: C = 3.14 · ${v} = <b>${r314}</b> cm.` : `With the radius: C = 2 · π · r. With π ≈ 3.14: C = 2 · 3.14 · ${v} = <b>${r314}</b> cm.`)
     + ` (With the π key on a calculator, you get ${res} cm. Both answers are correct.)`,
   ci_area_q: (v, isD) => `Find the area of a circle with a ${isD ? "diameter" : "radius"} of ${v} cm (in cm²).`,

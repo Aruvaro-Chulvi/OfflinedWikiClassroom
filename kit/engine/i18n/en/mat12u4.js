@@ -2,6 +2,7 @@
 "use strict";
 (function () {
 const G = window.WA.I18N.en.gen;
+const un = v => String(v) === "1" ? "unit" : "units";   // 1 unit², 2 units²
 const S = G.m12 = G.m12 || {};
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const dec = x => String(x).replace("-", "−");
@@ -25,7 +26,8 @@ const T = {
   ve_vec_q: (u, v) => `Find the cross product u × v, given u = ${u} and v = ${v}.`,
   ve_vec_steps: (c1, c2, w2, c3) => `${STEPS0}First: ${c1}. Second: ${c2}, and with the minus sign it becomes ${w2}. Third: ${c3}.`,
   ve_vec_s: (steps, r, c1, c2) => `${steps} u × v = <b>${r}</b>. Check: it is perpendicular to both vectors, u · (u × v) = ${c1} and v · (u × v) = ${c2}.`,
-  ve_tri_s: (ab, ac, steps, w, a, eq, r) => `AB = B − A = ${ab} and AC = C − A = ${ac}. AB × AC: ${steps.replace(STEPS0, "")} AB × AC = ${w}, with magnitude ${a}. Area = ½·|AB × AC| = ½·${a} ${eq} <b>${r}</b> units².`,
+  uni2: "units²", uni3: "units³",   // 1 unit² (en la solución); también se acepta «1 units²»
+  ve_tri_s: (ab, ac, steps, w, a, eq, r) => `AB = B − A = ${ab} and AC = C − A = ${ac}. AB × AC: ${steps.replace(STEPS0, "")} AB × AC = ${w}, with magnitude ${a}. Area = ½·|AB × AC| = ½·${a} ${eq} <b>${r}</b> ${un(r)}².`,
   ve_pm_q: (A, B) => `Find the midpoint of the segment with endpoints A${A} and B${B}.`,
   ve_pm_s: (cs, M) => `Each coordinate is the average of the coordinates of A and B: ${cs}. M = <b>${M}</b>.`,
   ve_al_q: (A, B, C) => `Are the points A${A}, B${B}, and C${C} collinear?`,
@@ -39,12 +41,12 @@ const T = {
   ve_cop4_end: m => m ? "the four points <b>do not</b> lie in the same plane." : "the four points <b>do</b> lie in the same plane.",
   ve_base_end: m => m ? "the vectors <b>do</b> form a basis (they are not coplanar, so they are linearly independent)." : "the vectors <b>do not</b> form a basis (they are coplanar: one is a linear combination of the other two).",
   ve_base_q: (u, v, w) => `Do the vectors u = ${u}, v = ${v}, and w = ${w} form a basis for space?`,
-  ve_tet_s: (ab, ac, ad, det, pl, P, mi, M, mm, am, eq, r) => `AB = ${ab}, AC = ${ac}, and AD = ${ad}. [AB, AC, AD] = ${det}; by the rule of Sarrus, the positive terms are ${pl} = ${P} and the negative terms are ${mi} = ${M}; the value is ${mm}. V = (1/6)·|[AB, AC, AD]| = ${am}/6 ${eq} <b>${r}</b> units³.`,
+  ve_tet_s: (ab, ac, ad, det, pl, P, mi, M, mm, am, eq, r) => `AB = ${ab}, AC = ${ac}, and AD = ${ad}. [AB, AC, AD] = ${det}; by the rule of Sarrus, the positive terms are ${pl} = ${P} and the negative terms are ${mi} = ${M}; the value is ${mm}. V = (1/6)·|[AB, AC, AD]| = ${am}/6 ${eq} <b>${r}</b> ${un(r)}³.`,
   ve_par_q: (u, v) => `Find the area of the parallelogram determined by u = ${u} and v = ${v} (to the nearest hundredth).`,
-  ve_par_s: (w, a, r, exact) => `Area = |u × v|, with u × v = ${w}: |u × v| = ${exact ? `<b>${a}</b>` : `${a} ≈ <b>${dec(r)}</b>`} units².`,
+  ve_par_s: (w, a, r, exact) => `Area = |u × v|, with u × v = ${w}: |u × v| = ${exact ? `<b>${a}</b>` : `${a} ≈ <b>${dec(r)}</b>`} ${un(exact ? a : dec(r))}².`,
   ve_mix_q: (u, v, w) => `Find the scalar triple product [u, v, w], given u = ${u}, v = ${v}, and w = ${w}.`,
   ve_vol_q: (u, v, w) => `Find the volume of the parallelepiped determined by u = ${u}, v = ${v}, and w = ${w}.`,
-  ve_mix_s: (m, vol, det, pl, P, mi, M, diff) => `[u, v, w] = u · (v × w) is the determinant with u, v, and w as its rows: ${det}. By the rule of Sarrus, the positive terms are ${pl} = ${P} and the negative terms are ${mi} = ${M}. ` + (vol ? `[u, v, w] = ${diff} = ${neg(m)}. The volume is its absolute value: <b>${Math.abs(m)}</b> units³.` : `[u, v, w] = ${diff} = <b>${neg(m)}</b>.`),
+  ve_mix_s: (m, vol, det, pl, P, mi, M, diff) => `[u, v, w] = u · (v × w) is the determinant with u, v, and w as its rows: ${det}. By the rule of Sarrus, the positive terms are ${pl} = ${P} and the negative terms are ${mi} = ${M}. ` + (vol ? `[u, v, w] = ${diff} = ${neg(m)}. The volume is its absolute value: <b>${Math.abs(m)}</b> ${un(Math.abs(m))}³.` : `[u, v, w] = ${diff} = <b>${neg(m)}</b>.`),
   ve_cop_q: (u, v, w) => `Are the vectors u = ${u}, v = ${v}, and w = ${w} coplanar?`,
   ve_cop_o: ["Yes", "No"],
   ve_cop_s: (m, det, pl, P, mi, M) => `Their scalar triple product is the determinant ${det}. By the rule of Sarrus, the positive terms are ${pl} = ${P} and the negative terms are ${mi} = ${M}; the value is ${neg(m)}. ` + (m ? "Since it is not 0, the vectors <b>are not</b> coplanar." : "Since it is 0, the vectors <b>are</b> coplanar (one is a linear combination of the other two)."),
@@ -98,7 +100,7 @@ const T = {
   pm_rpl_q: (r, pl) => `Find the angle between the line ℓ: ${r} and the plane ${pl}, in degrees (to the nearest tenth).`,
   pm_rpl_s: (u, v, dt, nu, nv, d, m, r) => `Direction vector of the line: d = ${u}; normal vector of the plane: n = ${v}. d · n = ${dt}; |d| = ${nu} and |n| = ${nv}. The angle with the plane is the complement of the angle between d and n, so you use the sine: sin α = |d · n|/(|d|·|n|) = ${d}/${m}, and α ≈ <b>${r}°</b>.`,
   pm_tri_q: (A, B, C) => `Find the area of the triangle with vertices A${A}, B${B}, and C${C} (to the nearest hundredth).`,
-  pm_tri_s: (ab, ac, cr, a, eq, r) => `AB = B − A = ${ab} and AC = C − A = ${ac} (terminal point minus initial point). AB × AC = ${cr}, with magnitude ${a}. Area = ½·|AB × AC| = ½·${a} ${eq} <b>${r}</b> units².`,
+  pm_tri_s: (ab, ac, cr, a, eq, r) => `AB = B − A = ${ab} and AC = C − A = ${ac} (terminal point minus initial point). AB × AC = ${cr}, with magnitude ${a}. Area = ½·|AB × AC| = ½·${a} ${eq} <b>${r}</b> ${un(r)}².`,
   pm_pl_name: pl => `the plane π: ${pl}`,
   pm_r_name: r => `the line ℓ: ${r}`,
   pm_pj_q: (sym, P, what) => `Find ${sym ? "the <b>reflection</b> of the point P" + P + " across" : "the <b>orthogonal projection</b> of the point P" + P + " onto"} ${what}.`,
@@ -111,10 +113,10 @@ const T = {
   pm_pc_qr: ` Find the point R on ℓ₁ that is closest to ℓ₂ (the foot of the common perpendicular on ℓ₁).`,
   pm_pc_qs: ` Find the point S on ℓ₂ that is closest to ℓ₁ (the foot of the common perpendicular on ℓ₂).`,
   pm_pc_qd: ` Find the distance between them by finding the common perpendicular (to the nearest hundredth).`,
-  pm_pc_s: (r, s, AB, e1, e2, l, m, R0, S0, RS) => `General points: R on ℓ₁ (${r}) and S on ℓ₂ (${s}). RS = S − R = AB + μv − λu, with AB = ${AB}. RS must be perpendicular to both direction vectors: RS · u = 0 and RS · v = 0, which, after expanding, give ${e1} and ${e2}. Solving: λ = ${l} and μ = ${m}, so R = <b>${R0}</b> and S = <b>${S0}</b>. The common perpendicular is the line RS, with direction vector RS = ${RS}.`,
+  pm_pc_s: (r, s, AB, e1, e2, l, m, R0, S0, RS) => `Let A be the point of ℓ₁ with λ = 0 and u its direction vector; let B be the point of ℓ₂ with μ = 0 and v its direction vector. General points: R on ℓ₁ (${r}) and S on ℓ₂ (${s}). RS = S − R = AB + μv − λu, with AB = ${AB}. RS must be perpendicular to both direction vectors: RS · u = 0 and RS · v = 0, which, after expanding, give ${e1} and ${e2}. Solving: λ = ${l} and μ = ${m}, so R = <b>${R0}</b> and S = <b>${S0}</b>. The common perpendicular is the line RS, with direction vector RS = ${RS}.`,
   pm_pc_d: (a, eq, r) => ` The distance is |RS| = ${String(a) === String(r) ? "" : `${a} ${eq} `}<b>${r}</b>.`,
   pm_tet_q: (A, B, C, D) => `Find the volume of the tetrahedron with vertices A${A}, B${B}, C${C}, and D${D} (to the nearest hundredth if it is not exact).`,
-  pm_tet_s: (m, r, exact) => `V = (1/6)·|[AB, AC, AD]| = ${m}/6 ${exact ? "=" : "≈"} <b>${dec(r)}</b> units³.`,
+  pm_tet_s: (m, r, exact) => `V = (1/6)·|[AB, AC, AD]| = ${m}/6 ${exact ? "=" : "≈"} <b>${dec(r)}</b> ${un(dec(r))}³.`,
 };
 // Integers of 4+ digits that reach the texts unformatted (√3285…) get a thousands comma, outside the $…$ formulas
 // (as in en/mat12u7.js). S.m12 is shared by three files, so the wrapper only touches this file's own texts.

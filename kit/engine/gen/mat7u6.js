@@ -49,7 +49,7 @@ def("m7.pr.directa", (R, S, H) => {
 });
 def("m7.pr.inversa", (R, S, H) => {
   const P = R.pick(S.m7.pr_inv);
-  const kmh = P.q(1, 1, 1).includes("km/h");
+  const kmh = P.kmh || P.q(1, 1, 1).includes("km/h");   // P.kmh: idiomas sin «km/h» (ru: «км/ч»)
   for (;;) {
     // datos creíbles: velocidades de 60 a 120 km/h y viajes de 2 a 8 horas; el nuevo número, entre un tercio y el triple
     // del primero (y no más de 24), y el resultado al menos 2
@@ -58,8 +58,8 @@ def("m7.pr.inversa", (R, S, H) => {
     for (let d = Math.max(kmh ? 6 : 2, Math.ceil(a / 3)); d <= Math.min(p, 3 * a, kmh ? 12 : 24); d++) if (p % d === 0 && d !== a && p / d !== A && p / d >= 2) divs.push(d);
     if (!divs.length) continue;
     const b = R.pick(divs);
-    if (P.q(1, 1, 1).includes("km/h")) { const s = a * 10, S2 = b * 10; if (p * 10 % S2) continue; return { q: P.q(s, A, S2), kind: "num", ans: rd(s * A / S2, 4), sol: S.m7.pr_inv_s(s, A, S2, s * A, H.dec(rd(s * A / S2, 4))) }; }
-    return { q: P.q(a, A, b), kind: "int", ans: p / b, sol: S.m7.pr_inv_s(a, A, b, p, p / b) };
+    if (kmh) { const s = a * 10, S2 = b * 10; if (p * 10 % S2) continue; return { q: P.q(s, A, S2), kind: "num", ans: rd(s * A / S2, 4), sol: S.m7.pr_inv_s(s, A, S2, s * A, H.dec(rd(s * A / S2, 4)), P) }; }
+    return { q: P.q(a, A, b), kind: "int", ans: p / b, sol: S.m7.pr_inv_s(a, A, b, p, p / b, P) };
   }
 });
 def("m7.pr.tipo", (R, S, H) => {
@@ -99,19 +99,23 @@ def("m7.pc.aumento", (R, S, H) => {
   // En céntimos y con enteros: el precio nuevo tiene que salir exacto, sin medios céntimos
   let c;
   do c = R.int(10, 400) * R.pick([100, 50, 25, 10]); while ((c * f) % 100 !== 0);
-  const x = c / 100, i = f / 100, r = (c * f / 100) / 100;
+  const km = (S.m7.km && S.m7.km["m7.pc.aumento"]) || 1;   // escala del dinero por idioma (ru: ×100, rublos enteros)
+  const x = km === 1 ? c / 100 : c * km / 100, i = f / 100, r = km === 1 ? (c * f / 100) / 100 : c * f * km / 10000;
   const E = v => WA.MATH.eur(v, H);   // importes con dos decimales: 19,90 €
   return { q: S.m7.pc_aum_q(E(x), p, up), kind: "num", ans: r, tol: 0.006, ansHtml: H.money(r), sol: S.m7.pc_aum_s(E(x), H.dec(i), E(r), up) };
 });
 def("m7.pc.iva", (R, S, H) => {
   const p = R.pick(S.m7.pc_iva_p);
-  let x; do x = R.int(10, 300) * 2; while (S.m7.pc_iva_no.includes(x));   // sin los importes de la lección del idioma
+  let x; const km = (S.m7.km && S.m7.km["m7.pc.iva"]) || 1;   // escala del dinero por idioma (ru: rublos)
+  do x = R.int(10, 300) * 2; while (S.m7.pc_iva_no.includes(x * km));
+  x *= km;   // sin los importes de la lección del idioma
   const i = rd(1 + p / 100, 4), r = rd(x * i, 2);   // 4 decimales: tipos como el 5,5 % (fr) dan 1,055
   const E = v => WA.MATH.eur(v, H);
   return { q: S.m7.pc_iva_q(E(x), p), kind: "num", ans: r, tol: 0.006, ansHtml: H.money(r), sol: S.m7.pc_aum_s(E(x), H.dec(i), E(r), true) };
 });
 def("m7.pc.original", (R, S, H) => {
-  const p = R.pick([10, 20, 25, 30, 40, 50, 60, 75]), x = R.int(2, 40) * 4 * 5, i = rd(1 - p / 100, 2), y = rd(x * i, 2);
+  const km = (S.m7.km && S.m7.km["m7.pc.original"]) || 1, rg = (S.m7.rng && S.m7.rng["m7.pc.original"]) || [2, 40];   // opcional por idioma (ru)
+  const p = R.pick([10, 20, 25, 30, 40, 50, 60, 75]), x = R.int(rg[0], rg[1]) * 4 * 5 * km, i = rd(1 - p / 100, 2), y = rd(x * i, 2);
   const E = v => WA.MATH.eur(v, H);
   return { q: S.m7.pc_orig_q(E(y), p), kind: "num", ans: x, tol: 0.006, ansHtml: H.money(x), sol: S.m7.pc_orig_s(E(y), H.dec(i), E(x)) };
 });

@@ -62,7 +62,7 @@ Object.assign(S, {
     (what, V, p, sol) => `${cap(what)} de ${V} mL contient ${p} % vol ${de(sol)}. Quel volume ${de(sol)}, en millilitres, contient-il?`,
     (s, w) => `À 20 °C, on peut dissoudre au maximum 36 g de sel dans 100 g d’eau. Tu verses ${s} g de sel dans ${w} g d’eau à 20 °C et tu mélanges. Quelle masse de sel, en grammes, reste non dissoute?`],
   co_s: [(m, V, L, r) => `On convertit le volume en litres: ${V} mL = ${L} L. C<sub>m</sub> = m / V = ${m} / ${L} = <b>${r} g/L</b>`,
-    (ms, md, tot, r) => `Masse de la solution = masse du soluté + masse du solvant = ${ms} + ${md} = ${tot} g. Pourcentage massique = ${ms} / ${tot} × 100 = <b>${r} %</b>`,
+    (ms, md, tot, r) => `Masse de la solution = masse du soluté + masse du solvant = ${ms} + ${md} = ${tot} g. Pourcentage massique = ${ms} / ${tot} × 100 % = <b>${r} %</b>`,
     (c, V, L, r) => `On convertit le volume en litres: ${V} mL = ${L} L. On isole la masse: m = C<sub>m</sub> × V = ${c} × ${L} = <b>${r} g</b>`,
     (p, sol, V, r) => `${p} % vol signifie ${p} mL ${de(sol)} dans 100 mL de mélange. V = ${V} × ${p} / 100 = <b>${r} mL</b>`,
     (w, mx, s, r) => w == 100 ? `Dans 100 g d’eau, on peut dissoudre au maximum 36 g de sel. Il reste ${s} − 36 = <b>${r} g</b> de sel non dissous: la solution est saturée.`
@@ -166,7 +166,7 @@ Object.assign(S, {
     (k, cal, r) => `${k} kcal = ${k} × 1000 = ${cal} cal. ${cal} × 4,18 = <b>${r} J</b>`,
     (W, kW, h, E) => `On convertit la puissance en kilowatts: ${W} W = ${kW} kW. E = P × Δt = ${kW} × ${h} = <b>${E} kWh</b>`,
     (W, kW, h, hh, E, c4, c, ex, cm) => `${W} W = ${kW} kW. Durée: Δt = ${h} × 30 = ${hh} h. E = P × Δt = ${kW} × ${hh} = ${E} kWh. Coût: ${E} × 0,20 = ${ex ? "" : c4 + " ≈ "}<b>${cm}</b>`,
-    (Eu, Ein, r, rest) => `Rendement = E<sub>utile</sub> / E<sub>consommée</sub> × 100 = ${Eu} / ${Ein} × 100 = <b>${r} %</b>. Le reste, ${rest} J, est surtout dissipé sous forme d’énergie thermique (chaleur).`],
+    (Eu, Ein, r, rest) => `Rendement = E<sub>utile</sub> / E<sub>consommée</sub> × 100 % = ${Eu} / ${Ein} × 100 % = <b>${r} %</b>. Le reste, ${rest} J, est surtout dissipé sous forme d’énergie thermique (chaleur).`],
   ju_kwh: 0.2,   // prix du kWh dans ju_q[3]/ju_s[3] (tarif Bleu d’EDF, 0,1952 € TTC en 2025 ; le texte l’écrit à la main : « 0,20 € »)
   ju_comida: [["un yaourt", [80, 100, 120]], ["une pomme", [50, 60, 70, 80]], ["une banane", [90, 100, 110]], ["un verre de lait", [120, 130, 150]], ["une barre de céréales", [90, 120, 150]], ["un sandwich", [250, 300, 350, 400]]],
   // [appareil, puissances en W, durées d’utilisation raisonnables]
@@ -333,7 +333,7 @@ Object.assign(S, {
   elemento: {
     q: x => `${cap(x)}: quel type d’élément est-ce?`,
     cats: ["Métal", "Non-métal", "Gaz noble"],
-    why: ["Il est à gauche ou au centre du tableau périodique: il est brillant et conduit bien la chaleur et l’électricité.", "Il est en haut à droite du tableau périodique: il n’est pas brillant et conduit mal la chaleur et l’électricité.", "Il est dans la dernière colonne du tableau périodique: il ne se combine presque jamais avec d’autres éléments."],
+    why: ["Il est à gauche ou au centre du tableau périodique: il est brillant et conduit bien la chaleur et l’électricité.", "Il est en haut à droite du tableau périodique: en général, il n’est pas brillant et conduit mal la chaleur et l’électricité.", "Il est dans la dernière colonne du tableau périodique: il ne se combine presque jamais avec d’autres éléments."],
     items: [["le sodium (Na)", 0], ["le fer (Fe)", 0], ["le calcium (Ca)", 0], ["l’aluminium (Al)", 0], ["le cuivre (Cu)", 0], ["l’oxygène (O)", 1], ["le chlore (Cl)", 1], ["le soufre (S)", 1], ["le carbone (C)", 1], ["l’azote (N)", 1],
       ["l’hélium (He)", 2], ["le néon (Ne)", 2], ["l’argon (Ar)", 2]],
     find: null,
@@ -462,17 +462,17 @@ S.MQ = {
   barra_q: (L, Rr, d) => `Avec une barre de ${L} m utilisée comme levier du premier genre, tu veux soulever une pierre de poids ${Rr} N. Si le point d’appui est à ${d} m de la pierre, quelle force, en newtons, dois-tu exercer à l’autre extrémité?`,
   barra_s: (L, d, bP, Rr, r, m, ex) => `Les bras de levier se mesurent à partir du point d’appui: d<sub>r</sub> = ${d} m et d<sub>m</sub> = ${L} − ${d} = ${bP} m. Loi du levier: F<sub>m</sub> × ${bP} = ${Rr} × ${d} = ${m}. On divise les deux membres par ${bP}: F<sub>m</sub> = ${m} / ${bP} ${ex ? "=" : "≈"} <b>${r} N</b>.`,
   polea_q: (Rr, movil) => `Quelle force, en newtons, faut-il exercer pour monter un seau de poids ${Rr} N avec une poulie ${movil ? "mobile" : "fixe"}? (On néglige le poids de la poulie.)`,
-  polea_s: (Rr, movil) => movil ? `La poulie mobile monte avec la charge, qui est suspendue à deux brins de corde; chacun en supporte la moitié: F<sub>m</sub> = ${Rr} / 2 = <b>${Rr / 2} N</b>.` : `La poulie fixe ne réduit pas la force: F<sub>m</sub> = F<sub>r</sub> = <b>${Rr} N</b>. Elle change seulement sa direction (il est plus commode de tirer vers le bas).`,
+  polea_s: (Rr, movil) => movil ? `La poulie mobile monte avec la charge, qui est suspendue à deux brins de corde; chacun en supporte la moitié: F<sub>m</sub> = ${Rr} / 2 = <b>${Rr / 2} N</b>.` : `La poulie fixe ne réduit pas la force: F<sub>m</sub> = F<sub>r</sub> = <b>${Rr} N</b>. Elle change seulement son sens (il est plus commode de tirer vers le bas).`,
   cuerda_q: (Rr, movil, h) => `Tu montes un seau de poids ${Rr} N à ${h} m de hauteur avec une poulie ${movil ? "mobile" : "fixe"}. Combien de mètres de corde dois-tu tirer?`,
   cuerda_s: (movil, h) => movil ? `Avec la poulie mobile, la force à exercer est deux fois plus petite, mais il faut tirer deux fois plus de corde: 2 × ${h} = <b>${2 * h} m</b>. Ce que l’on gagne en force, on le perd en déplacement.` : `Avec la poulie fixe, la longueur de corde tirée est égale à la hauteur dont monte le seau: <b>${h} m</b>.`,
-  cargas: ["un tonneau", "une caisse à outils", "un lave-linge", "un sac de ciment"],
+  cargas: ["un tonneau", "une caisse à outils", "une armoire", "un sac de ciment"],
   plano_q: (w, Rr, h, L) => `Il faut monter ${w} de poids ${Rr} N jusqu’à une hauteur de ${h} m par une rampe de ${L} m. Sans frottement, quelle force, en newtons, faut-il exercer?`,
   plano_s: (Rr, h, L, r, ex) => `F = F<sub>r</sub> × h / L = ${Rr} × ${h} / ${L} ${ex ? "=" : "≈"} <b>${r} N</b>. On pousse avec moins de force, mais sur un trajet plus long.`,
   rampa_q: (Rr, h, F) => `Pour monter une charge de poids ${Rr} N à ${h} m de hauteur, tu ne peux pousser qu’avec une force de ${F} N. Sans frottement, quelle longueur, en mètres, doit avoir la rampe?`,
   rampa_s: (Rr, h, F, L, m) => `On remplace par les valeurs dans F = F<sub>r</sub> × h / L: ${F} = ${Rr} × ${h} / L, c’est-à-dire ${F} = ${m} / L. Par quel nombre faut-il diviser ${m} pour obtenir ${F}? L = ${m} / ${F} = <b>${L} m</b>. Plus la rampe est longue, moins il faut de force.`,
   // [question, options (la bonne d’abord), explication]
   conceptos: [
-    ["À quoi sert une poulie fixe?", ["À changer la direction de la force", "À exercer une force deux fois plus petite", "À créer de l’énergie"], "Avec une poulie fixe, on exerce la <b>même force</b>, mais dans une direction plus commode, par exemple en tirant vers le bas."],
+    ["À quoi sert une poulie fixe?", ["À changer le sens de la force", "À exercer une force deux fois plus petite", "À créer de l’énergie"], "Avec une poulie fixe, on exerce la <b>même force</b>, mais dans un sens plus commode, par exemple en tirant vers le bas."],
     ["Si un levier te permet de soulever une charge en exerçant une force plus petite…", ["Ta main doit parcourir un trajet plus long", "Tu économises du travail et de l’énergie", "La charge pèse moins lourd"], "Ce que l’on gagne en force, on le perd en <b>déplacement</b>: les machines ne créent pas d’énergie."],
     ["Pourquoi les routes de montagne montent-elles en lacets?", ["Parce qu’une rampe plus longue et moins raide demande moins de force", "Parce que le chemin est ainsi plus court", "Parce qu’ainsi il n’y a pas de frottement"], "C’est un plan incliné: plus il est long, <b>moins il faut de force</b> (F = F<sub>r</sub> × h / L), même si le chemin est plus long."],
     ["Dans un levier, à partir d’où mesure-t-on les bras de levier?", ["À partir du point d’appui", "À partir de l’extrémité de la barre", "À partir du milieu de la barre"], "Chaque bras de levier est la distance entre sa force et le <b>point d’appui</b>."],

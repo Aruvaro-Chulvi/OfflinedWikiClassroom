@@ -16,7 +16,7 @@ Object.assign(S, {
   ],
   dc_per_q: f => `Escribe el periodo de la expresión decimal de <b>${f}</b> (solo las cifras que se repiten).`,
   dc_per_s: (f, dec, p, n, d, rests, r, ante) => `Hago la división ${n} : ${d}. Los restos van saliendo así: ${rests.join(", ")}… y vuelve a salir el ${r}: al repetirse un resto, se repiten las cifras. ` +
-    `${f} = ${dec}…${ante ? (ante.length > 1 ? ` Las cifras ${ante} van antes del periodo (anteperiodo).` : ` La cifra ${ante} va antes del periodo (anteperiodo).`) : ""} Las cifras que se repiten son <b>${p}</b>.` +
+    `${f} = ${dec}…${ante ? (ante.length > 1 ? ` Las cifras ${ante} van antes del periodo (anteperiodo).` : ` La cifra ${ante} va antes del periodo (anteperiodo).`) : ""} ${p.length === 1 ? "La cifra que se repite es" : "Las cifras que se repiten son"} <b>${p}</b>.` +
     (p[0] === "0" ? " El 0 forma parte del periodo: no es anteperiodo." : ""),
   // Cambios de unidad (m7.dec.unidades)
   met_fam: [
@@ -66,6 +66,6 @@ Object.assign(S, {
     { q: (t, n) => `Una cinta de ${t} m se corta en ${n} trozos iguales. ¿Cuánto mide cada trozo, en metros?`, k: "div",
       s: (t, n, r) => `Dividimos: ${t} : ${n} = <b>${r}</b> m.` },
   ],
-  dc_units: ["cuadernos", "bolígrafos", "entradas", "helados"],
+  dc_units: ["cuadernos", "bolígrafos", "postales", "helados"],
 });
 })();

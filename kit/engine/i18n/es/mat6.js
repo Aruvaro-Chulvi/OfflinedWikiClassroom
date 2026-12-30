@@ -2,6 +2,8 @@
 "use strict";
 (function () {
 const G = window.WA.I18N.es.gen;
+const uno = (n, u) => String(n) === "1" ? u.replace("goles", "gol").replace(/(\p{L})s$/u, "$1") : u;   // la unidad, en singular con el 1: gol, cromo, página
+const pl = (...a) => window.WA.MATH.pl(...a);   // 1 paso, 3 pasos
 const S = G.m6 = G.m6 || {};
 
 // m6.series
@@ -26,9 +28,9 @@ S.PA = {
   fig: n => `figura ${n}`,
   intro: (q, ps) => `Con palillos se hace una fila de ${q} ${q === "casitas" ? "pegadas" : "pegados"}: con 1, 2 y 3 ${q} se usan ${ps} palillos.`,
   cuantos_q: (n, q) => `¿Cuántos palillos hacen falta para una fila de ${n} ${q}?`,
-  cuantos_s: (f, p, n, r, q) => `La primera figura usa ${f} palillos y cada una nueva comparte un palillo con la anterior, así que solo añade ${p}. Regla: 1 palillo de salida y ${p} por cada figura: 1 + ${p} × ${n} = <b>${r}</b>. (También: ${f} + ${p} × ${n - 1} = ${r}).`,
+  cuantos_s: (f, p, n, r, q) => `La primera figura usa ${f} palillos y cada una nueva comparte un palillo con la anterior, así que solo añade ${p}. Regla: 1 palillo de salida y ${p} por cada figura: 1 + ${p} × ${n} = <b>${r}</b> palillos. (También: ${f} + ${p} × ${n - 1} = ${r}).`,
   cuantas_q: (P, q) => `Con ${P} palillos, ¿${q === "casitas" ? "cuántas" : "cuántos"} ${q} se forman en la fila?`,
-  cuantas_s: (p, n, P) => `Regla: palillos = 1 + ${p} × n. Deshacemos: ${P} − 1 = ${P - 1} y ${P - 1} : ${p} = <b>${n}</b>. Compruebo: 1 + ${p} × ${n} = ${P}.`,
+  cuantas_s: (p, n, P, q) => `Regla: palillos = 1 + ${p} × n. Deshacemos: ${P} − 1 = ${P - 1} y ${P - 1} : ${p} = <b>${n}</b> ${q}. Compruebo: 1 + ${p} × ${n} = ${P}.`,
   regla: (a, b) => a ? `${a} + ${b} × n` : `${b} × n`,
   regla_q: q => `Si n es el número de ${q}, ¿qué regla da el número de palillos?`,
   regla_s: (f, p, q) => `Cada figura nueva añade ${p} palillos, y hay 1 palillo de salida: <b>1 + ${p} × n</b>. Compruebo con n = 1: 1 + ${p} = ${f}. (${f} × n contaría dos veces los palillos que se comparten).`,
@@ -67,14 +69,14 @@ S.RZ = {
   bald_q: n => `Con ${n} baldosas cuadradas quieres formar el cuadrado más grande posible. ¿Cuántas baldosas tendrá cada lado? ¿Cuántas sobrarán?`,
   fb: ["Baldosas por lado", "Sobran"],
   tanteo: (n, d, dd, d1, dd1) => `${n} se sale de la tabla: tanteo con las decenas. ${d} × ${d} = ${dd} y ${d1} × ${d1} = ${dd1}, así que la raíz está entre ${d} y ${d1}. `,
-  s: (n, r, q, r1, q1, rest, ctx, big) => `${big ? "Pruebo" : "Busco en la tabla dos cuadrados seguidos"}: ${r} × ${r} = ${q} cabe en ${n}, y ${r1} × ${r1} = ${q1} ya se pasa. Raíz entera: <b>${r}</b>. Resto: ${n} − ${q} = <b>${rest}</b>${ctx ? " baldosas" : ""}. Compruebo: ${q} + ${rest} = ${n}.`,
+  s: (n, r, q, r1, q1, rest, ctx, big) => `${big ? "Pruebo" : "Busco en la tabla dos cuadrados seguidos"}: ${r} × ${r} = ${q} cabe en ${n}, y ${r1} × ${r1} = ${q1} ya se pasa. Raíz entera: <b>${r}</b>. Resto: ${n} − ${q} = <b>${rest}</b>${ctx ? rest === 1 ? " baldosa" : " baldosas" : ""}. Compruebo: ${q} + ${rest} = ${n}.`,
 };
 
 // m6.pot10
 S.P10 = {
   calc_q: e => `Calcula <b>${e}</b>.`,
   nat_s: (a, p, k, r) => `${p} es un 1 seguido de ${k} ceros: multiplicar por ${p} es añadir ${k} ceros a ${a}. Resultado: <b>${r}</b>.`,
-  dec_s: (k, dd, z, r) => `La coma se mueve ${k} lugares a la derecha: ${dd.length === 1 ? "1 lugar pasa por el " + dd[0] : dd.length + " lugares pasan por el " + dd.join(" y el ")}${z ? ` y en ${z === 1 ? "el otro pongo un 0" : "los otros " + z + " pongo ceros"}` : ""} → <b>${r}</b>.`,
+  dec_s: (k, dd, z, r) => `La coma se mueve ${pl(k, "lugar", "lugares")} a la derecha: ${dd.length === 1 ? "1 lugar pasa por el " + dd[0] : dd.length + " lugares pasan por el " + dd.join(" y el ")}${z ? ` y en ${z === 1 ? "el otro pongo un 0" : "los otros " + z + " pongo ceros"}` : ""} → <b>${r}</b>.`,
   abr_q: N => `¿Cómo se escribe abreviado el número <b>${N}</b>, con un número entre 1 y 10 por una potencia de 10?`,
   abr_s: (sig, m, N, k, good) => sig === 1
     ? `Delante va un número entre 1 y 10: el ${m}. Para volver a ${N} hay que añadirle ${k} ceros, es decir, multiplicar por 10<sup>${k}</sup>: <b>${good}</b>.`
@@ -104,28 +106,28 @@ S.PA2 = {
   compra_s: (n1, p1, n2, p2, tot, B, v, wrong, wv, o2) => `Primero, lo que cuesta todo: ${n1} × ${p1} + ${n2} × ${p2} = ${tot} €. La vuelta es ${B} − ${tot} = ${v} €: hay que restar todo junto, con paréntesis: <b>${B} − (${n1} × ${p1} + ${n2} × ${p2})</b>. Sin paréntesis, ${wrong} = ${wv}: se sumarían los ${o2} en vez de restarse.`,
   reparto: [["cromos", "amigos"], ["canicas", "amigos"], ["caramelos", "primos"]],
   rep_q: (a, b, c, o) => `Tienes ${a} ${o[0]}, te regalan ${b} más y repartes todos a partes iguales entre ${c} ${o[1]}. ¿Qué expresión calcula cuántos recibe cada uno?`,
-  rep_s: (a, b, c, s, q, o) => `Primero se juntan todos: ${a} + ${b} = ${s}; después se reparten: ${s} : ${c} = ${q} ${o[0]} cada uno. La suma va primero, entre paréntesis: <b>(${a} + ${b}) : ${c}</b>. (Sin paréntesis, solo se repartirían los ${b} del regalo.)`,
+  rep_s: (a, b, c, s, q, o) => `Primero se juntan todos: ${a} + ${b} = ${s}; después se reparten: ${s} : ${c} = ${q} ${o[0]} cada uno. La suma va primero, entre paréntesis: <b>(${a} + ${b}) : ${c}</b>. (Sin paréntesis, solo se ${b === 1 ? "repartiría lo" : `repartirían los ${b}`} del regalo.)`,
 };
 
 // m6.enteros
 const UG = { u: "grados", sube: "subo", v: x => `${x} °C` }, UP = { u: "plantas", sube: "subo", v: x => String(x) === "0" ? "planta 0 (la de la calle)" : `planta ${x}` };
 S.EN = {
   grados: UG, plantas: UP,
-  temp_q: (s, up, c) => `A primera hora el termómetro marca ${s} °C y la temperatura ${up ? "sube" : "baja"} ${c} grados. ¿Qué temperatura hay ahora (en °C)?`,
-  asc_q: (s, up, c) => `Estás en la planta ${s} de un edificio y ${up ? "subes" : "bajas"} ${c} plantas en el ascensor. ¿En qué planta estás ahora? (Los sótanos son plantas negativas.)`,
-  cruza_up: (s, ds, c, r, U) => `De ${s} a 0 subo ${ds} ${U.u}; me quedan ${c} − ${ds} = ${r} por subir: <b>${U.v(r)}</b>.`,
-  noCruza_up: (s, c, r, U) => r === "0" ? `Desde ${s}, subo ${c} ${U.u} y llego justo al 0: <b>${U.v(r)}</b>.` : `Desde ${s} subo ${c} ${U.u} y todavía no llego al 0: quedo ${r.slice(1)} por debajo, en <b>${U.v(r)}</b>.`,
-  cruza_down: (s, c, rest, r, U) => `De ${s} a 0 bajo ${s} ${U.u}; me quedan ${c} − ${s} = ${rest} por bajar: <b>${U.v(r)}</b>.`,
-  noCruza_down: (s, c, r, U) => r === 0 ? `De ${s} bajo ${c} ${U.u} y llego justo al 0: <b>${U.v(r)}</b>.` : `${s} − ${c} = ${r}: no llego a bajar del 0. <b>${U.v(r)}</b>.`,
-  bajo_cero: (s, c, as, ar, r, U) => `Ya estoy por debajo del 0, en ${s}: si bajo ${c} ${U.u} más, quedo ${as} + ${c} = ${ar} por debajo del 0: <b>${U.v(r)}</b>.`,
+  temp_q: (s, up, c) => `A primera hora el termómetro marca ${s} °C y la temperatura ${up ? "sube" : "baja"} ${pl(c, "grado", "grados")}. ¿Qué temperatura hay ahora (en °C)?`,
+  asc_q: (s, up, c) => `Estás en la planta ${s} de un edificio y ${up ? "subes" : "bajas"} ${pl(c, "planta", "plantas")} en el ascensor. ¿En qué planta estás ahora? (Los sótanos son plantas negativas.)`,
+  cruza_up: (s, ds, c, r, U) => `De ${s} a 0 subo ${ds} ${uno(ds, U.u)}; me ${c - ds === 1 ? "queda" : "quedan"} ${c} − ${ds} = ${r} por subir: <b>${U.v(r)}</b>.`,
+  noCruza_up: (s, c, r, U) => r === "0" ? `Desde ${s}, subo ${c} ${uno(c, U.u)} y llego justo al 0: <b>${U.v(r)}</b>.` : `Desde ${s} subo ${c} ${uno(c, U.u)} y todavía no llego al 0: quedo ${r.slice(1)} por debajo, en <b>${U.v(r)}</b>.`,
+  cruza_down: (s, c, rest, r, U) => `De ${s} a 0 bajo ${s} ${uno(s, U.u)}; me ${c - s === 1 ? "queda" : "quedan"} ${c} − ${s} = ${rest} por bajar: <b>${U.v(r)}</b>.`,
+  noCruza_down: (s, c, r, U) => r === 0 ? `De ${s} bajo ${c} ${uno(c, U.u)} y llego justo al 0: <b>${U.v(r)}</b>.` : `${s} − ${c} = ${r}: no llego a bajar del 0. <b>${U.v(r)}</b>.`,
+  bajo_cero: (s, c, as, ar, r, U) => `Ya estoy por debajo del 0, en ${s}: si bajo ${c} ${uno(c, U.u)} más, quedo ${as} + ${c} = ${ar} por debajo del 0: <b>${U.v(r)}</b>.`,
   sitios: ["un pueblo de la montaña", "una ciudad del norte", "el patio del colegio", "un refugio de la sierra"],
   dif_q: (sitio, M, m) => `En ${sitio}, la temperatura máxima de ayer fue ${M} °C y la mínima, ${m} °C. ¿Cuántos grados de diferencia hubo?`,
-  dif_s: (m, am, M, r) => `De ${m} a 0 hay ${am} grados y de 0 a ${M}, otros ${M}: ${am} + ${M} = <b>${r}</b> grados.`,
-  dif2_s: (m, M, am, aM, r) => `Las dos están bajo cero: de ${m} a ${M} se sube ${am} − ${aM} = <b>${r}</b> grados.`,
+  dif_s: (m, am, M, r) => `De ${m} a 0 hay ${pl(am, "grado", "grados")} y de 0 a ${M}, ${M === 1 ? "otro" : `otros ${M}`}: ${am} + ${M} = <b>${r}</b> grados.`,
+  dif2_s: (m, M, am, aM, r) => `Las dos están bajo cero: de ${m} a ${M} se sube ${am} − ${aM} = <b>${r}</b> ${uno(r, "grados")}.`,
   gasto_q: (a, g) => `Tienes ${a} € y compras algo que cuesta ${g} € (tu hermana te presta lo que falta). ¿Qué número entero indica ahora tu dinero? (Lo que debes es negativo.)`,
   gasto_s: (a, g, d, r) => `Con tus ${a} € llegas al 0; te faltan ${g} − ${a} = ${d} €, que debes: ${a} − ${g} = <b>${r}</b> (debes ${d} €).`,
   deuda_q: (d, g) => `Debes ${d} € a un amigo y te dan ${g} € de paga. Después de devolverle lo que puedas, ¿qué número entero indica tu dinero? (Si todavía debes, es negativo.)`,
-  deuda_s: (d, g, r) => `Con ${d} € pagas la deuda y llegas al 0; te quedan ${g} − ${d} = <b>${r}</b> €.`,
+  deuda_s: (d, g, r) => `Con ${d} € pagas la deuda y llegas al 0; te ${r === 1 ? "queda" : "quedan"} ${g} − ${d} = <b>${r}</b> €.`,
   deuda2_s: (d, g, rest, r) => `Con los ${g} € pagas parte de la deuda, pero todavía debes ${d} − ${g} = ${rest} €: <b>${r}</b>.`,
   sub_q: (d, u) => `Un submarino está a ${d} m de profundidad y sube ${u} m. ¿En qué número está ahora, si el nivel del mar es el 0? (Escribe el número entero.)`,
   sub_s: (d, u, rest, r) => `Sigue bajo el agua: ${d} − ${u} = ${rest} m de profundidad, es decir, <b>${r}</b>.`,
@@ -136,9 +138,9 @@ S.EN = {
 // m6.opuesto y m6.entcomp
 S.OP = {
   abs_q: n => `Calcula el valor absoluto: <b>|${n}|</b>`,
-  abs_s: (n, a) => `El valor absoluto es la distancia al 0, sin signo: ${n} está a ${a} pasos del 0, así que |${n}| = <b>${a}</b>.`,
+  abs_s: (n, a) => `El valor absoluto es la distancia al 0, sin signo: ${n} está a ${pl(a, "paso", "pasos")} del 0, así que |${n}| = <b>${a}</b>.`,
   op_q: n => `¿Cuál es el opuesto de <b>${n}</b>?`,
-  op_s: (n, o, a) => `El opuesto tiene el mismo valor absoluto (${a}) y el signo contrario: el opuesto de ${n} es <b>${o}</b>. Juntos dan 0: si subes ${a} pisos y después bajas ${a}, vuelves a donde estabas.`,
+  op_s: (n, o, a) => `El opuesto tiene el mismo valor absoluto (${a}) y el signo contrario: el opuesto de ${n} es <b>${o}</b>. Juntos dan 0: si subes ${pl(a, "piso", "pisos")} y después bajas ${a}, vuelves a donde estabas.`,
   mas_q: (a, b) => `¿Cuál de estos dos números tiene mayor valor absoluto?`,
   mas_s: (a, aa, b, ab, w) => `|${a}| = ${aa} y |${b}| = ${ab}: está más lejos del 0 el <b>${w}</b>.`,
 };
@@ -157,11 +159,11 @@ S.BA = {
 };
 Object.assign(S.BA, {
   veces_q: (p1, p2, tot, [obj, f], vez, who) => `Entre ${p1} y ${p2} tienen ${tot} ${obj}. ${p2} tiene ${vez} que ${p1}. ${cu(f, obj)} tiene ${who}?`,
-  veces_s: (p1, p2, k, tot, x, kx) => `Dibujo las barras: ${p1}, 1 barra; ${p2}, ${k} barras iguales. En total, ${k + 1} barras = ${tot} → 1 barra = ${tot} : ${k + 1} = ${x}. ${p1} tiene <b>${x}</b> y ${p2}, ${k} × ${x} = <b>${kx}</b>.`,
+  veces_s: (p1, p2, k, tot, x, kx, c) => `Dibujo las barras: ${p1}, 1 barra; ${p2}, ${k} barras iguales. En total, ${k + 1} barras = ${tot} → 1 barra = ${tot} : ${k + 1} = ${x}. ${p1} tiene <b>${x}</b> ${c[0]} y ${p2}, ${k} × ${x} = <b>${kx}</b> ${c[0]}.`,
   mas_q: (p1, p2, tot, [obj, f], d, who) => `Entre ${p1} y ${p2} tienen ${tot} ${obj}. ${p1} tiene ${d} más que ${p2}. ${cu(f, obj)} tiene ${who}?`,
-  mas_s: (p1, p2, tot, d, x, xd) => `Dibujo dos barras iguales y a la de ${p1} le añado un trozo de ${d}. Si quito ese trozo, quedan ${tot} − ${d} = ${tot - d} en dos barras iguales: ${tot - d} : 2 = ${x}. ${p2} tiene <b>${x}</b> y ${p1}, ${x} + ${d} = <b>${xd}</b>.`,
+  mas_s: (p1, p2, tot, d, x, xd, c) => `Dibujo dos barras iguales y a la de ${p1} le añado un trozo de ${d}. Si quito ese trozo, quedan ${tot} − ${d} = ${tot - d} en dos barras iguales: ${tot - d} : 2 = ${x}. ${p2} tiene <b>${x}</b> ${c[0]} y ${p1}, ${x} + ${d} = <b>${xd}</b> ${c[0]}.`,
   dif_q: (p1, p2, [obj, f], vez, dif) => `${p2} tiene ${vez} de ${obj} que ${p1}, y ${dif} más que ${p1}. ${cu(f, obj)} tiene ${p1}?`,
-  dif_s: (p1, p2, k, dif, x, kx) => k === 2 ? `La barra de ${p2} son 2 barras como la de ${p1}: la diferencia es justo 1 barra, así que la barra de ${p1} vale ${dif}. ${p1} tiene <b>${x}</b> (y ${p2}, 2 × ${x} = ${kx}).` : `La barra de ${p2} son ${k} barras como la de ${p1}. La diferencia son ${k} − 1 = ${k - 1} barras = ${dif} → 1 barra = ${dif} : ${k - 1} = <b>${x}</b>. (${p2} tiene ${k} × ${x} = ${kx}.)`,
+  dif_s: (p1, p2, k, dif, x, kx, c) => k === 2 ? `La barra de ${p2} son 2 barras como la de ${p1}: la diferencia es justo 1 barra, así que la barra de ${p1} vale ${dif}. ${p1} tiene <b>${x}</b> ${c[0]} (y ${p2}, 2 × ${x} = ${kx}).` : `La barra de ${p2} son ${k} barras como la de ${p1}. La diferencia son ${k} − 1 = ${k - 1} barras = ${dif} → 1 barra = ${dif} : ${k - 1} = <b>${x}</b> ${c[0]}. (${p2} tiene ${k} × ${x} = ${kx}.)`,
 });
 
 // m6.grandes (números de 9 y 10 cifras; L.words solo llega a 999 999 999)
@@ -191,12 +193,12 @@ S.GR = {
 // m6.distancia
 S.DS = {
   dist_q: (a, b) => `¿Cuántas unidades hay entre <b>${a}</b> y <b>${b}</b> en la recta numérica?`,
-  dist_s: (a, da, b, d) => `${a} y ${b} están a distintos lados del 0, así que se suman sus distancias al 0: de ${a} a 0 hay ${da} y de 0 a ${b}, otras ${b}: ${da} + ${b} = <b>${d}</b> unidades.`,
-  distN_s: (a, b, da, db, d) => `${a} y ${b} están los dos a la izquierda del 0, a ${da} y a ${db} de él: se restan, ${da} − ${db} = <b>${d}</b> unidades.`,
-  distP_s: (a, b, d) => `${a} y ${b} están los dos a la derecha del 0: se restan, ${b} − ${a} = <b>${d}</b> unidades.`,
+  dist_s: (a, da, b, d) => `${a} y ${b} están a distintos lados del 0, así que se suman sus distancias al 0: de ${a} a 0 hay ${da} y de 0 a ${b}, ${b === 1 ? "1 más" : `otras ${b}`}: ${da} + ${b} = <b>${d}</b> unidades.`,
+  distN_s: (a, b, da, db, d) => `${a} y ${b} están los dos a la izquierda del 0, a ${da} y a ${db} de él: se restan, ${da} − ${db} = <b>${d}</b> ${d === 1 ? "unidad" : "unidades"}.`,
+  distP_s: (a, b, d) => `${a} y ${b} están los dos a la derecha del 0: se restan, ${b} − ${a} = <b>${d}</b> ${d === 1 ? "unidad" : "unidades"}.`,
   rana_q: (s, c, right) => `Una rana está en el ${s} y da ${c} saltos de una unidad hacia la ${right ? "derecha" : "izquierda"}. ¿En qué número cae?`,
   der: "derecha", izq: "izquierda", sale: "sale",
-  cruza: (s, z, c, r, dir) => `De ${s} al 0 hay ${z === 1 ? "1 salto" : z + " saltos"} hacia la ${dir}; le quedan ${c} − ${z} = ${c - z} más: cae en el <b>${r}</b>.`,
+  cruza: (s, z, c, r, dir) => `De ${s} al 0 hay ${z === 1 ? "1 salto" : z + " saltos"} hacia la ${dir}; le ${c - z === 1 ? "queda" : "quedan"} ${c} − ${z} = ${c - z} más: cae en el <b>${r}</b>.`,
   acerca: (s, c, dir, ds, dr, r) => dr === 0 ? `Desde ${s}, ${c} saltos hacia la ${dir} la llevan justo al <b>0</b>.` : `Desde ${s}, ${c} saltos hacia la ${dir} la acercan al 0 sin llegar: queda a ${ds} − ${c} = ${dr} del 0, en el <b>${r}</b>.`,
   sigue: (s, c, dir, ds, d, r) => `Desde ${s}, ${c} saltos hacia la ${dir} la alejan del 0: queda a ${ds} + ${c} = ${d} unidades de él, en el <b>${r}</b>.`,
 };
@@ -214,7 +216,7 @@ S.CR = {
     10: (n, ok) => `Entre 10: acaba en ${String(n).slice(-1)} → <b>${ok ? "sí" : "no"}</b> (tiene que acabar en 0).`,
   },
   hueco_q: (x, d) => `¿Qué cifras pueden ir en el hueco para que <b>${x.replace("_", "□")}</b> sea divisible entre ${d}? (Escríbelas todas, separadas por comas.)`,
-  hueco39_s: (st, s0, d, ans) => `Sumo las cifras que hay: ${st} = ${s0}. Con la cifra del hueco, la suma tiene que ser múltiplo de ${d}: valen <b>${ans}</b>.`,
+  hueco39_s: (st, s0, d, ans) => `Sumo las cifras que hay: ${st} = ${s0}. Con la cifra del hueco, la suma tiene que ser múltiplo de ${d}: ${/,/.test(ans) ? "valen" : "vale"} <b>${ans}</b>.`,
   hueco_s: { 2: "Para ser divisible entre 2 tiene que acabar en cifra par: <b>0, 2, 4, 6, 8</b>.", 5: "Para ser divisible entre 5 tiene que acabar en 0 o en 5: <b>0, 5</b>.", 10: "Para ser divisible entre 10 tiene que acabar en 0: <b>0</b>." },
 };
 
@@ -294,9 +296,9 @@ S.FF = {
   cant: (fr, tot, r1, each, r0, x, u) => `Y ${fr} de ${tot} = ${tot} : ${r1} × ${r0} = ${each} × ${r0} = <b>${x}</b> ${u}.`,
   ctx: [
     { q: (cd, ab) => `En una clase, ${cd} de los alumnos comen en el comedor y, de ellos, ${ab} toman fruta de postre.`, f: "¿Qué fracción de toda la clase toma fruta?",
-      n: (t, cd, ab) => `En una clase de ${t} alumnos, ${cd} comen en el comedor y, de ellos, ${ab} toman fruta de postre. ¿Cuántos alumnos toman fruta?`, u: "alumnos" },
+      n: (t, cd, ab) => `En ${t > 32 ? "un colegio" : "una clase"} de ${t} alumnos, ${cd} comen en el comedor y, de ellos, ${ab} toman fruta de postre. ¿Cuántos alumnos toman fruta?`, u: "alumnos" },
     { q: (cd, ab) => `Después de una fiesta, la parte de tarta que ha sobrado es ${cd}. Al día siguiente te comes ${ab} de lo que sobró.`, f: "¿Qué fracción de la tarta entera te has comido?",
-      n: (t, cd, ab) => `Una tarta está cortada en ${t} trozos iguales. Después de una fiesta, la parte que ha sobrado es ${cd} de la tarta, y al día siguiente te comes ${ab} de lo que sobró. ¿Cuántos trozos te has comido?`, u: "trozos" },
+      n: (t, cd, ab) => t > 24 ? `Para la fiesta del colegio se cortaron varias tartas en ${t} trozos iguales. Después de la fiesta han sobrado ${cd} de los trozos, y al día siguiente se comen ${ab} de lo que sobró. ¿Cuántos trozos se comen al día siguiente?` : `Una tarta está cortada en ${t} trozos iguales. Después de una fiesta, la parte que ha sobrado es ${cd} de la tarta, y al día siguiente te comes ${ab} de lo que sobró. ¿Cuántos trozos te has comido?`, u: "trozos" },
     { q: (cd, ab) => `En un huerto, ${cd} del terreno son tomateras y ${ab} de las tomateras son de tomates cherry.`, f: "¿Qué fracción del huerto son tomates cherry?",
       n: (t, cd, ab) => `Un huerto mide ${t} m². ${may(cd)} del terreno son tomateras y ${ab} de las tomateras son de tomates cherry. ¿Cuántos m² son de tomates cherry?`, u: "m²" },
   ],
@@ -322,14 +324,14 @@ S.FP = {
     { q: (t, f1, f2) => `Una ruta tiene ${t} km. El primer día recorres ${f1} y el segundo, ${f2}.`, u: "km", nq: "¿Cuántos kilómetros te faltan?", fq: "¿Qué fracción de la ruta te falta?" },
     { q: (t, f1, f2) => `En un álbum caben ${t} cromos. Pegas ${f1} en enero y ${f2} en febrero.`, u: "cromos", nq: "¿Cuántos cromos te faltan para llenarlo?", fq: "¿Qué fracción del álbum te falta?" },
   ],
-  t1_s: (f1, t, b, a, x, f2, d, c, y, q, u) => `Las dos fracciones son del mismo total. ${f1} de ${t} = ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${u}. ${f2} de ${t} = ${t} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${u}. Quedan ${t} − ${x} − ${y} = <b>${q}</b> ${u}.`,
-  t1_f: (q, t, f, fs, irr) => `Quedan ${q} de ${t}: ${irr ? `<b>${f}</b>` : `${f} = <b>${fs}</b> (simplificando)`}.`,
+  t1_s: (f1, t, b, a, x, f2, d, c, y, q, u) => `Las dos fracciones son del mismo total. ${f1} de ${t} = ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${uno(x, u)}. ${f2} de ${t} = ${t} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${uno(y, u)}. ${q === 1 ? "Queda" : "Quedan"} ${t} − ${x} − ${y} = <b>${q}</b> ${uno(q, u)}.`,
+  t1_f: (q, t, f, fs, irr) => `${q === 1 ? "Queda" : "Quedan"} ${q} de ${t}: ${irr ? `<b>${f}</b>` : `${f} = <b>${fs}</b> (simplificando)`}.`,
   c2: [
     { q: (t, f1, f2) => `Tienes ${t} €. Gastas ${f1} en un cómic y ${f2} de lo que te queda en un balón. ¿Cuántos euros te quedan?`, u: "€", max: 120 },
     { q: (t, f1, f2) => `Un depósito tiene ${t} litros de agua. Se gasta ${f1} del agua y después ${f2} de lo que quedaba. ¿Cuántos litros quedan?`, u: "L", max: 900 },
     { q: (t, f1, f2) => `Un libro tiene ${t} páginas. Lees ${f1} el lunes y ${f2} de lo que te queda el martes. ¿Cuántas páginas te quedan por leer?`, u: "páginas", max: 360 },
   ],
-  t2_s: (f1, t, b, a, x, r, f2, d, c, y, q, u) => `Primero, ${f1} del total: ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${u}; quedan ${t} − ${x} = ${r} ${u}. Después, ${f2} <b>de lo que queda</b> (no del total): ${r} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${u}. Quedan ${r} − ${y} = <b>${q}</b> ${u}.`,
+  t2_s: (f1, t, b, a, x, r, f2, d, c, y, q, u) => `Primero, ${f1} del total: ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${uno(x, u)}; ${r === 1 ? "queda" : "quedan"} ${t} − ${x} = ${r} ${uno(r, u)}. Después, ${f2} <b>de lo que queda</b> (no del total): ${r} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${uno(y, u)}. ${q === 1 ? "Queda" : "Quedan"} ${r} − ${y} = <b>${q}</b> ${uno(q, u)}.`,
   c3: [
     { q: (f, p) => `En una ruta en bicicleta has recorrido ${f} del camino, que son ${p} km. ¿Cuántos kilómetros tiene la ruta?`, u: "km", max: 12 },
     { q: (f, p) => `Has pegado ${p} cromos, que son ${f} del álbum. ¿Cuántos cromos tiene el álbum completo?`, u: "cromos", max: 15 },
@@ -343,13 +345,13 @@ S.FP = {
 // m6.decdiv
 S.DD = {
   q: (D, n) => `Calcula <b>${D} : ${n}</b>.`,
-  vasos_q: (d, D) => `¿Cuántos vasos de ${d} litros se llenan con ${D} litros de zumo?`,
+  vasos_q: (d, D) => `¿Cuántos vasos de ${d} litros se llenan con ${D} ${uno(D, "litros")} de zumo?`,
   caso: ["La división no es exacta: pongo la coma en el cociente y sigo añadiendo ceros al resto.", "El dividendo tiene coma: pongo la coma en el cociente al bajar la primera cifra decimal.", "El divisor tiene coma: multiplico los dos por 10 o por 100 hasta quitársela."],
   mult: (kd, p, D, Dp, d, n) => `El divisor tiene ${kd} ${kd === 1 ? "cifra decimal" : "cifras decimales"}: multiplico los dos por ${p}: ${D} × ${p} = ${Dp} y ${d} × ${p} = ${n}. Ahora divido ${Dp} : ${n}:`,
   ds_ent: (ip, n, q, r) => `${ip} : ${n} = ${q}, resto ${r}.`,
   ds_cero: (ip, n) => `${ip} : ${n} no cabe: escribo 0 en el cociente.`,
   ds_paso: (first, isDec, dig, cur, n, qi, r) => `${isDec ? `Bajo el ${dig}${first ? " (la primera cifra decimal) y pongo la coma en el cociente" : ""}` : `${first ? "Pongo la coma en el cociente y añado" : "Añado"} un 0 al resto`}: ${cur} : ${n} = ${qi}, resto ${r}.`,
-  fin: (D, n, q) => `${D} : ${n} = <b>${q}</b>.`,
+  fin: (D, n, q, vasos) => `${D} : ${n} = <b>${q}</b>${vasos ? " vasos" : ""}.`,
 };
 
 // m6.fdp
@@ -414,7 +416,7 @@ S.IN = {
     { q: (a, A, b) => `En un refugio hay comida para que ${a} personas coman ${A} días. ¿Para cuántos días habría si fueran ${b} personas?`, a: [2, 10], A: [3, 20], mas: m => m ? "más personas → menos días" : "menos personas → más días", prod: "raciones de comida", u: "días" },
   ],
   hmed: (u, h) => ` ${u} (${h} h y 30 min)`,
-  s: (mas, a, A, P, prod, b, r) => `Inversa: ${mas}. El producto se mantiene: ${a} × ${A} = ${P} (${prod}). Con ${b}: ${P} : ${b} = <b>${r}</b>.`,
+  s: (mas, a, A, P, prod, b, r) => `Inversa: ${mas}. El producto se mantiene: ${a} × ${A} = ${P} (${prod}). Con ${b}: ${P} : ${b} = <b>${r.replace(/^1 (día|hora)s$/, "1 $1")}</b>.`,
 };
 S.PT = {
   q: s => `¿Qué relación hay entre estas magnitudes?<br><i>${s}</i>`,
@@ -445,10 +447,10 @@ S.TB = {
 S.AU = {
   objs: [["una mochila", 20, 60], ["unas zapatillas", 30, 90], ["un balón", 10, 40], ["una camiseta", 10, 30], ["un videojuego", 30, 70], ["unos auriculares", 20, 80], ["una bici", 100, 300], ["un patinete", 80, 250]],
   desc_q: (obj, P, p) => `${may(obj)} ${/^un(o|a)s /.test(obj) ? "cuestan" : "cuesta"} ${P} € y ${/^un(o|a)s /.test(obj) ? "tienen" : "tiene"} un ${p} % de descuento. ¿Cuánto pagas?`,
-  desc_s: (p, q, pc, P, r, dsc) => `Con un ${p} % de descuento pagas el 100 − ${p} = ${q} % del precio: ${pc} × ${P} = <b>${r} €</b>. (O bien: el ${p} % de ${P} son ${dsc} €, y ${P} − ${dsc} = ${r} €.)`,
+  desc_s: (p, q, pc, P, r, dsc) => `Con un ${p} % de descuento pagas el 100 − ${p} = ${q} % del precio: ${pc} × ${P} = <b>${r} €</b>. (O bien: el ${p} % de ${P} ${String(dsc) === "1" ? "es" : "son"} ${dsc} €, y ${P} − ${dsc} = ${r} €.)`,
   subidas: [["el abono de la piscina", 20, 60], ["la entrada del cine", 6, 12], ["la cuota del club de fútbol", 20, 50], ["el alquiler de una bici por un día", 8, 20], ["la excursión de fin de curso", 20, 40]],
   aum_q: (obj, P, p) => `${may(obj)} costaba ${P} € y sube un ${p} %. ¿Cuánto cuesta ahora?`,
-  aum_s: (p, q, pc, P, r, i) => `Si sube un ${p} %, pagas el 100 + ${p} = ${q} % de lo que costaba: ${pc} × ${P} = <b>${r} €</b>. (O bien: el ${p} % de ${P} son ${i} €, y ${P} + ${i} = ${r} €.)`,
+  aum_s: (p, q, pc, P, r, i) => `Si sube un ${p} %, pagas el 100 + ${p} = ${q} % de lo que costaba: ${pc} × ${P} = <b>${r} €</b>. (O bien: el ${p} % de ${P} ${String(i) === "1" ? "es" : "son"} ${i} €, y ${P} + ${i} = ${r} €.)`,
   iva: [["una bici", 21, 120, 400], ["un patinete", 21, 80, 300], ["unos auriculares", 21, 20, 90], ["una consola", 21, 150, 400], ["una mochila", 21, 20, 60], ["un libro", 4, 10, 30], ["la comida en un restaurante", 10, 20, 80]],
   iva_no: (P, p) => (P === 150 || P === 200) && p === 21,   // los precios de la lección
   iva_q: (obj, P, p) => `${may(obj)} ${/^un(o|a)s /.test(obj) ? "cuestan" : "cuesta"} ${P} € sin IVA. Con un IVA del ${p} %, ¿cuánto se paga?`,
@@ -468,7 +470,7 @@ S.DN = {
   para: ["regalos", "cromos", "el cine", "chucherías"],
   aho_q: (P, a) => `Recibes ${P} € de paga al mes y decides ahorrar el ${a} % nada más recibirla. ¿Cuántos euros ahorras al mes?`,
   pre_q: (P, a, o, c) => `Tu paga es de ${P} € al mes. Primero ahorras el ${a} % y después gastas el ${o} % en ocio. ¿Cuántos euros te quedan para ${c}?`,
-  pre_s: (sa, so, P, va, vo, vr, rest, a, o) => `Ahorro: ${sa}. Ocio: ${so}. Te quedan ${P} − ${va} − ${vo} = <b>${vr} €</b> (el 100 − ${a} − ${o} = ${rest} % de la paga).`,
+  pre_s: (sa, so, P, va, vo, vr, rest, a, o) => `Ahorro: ${sa}. Ocio: ${so}. Te ${vr === 1 ? "queda" : "quedan"} ${P} − ${va} − ${vo} = <b>${vr} €</b> (el 100 − ${a} − ${o} = ${rest} % de la paga).`,
   objs: [["un balón", 15, 35], ["unos patines", 30, 70], ["un juego de mesa", 18, 45], ["unos auriculares", 20, 60], ["un libro", 12, 25]],
   plan_q: (o, C, h, s) => `Quieres comprar ${o} de ${C} €. ${h ? `Ya tienes ${h} € en la hucha y ahorras` : "Ahorras"} ${s} € cada semana. ¿Cuántas semanas necesitas para reunir el dinero?`,
   falta: (C, h, F) => `Te faltan ${C} − ${h} = ${F} €. `,
@@ -494,8 +496,8 @@ S.HO = {
   mas_m_c: (s, m, h, mm, mr, r) => `${s} + ${m} min = ${h} h ${mm} min, y ${mm} min = 1 h ${mr} min: <b>${r}</b>.`,
   dec_q: x => `¿Cuántos minutos son <b>${x} h</b>?`,
   dec_s: (x, w, wm, f, fm, r) => `${w ? `${w} h = ${w} × 60 = ${wm} min. ` : ""}${f === 0.5 ? "0,5 h es media hora" : f === 0.25 ? "0,25 h es un cuarto de hora" : "0,75 h son tres cuartos de hora"}: ${w ? `${fm} min. En total, ${wm} + ${fm} = <b>${r} min</b>.` : `<b>${r} min</b>.`}${f === 0.5 ? ` (¡No son ${w ? w + " h " : ""}50 min!)` : ""}`,
-  r24_q: s => `¿Cómo se escriben ${s} en el reloj de 24 horas?`,
-  dice: { m: (h, m) => `las ${h}:${m} de la mañana`, t: (h, m) => `las ${h}:${m} de la tarde`, n: (h, m) => `las ${h}:${m} de la noche`, md: (h, m) => `las 12:${m} del mediodía`, mn: (h, m) => `las 12:${m} de la noche`},
+  r24_q: s => `¿Cómo se ${s.startsWith("la ") ? "escribe" : "escriben"} ${s} en el reloj de 24 horas?`,
+  dice: { m: (h, m) => `${h === 1 ? "la" : "las"} ${h}:${m} de la mañana`, t: (h, m) => `${h === 1 ? "la" : "las"} ${h}:${m} de la tarde`, n: (h, m) => `las ${h}:${m} de la noche`, md: (h, m) => `las 12:${m} del mediodía`, mn: (h, m) => `las 12:${m} de la noche`},
   r24_s: {
     m: g => `Por la mañana, la hora no cambia: <b>${g}</b>.`,
     t: g => `Por la tarde se suman 12 a las horas: <b>${g}</b>.`,
@@ -535,7 +537,7 @@ S.CV = {
   cml_q: x => `¿Cuántos litros son <b>${x} cm³</b>?`,
   cml_s: (x, r) => `1000 cm³ = 1 dm³ = 1 L, así que divido entre 1000: ${x} : 1000 = <b>${r} L</b>.`,
   gran: ["una piscina", "un depósito de agua", "una cisterna", "un estanque"],
-  m3_q: (o, x) => `En ${o} caben ${x} m³ de agua. ¿Cuántos litros son?`,
+  m3_q: (o, x) => `En ${o} ${String(x) === "1" ? "cabe" : "caben"} ${x} m³ de agua. ¿Cuántos litros son?`,
   m3_s: (x, r) => `1 m³ = 1000 dm³ = 1000 L, así que multiplico por 1000: ${x} × 1000 = <b>${r} L</b>.`,
   dep_q: (a, b, c) => `Un depósito mide ${a} m × ${b} m × ${c} m. ¿Cuántos litros caben?`,
   dep_s: (m, v, l) => `Volumen = ${m} m³. Como 1 m³ = 1000 L: ${v} × 1000 = <b>${l} L</b>.`,
@@ -623,14 +625,14 @@ S.MV = {
 S.ME = {
   ctx: [["Goles que ha marcado el equipo en cada partido", 0, 6, " goles"], ["Notas de los exámenes de Lucía", 4, 10, ""], ["Puntos de una jugadora de baloncesto en cada partido", 2, 24, " puntos"], ["Minutos que tarda Hugo en llegar al colegio cada día", 8, 25, " minutos"], ["Libros que ha leído cada alumno del grupo este trimestre", 0, 9, " libros"]],
   q: (c, d) => `${c}: <b>${d}</b>. ¿Cuál es la media?`,
-  s: (sum, s, n, m, u) => `Sumo todos los datos: ${sum} = ${s}. Divido entre cuántos hay (${n}): ${s} : ${n} = <b>${m}</b>${u}.`,
+  s: (sum, s, n, m, u) => `Sumo todos los datos: ${sum} = ${s}. Divido entre cuántos hay (${n}): ${s} : ${n} = <b>${m}</b>${uno(m, u)}.`,
 };
 S.RG = {
   ctx: [["Goles marcados en cada partido del recreo", 0, 8, " goles"], ["Notas de la clase en un examen", 1, 10, ""], ["Estaturas de un grupo de amigos, en cm", 128, 165, " cm"], ["Puntos de un equipo en cada partido", 10, 60, " puntos"]],
   q: (c, d) => `${c}: <b>${d}</b>. ¿Cuál es el rango?`,
   s: (mx, mn, r, u) => `El mayor es ${mx} y el menor, ${mn}: rango = ${mx} − ${mn} = <b>${r}</b>${u}.`,
   temp_q: d => `Temperaturas mínimas de una semana en un pueblo de montaña, en °C: <b>${d}</b>. ¿Cuál es el rango?`,
-  temp_s: (mx, mn, amn, r) => `La más alta es ${mx} °C y la más baja, ${mn} °C. De ${mn} a 0 hay ${amn} grados y de 0 a ${mx}, otros ${mx}: rango = ${amn} + ${mx} = <b>${r}</b> grados.`,
+  temp_s: (mx, mn, amn, r) => `La más alta es ${mx} °C y la más baja, ${mn} °C. De ${mn} a 0 hay ${pl(amn, "grado", "grados")} y de 0 a ${mx}, ${mx === 1 ? "otro" : `otros ${mx}`}: rango = ${amn} + ${mx} = <b>${r}</b> grados.`,
 };
 S.TV = {
   q: v => `¿De qué tipo es la variable estadística <b>${v}</b>?`,
@@ -660,7 +662,7 @@ S.ES = {
   q: (e, N) => `${e.a(N)}. ¿Cuántas veces esperas que salga ${e.w}, más o menos?`,
   s: (p, n, d, N, r) => `Con la regla de Laplace, la probabilidad es ${p}: sale ${n === 1 ? "1" : n} de cada ${d} veces. En ${N} veces: ${N} : ${d}${n > 1 ? ` × ${n}` : ""} = <b>${r}</b>, más o menos. (Puede salir alguna vez más o menos; cuantas más veces lo hagas, más se acerca la frecuencia relativa a ${p}.)`,
   fr_q: (e, M, o) => `${e.a(M)}, y ${o} de esas veces sale ${e.w}. ¿Cuál es la frecuencia relativa de ese resultado, en forma decimal?`,
-  fr_s: (o, M, r, p, pd) => `Frecuencia relativa = ${o} : ${M} = <b>${r}</b>. Es un número cercano a la probabilidad de Laplace, ${p} ≈ ${pd}: con más lanzamientos se acercaría todavía más.`,
+  fr_s: (o, M, r, p, pd, e) => `Frecuencia relativa = ${o} : ${M} = <b>${r}</b>. Es un número cercano a la probabilidad de Laplace, ${p} ${e} ${pd}: con más lanzamientos se acercaría todavía más.`,
 };
 
 // m6.casos y m6.suceso

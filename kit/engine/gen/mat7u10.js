@@ -53,7 +53,7 @@ def("m7.ar.regular", (R, S, H) => {
   const n = R.pick([5, 6]), l = R.int(4, 20), a = rd(l / (2 * Math.tan(Math.PI / n)), 1), p = n * l, r = rd(p * a / 2, 2);
   const cx = 110, cy = 85, rr = 65, pts = Array.from({ length: n }, (_, i) => { const t = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / n + (n === 6 ? 0 : 0); return [+(cx + rr * Math.cos(t)).toFixed(1), +(cy + rr * Math.sin(t)).toFixed(1)]; });
   const m = [(pts[1][0] + pts[2][0]) / 2, (pts[1][1] + pts[2][1]) / 2];
-  const body = poly(pts) + dash(cx, cy, m[0], m[1]) + `<circle cx="${cx}" cy="${cy}" r="3" fill="${C.dark}"/>` + lbl((pts[1][0] + pts[2][0]) / 2 + 30, (pts[1][1] + pts[2][1]) / 2 + 14, cm(H, l)) + lbl((cx + m[0]) / 2 - 4, (cy + m[1]) / 2 - 6, cm(H, a), C.red, "end");
+  const body = poly(pts) + dash(cx, cy, m[0], m[1]) + `<circle cx="${cx}" cy="${cy}" r="3" fill="${C.dark}"/>` + lbl((pts[1][0] + pts[2][0]) / 2 + 30, (pts[1][1] + pts[2][1]) / 2 + 14, cm(H, l)) + lbl((cx + m[0]) / 2 + 14, cy - 9, cm(H, a), C.red, "end");
   return { q: S.m7.ar_area_q(S.m7.ar_fig[n === 6 ? "hex" : "pent"]) + "<br>" + fig(body, 260, 170), kind: "num", ans: r, tol: 0.01, sol: S.m7.ar_reg_s(n, l, H.dec(a), p, H.dec(r)) };
 });
 def("m7.ar.compuesta", (R, S, H) => {

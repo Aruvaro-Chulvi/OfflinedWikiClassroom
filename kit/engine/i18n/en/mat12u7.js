@@ -2,6 +2,7 @@
 "use strict";
 (function () {
 const G = window.WA.I18N.en.gen;
+const un = v => String(v) === "1" ? "unit" : "units";   // 1 unit², 2 units²
 const S = G.m12 = G.m12 || {};
 const H = () => window.WA.H;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
@@ -35,7 +36,7 @@ const T = {
   lc_e_q: e => `The limit ${e} is an indeterminate form of type 1<sup>∞</sup>, and it equals e<sup>L</sup>. What is L?`,
   lc_e_s: (g, L) => `Use the formula for e: the limit is e<sup>L</sup> with L = lim g·(f − 1), where f is the base and g is the exponent. g·(f − 1) = ${g}. So <b>L = ${L}</b>.`,
   lc_as_eq: f => `What horizontal asymptotes does ${f} have? Enter the value of y as x → +∞ and as x → −∞.`,
-  lc_as_es: (a, b, c, bc) => `As x → +∞, eˣ grows without bound: divide the numerator and the denominator by eˣ, and (${a} + ${b.startsWith("−") ? `(${b})` : b}·e<sup>−x</sup>)/(1 + ${c}·e<sup>−x</sup>) → ${a}: asymptote <b>y = ${a}</b>. As x → −∞, eˣ → 0: (0 + ${b.startsWith("−") ? `(${b})` : b})/(0 + ${c}) = ${bc}: asymptote <b>y = ${bc}</b>. Study each side separately.`,
+  lc_as_es: (a, b, c, bc) => `As x → +∞, eˣ grows without bound: divide the numerator and the denominator by eˣ, and ${b === "0" ? a : `(${a} + ${b.startsWith("−") ? `(${b})` : b}·e<sup>−x</sup>)`}/(1 + ${c === 1 ? "" : c + "·"}e<sup>−x</sup>) → ${a}: asymptote <b>y = ${a}</b>. As x → −∞, eˣ → 0: (0 + ${b.startsWith("−") ? `(${b})` : b})/(0 + ${c}) = ${bc}: asymptote <b>y = ${bc}</b>. Study each side separately.`,
   lc_as_oq: f => `The function ${f} has a slant asymptote y = mx + b. Find m and b.`,
   lc_as_os: (m, n, y, div, den) => `${m} and ${n}. The asymptote is <b>${y}</b>. (Shortcut: by division, ${div}, and the remainder divided by ${den} approaches 0.)`,
   lc_as_rq: (f, s) => `The function ${f} has a slant asymptote y = mx + b as x → ${s}. Find m and b.`,
@@ -65,9 +66,9 @@ const T = {
   dv_nsol_q: e => `How many real solutions does the equation ${e} have?`,
   dv_nsol_s: (m3, m, mm, fa, mp, fb, three, q) => `Let f(x) = x³ − ${m3}x ${q}: f′(x) = 3x² − ${m3} equals 0 only at x = ${mm} and x = ${mp}. By Rolle's Theorem, between two zeros of f there would be a zero of f′, so f has <b>at most 3</b> zeros, one in each interval (−∞, ${mm}), (${mm}, ${mp}), and (${mp}, +∞). f(${mm}) = ${fa} and f(${mp}) = ${fb}. ` + (three ? `f(${mm}) &gt; 0 &gt; f(${mp}), and f goes from −∞ to +∞: by Bolzano's Theorem, there is a zero in each interval. <b>3 solutions</b>.` : `Both have the same sign, so f changes sign on only one of the intervals (Bolzano's Theorem) and is never 0 on the others (it is monotonic on each one): <b>1 solution</b>.`),
   dv_tvm_q: (f, a, b) => `For ${f} on [${a}, ${b}], find the point c guaranteed by the Mean Value Theorem.`,
-  dv_tvm_s: (a, b, chord, m, fd, eq, c, extra) => `Hypotheses: f is a polynomial, so it is continuous on [${a}, ${b}] and differentiable on (${a}, ${b}). Slope of the secant line: (f(${b}) − f(${a}))/(${b} − ${a.startsWith("−") ? `(${a})` : a}) = ${chord} = ${m}. Since ${fd}, look for c with f′(c) = ${m}: ${eq} → <b>c = ${c}</b>, which is in (${a}, ${b}).${extra ? " " + extra : ""}`,
+  dv_tvm_s: (a, b, chord, m, fd, eq, c, extra, e = "=") => `Hypotheses: f is a polynomial, so it is continuous on [${a}, ${b}] and differentiable on (${a}, ${b}). Slope of the secant line: (f(${b}) − f(${a}))/(${b} − ${a.startsWith("−") ? `(${a})` : a}) = ${chord} = ${m}. Since ${fd}, look for c with f′(c) = ${m}: ${eq} → <b>c ${e} ${c}</b>, which is in (${a}, ${b}).${extra ? " " + extra : ""}`,
   dv_tvm_par: "(For a parabola, c is always the midpoint of the interval.)",
-  dv_tvm_cub: (b, c) => `(The negative root, −${c}, is outside the interval.)`,
+  dv_tvm_cub: (b, c) => `(The negative root, c ≈ −${c}, is outside the interval.)`,
   dv_dec: " (Round to two decimal places if the answer isn't exact.)",
   dv_tvm_raiz: (a, b, chord, m, sc, c) => `Hypotheses: √x is continuous on [${a}, ${b}] and differentiable on (${a}, ${b}) (it only fails at x = 0, which is not inside). Slope of the secant line: (√${b} − √${a})/(${b} − ${a}) = ${chord} = ${m}. Since f′(x) = 1/(2√x), look for c with 1/(2√c) = ${m}: 2√c = ${m.replace("1/", "")}, √c = ${sc} → <b>c = ${c}</b>, which is in (${a}, ${b}).`,
   dv_rolle_q: (f, a, b) => `The function ${f} satisfies f(${a}) = f(${b}). Find the point c in (${a}, ${b}) guaranteed by Rolle's Theorem.`,
@@ -93,7 +94,7 @@ const T = {
   dv_cajat_q: V => `You want to make a box <b>with a lid</b> that has a square base and a volume of ${n4(V)} cm³, using as little material as possible. What dimensions should it have?`,
   dv_cajat_s: (V, V4, x, V8) => `With side length x and height h: x²h = ${n4(V)}, so h = ${n4(V)}/x². Surface area with the lid: S(x) = 2x² + 4xh = 2x² + ${n4(V4)}/x. S′(x) = 4x − ${n4(V4)}/x² = 0 → x³ = ${n4(V)} → <b>x = ${x} cm</b> and <b>h = ${n4(V)}/${x * x} = ${x} cm</b>: it is a cube. Check: S″(x) = 4 + ${n4(V8)}/x³ &gt; 0, so it is a minimum.`,
   dv_dep_q: (V, pb, pp) => `An open-top tank with a square base must hold ${n4(V)} m³. The material for the base costs $${pb} per m², and the material for the sides costs $${pp} per m². What dimensions minimize the cost?`,
-  dv_dep_s: (V, pb, pp, c4, pb2, x3, x, h, c8) => `With side length x and height h: x²h = ${n4(V)}, so h = ${n4(V)}/x². Cost: C(x) = ${pb}·x² + ${pp}·4xh = ${pb}x² + ${n4(c4)}/x. C′(x) = ${pb2}x − ${n4(c4)}/x² = 0 → x³ = ${n4(c4)}/${pb2} = ${x3} → <b>x = ${x} m</b> and <b>h = ${n4(V)}/${x * x} = ${h} m</b>. Check: C″(x) = ${pb2} + ${n4(c8)}/x³ &gt; 0, so it is a minimum.`,
+  dv_dep_s: (V, pb, pp, c4, pb2, x3, x, h, c8) => `With side length x and height h: x²h = ${n4(V)}, so h = ${n4(V)}/x². Cost: C(x) = ${pb}·x² + ${pp === 1 ? "" : `${pp}·`}4xh = ${pb}x² + ${n4(c4)}/x. C′(x) = ${pb2}x − ${n4(c4)}/x² = 0 → x³ = ${n4(c4)}/${pb2} = ${x3} → <b>x = ${x} m</b> and <b>h = ${n4(V)}/${x * x} = ${h} m</b>. Check: C″(x) = ${pb2} + ${n4(c8)}/x³ &gt; 0, so it is a minimum.`,
   dv_min: "minimum", dv_max: "maximum",
   dv_es1_q: f => `For ${f}, find the x-coordinate of its relative extremum and the x-coordinate of its inflection point.`,
   dv_es1_f: ["Extremum (x)", "Inflection point (x)"],
@@ -148,7 +149,7 @@ const T = {
   id_br_s: (F, b, a, Fb, Fa, d, v, ng) => `Fundamental Theorem of Calculus, Part 2: an antiderivative is ${F}. F(${b}) = ${Fb} and F(${a}) = ${Fa}${ng ? ` (watch the signs when you substitute a negative number!)` : ""}. The integral equals F(${b}) − F(${a}) = ${d} = <b>${v}</b>.`,
   id_abs_s: (c, I, v1, v2, v) => `Remove the absolute value by splitting the integral at x = ${c}, where the expression inside equals 0: to the left it is negative (so change its sign), and to the right it is positive. ${I}. The first integral equals ${v1} and the second equals ${v2} (they are areas of triangles). Total: <b>${v}</b>.`,
   id_trs: [
-    (a, m, r) => `An antiderivative of ${a}/x is ${a}·ln x (on [1, e<sup>${m}</sup>], x is positive). F(e<sup>${m}</sup>) − F(1) = ${a.startsWith("−") ? `(${a})` : a}·${m} − ${a.startsWith("−") ? `(${a})` : a}·0 = <b>${r}</b>, because ln e<sup>${m}</sup> = ${m} and ln 1 = 0.`,
+    (a, m, r) => `An antiderivative of ${a}/x is ${a === "1" ? "" : a === "−1" ? "−" : a + "·"}ln x (on [1, ${m === 1 ? "e" : `e<sup>${m}</sup>`}], x is positive). F(${m === 1 ? "e" : `e<sup>${m}</sup>`}) − F(1) = ${a.startsWith("−") ? `(${a})` : a}·${m} − ${a.startsWith("−") ? `(${a})` : a}·0 = <b>${r}</b>, because ln ${m === 1 ? "e" : `e<sup>${m}</sup>`} = ${m} and ln 1 = 0.`,
     (a, k, r) => `An antiderivative is ${a === 1 ? "" : a}e<sup>${k === 1 ? "" : k}x</sup>${k === 1 ? "" : `/${k}`}. F(1) − F(0) = ${a === 1 ? "" : a}${k === 1 ? "(e − 1)" : `(e<sup>${k}</sup> − 1)/${k}`} ≈ <b>${r}</b>.`,
     (a, half) => `An antiderivative is −${a === 1 ? "" : a}cos x. ${half ? `F(π/2) − F(0) = −${a === 1 ? "" : a}·0 − (−${a === 1 ? "" : a}·1) = <b>${a}</b>` : `F(π) − F(0) = −${a === 1 ? "" : a}·(−1) − (−${a === 1 ? "" : a}·1) = ${a} + ${a} = <b>${2 * a}</b>`}.`,
     () => `Integration by parts (u = x, dv = eˣ dx): an antiderivative is x·eˣ − eˣ = eˣ(x − 1). F(1) − F(0) = e·0 − (1·(−1)) = <b>1</b>.`,
@@ -158,16 +159,16 @@ const T = {
   id_fc_q: (G, x0) => `Let ${G}. Find G′(${x0}).`,
   id_fc_s: (A, Ap, Gp, x0, cnt, v) => `G is a composite function: G(x) = A(x²), with ${A}. By the Fundamental Theorem of Calculus, ${Ap}. By the chain rule, ${Gp}. At x = ${x0}: ${cnt} = <b>${v}</b>.`,
   id_ar_q: f => `Find the area of the region bounded by the curve ${f} and the x-axis.`,
-  id_ar_s: (a, b, I, above, v) => `The curve crosses the x-axis at x = ${a} and x = ${b}, and between them it is ${above ? "above" : "below"} the axis. Evaluate the integral: ${I}. The area is its absolute value: <b>${v}</b> units².`,
+  id_ar_s: (a, b, I, above, v) => `The curve crosses the x-axis at x = ${a} and x = ${b}, and between them it is ${above ? "above" : "below"} the axis. Evaluate the integral: ${I}. The area is its absolute value: <b>${v}</b> ${un(v)}².`,
   id_ar2_q: (f, g) => `Find the area of the region bounded by ${f} and ${g}.`,
-  id_ar2_s: (a, b, I, v) => `They intersect where x² equals the line: x = ${a} and x = ${b}. Between them the line is on top, so integrate “line minus parabola”: ${I} = <b>${v}</b> units².`,
-  id_cub_s: (k, k2, P, h, v, mh) => `x³ − ${k2 === 1 ? "" : k2}x = x(x − ${k})(x + ${k}) crosses the axis at x = −${k}, 0, and ${k}: there are <b>two regions</b>, one above the axis and one below it. An antiderivative is ${P}. From −${k} to 0 the integral equals ${h}, and from 0 to ${k} it equals ${mh}: if you integrated from −${k} to ${k} all at once, you would get 0. Add the absolute values: <b>${v}</b> units².`,
+  id_ar2_s: (a, b, I, v) => `They intersect where x² equals the line: x = ${a} and x = ${b}. Between them the line is on top, so integrate “line minus parabola”: ${I} = <b>${v}</b> ${un(v)}².`,
+  id_cub_s: (k, k2, P, h, v, mh) => `x³ − ${k2 === 1 ? "" : k2}x = x(x − ${k})(x + ${k}) crosses the axis at x = −${k}, 0, and ${k}: there are <b>two regions</b>, one above the axis and one below it. An antiderivative is ${P}. From −${k} to 0 the integral equals ${h}, and from 0 to ${k} it equals ${mh}: if you integrated from −${k} to ${k} all at once, you would get 0. Add the absolute values: <b>${v}</b> ${un(v)}².`,
   id_sen_q: (f, b) => `Find the area of the region bounded by ${f} and the x-axis between x = 0 and x = ${b}.`,
-  id_sen_s: b => `sin x changes sign at every multiple of π: ${b === 1 ? "between 0 and π there is one region, above the axis" : `there are ${b} regions, alternately above and below the axis`}. On each one, |∫sin x dx| = |−cos x| evaluated between its endpoints = 2. Total area: ${b}·2 = <b>${2 * b}</b> units².${b > 1 ? ` (The integral from 0 to ${b}π, without splitting it, would give ${b % 2 ? 2 : 0}.)` : ""}`,
+  id_sen_s: b => `sin x changes sign at every multiple of π: ${b === 1 ? "between 0 and π there is one region, above the axis" : `there are ${b} regions, alternately above and below the axis`}. On each one, |∫sin x dx| = |−cos x| evaluated between its endpoints = 2. Total area: ${b}·2 = <b>${2 * b}</b> ${un(2 * b)}².${b > 1 ? ` (The integral from 0 to ${b}π, without splitting it, would give ${b % 2 ? 2 : 0}.)` : ""}`,
   id_ln_q: (f, x) => `Find the area of the region bounded by ${f}, the x-axis, and the line ${x}.`,
-  id_ln_s: (k, m, r) => `${k === 1 ? "ln x" : `${k} ln x`} equals 0 at x = 1 and is positive to the right: the region goes from 1 to e${m === 1 ? "" : `<sup>${m}</sup>`}. An antiderivative of ln x, using integration by parts, is x ln x − x. Area = ${k === 1 ? "" : `${k}·`}[x ln x − x] evaluated from 1 to e${m === 1 ? "" : `<sup>${m}</sup>`} = ${k === 1 ? "" : `${k}·`}(${m === 1 ? "(e − e)" : "(2e² − e²)"} − (0 − 1)) ${m === 1 ? "=" : "≈"} <b>${r}</b> units².`,
+  id_ln_s: (k, m, r) => `${k === 1 ? "ln x" : `${k} ln x`} equals 0 at x = 1 and is positive to the right: the region goes from 1 to e${m === 1 ? "" : `<sup>${m}</sup>`}. An antiderivative of ln x, using integration by parts, is x ln x − x. Area = ${k === 1 ? "" : `${k}·`}[x ln x − x] evaluated from 1 to e${m === 1 ? "" : `<sup>${m}</sup>`} = ${k === 1 ? "" : `${k}·`}(${m === 1 ? "(e − e)" : "(2e² − e²)"} − (0 − 1)) ${m === 1 ? "=" : "≈"} <b>${r}</b> ${un(r)}².`,
   id_tg_q: p => `Find the area of the region bounded by the parabola y = x², its tangent line at x = ${p}, and the x-axis.`,
-  id_tg_s: (p, tg, half, a1, a2, v) => `Tangent line at x = ${p}: f(${p}) = ${p * p} and f′(${p}) = ${2 * p}, so ${tg}, which crosses the x-axis at x = ${half}. The region goes from 0 to ${p}: it is the area under the parabola, ∫₀<sup>${p}</sup> x² dx = ${a1}, minus the triangle under the tangent line between ${half} and ${p}, whose area is ${a2}. Area: ${a1} − ${a2} = <b>${v}</b> units².`,
+  id_tg_s: (p, tg, half, a1, a2, v) => `Tangent line at x = ${p}: f(${p}) = ${p * p} and f′(${p}) = ${2 * p}, so ${tg}, which crosses the x-axis at x = ${half}. The region goes from 0 to ${p}: it is the area under the parabola, ∫₀<sup>${p}</sup> x² dx = ${a1}, minus the triangle under the tangent line between ${half} and ${p}, whose area is ${a2}. Area: ${a1} − ${a2} = <b>${v}</b> ${un(v)}².`,
   id_par_q: A => `For what value of a &gt; 0 is the area of the region bounded by y = x² and y = ax equal to ${A}?`,
   id_par_s: (A, a3, a) => `x² = ax at x = 0 and x = a, and between them the line is on top: area = ∫₀<sup>a</sup> (ax − x²) dx = a³/2 − a³/3 = a³/6. Setting a³/6 = ${A}, you get a³ = ${a3} and <b>a = ${a}</b>.`,
   id_vol_q: (f, a, b) => `Find the volume of the solid generated by rotating ${f} about the x-axis between x = ${a} and x = ${b}. Write the result as k·π: what is k?`,
@@ -215,7 +216,7 @@ const CD = {
   tabla_s: (k, txt, n, d, r) => `${k === 3 ? "Use the total of its row out of the grand total" : "Look only at the row or the column of what you <b>know</b> (the condition)"}: ${txt} = ${`${n}/${d}` === r ? `<b>${r}</b>` : `${n}/${d} = <b>${r}</b>`}.`,
   aparatos: [["alarms", 1], ["smoke detectors", 0], ["water pumps", 1], ["emergency generators", 0]],
   alarma_q: (w, f, ps) => `A building has ${ps.length} independent ${w}, which fail with probabilities ${and(ps)}. What is the probability that at least one of them works? (Round to four decimal places if necessary.)`,
-  alarma_s: (f, prod, all, r) => `The complement of “at least one works” is “all of them fail.” By independence: P(all fail) = ${prod} = ${all}. P = 1 − ${all} = <b>${r}</b>.`,
+  alarma_s: (f, prod, all, r, e) => `The complement of “at least one works” is “all of them fail.” By independence: P(all fail) = ${prod} = ${all}. P = 1 − ${all} ${e} <b>${r}</b>.`,
   // [what you draw, favorable, total, feminine (Spanish only)]
   extrac: [["two aces from a standard 52-card deck (4 aces)", 4, 52, 0], ["two hearts from a standard 52-card deck (13 hearts)", 13, 52, 0], ["two red marbles from a bag with 5 red marbles and 7 black marbles", 5, 12, 1], ["two strawberry candies from a bag with 6 strawberry candies and 4 lemon candies", 6, 10, 0], ["two face cards (jacks, queens, and kings) from a standard 52-card deck (12 face cards)", 12, 52, 1]],
   extr_q: (w, repl, f) => `What is the probability of drawing ${w}, one after the other, ${repl ? "with replacement (you put the first one back before drawing the second)" : "without replacement (you don't put the first one back)"}? (Fraction a/b.)`,
@@ -224,7 +225,7 @@ const CD = {
   dados_s: (s, list, n, m, r) => `The outcomes with a sum of ${s} are ${list.replace(/\((\d),(\d)\)/g, "($1, $2)")}: ${m} equally likely outcomes. Of these, ${n} ${n === 1 ? "satisfies" : "satisfy"} the condition. P = ${n}/${m}${`${n}/${m}` === r ? "" : ` = ${r}`}.`.replace(/P = ([^.]*)\.$/, "P = <b>$1</b>."),
   dm_u: "P(A ∪ B)", dm_n: "P(neither A nor B)", dm_c: "P(not A | not B)",
   dm_q: (pa, pb, pab, what) => `P(A) = ${pa}, P(B) = ${pb}, and P(A | B) = ${pab}. Find ${what}. (Four decimal places if necessary.)`,
-  dm_s: (w, pa, pb, pab, pi, pu, nn, nb, c) => `First, P(A ∩ B) = P(B)·P(A | B) = ${pb}·${pab} = ${pi}. Then P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${pa} + ${pb} − ${pi} = ${w === 0 ? `<b>${pu}</b>` : pu}.` + (w >= 1 ? ` “Neither A nor B” is the complement of “A or B” (De Morgan's laws): P(not A and not B) = 1 − P(A ∪ B) = 1 − ${pu} = ${w === 1 ? `<b>${nn}</b>` : nn}.` : "") + (w === 2 ? ` And P(not A | not B) = P(not A and not B)/P(not B) = ${nn}/${nb} ≈ <b>${c}</b>.` : ""),
+  dm_s: (w, pa, pb, pab, pi, pu, nn, nb, c, e) => `First, P(A ∩ B) = P(B)·P(A | B) = ${pb}·${pab} = ${pi}. Then P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${pa} + ${pb} − ${pi} = ${w === 0 ? `<b>${pu}</b>` : pu}.` + (w >= 1 ? ` “Neither A nor B” is the complement of “A or B” (De Morgan's laws): P(not A and not B) = 1 − P(A ∪ B) = 1 − ${pu} = ${w === 1 ? `<b>${nn}</b>` : nn}.` : "") + (w === 2 ? ` And P(not A | not B) = P(not A and not B)/P(not B) = ${nn}/${nb} ${e} <b>${c}</b>.` : ""),
   incomp_q: (pa, pb) => `A and B are mutually exclusive events, with P(A) = ${pa} and P(B) = ${pb}. Are they independent?`,
   incomp_s: (pa, pb, pp) => `Since they are mutually exclusive, P(A ∩ B) = 0, but P(A) · P(B) = ${pa} · ${pb} = ${pp} ≠ 0: they are <b>not</b> independent. If one of them happens, you know for sure that the other one didn't.`,
 };

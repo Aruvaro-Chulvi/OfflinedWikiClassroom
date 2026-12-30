@@ -1,0 +1,209 @@
+# Offlined WikiAula — testi generali del file ZIM in italiano (it-IT).
+# (I testi dell’interfaccia usati dal motore sono in engine/i18n/it.js)
+# Tradotto da content/es/site.yaml: stesse chiavi, stessa struttura. Tipografia: «…» senza spazi, trattino –, apostrofo ’,
+# U+00A0 fra numero e unità, percentuale attaccata: 25% (traduccion/it/ENCARGO_IT.md e coordinacion_glosarios.md).
+
+zim:
+  title: Offlined WikiAula
+  description: Corsi interattivi dalla primaria alle superiori, senza Internet
+  long_description: |
+    Offlined WikiAula è un’aula libera: corsi completi per la scuola primaria, la
+    scuola secondaria di primo grado e la scuola secondaria di secondo grado (dalla
+    1ª primaria alla 4ª superiore), con lezioni in stile enciclopedia ed esercizi
+    interattivi che cambiano ogni volta. Ogni lezione ha il suo livello di padronanza;
+    ci sono verifiche per ogni unità, ripassi a distanza di tempo, punti esperienza,
+    serie e traguardi. Funziona in qualsiasi lettore Kiwix; in Offlined i progressi si
+    salvano per ogni persona e Michael Knowledge, l’IA di Offlined, aiuta con gli
+    esercizi.
+  creator: Offlined
+  publisher: Offlined
+  tags: _category:other;education;mathematics;_pictures:yes;_videos:no;_details:yes;_ftindex:yes
+  source: https://www.offlined.org/
+  license: CC BY-SA 4.0
+
+pages_titles:
+  home: Pagina iniziale
+  review: Ripasso
+  progress: I miei progressi
+  about: Informazioni su Offlined WikiAula
+
+# Materie che entrano nel file ZIM (cartelle di content/it, con gli stessi nomi di content/es). Si compilano solo i corsi già
+# tradotti (con curso.yaml o curso.<parte>.yaml in content/it). «fisica-quimica» (anni 8–10) si presenta come due
+# materie: curso.fisica.yaml (Fisica) e curso.quimica.yaml (Chimica), come in russo e in tedesco.
+asignaturas_activas: [matematicas, fisica-quimica, fisica, quimica]
+
+# Lezioni con la didascalia delle figure IN ALTO, come titolo: elenco di id oppure «todas» (tutte).
+pies_en_figura: todas
+
+# Scuole (anni internazionali 1–12, con il loro nome italiano): {n} = anno all’interno della scuola
+etapas:
+  - nombre: Scuola primaria
+    desde: 1
+    hasta: 5
+    curso: "{n}ª primaria"
+  - nombre: Scuola secondaria di primo grado
+    desde: 6
+    hasta: 8
+    curso: "{n}ª media"
+  - nombre: Scuola secondaria di secondo grado
+    desde: 9
+    hasta: 12
+    curso: "{n}ª superiore"
+
+# Aggiunta dopo un titolo che compare in più corsi («Le frazioni (5ª primaria)») e nella pagina iniziale: {c} = nome della classe
+etiqueta_grado: "{c}"
+
+# Titoli che da soli non dicono nulla di una figura (build.py aggiunge il titolo della lezione)
+encabezados_genericos: [definizione, definizioni, il metodo, metodo, il procedimento, procedimento, la formula, formula, le formule,
+  applicazioni, applicazione, esempio, esempi, esempi svolti, esempi risolti, l’idea, idea, l’idea di base, proprietà, le proprietà,
+  come si fa, "come si fa?", come funziona, "come funziona?", passo dopo passo, i passaggi, i quattro passaggi,
+  nella vita quotidiana, nella vita di tutti i giorni, nella realtà, a che cosa serve, "a che cosa serve?", a cosa serve, "a cosa serve?",
+  a che serve, "a che serve?", ripasso, riassunto, in sintesi, ricapitoliamo]
+# Inizio del titolo di un riquadro «::: ejemplo» che non dice nulla («Esempio: …», «Esempio svolto: …»), come espressione regolare
+prefijo_ejemplo: '^(?:Esempio\s+(?:svolto|risolto)|Esempio|Esercizio\s+(?:svolto|risolto)|Problema\s+(?:svolto|risolto))(?:\s+\d+)?\s*[:.—–-]?\s*'
+# Domande fisse in cui le risposte mantengono il loro ordine: Sì/No, Vero/Falso oppure «Nessuno», «Tutti»…
+orden_opciones:
+  si_no: ["sì", "no", vero, falso, vera, falsa, giusto, sbagliato, corretto, non corretto]
+  primeras: [nessuno, nessuna, nessuno dei due, nessuna delle due, tutti, tutte, tutto, entrambi, entrambe, tutti e due, tutte e due, "né l’uno né l’altro", "né l’una né l’altra",
+    dipende, non si può sapere, non si può, impossibile, "è impossibile", non esiste, non ce n’è, non ce ne sono, non ha soluzione]
+
+# Testi usati solo da build.py
+ui_build:
+  course: Corso
+  stage: Classe
+  unit: Unità
+  lesson: Lezione
+  time: Durata
+  minutes: "circa {n} minuti"
+  needs: Che cosa devi già sapere
+  mastery: Il tuo livello
+  seeAnswer: Mostra la risposta
+  seeSolution: Mostra la soluzione
+  figure: Figura
+  tryIt: Prova tu
+  summary: In sintesi
+  worked: Esercizi svolti
+  seeAlso: Vedi anche
+  inWikipedia: su Wikipedia
+  contents: Indice
+  siteSub: Una pagina di Offlined WikiAula, l’aula libera
+  subject: Materia
+  kind: Tipo
+  extension: Approfondimento
+  extNote: "**Lezione di approfondimento.** Va oltre i contenuti di base: puoi saltarla senza perdere il filo oppure studiarla, se vuoi saperne di più."
+  grade: Classe
+  units: Unità
+  lessons: Lezioni
+  path: Il tuo percorso
+  subjectStats: "{u} unità · {l} lezioni"
+  photo: Foto
+  photos: Foto
+  commons: Wikimedia Commons
+  # Corsi della comunità (build.py --curso=…)
+  communityBar: WikiAula · Comunità
+  communitySub: Un corso della comunità di WikiAula
+  communityAbout: Informazioni su questo corso
+  communityAuthor: Autrice o autore
+  communityLicense: Licenza
+  communitySources: Fonti
+  communityBy: "**Corso della comunità di WikiAula**, scritto da {autor} e controllato prima della pubblicazione. Hai trovato un errore o qualcosa che non dovrebbe esserci? [Faccelo sapere](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/issues/new?template=community-report.yml)."
+  communityShare: "Vuoi pubblicare un corso tuo? Le istruzioni sono in [WikiClassroom](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/blob/main/CONTRIBUTING.md)."
+  photoCredits: Crediti delle foto
+  photoCreditsIntro: |
+    Molte illustrazioni nascono da foto libere di Wikimedia Commons, trasformate in
+    acquerelli. Qui trovi i loro autori e le loro licenze (pubblico dominio, CC0, CC BY
+    o CC BY-SA). Le illustrazioni ricavate da una foto con licenza CC BY-SA sono
+    distribuite con la stessa licenza.
+
+portada:
+  lema: Matematica, fisica e chimica al tuo ritmo, gratis e senza Internet. Dalla 1ª primaria alla 4ª superiore.
+  que_es_titulo: Che cos’è Offlined WikiAula?
+  que_es: |
+    **Offlined WikiAula** è un’aula intera che sta in un solo file e funziona **senza Internet**.
+    Contiene **matematica dalla 1ª primaria alla 4ª superiore** e **fisica e chimica dalla 3ª media
+    alla 4ª superiore**, scritte come le voci di un’enciclopedia: con spiegazioni chiare, esempi
+    svolti passo dopo passo, illustrazioni e link a Wikipedia, se vuoi saperne di più. Dopo ogni
+    lezione ci sono esercizi **diversi ogni volta**: così ti alleni senza imparare le risposte a memoria.
+  rasgos:
+    - icono: wifi-off
+      titulo: Gratis e senza Internet
+      texto: È tutto nel file. Non ti servono né una connessione né un account, non c’è pubblicità e puoi copiarlo e condividerlo.
+    - icono: book
+      titulo: Dalla primaria alle superiori
+      texto: Centinaia di lezioni di matematica, fisica e chimica, ordinate per classe, con disegni, formule ed esempi svolti passo dopo passo.
+    - icono: target
+      titulo: Esercizi che cambiano
+      texto: Ogni sessione propone esercizi nuovi e, se sbagli, ti mostra come si risolvono passo dopo passo. Alla fine di ogni unità ti aspetta una verifica con medaglia.
+    - icono: lock
+      titulo: I tuoi progressi sono tuoi
+      texto: Il tuo livello, le tue serie e i tuoi ripassi si salvano solo sul tuo dispositivo. Nessun altro li vede e non vengono inviati da nessuna parte.
+  como_titulo: Come si impara
+  pasos:
+    - titulo: Leggi la lezione
+      texto: Ogni lezione richiede da 20 a 60 minuti. Parte da un’idea semplice e la sviluppa con esempi, disegni e piccoli esercizi, che ti fanno capire se hai seguito tutto.
+    - titulo: Esercitati
+      texto: Otto esercizi per sessione, ogni volta diversi. Se sbagli, vedi perché e come si risolve. Ogni risposta giusta ti dà punti esperienza (XP).
+    - titulo: Sali di livello
+      texto: "Ogni lezione ha quattro livelli: Provato, Familiare (50%), Sicuro (80%) e Padroneggiato. Per arrivare all’ultimo devi riuscirci anche in un altro giorno: così quello che impari resta in mente."
+    - titulo: Ripassa e vinci medaglie
+      texto: Le lezioni che sai già tornano dopo qualche giorno nella pagina «Ripasso», proprio quando si comincia a dimenticarle. Supera la verifica di ogni unità e vinci la sua medaglia.
+  cursos: Corsi
+  cursos_intro: "Scegli la scuola e poi la tua classe. Ogni scheda è una materia; la barra mostra quante lezioni padroneggi già."
+  familias_titulo: Per le famiglie e gli insegnanti
+  familias: |
+    - **A casa**: i più piccoli leggono meglio le lezioni insieme a un adulto e fanno con lui i piccoli
+      esperimenti proposti. Dalla 3ª o 4ª primaria possono andare avanti da soli.
+    - **In classe**: ogni lezione può fare da traccia per la spiegazione e i suoi esercizi da compito per casa.
+      La pagina [[I miei progressi]] riassume a che punto è ogni studente sul suo dispositivo e permette di
+      salvarne una copia.
+    - **Contenuti liberi**: i testi hanno la licenza CC BY-SA 4.0 e le foto vengono da Wikimedia Commons, con
+      l’autore e la licenza accanto all’immagine (vedi [[Informazioni su Offlined WikiAula]]). Puoi copiarli,
+      adattarli e condividerli, se citi la fonte.
+
+offlined: >-
+  **Offlined WikiAula dà il meglio in [Offlined](https://www.offlined.org/)**, l’app per la conoscenza
+  senza Internet: lì i progressi si salvano nel tuo profilo (ogni persona in casa ha il suo), ogni lezione
+  è una carta di *Il mio WikiAlbum* e Michael Knowledge, l’IA di Offlined, ti spiega gli esercizi che non
+  ti riescono, senza svelarti la soluzione.
+
+textos:
+  review: |
+    Quello che si prova una volta sola si dimentica. Qui tornano le lezioni che hai già provato, a
+    distanze sempre più lunghe: il giorno dopo, dopo tre giorni, dopo una settimana… Se una lezione ti riesce, il ripasso successivo arriva più tardi; se non ti riesce,
+    torna presto.
+  progress: |
+    La tua esperienza, la tua serie, i tuoi corsi e i tuoi traguardi.
+  about: |
+    **Offlined WikiAula** è un progetto educativo libero: corsi per la scuola primaria, la scuola
+    secondaria di primo grado e la scuola secondaria di secondo grado, scritti per imparare senza
+    connessione a Internet.
+
+    ## Contenuti
+
+    Le lezioni sono testi originali e seguono i contenuti più comuni di ogni anno scolastico in Europa
+    e in America (anni internazionali da 1 a 12). L’anno in cui si studia un argomento cambia da un
+    paese all’altro e da una scuola all’altra. Gli esercizi si creano al momento, perciò non si
+    ripetono mai del tutto uguali. Per saperne di più, segui i link a Wikipedia di ogni lezione.
+
+    ## I tuoi progressi
+
+    In un lettore Kiwix i progressi si salvano nel browser o nell’app che usi. Se cambi dispositivo o
+    cancelli i dati del browser, si perdono: con i pulsanti della pagina [[I miei progressi]] puoi
+    salvarne una copia e caricarla in seguito. In Offlined si salvano nel tuo profilo utente.
+
+    ## Licenza
+
+    I testi, gli esercizi e le immagini di Offlined WikiAula hanno la licenza
+    [Creative Commons Attribuzione – Condividi allo stesso modo 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it).
+    Puoi copiarli, adattarli e condividerli, anche per scopi commerciali, se citi Offlined WikiAula e
+    distribuisci le tue modifiche con la stessa licenza.
+    Offlined WikiAula non fa parte della Wikimedia Foundation né di Wikipedia.
+
+    Le formule sono visualizzate con [KaTeX](https://katex.org/) (licenza MIT,
+    © Khan Academy e collaboratori), incluso in questo file con la sua licenza
+    (`_aula/katex/LICENSE.txt`).
+
+pie: >-
+  I testi di Offlined WikiAula hanno la licenza
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it).
+  Un progetto di [Offlined](https://www.offlined.org/) · [[Informazioni su Offlined WikiAula]]

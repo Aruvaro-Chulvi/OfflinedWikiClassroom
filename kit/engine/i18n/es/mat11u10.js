@@ -11,7 +11,7 @@ Object.assign(S, {
   de_tvm_s: (a, b, fa, fb, d, v) => `TVM = (f(${b}) − f(${a}))/(${b} − ${a[0] === "−" ? "(" + a + ")" : a}) = (${fb} − ${fa === "0" || fa[0] !== "−" ? fa : "(" + fa + ")"})/${d} = <b>${v}</b>.`,
   de_def_q: (f, a) => `Usando la definición, calcula la derivada de f(x) = ${f} en x = ${a}.`,
   de_def_s: (a, e, v) => `f′(${a}) = lim<sub>h→0</sub> [f(${a} + h) − f(${a})]/h. Desarrollando y simplificando, el cociente queda ${e}, que tiende a <b>${v}</b> cuando h → 0.`,
-  de_def_s2: (a, sub, exp, fa, dif, quo, v) => `f′(${a}) = lim<sub>h→0</sub> [f(${a} + h) − f(${a})]/h. Desarrollamos: f(${a} + h) = ${sub} = ${exp}; y f(${a}) = ${fa}. Restando y dividiendo entre h: (${dif})/h = ${quo}, que tiende a <b>${v}</b> cuando h → 0.`,
+  de_def_s2: (a, sub, exp, fa, dif, quo, v) => `f′(${a}) = lim<sub>h→0</sub> [f(${a} + h) − f(${a})]/h. Desarrollamos: f(${a} + h) = ${sub}${exp === sub ? "" : ` = ${exp}`}; y f(${a}) = ${fa}. Restando y dividiendo entre h: (${dif})/h = ${quo}, que tiende a <b>${v}</b> cuando h → 0.`,
   de_set_hint: "Escribe las abscisas separadas por comas. Ejemplo: −2, 2",
   de_ch_s2: (o, od, u, du, d) => `Regla de la cadena. Fuera: ${o}, cuya derivada es ${od}; dentro: u = ${u}, con u′ = ${du}. Se deriva la de fuera dejando u igual y se multiplica por u′: f′(x) = <b>${d}</b>.`,
   dl_t: {

@@ -11,7 +11,7 @@ const art = w => /^(?:[aeiou]|8|11[^0-9])/i.test(w) ? "an" : "a";
 const anP = p => /^8/.test(String(p)) || p === 11 || p === 18 ? "an" : "a";
 const one = (v, u) => String(v) === "1" ? u.replace(/^glasses/, "glass").replace(/^cups/, "cup").replace(/(hour|day|degree|level|unit|step|square|week)s\b/, "$1").replace(/^(apple|pear|girl|boy|cat|dog|pencil|marker)s$/, "$1") : u;
 const amt = (x, u) => u === "$" ? "$" + x : x + u;
-const U = (x, u) => u === "$" ? "$" + x : `${x} ${u}`;
+const U = (x, u) => u === "$" ? "$" + x : `${x} ${String(x) === "1" ? u.replace(/s$/, "") : u}`;
 const W = n => window.WA.I18N.en.words(+n);
 
 // m6.series
@@ -37,9 +37,9 @@ S.PA = {
   fig: n => `figure ${n}`,
   intro: (q, ps) => `You make a row of ${q} with toothpicks, each one sharing a side with the next: with 1, 2, and 3 ${q} you use ${andList(ps)} toothpicks.`,
   cuantos_q: (n, q) => `How many toothpicks do you need for a row of ${n} ${q}?`,
-  cuantos_s: (f, p, n, r, q) => `The first figure uses ${f} toothpicks, and each new one shares a toothpick with the one before it, so it only adds ${p}. Rule: 1 starting toothpick and ${p} for each figure: 1 + ${p} × ${n} = <b>${r}</b>. (Or: ${f} + ${p} × ${n - 1} = ${r}.)`,
+  cuantos_s: (f, p, n, r, q) => `The first figure uses ${f} toothpicks, and each new one shares a toothpick with the one before it, so it only adds ${p}. Rule: 1 starting toothpick and ${p} for each figure: 1 + ${p} × ${n} = <b>${r}</b> toothpicks. (Or: ${f} + ${p} × ${n - 1} = ${r}.)`,
   cuantas_q: (P, q) => `With ${P} toothpicks, how many ${q} can you make in the row?`,
-  cuantas_s: (p, n, P) => `Rule: toothpicks = 1 + ${p} × n. Work backward: ${P} − 1 = ${P - 1} and ${P - 1} ÷ ${p} = <b>${n}</b>. Check: 1 + ${p} × ${n} = ${P}.`,
+  cuantas_s: (p, n, P, q) => `Rule: toothpicks = 1 + ${p} × n. Work backward: ${P} − 1 = ${P - 1} and ${P - 1} ÷ ${p} = <b>${n}</b> ${q}. Check: 1 + ${p} × ${n} = ${P}.`,
   regla: (a, b) => a ? `${a} + ${b} × n` : `${b} × n`,
   regla_q: q => `If n is the number of ${q}, which rule gives the number of toothpicks?`,
   regla_s: (f, p, q) => `Each new figure adds ${p} toothpicks, and there is 1 starting toothpick: <b>1 + ${p} × n</b>. Check with n = 1: 1 + ${p} = ${f}. (${f} × n would count the shared toothpicks twice.)`,
@@ -167,11 +167,11 @@ S.BA = {
 };
 Object.assign(S.BA, {
   veces_q: (p1, p2, tot, [obj], vez, who) => `${p1} and ${p2} have ${tot} ${obj} in all. ${p2} has ${vez} as many as ${p1}. How many ${obj} does ${who} have?`,
-  veces_s: (p1, p2, k, tot, x, kx) => `Draw the bars: ${p1}, 1 bar; ${p2}, ${k} equal bars. In all, ${k + 1} bars = ${tot} → 1 bar = ${tot} ÷ ${k + 1} = ${x}. ${p1} has <b>${x}</b>, and ${p2} has ${k} × ${x} = <b>${kx}</b>.`,
+  veces_s: (p1, p2, k, tot, x, kx, c) => `Draw the bars: ${p1}, 1 bar; ${p2}, ${k} equal bars. In all, ${k + 1} bars = ${tot} → 1 bar = ${tot} ÷ ${k + 1} = ${x}. ${p1} has <b>${x}</b> ${c[0]}, and ${p2} has ${k} × ${x} = <b>${kx}</b> ${c[0]}.`,
   mas_q: (p1, p2, tot, [obj], d, who) => `${p1} and ${p2} have ${tot} ${obj} in all. ${p1} has ${d} more than ${p2}. How many ${obj} does ${who} have?`,
-  mas_s: (p1, p2, tot, d, x, xd) => `Draw two equal bars and add a piece of ${d} to ${p1}'s bar. If you take that piece away, ${tot} − ${d} = ${tot - d} is left in two equal bars: ${tot - d} ÷ 2 = ${x}. ${p2} has <b>${x}</b>, and ${p1} has ${x} + ${d} = <b>${xd}</b>.`,
+  mas_s: (p1, p2, tot, d, x, xd, c) => `Draw two equal bars and add a piece of ${d} to ${p1}'s bar. If you take that piece away, ${tot} − ${d} = ${tot - d} is left in two equal bars: ${tot - d} ÷ 2 = ${x}. ${p2} has <b>${x}</b> ${c[0]}, and ${p1} has ${x} + ${d} = <b>${xd}</b> ${c[0]}.`,
   dif_q: (p1, p2, [obj], vez, dif) => `${p2} has ${vez} as many ${obj} as ${p1}, and ${dif} more than ${p1}. How many ${obj} does ${p1} have?`,
-  dif_s: (p1, p2, k, dif, x, kx) => k === 2 ? `${p2}'s bar is 2 bars like ${p1}'s: the difference is exactly 1 bar, so ${p1}'s bar is ${dif}. ${p1} has <b>${x}</b> (and ${p2} has 2 × ${x} = ${kx}).` : `${p2}'s bar is ${k} bars like ${p1}'s. The difference is ${k} − 1 = ${k - 1} bars = ${dif} → 1 bar = ${dif} ÷ ${k - 1} = <b>${x}</b>. (${p2} has ${k} × ${x} = ${kx}.)`,
+  dif_s: (p1, p2, k, dif, x, kx, c) => k === 2 ? `${p2}'s bar is 2 bars like ${p1}'s: the difference is exactly 1 bar, so ${p1}'s bar is ${dif}. ${p1} has <b>${x}</b> ${c[0]} (and ${p2} has 2 × ${x} = ${kx}).` : `${p2}'s bar is ${k} bars like ${p1}'s. The difference is ${k} − 1 = ${k - 1} bars = ${dif} → 1 bar = ${dif} ÷ ${k - 1} = <b>${x}</b> ${c[0]}. (${p2} has ${k} × ${x} = ${kx}.)`,
 });
 
 // m6.grandes (9- and 10-digit numbers; L.words only goes up to 999,999,999): read period by period, with commas
@@ -223,7 +223,7 @@ S.CR = {
     10: (n, ok) => `By 10: it ends in ${String(n).slice(-1)} → <b>${ok ? "yes" : "no"}</b> (it must end in 0).`,
   },
   hueco_q: (x, d) => `Which digits can go in the box so that <b>${x.replace("_", "□")}</b> is divisible by ${d}? (Write all of them, separated by commas.)`,
-  hueco39_s: (st, s0, d, ans) => `Add the digits you already have: ${st} = ${s0}. With the digit in the box, the sum must be a multiple of ${d}: the digits that work are <b>${ans}</b>.`,
+  hueco39_s: (st, s0, d, ans) => `Add the digits you already have: ${st} = ${s0}. With the digit in the box, the sum must be a multiple of ${d}: the ${/,/.test(ans) ? "digits that work are" : "digit that works is"} <b>${ans}</b>.`,
   hueco_s: { 2: "To be divisible by 2, it must end in an even digit: <b>0, 2, 4, 6, 8</b>.", 5: "To be divisible by 5, it must end in 0 or 5: <b>0, 5</b>.", 10: "To be divisible by 10, it must end in 0: <b>0</b>." },
 };
 
@@ -303,9 +303,9 @@ S.FF = {
   cant: (fr, tot, r1, each, r0, x, u) => `And ${fr} of ${tot} = ${tot} ÷ ${r1} × ${r0} = ${each} × ${r0} = <b>${x}</b> ${u}.`,
   ctx: [
     { q: (cd, ab) => `In a class, ${cd} of the students eat in the cafeteria, and ${ab} of them have fruit for dessert.`, f: "What fraction of the whole class has fruit?",
-      n: (t, cd, ab) => `In a class of ${t} students, ${cd} eat in the cafeteria, and ${ab} of them have fruit for dessert. How many students have fruit?`, u: "students" },
+      n: (t, cd, ab) => `${t > 32 ? "At a school with" : "In a class of"} ${t} students, ${cd} eat in the cafeteria, and ${ab} of them have fruit for dessert. How many students have fruit?`, u: "students" },
     { q: (cd, ab) => `After a party, ${cd} of the cake is left. The next day, you eat ${ab} of what was left.`, f: "What fraction of the whole cake did you eat?",
-      n: (t, cd, ab) => `A cake is cut into ${t} equal pieces. After a party, ${cd} of the cake is left, and the next day you eat ${ab} of what was left. How many pieces did you eat?`, u: "pieces" },
+      n: (t, cd, ab) => t > 24 ? `For a school party, several cakes are cut into ${t} equal pieces. After the party, ${cd} of the pieces are left, and the next day ${ab} of what was left gets eaten. How many pieces are eaten the next day?` : `A cake is cut into ${t} equal pieces. After a party, ${cd} of the cake is left, and the next day you eat ${ab} of what was left. How many pieces did you eat?`, u: "pieces" },
     { q: (cd, ab) => `In a vegetable garden, ${cd} of the land has tomato plants, and ${ab} of the tomato plants are cherry tomatoes.`, f: "What fraction of the garden is cherry tomatoes?",
       n: (t, cd, ab) => `A vegetable garden measures ${t} m². Tomato plants cover ${cd} of the land, and ${ab} of the tomato plants are cherry tomatoes. How many m² are cherry tomatoes?`, u: "m²" },
   ],
@@ -332,7 +332,7 @@ S.FP = {
     { q: (t, f1, f2) => `An album holds ${t} trading cards. You put in ${f1} of them in January and ${f2} in February.`, u: "trading cards", nq: "How many more cards do you need to fill it?", fq: "What fraction of the album is still empty?" },
   ],
   t1_s: (f1, t, b, a, x, f2, d, c, y, q, u) => `Both fractions are of the same whole. ${f1} of ${t} = ${t} ÷ ${b}${a > 1 ? ` × ${a}` : ""} = ${U(x, u)}. ${f2} of ${t} = ${t} ÷ ${d}${c > 1 ? ` × ${c}` : ""} = ${U(y, u)}. That leaves ${t} − ${x} − ${y} = <b>${U(q, u)}</b>.`,
-  t1_f: (q, t, f, fs, irr) => `${q} out of ${t} are left: ${irr ? `<b>${f}</b>` : `${f} = <b>${fs}</b> (simplified)`}.`,
+  t1_f: (q, t, f, fs, irr) => `${q} out of ${t} ${q === 1 ? "is" : "are"} left: ${irr ? `<b>${f}</b>` : `${f} = <b>${fs}</b> (simplified)`}.`,
   c2: [
     { q: (t, f1, f2) => `You have $${t}. You spend ${f1} of it on a comic book and ${f2} of what is left on a ball. How many dollars do you have left?`, u: "$", max: 120 },
     { q: (t, f1, f2) => `A tank has ${t} liters of water. First ${f1} of the water is used, and then ${f2} of what was left. How many liters are left?`, u: "L", max: 900 },
@@ -352,13 +352,13 @@ S.FP = {
 // m6.decdiv
 S.DD = {
   q: (D, n) => `Find <b>${D} ÷ ${n}</b>.`,
-  vasos_q: (d, D) => `How many ${d}-liter cups can you fill with ${D} liters of juice?`,
+  vasos_q: (d, D) => `How many ${d}-liter cups can you fill with ${D} ${String(D) === "1" ? "liter" : "liters"} of juice?`,
   caso: ["The division doesn't come out even: put the decimal point in the quotient, write zeros after the decimal point in the dividend, and keep bringing them down.", "The dividend has a decimal point: put the decimal point in the quotient when you bring down the first decimal digit.", "The divisor has a decimal point: multiply both numbers by 10 or by 100 until it goes away."],
   mult: (kd, p, D, Dp, d, n) => `The divisor has ${kd} ${kd === 1 ? "decimal place" : "decimal places"}: multiply both numbers by ${p}: ${D} × ${p} = ${Dp} and ${d} × ${p} = ${N(n)}. Now divide ${Dp} ÷ ${N(n)}:`,
   ds_ent: (ip, n, q, r) => `${ip} ÷ ${N(n)} = ${q}, remainder ${N(r)}.`,
   ds_cero: (ip, n) => `${N(n)} doesn't go into ${ip}: write 0 in the quotient.`,
   ds_paso: (first, isDec, dig, cur, n, qi, r) => `${isDec ? `Bring down the ${dig}${first ? " (the first decimal digit) and put the decimal point in the quotient" : ""}` : `${first ? "Put the decimal point in the quotient and bring down" : "Bring down"} a 0`}: ${N(cur)} ÷ ${N(n)} = ${qi}, remainder ${N(r)}.`,
-  fin: (D, n, q) => `${D} ÷ ${N(n)} = <b>${q}</b>.`,
+  fin: (D, n, q, vasos) => `${D} ÷ ${N(n)} = <b>${q}</b>${vasos ? " cups" : ""}.`,
 };
 
 // m6.fdp
@@ -636,7 +636,7 @@ S.MV = {
 S.ME = {
   ctx: [["Goals the team scored in each game", 0, 6, " goals"], ["Lucy's quiz scores (in percent)", 40, 100, "%"], ["Points a basketball player scored in each game", 2, 24, " points"], ["Minutes it takes Henry to get to school each day", 8, 25, " minutes"], ["Books each student in the group read this term", 0, 9, " books"]],
   q: (c, d) => `${c}: <b>${d}</b>. What is the mean?`,
-  s: (sum, s, n, m, u) => `Add all the values: ${sum} = ${s}. Divide by how many there are (${n}): ${s} ÷ ${n} = <b>${m}</b>${u}.`,
+  s: (sum, s, n, m, u) => `Add all the values: ${sum} = ${s}. Divide by how many there are (${n}): ${s} ÷ ${n} = <b>${m}</b>${String(m) === "1" ? u.replace(/s$/, "") : u}.`,
 };
 S.RG = {
   ctx: [["Goals scored in each game at recess", 0, 8, " goals"], ["The class's scores on a quiz (in percent)", 30, 100, "%"], ["Heights of a group of friends, in cm", 128, 165, " cm"], ["A team's points in each game", 10, 60, " points"]],
@@ -676,7 +676,7 @@ S.ES = {
   q: (e, N) => `${e.a(N)}. About how many times do you expect ${e.w}?`,
   s: (p, n, d, N, r) => `The theoretical probability is ${p}: it comes up ${n === 1 ? "1" : n} out of every ${d} times. In ${N} tries: ${N} ÷ ${d}${n > 1 ? ` × ${n}` : ""} = <b>${r}</b>, approximately. (It may come up a few more or a few fewer times; the more times you do it, the closer the relative frequency gets to ${p}.)`,
   fr_q: (e, M, o) => `${e.a(M)}, and ${e.g(o)}. What is the relative frequency of that outcome, as a decimal?`,
-  fr_s: (o, M, r, p, pd) => `Relative frequency = ${o} ÷ ${M} = <b>${r}</b>. It is close to the theoretical probability, ${p} ≈ ${pd}: with more tries, it would get even closer.`,
+  fr_s: (o, M, r, p, pd, e) => `Relative frequency = ${o} ÷ ${M} = <b>${r}</b>. It is close to the theoretical probability, ${p} ${e} ${pd}: with more tries, it would get even closer.`,
 };
 
 // m6.casos and m6.suceso

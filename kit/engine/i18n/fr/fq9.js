@@ -58,7 +58,7 @@ const T = {
   },
   er_q: (xs) => `Cinq mesures d’une durée: ${xs.join(NB + "s" + NF + "; ")} s. Calcule la valeur moyenne (s), arrondie au centième comme les données, et l’erreur relative (%) de la première mesure, avec une décimale.`,
   er_f: ["Moyenne (s)", "Erreur relative (%)"],
-  er_s: (xs, sum, m, m2, rounded, ea, er, erExacto) => `Moyenne: (${xs.join(" + ")}) / 5 = ${sum} / 5 = ${rounded ? `${m} ≈ <b>${m2} s</b> (arrondie au centième, comme les données)` : `<b>${m2} s</b>`}. E<sub>a</sub> = |${xs[0]} − ${m2}| = ${ea} s. E<sub>r</sub> = ${ea} / ${m2} × 100 ${erExacto ? "=" : "≈"} <b>${er} %</b>`,
+  er_s: (xs, sum, m, m2, rounded, ea, er, erExacto) => `Moyenne: (${xs.join(" + ")}) / 5 = ${sum} / 5 = ${rounded ? `${m} ≈ <b>${m2} s</b> (arrondie au centième, comme les données)` : `<b>${m2} s</b>`}. E<sub>a</sub> = |${xs[0]} − ${m2}| = ${ea} s. E<sub>r</sub> = ${ea} / ${m2} × 100 % ${erExacto ? "=" : "≈"} <b>${er} %</b>`,
   ci_q: x => `Combien de chiffres significatifs le nombre ${x} comporte-t-il?`,
   ci_s: (marked, sig, n, lead, mid, trail) => {
     const notes = [];
@@ -97,8 +97,8 @@ const T = {
     (ms, md, so) => `On dissout ${ms} g ${de(so)} dans ${md} g d’eau. Quel est le pourcentage en masse ${de(so)}?`],
   di_s: [(c, V, L, r) => `On convertit le volume en litres: ${V} mL = ${L} L. m = C<sub>m</sub> × V = ${c} × ${L} = <b>${r} g</b>`, (c1, V1, V2, r) => `C<sub>m2</sub> = C<sub>m1</sub> × V₁ / V₂ = ${c1} × ${V1} / ${V2} = <b>${r} g/L</b> (les deux volumes sont en mL: leurs unités se simplifient)`, (c2, V2, c1, r) => `V₁ = C<sub>m2</sub> × V₂ / C<sub>m1</sub> = ${c2} × ${V2} / ${c1} = <b>${r} mL</b>`,
     (g, mg, L, r) => `On convertit en milligrammes: ${g} g = ${mg} mg. ${mg} mg / ${L} L = <b>${r} ppm</b>`,
-    (ms, md, tot, r) => `Masse de la solution = soluté + solvant = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} × 100 = <b>${r} %</b>`],
-  solutos: ["sel", "sucre", "bicarbonate de soude"],
+    (ms, md, tot, r) => `Masse de la solution = soluté + solvant = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} × 100 % = <b>${r} %</b>`],
+  solutos: ["glucose", "sucre", "acide citrique"],
 
   // ── Unité 3 ──
   za_q: (iso) => `Indique le nombre de protons, de neutrons et d’électrons de ${iso}.`,
@@ -123,7 +123,7 @@ const T = {
   mm_s: (sum, r) => `${sum} = <b>${r} u</b>`,
   ce_q: (f, el) => `Quel est le pourcentage en masse ${de(el)} dans ${f}? (H = 1; C = 12; N = 14; O = 16; Na = 23; S = 32; Cl = 35,5; Ca = 40; Fe = 56)`,
   ce_names: { H: "hydrogène", C: "carbone", N: "azote", O: "oxygène", Na: "sodium", S: "soufre", Cl: "chlore", Ca: "calcium", Fe: "fer" },
-  ce_s: (msum, M, el, pe, part, r, multi, ionic) => `${ionic ? "Masse formulaire" : "Masse moléculaire"}: M = ${msum} = ${M} u. ${cap(le(el))} apporte ${multi ? `${pe} = ` : ""}${part} u: % = ${part} / ${M} × 100 = <b>${r} %</b>`,
+  ce_s: (msum, M, el, pe, part, r, multi, ionic) => `${ionic ? "Masse formulaire" : "Masse moléculaire"}: M = ${msum} = ${M} u. ${cap(le(el))} apporte ${multi ? `${pe} = ` : ""}${part} u: % = ${part} / ${M} × 100 % = <b>${r} %</b>`,
   fo_q: [n => `Quelle est la formule ${duL(n)}?`, f => `Comment s’appelle ${f}?`],
   fo_s: (f, n, how) => `${f} = <b>${n}</b>. ${how}`,
   // [formule, nom, raisonnement, formules mal écrites, noms erronés] (distracteurs avec les mêmes éléments)
@@ -211,7 +211,7 @@ const T = {
     q2: (gas, kg, a, b) => `D’après son équation ajustée, ${a} g ${de(gas)} produisent ${b} g de CO₂ en brûlant. Combien de kilogrammes de CO₂ se forment quand on brûle ${kg} kg ${de(gas)}?`,
     s2: (a, b, kg, r) => `Même proportion en kilogrammes. Produit en croix: ${a} kg → ${b} kg; ${kg} kg → x. x = ${kg} × ${b} / ${a} = <b>${r} kg</b> de CO₂.`,
     q3: (y1, p1, y2, p2) => `D’après la courbe de Keeling, l’air contenait ${p1} ppm de CO₂ en ${y1} et ${p2} ppm en ${y2}. De quel pourcentage la teneur en CO₂ a-t-elle augmenté?`,
-    s3: (p2, p1, d, r) => `Augmentation: ${p2} − ${p1} = ${d} ppm. Pourcentage: ${d} / ${p1} × 100 = <b>${r} %</b>`,
+    s3: (p2, p1, d, r) => `Augmentation: ${p2} − ${p1} = ${d} ppm. Pourcentage: ${d} / ${p1} × 100 % = <b>${r} %</b>`,
   },
 
   // ── Unité 6 ──
@@ -306,7 +306,7 @@ const T = {
   cl_q: [(m, sus, c, t1, t2) => `Quelle énergie (J) faut-il pour chauffer ${m} kg ${de(sus)} (c = ${c} J/(kg·°C)) de ${t1} °C à ${t2} °C?`, (m1, t1, m2, t2) => `On mélange ${m1} kg d’eau à ${t1} °C avec ${m2} kg d’eau à ${t2} °C. Quelle est la température finale (°C)?`],
   cl_s: [(m, c, d, r) => `Q = m × c × Δθ = ${m} × ${c} × ${d} = <b>${r} J</b>`, (m1, t1, m2, t2, r, exact) => `On note θ<sub>f</sub> la température finale. Énergie cédée = énergie reçue: ${m2} × 4180 × (${t2} − θ<sub>f</sub>) = ${m1} × 4180 × (θ<sub>f</sub> − ${t1}). On simplifie par 4180 et on développe: ${m2 * t2} − ${m2 === 1 ? "" : m2 + " "}θ<sub>f</sub> = ${m1 === 1 ? "" : m1 + " "}θ<sub>f</sub> − ${m1 * t1}. On regroupe les θ<sub>f</sub> d’un côté et les nombres de l’autre: ${m2 * t2} + ${m1 * t1} = ${m1 + m2} θ<sub>f</sub>, c’est-à-dire ${m1 * t1 + m2 * t2} = ${m1 + m2} θ<sub>f</sub>. Donc θ<sub>f</sub> = ${m1 * t1 + m2 * t2} / ${m1 + m2} ${exact ? "=" : "≈"} <b>${r} °C</b>`],
   re_q: (u, c) => `Une machine consomme ${c} J et fournit ${u} J d’énergie utile. Quel est son rendement (%)?`,
-  re_s: (u, c, r) => `η = ${u} / ${c} × 100 = <b>${r} %</b>`,
+  re_s: (u, c, r) => `η = ${u} / ${c} × 100 % = <b>${r} %</b>`,
   re_q1: (u, p) => `Une centrale produit ${u} MJ d’électricité avec un rendement de ${p} %. Quelle énergie (MJ) a-t-elle consommée?`,
   re_s1: (u, pd, c) => `η = E<sub>utile</sub> / E<sub>consommée</sub>, donc E<sub>consommée</sub> = E<sub>utile</sub> / η = ${u} / ${pd} = <b>${c} MJ</b>`,
   re_q2: (p1, p2) => `Une centrale a un rendement de ${p1} % et le transport fait perdre ${p2} % de l’électricité produite. Quel pourcentage de l’énergie du combustible arrive aux prises?`,
@@ -351,14 +351,14 @@ const T = {
   },
   elemento: {
     q: x => `${cap(x)}: de quel type d’élément s’agit-il?`,
-    cats: ["Métal", "Non-métal", "Gaz noble"],
+    cats: ["Métal", "Non-métal (hors gaz nobles)", "Gaz noble"],
     why: ["Brillant, conducteur, il a tendance à perdre des électrons.", "Mauvais conducteur, il a tendance à gagner des électrons.", "Groupe 18: couche externe complète, il ne réagit presque pas."],
     items: [["le sodium", 0], ["le fer", 0], ["le calcium", 0], ["l’aluminium", 0], ["le cuivre", 0], ["le potassium", 0], ["le magnésium", 0], ["l’argent", 0], ["l’or", 0], ["le plomb", 0], ["le zinc", 0], ["le lithium", 0],
       ["le mercure", 0, "C’est un métal, le seul liquide à température ambiante."],
       ["l’oxygène", 1], ["le chlore", 1], ["le soufre", 1], ["le carbone", 1], ["l’azote", 1], ["le phosphore", 1], ["le fluor", 1], ["l’iode", 1], ["le brome", 1],
       ["l’hydrogène", 1, "Il est dans le groupe 1, mais c’est un non-métal: un gaz formé de molécules H₂."],
       ["l’hélium", 2], ["le néon", 2], ["l’argon", 2], ["le krypton", 2], ["le xénon", 2]],
-    find: ["Lequel de ces éléments est un métal?", "Lequel de ces éléments est un non-métal?", "Lequel de ces éléments est un gaz noble?"],
+    find: ["Lequel de ces éléments est un métal?", "Lequel de ces éléments est un non-métal, mais pas un gaz noble?", "Lequel de ces éléments est un gaz noble?"],
   },
   enlace: {
     q: x => `${cap(x)}: quel type de liaison y trouve-t-on?`,
@@ -424,14 +424,14 @@ const T = {
   },
   central: {
     q: x => `${cap(x)}: de quelle centrale électrique s’agit-il?`,
-    cats: ["Thermique", "Nucléaire", "Hydraulique", "Éolienne", "Solaire photovoltaïque"],
+    cats: ["Thermique au charbon ou au gaz", "Nucléaire", "Hydraulique", "Éolienne", "Solaire photovoltaïque"],
     why: ["Elle brûle un combustible pour produire de la vapeur.", "Elle utilise la fission de l’uranium pour produire de la vapeur.", "Elle utilise l’eau d’une retenue.", "Elle utilise le vent.", "Elle convertit directement la lumière en électricité."],
     items: [["elle brûle du gaz naturel", 0], ["elle a une grande cheminée et brûle du charbon", 0], ["elle chauffe de l’eau en brûlant un combustible fossile", 0],
       ["elle utilise de l’uranium", 1], ["elle a des tours aéroréfrigérantes et un réacteur", 1], ["elle casse des noyaux d’atomes pour chauffer de l’eau", 1], ["elle produit des déchets radioactifs", 1],
       ["elle a un barrage", 2], ["elle utilise une chute d’eau", 2], ["elle peut remonter de l’eau dans sa retenue par pompage pour stocker de l’énergie", 2],
       ["ses pales tournent avec le vent", 3], ["on l’installe sur les hauteurs et en mer, là où le vent souffle fort", 3],
       ["elle n’a pas de turbine: des panneaux au soleil", 4], ["elle convertit la lumière en électricité sans pièces qui tournent", 4], ["elle ne produit plus rien la nuit", 4]],
-    find: ["Quelle caractéristique est celle d’une centrale thermique?", "Quelle caractéristique est celle d’une centrale nucléaire?", "Quelle caractéristique est celle d’une centrale hydraulique?", "Quelle caractéristique est celle d’un parc éolien?", "Quelle caractéristique est celle d’une centrale solaire photovoltaïque?"],
+    find: ["Quelle caractéristique est celle d’une centrale thermique au charbon ou au gaz?", "Quelle caractéristique est celle d’une centrale nucléaire?", "Quelle caractéristique est celle d’une centrale hydraulique?", "Quelle caractéristique est celle d’un parc éolien?", "Quelle caractéristique est celle d’une centrale solaire photovoltaïque?"],
   },
   renovable: {
     q: x => `${cap(x)}: est-ce une source d’énergie renouvelable ou non renouvelable?`,

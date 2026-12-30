@@ -10,7 +10,7 @@ const T = {
   ap_ex_q: f => `Déterminer les extremums locaux de <b>f(x) = ${f}</b>: donner l’abscisse du maximum et celle du minimum.`,
   ap_ex_f: ["Maximum en x =", "Minimum en x ="],
   ap_ex_s: (d, fac, p, q, tv, mx, fmx, mn, fmn) => `f′(x) = ${d} = ${fac}, qui s’annule en x = ${p} et en x = ${q}. On teste une valeur dans chaque intervalle: ${tv}. En x = ${mx}, f′ passe de + à −: <b>maximum en x = ${mx}</b>, de valeur f(${mx}) = ${fmx}; en x = ${mn}, f′ passe de − à +: <b>minimum en x = ${mn}</b>, de valeur f(${mn}) = ${fmn}.`,
-  ap_pa_q: (f, P) => `Déterminer a et b pour que <b>f(x) = ${f}</b> admette un extremum local au point ${P}.`,
+  ap_pa_q: (f, P, p, y) => `Déterminer a et b pour que <b>f(x) = ${f}</b> admette un extremum local en x = ${p} et que sa courbe passe par le point ${P}.`,
   ap_pa_w: [", c’est-à-dire ", "; en remplaçant b: ", ", et "],   // morceaux de la résolution de m11.ap.param (type ax³ + bx)
   ap_pa_s: (p, y, d, e1, P, e2, d2, v2, max) => `Extremum en x = ${p}: f′(${p}) = 0. Comme f′(x) = ${d}, on obtient ${e1}. La courbe passe par ${P}: f(${p}) = ${y}, c’est-à-dire ${e2}. Vérification avec la dérivée seconde: f″(x) = ${d2}, donc f″(${p}) = ${v2} ${max ? "&lt;" : "&gt;"} 0: c’est un <b>${max ? "maximum" : "minimum"}</b>.`,
   ap_cr_q: f => `Sur quels intervalles la fonction <b>f(x) = ${f}</b> est-elle croissante, et sur quels intervalles est-elle décroissante?`,
@@ -58,7 +58,7 @@ const T = {
     (l, x, y, a) => `Côtés perpendiculaires x, côté parallèle ${l} − 2x: A(x) = x(${l} − 2x) = ${l}x − 2x². A′(x) = ${l} − 4x = 0 → x = <b>${x} m</b> (l’autre côté mesure ${y} m et l’aire vaut ${a} m²).`,
     (a, x, v) => `Si on découpe des carrés de côté x, la boîte mesure (${a} − 2x) × (${a} − 2x) × x: V(x) = x(${a} − 2x)². V′(x) = (${a} − 2x)(${a} − 6x) = 0 → x = ${x} (l’autre solution donne un volume nul). Côté des carrés: <b>${x} cm</b> (volume ${v} cm³).`,
     (p, r, s) => `Si les nombres sont x et ${p}/x, leur somme est S(x) = x + ${p}/x. S′(x) = 1 − ${p}/x² = 0 → x = ${r}. Les deux nombres valent ${r} et la somme minimale est <b>${s}</b>.`,
-    (d, x, b) => `B′(x) = ${d} = 0 → x = ${x}. Comme B″ &lt; 0, c’est un maximum: <b>${x} unités</b> (bénéfice de ${b} euros).`,
+    (d, x, b) => `B′(x) = ${d} = 0 → x = ${x}. Comme B″ &lt; 0, c’est un maximum: <b>${x} ${x < 2 ? "unité" : "unités"}</b> (bénéfice de ${b} ${String(b) === "1" || String(b) === "0" ? "euro" : "euros"}).`,
   ],
 };
 // ── Mise en forme (comme i18n/fr/mat10.js) ──

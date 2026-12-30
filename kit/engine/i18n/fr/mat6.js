@@ -22,7 +22,7 @@ const de6 = s => /^[aeiouyéèêâîôh]/i.test(s) ? "d’" + s : "de " + s;
 const L6 = s => String(s).replace(/(?<!&[a-z]{1,6}) ?; /g, " ; ");
 // « 1 carré », « 1 page » (une unité en -s au singulier)
 const sg6 = (n, u) => n === 1 && /s$/.test(u) ? u.slice(0, -1) : u;
-const pl6 = (n, a, b) => Math.abs(+String(n).replace("−", "-")) < 2 ? a : b;
+const pl6 = (n, a, b) => Math.abs(+String(n).replace("−", "-").replace(",", ".")) < 2 ? a : b;
 
 // m6.series
 S.SE = {
@@ -46,9 +46,9 @@ S.PA = {
   fig: n => `figure ${n}`,
   intro: (q, ps) => `Avec des allumettes, on fait une rangée de ${q} ${q === "maisons" ? "collées" : "collés"} : avec 1, 2 et 3 ${q}, on utilise ${ps} allumettes.`,
   cuantos_q: (n, q) => `Combien faut-il d’allumettes pour une rangée de ${n} ${q} ?`,
-  cuantos_s: (f, p, n, r, q) => `La première figure utilise ${f} allumettes et chaque nouvelle figure partage une allumette avec la précédente : elle n’en ajoute que ${p}. Règle : 1 allumette de départ et ${p} par figure, 1 + ${p} × ${n} = <b>${r}</b>. (Ou bien : ${f} + ${p} × ${n - 1} = ${r}.)`,
+  cuantos_s: (f, p, n, r, q) => `La première figure utilise ${f} allumettes et chaque nouvelle figure partage une allumette avec la précédente : elle n’en ajoute que ${p}. Règle : 1 allumette de départ et ${p} par figure, 1 + ${p} × ${n} = <b>${r}</b> allumettes. (Ou bien : ${f} + ${p} × ${n - 1} = ${r}.)`,
   cuantas_q: (P, q) => `Avec ${P} allumettes, combien de ${q} forme-t-on dans la rangée ?`,
-  cuantas_s: (p, n, P) => `Règle : allumettes = 1 + ${p} × n. On fait les opérations inverses : ${P} − 1 = ${P - 1} et ${P - 1} : ${p} = <b>${n}</b>. Je vérifie : 1 + ${p} × ${n} = ${P}.`,
+  cuantas_s: (p, n, P, q) => `Règle : allumettes = 1 + ${p} × n. On fait les opérations inverses : ${P} − 1 = ${P - 1} et ${P - 1} : ${p} = <b>${n}</b> ${q}. Je vérifie : 1 + ${p} × ${n} = ${P}.`,
   regla: (a, b) => a ? `${a} + ${b} × n` : `${b} × n`,
   regla_q: q => `Si n est le nombre de ${q}, quelle règle donne le nombre d’allumettes ?`,
   regla_s: (f, p, q) => `Chaque nouvelle figure ajoute ${p} allumettes, et il y a 1 allumette de départ : <b>1 + ${p} × n</b>. Je vérifie avec n = 1 : 1 + ${p} = ${f}. (${f} × n compterait deux fois les allumettes partagées.)`,
@@ -177,11 +177,11 @@ S.BA = {
 };
 Object.assign(S.BA, {
   veces_q: (p1, p2, tot, [obj], vez, who) => `Ensemble, ${p1} et ${p2} ont ${tot} ${obj}. ${p2} en a ${vez} que ${p1}. Combien ${de6(obj)} a ${who} ?`,
-  veces_s: (p1, p2, k, tot, x, kx) => `Je dessine les barres : ${p1}, 1 barre ; ${p2}, ${k} barres identiques. En tout, ${k + 1} barres = ${tot} → 1 barre = ${tot} : ${k + 1} = ${x}. ${p1} en a <b>${x}</b> et ${p2}, ${k} × ${x} = <b>${kx}</b>.`,
+  veces_s: (p1, p2, k, tot, x, kx, c) => `Je dessine les barres : ${p1}, 1 barre ; ${p2}, ${k} barres identiques. En tout, ${k + 1} barres = ${tot} → 1 barre = ${tot} : ${k + 1} = ${x}. ${p1} a <b>${x}</b> ${c[0]} et ${p2}, ${k} × ${x} = <b>${kx}</b> ${c[0]}.`,
   mas_q: (p1, p2, tot, [obj], d, who) => `Ensemble, ${p1} et ${p2} ont ${tot} ${obj}. ${p1} en a ${d} de plus que ${p2}. Combien ${de6(obj)} a ${who} ?`,
-  mas_s: (p1, p2, tot, d, x, xd) => `Je dessine deux barres identiques et, à celle de ${p1}, j’ajoute un morceau de ${d}. Si j’enlève ce morceau, il reste ${tot} − ${d} = ${tot - d} dans deux barres identiques : ${tot - d} : 2 = ${x}. ${p2} en a <b>${x}</b> et ${p1}, ${x} + ${d} = <b>${xd}</b>.`,
+  mas_s: (p1, p2, tot, d, x, xd, c) => `Je dessine deux barres identiques et, à celle de ${p1}, j’ajoute un morceau de ${d}. Si j’enlève ce morceau, il reste ${tot} − ${d} = ${tot - d} dans deux barres identiques : ${tot - d} : 2 = ${x}. ${p2} a <b>${x}</b> ${c[0]} et ${p1}, ${x} + ${d} = <b>${xd}</b> ${c[0]}.`,
   dif_q: (p1, p2, [obj], vez, dif) => `${p2} a ${vez} ${de6(obj)} que ${p1}, soit ${dif} de plus. Combien ${de6(obj)} a ${p1} ?`,
-  dif_s: (p1, p2, k, dif, x, kx) => k === 2 ? `La barre de ${p2}, c’est 2 barres comme celle de ${p1} : la différence, c’est exactement 1 barre, donc la barre de ${p1} vaut ${dif}. ${p1} en a <b>${x}</b> (et ${p2}, 2 × ${x} = ${kx}).` : `La barre de ${p2}, c’est ${k} barres comme celle de ${p1}. La différence, c’est ${k} − 1 = ${k - 1} barres = ${dif} → 1 barre = ${dif} : ${k - 1} = <b>${x}</b>. (${p2} en a ${k} × ${x} = ${kx}.)`,
+  dif_s: (p1, p2, k, dif, x, kx, c) => k === 2 ? `La barre de ${p2}, c’est 2 barres comme celle de ${p1} : la différence, c’est exactement 1 barre, donc la barre de ${p1} vaut ${dif}. ${p1} a <b>${x}</b> ${c[0]} (et ${p2}, 2 × ${x} = ${kx}).` : `La barre de ${p2}, c’est ${k} barres comme celle de ${p1}. La différence, c’est ${k} − 1 = ${k - 1} barres = ${dif} → 1 barre = ${dif} : ${k - 1} = <b>${x}</b> ${c[0]}. (${p2} en a ${k} × ${x} = ${kx}.)`,
 });
 // « de Iris » → « d’Iris », « que Iris » → « qu’Iris »
 const el6 = s => String(s).replace(/\b(de|que) (Iris)\b/g, (m, w, n) => (w === "de" ? "d’" : "qu’") + n);
@@ -319,9 +319,9 @@ S.FF = {
   cant: (fr, tot, r1, each, r0, x, u) => `Et ${les6(fr)} de ${tot} = ${tot} : ${r1} × ${r0} = ${each} × ${r0} = <b>${x}</b> ${u}.`,
   ctx: [
     { q: (cd, ab) => `Dans une classe, ${les6(cd)} des élèves mangent à la cantine et, parmi eux, ${les6(ab)} prennent un fruit au dessert.`, f: "Quelle fraction de toute la classe prend un fruit ?",
-      n: (t, cd, ab) => `Dans une classe de ${t} élèves, ${les6(cd)} mangent à la cantine et, parmi eux, ${les6(ab)} prennent un fruit au dessert. Combien d’élèves prennent un fruit ?`, u: "élèves" },
+      n: (t, cd, ab) => `Dans une ${t > 32 ? "école" : "classe"} de ${t} élèves, ${les6(cd)} mangent à la cantine et, parmi eux, ${les6(ab)} prennent un fruit au dessert. Combien d’élèves prennent un fruit ?`, u: "élèves" },
     { q: (cd, ab) => `Après une fête, il reste ${les6(cd)} du gâteau. Le lendemain, tu manges ${les6(ab)} de ce qui restait.`, f: "Quelle fraction du gâteau entier as-tu mangée ?",
-      n: (t, cd, ab) => `Un gâteau est coupé en ${t} parts égales. Après une fête, il reste ${les6(cd)} du gâteau, et le lendemain tu manges ${les6(ab)} de ce qui restait. Combien de parts as-tu mangées ?`, u: "parts" },
+      n: (t, cd, ab) => t > 24 ? `Pour la fête de l’école, on a coupé plusieurs gâteaux en ${t} parts égales. Après la fête, il reste ${les6(cd)} des parts, et le lendemain on mange ${les6(ab)} de ce qui restait. Combien de parts mange-t-on le lendemain ?` : `Un gâteau est coupé en ${t} parts égales. Après une fête, il reste ${les6(cd)} du gâteau, et le lendemain tu manges ${les6(ab)} de ce qui restait. Combien de parts as-tu mangées ?`, u: "parts" },
     { q: (cd, ab) => `Dans un potager, ${les6(cd)} du terrain ${un6(cd) ? "est planté" : "sont plantés"} de tomates, et ${les6(ab)} des pieds de tomates sont des tomates cerises.`, f: "Quelle fraction du potager est plantée de tomates cerises ?",
       n: (t, cd, ab) => `Un potager mesure ${t} m². ${Les6(cd)} du terrain ${un6(cd) ? "est planté" : "sont plantés"} de tomates, et ${les6(ab)} des pieds de tomates sont des tomates cerises. Combien de m² sont plantés de tomates cerises ?`, u: "m²" },
   ],
@@ -347,14 +347,14 @@ S.FP = {
     { q: (t, f1, f2) => `Une randonnée fait ${t} km. Le premier jour, tu en parcours ${les6(f1)} et le deuxième, ${les6(f2)}.`, u: "km", nq: "Combien de kilomètres te reste-t-il à parcourir ?", fq: "Quelle fraction de la randonnée te reste-t-il à parcourir ?" },
     { q: (t, f1, f2) => `Un album contient ${t} vignettes. Tu en colles ${les6(f1)} en janvier et ${les6(f2)} en février.`, u: "vignettes", nq: "Combien de vignettes te manque-t-il pour le remplir ?", fq: "Quelle fraction de l’album te manque-t-il ?" },
   ],
-  t1_s: (f1, t, b, a, x, f2, d, c, y, q, u) => `Les deux fractions portent sur le même total. ${Les6(f1)} de ${t} = ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${u}. ${Les6(f2)} de ${t} = ${t} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${u}. Il reste ${t} − ${x} − ${y} = <b>${q}</b> ${sg6(q, u)}.`,
+  t1_s: (f1, t, b, a, x, f2, d, c, y, q, u) => `Les deux fractions portent sur le même total. ${Les6(f1)} de ${t} = ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${sg6(x, u)}. ${Les6(f2)} de ${t} = ${t} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${sg6(y, u)}. Il reste ${t} − ${x} − ${y} = <b>${q}</b> ${sg6(q, u)}.`,
   t1_f: (q, t, f, fs, irr) => `Il reste ${q} sur ${t} : ${irr ? `<b>${f}</b>` : `${f} = <b>${fs}</b> (en simplifiant)`}.`,
   c2: [
     { q: (t, f1, f2) => `Tu as ${t} €. Tu dépenses ${les6(f1)} de ton argent pour une BD, puis ${les6(f2)} de ce qui te reste pour un ballon. Combien d’euros te reste-t-il ?`, u: "€", max: 120 },
     { q: (t, f1, f2) => `Une citerne contient ${t} litres d’eau. On utilise ${les6(f1)} de l’eau, puis ${les6(f2)} de ce qui restait. Combien de litres reste-t-il ?`, u: "L", max: 900 },
     { q: (t, f1, f2) => `Un livre a ${t} pages. Tu en lis ${les6(f1)} le lundi et ${les6(f2)} de ce qui te reste le mardi. Combien de pages te reste-t-il à lire ?`, u: "pages", max: 360 },
   ],
-  t2_s: (f1, t, b, a, x, r, f2, d, c, y, q, u) => `D’abord, ${les6(f1)} du total : ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${u} ; il reste ${t} − ${x} = ${r} ${u}. Ensuite, ${les6(f2)} <b>de ce qui reste</b> (pas du total) : ${r} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${u}. Il reste ${r} − ${y} = <b>${q}</b> ${sg6(q, u)}.`,
+  t2_s: (f1, t, b, a, x, r, f2, d, c, y, q, u) => `D’abord, ${les6(f1)} du total : ${t} : ${b}${a > 1 ? ` × ${a}` : ""} = ${x} ${sg6(x, u)} ; il reste ${t} − ${x} = ${r} ${sg6(r, u)}. Ensuite, ${les6(f2)} <b>de ce qui reste</b> (pas du total) : ${r} : ${d}${c > 1 ? ` × ${c}` : ""} = ${y} ${sg6(y, u)}. Il reste ${r} − ${y} = <b>${q}</b> ${sg6(q, u)}.`,
   c3: [
     { q: (f, p) => `Lors d’une sortie à vélo, tu as parcouru ${les6(f)} du trajet, soit ${p} km. Combien de kilomètres fait le trajet ?`, u: "km", max: 12 },
     { q: (f, p) => `Tu as collé ${p} vignettes, ce qui représente ${les6(f)} de l’album. Combien de vignettes contient l’album complet ?`, u: "vignettes", max: 15 },
@@ -368,13 +368,13 @@ S.FP = {
 // m6.decdiv
 S.DD = {
   q: (D, n) => `Calcule <b>${D} : ${n}</b>.`,
-  vasos_q: (d, D) => `Combien de petits verres de ${d} litre peut-on remplir avec ${D} litres de jus ?`,
+  vasos_q: (d, D) => `Combien de petits verres de ${d} litre peut-on remplir avec ${D} ${pl6(D, "litre", "litres")} de jus ?`,
   caso: ["La division ne tombe pas juste : je mets la virgule au quotient et je continue en ajoutant des zéros au reste.", "Le dividende a une virgule : je mets la virgule au quotient quand j’abaisse le premier chiffre après la virgule.", "Le diviseur a une virgule : je multiplie les deux nombres par 10 ou par 100 pour la faire disparaître."],
   mult: (kd, p, D, Dp, d, n) => `Le diviseur a ${kd} chiffre${kd > 1 ? "s" : ""} après la virgule : je multiplie les deux nombres par ${p} (${D} × ${p} = ${Dp} et ${d} × ${p} = ${n}). Maintenant, je calcule ${Dp} : ${n}.`,
   ds_ent: (ip, n, q, r) => `${ip} : ${n} = ${q}, reste ${r}.`,
   ds_cero: (ip, n) => `En ${ip}, combien de fois ${n} ? 0 fois : j’écris 0 au quotient.`,
   ds_paso: (first, isDec, dig, cur, n, qi, r) => `${isDec ? `J’abaisse le ${dig}${first ? " (le premier chiffre après la virgule) et je mets la virgule au quotient" : ""}` : `${first ? "Je mets la virgule au quotient et j’ajoute" : "J’ajoute"} un 0 au reste`} : ${cur} : ${n} = ${qi}, reste ${r}.`,
-  fin: (D, n, q) => `${D} : ${n} = <b>${q}</b>.`,
+  fin: (D, n, q, vasos) => `${D} : ${n} = <b>${q}</b>${vasos ? " verres" : ""}.`,
 };
 
 // m6.fdp
@@ -655,7 +655,7 @@ S.MV = {
 S.ME = {
   ctx: [["Buts marqués par l’équipe à chaque match", 0, 6, " buts"], ["Notes de Lucie aux contrôles (sur 20)", 8, 20, ""], ["Points marqués par une joueuse de basket à chaque match", 2, 24, " points"], ["Minutes que met Hugo pour aller au collège chaque jour", 8, 25, " minutes"], ["Livres lus par chaque élève du groupe ce trimestre", 0, 9, " livres"]],
   q: (c, d) => `${c} : <b>${d}</b>. Quelle est la moyenne ?`,
-  s: (sum, s, n, m, u) => `J’additionne toutes les valeurs : ${sum} = ${s}. Je divise par leur nombre (${n}) : ${s} : ${n} = <b>${m}</b>${u}.`,
+  s: (sum, s, n, m, u) => `J’additionne toutes les valeurs : ${sum} = ${s}. Je divise par leur nombre (${n}) : ${s} : ${n} = <b>${m}</b>${pl6(m, u.replace(/s$/, ""), u)}.`,
 };
 S.RG = {
   ctx: [["Buts marqués à chaque match de la récré", 0, 8, " buts"], ["Notes de la classe à un contrôle (sur 20)", 2, 20, ""], ["Tailles d’un groupe d’amis, en cm", 128, 165, " cm"], ["Points d’une équipe à chaque match", 10, 60, " points"]],
@@ -692,7 +692,7 @@ S.ES = {
   q: (e, N) => `${e.a(N)}. Combien de fois penses-tu obtenir ${e.w}, à peu près ?`,
   s: (p, n, d, N, r) => `D’après la règle de Laplace, la probabilité est ${p} : on l’obtient ${n} fois sur ${d}. Sur ${N} essais : ${N} : ${d}${n > 1 ? ` × ${n}` : ""} = <b>${r}</b>, à peu près. (Ce peut être un peu plus ou un peu moins ; plus tu fais d’essais, plus la fréquence se rapproche de ${p}.)`,
   fr_q: (e, M, o) => `${e.a(M)}, et tu obtiens ${o} fois ${e.w}. Quelle est la fréquence de ce résultat, sous forme décimale ?`,
-  fr_s: (o, M, r, p, pd) => `Fréquence = ${o} : ${M} = <b>${r}</b>. C’est un nombre proche de la probabilité donnée par la règle de Laplace, ${p} ≈ ${pd} : avec plus d’essais, elle s’en rapprocherait encore.`,
+  fr_s: (o, M, r, p, pd, e) => `Fréquence = ${o} : ${M} = <b>${r}</b>. C’est un nombre proche de la probabilité donnée par la règle de Laplace, ${p} ${e} ${pd} : avec plus d’essais, elle s’en rapprocherait encore.`,
 };
 
 // m6.casos et m6.suceso

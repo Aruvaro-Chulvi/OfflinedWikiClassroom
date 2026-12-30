@@ -41,7 +41,7 @@ Object.assign(S, {
   },
   er_q: (xs) => `You time the same event five times: ${xs.join(" s; ")} s. Find the mean (s), rounded to hundredths like the data, and the relative error (%) of the first measurement, to one decimal place.`,
   er_f: ["Mean (s)", "Relative error (%)"],
-  er_s: (xs, sum, m, m2, rounded, ea, er, erExacto) => `Mean: (${xs.join(" + ")}) / 5 = ${sum} / 5 = ${rounded ? `${m} ≈ <b>${m2} s</b> (rounded to hundredths, like the data)` : `<b>${m2} s</b>`}. E<sub>a</sub> = |${xs[0]} − ${m2}| = ${ea} s. E<sub>r</sub> = ${ea} / ${m2} · 100 ${erExacto ? "=" : "≈"} <b>${er}%</b>`,
+  er_s: (xs, sum, m, m2, rounded, ea, er, erExacto) => `Mean: (${xs.join(" + ")}) / 5 = ${sum} / 5 = ${rounded ? `${m} ≈ <b>${m2} s</b> (rounded to hundredths, like the data)` : `<b>${m2} s</b>`}. E<sub>a</sub> = |${xs[0]} − ${m2}| = ${ea} s. E<sub>r</sub> = ${ea} / ${m2} · 100% ${erExacto ? "=" : "≈"} <b>${er}%</b>`,
   ci_q: x => `How many significant figures does ${x} have?`,
   ci_s: (marked, sig, n, lead, mid, trail) => {
     const notes = [];
@@ -80,8 +80,8 @@ Object.assign(S, {
     (ms, md, so) => `You dissolve ${ms} g of ${so} in ${md} g of water. What is the mass percent of ${so}?`],
   di_s: [(c, V, L, r) => `Convert the volume to liters: ${V} mL = ${L} L. m = c · V = ${c} · ${L} = <b>${r} g</b>`, (c1, V1, V2, r) => `c₂ = c₁V₁ / V₂ = ${c1} · ${V1} / ${V2} = <b>${r} g/L</b> (both volumes are in mL: the units cancel)`, (c2, V2, c1, r) => `V₁ = c₂V₂ / c₁ = ${c2} · ${V2} / ${c1} = <b>${r} mL</b>`,
     (g, mg, L, r) => `Convert to milligrams: ${g} g = ${mg} mg. ${mg} mg / ${L} L = <b>${r} ppm</b>`,
-    (ms, md, tot, r) => `Mass of the solution = solute + solvent = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100 = <b>${r}%</b>`],
-  solutos: ["salt", "sugar", "baking soda"],
+    (ms, md, tot, r) => `Mass of the solution = solute + solvent = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100% = <b>${r}%</b>`],
+  solutos: ["glucose", "sugar", "citric acid"],
 
   // ── Unit 3 ──
   za_q: (iso) => `How many protons, neutrons, and electrons does ${iso} have?`,
@@ -106,7 +106,7 @@ Object.assign(S, {
   mm_s: (sum, r) => `${sum} = <b>${r} u</b>`,
   ce_q: (f, el) => `What is the mass percent of ${el} in ${f}? (H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32, Cl = 35.5, Ca = 40, Fe = 56)`,
   ce_names: { H: "hydrogen", C: "carbon", N: "nitrogen", O: "oxygen", Na: "sodium", S: "sulfur", Cl: "chlorine", Ca: "calcium", Fe: "iron" },
-  ce_s: (msum, M, el, pe, part, r, multi, ionic) => `${ionic ? "Formula mass" : "Molecular mass"}: M = ${msum} = ${M} u. ${cap(el)} contributes ${multi ? `${pe} = ` : ""}${part} u: % = ${part} / ${M} · 100 = <b>${r}%</b>`,
+  ce_s: (msum, M, el, pe, part, r, multi, ionic) => `${ionic ? "Formula mass" : "Molecular mass"}: M = ${msum} = ${M} u. ${cap(el)} contributes ${multi ? `${pe} = ` : ""}${part} u: % = ${part} / ${M} · 100% = <b>${r}%</b>`,
   fo_q: [n => `What is the formula for ${n}?`, f => `What is the name of ${f}?`],
   fo_s: (f, n, how) => `${f} = <b>${n}</b>. ${how}`,
   // [formula, name, reasoning, wrong formulas, wrong names] (distractors with the same elements)
@@ -193,7 +193,7 @@ Object.assign(S, {
     q2: (gas, kg, a, b) => `According to its balanced equation, ${a} g of ${gas} produces ${b} g of CO₂ when it burns. How many kg of CO₂ form when you burn ${kg} kg of ${gas}?`,
     s2: (a, b, kg, r) => `Same ratio in kilograms. Set up a proportion: ${a} kg → ${b} kg; ${kg} kg → x. x = ${kg} · ${b} / ${a} = <b>${r} kg</b> of CO₂.`,
     q3: (y1, p1, y2, p2) => `According to the Keeling curve, the air had ${p1} ppm of CO₂ in ${y1} and ${p2} ppm in ${y2}. By what percentage has it increased?`,
-    s3: (p2, p1, d, r) => `Increase: ${p2} − ${p1} = ${d} ppm. Percentage: ${d} / ${p1} · 100 = <b>${r}%</b>`,
+    s3: (p2, p1, d, r) => `Increase: ${p2} − ${p1} = ${d} ppm. Percentage: ${d} / ${p1} · 100% = <b>${r}%</b>`,
   },
 
   // ── Unit 6 ──
@@ -288,7 +288,7 @@ Object.assign(S, {
   cl_q: [(m, sus, c, t1, t2) => `What energy (J) is needed to heat ${m} kg of ${sus} (c = ${c} J/(kg·°C)) from ${t1} °C to ${t2} °C?`, (m1, t1, m2, t2) => `You mix ${m1} kg of water at ${t1} °C with ${m2} kg of water at ${t2} °C. What is the final temperature (°C)?`],
   cl_s: [(m, c, d, r) => `Q = m · c · ΔT = ${m} · ${c} · ${d} = <b>${r} J</b>`, (m1, t1, m2, t2, r, exact) => `Call the final temperature t<sub>f</sub>. Heat released = heat absorbed: ${m2} · 4,180 · (${t2} − t<sub>f</sub>) = ${m1} · 4,180 · (t<sub>f</sub> − ${t1}). Divide both sides by 4,180 and remove the parentheses: ${m2 * t2} − ${m2 === 1 ? "" : m2 + " "}t<sub>f</sub> = ${m1 === 1 ? "" : m1 + " "}t<sub>f</sub> − ${m1 * t1}. Add ${m1 * t1} and ${m2 === 1 ? "" : m2 + " "}t<sub>f</sub> to both sides: ${m2 * t2} + ${m1 * t1} = ${m1 + m2} t<sub>f</sub>, that is, ${m1 * t1 + m2 * t2} = ${m1 + m2} t<sub>f</sub>. So t<sub>f</sub> = ${m1 * t1 + m2 * t2} / ${m1 + m2} ${exact ? "=" : "≈"} <b>${r} °C</b>`],
   re_q: (u, c) => `A machine uses ${c} J and produces ${u} J of useful energy. What is its efficiency (%)?`,
-  re_s: (u, c, r) => `η = ${u} / ${c} · 100 = <b>${r}%</b>`,
+  re_s: (u, c, r) => `η = ${u} / ${c} · 100% = <b>${r}%</b>`,
   re_q1: (u, p) => `A power plant produces ${u} MJ of electricity with an efficiency of ${p}%. How much energy (MJ) has it used?`,
   re_s1: (u, pd, c) => `η = E<sub>useful</sub> / E<sub>input</sub>, so E<sub>input</sub> = E<sub>useful</sub> / η = ${u} / ${pd} = <b>${c} MJ</b>`,
   re_q2: (p1, p2) => `A power plant has an efficiency of ${p1}%, and ${p2}% of the electricity it produces is lost during transmission. What percentage of the energy in the fuel reaches the outlets?`,
@@ -333,14 +333,14 @@ Object.assign(S, {
   },
   elemento: {
     q: x => `${cap(x)}: what type of element is it?`,
-    cats: ["Metal", "Nonmetal", "Noble gas"],
+    cats: ["Metal", "Nonmetal (not a noble gas)", "Noble gas"],
     why: ["It is shiny and a good conductor, and it tends to lose electrons.", "It is a poor conductor and tends to gain electrons.", "Group 18: its outer shell is full, so it hardly reacts."],
     items: [["sodium", 0], ["iron", 0], ["calcium", 0], ["aluminum", 0], ["copper", 0], ["potassium", 0], ["magnesium", 0], ["silver", 0], ["gold", 0], ["lead", 0], ["zinc", 0], ["lithium", 0],
       ["mercury", 0, "It is a metal, the only one that is liquid at room temperature."],
       ["oxygen", 1], ["chlorine", 1], ["sulfur", 1], ["carbon", 1], ["nitrogen", 1], ["phosphorus", 1], ["fluorine", 1], ["iodine", 1], ["bromine", 1],
       ["hydrogen", 1, "It is in group 1, but it is a nonmetal: a gas that forms H₂ molecules."],
       ["helium", 2], ["neon", 2], ["argon", 2], ["krypton", 2], ["xenon", 2]],
-    find: ["Which of these elements is a metal?", "Which of these elements is a nonmetal?", "Which of these elements is a noble gas?"],
+    find: ["Which of these elements is a metal?", "Which of these elements is a nonmetal but not a noble gas?", "Which of these elements is a noble gas?"],
   },
   enlace: {
     q: x => `${cap(x)}: what type of bond does it have?`,
@@ -406,14 +406,14 @@ Object.assign(S, {
   },
   central: {
     q: x => `${cap(x)}: what kind of power plant is it?`,
-    cats: ["Thermal", "Nuclear", "Hydroelectric", "Wind", "Solar photovoltaic"],
+    cats: ["Coal or gas", "Nuclear", "Hydroelectric", "Wind", "Solar photovoltaic"],
     why: ["It burns fuel to make steam.", "It uses the fission of uranium to make steam.", "It uses the water in a reservoir.", "It uses the wind.", "It turns light directly into electricity."],
     items: [["It burns natural gas", 0], ["It has a tall smokestack and burns coal", 0], ["It heats water by burning a fossil fuel", 0],
       ["It uses uranium", 1], ["It has cooling towers and a reactor", 1], ["It splits atomic nuclei to heat water", 1], ["It produces radioactive waste", 1],
       ["It has a dam", 2], ["It uses water falling from a height", 2], ["It can pump water up to its reservoir to store energy", 2],
       ["Its blades turn in the wind", 3], ["It is built on ridges and offshore, where the wind blows hard", 3],
       ["It has no turbine, just panels in the sun", 4], ["It turns light into electricity with no moving parts", 4], ["It stops producing at night", 4]],
-    find: ["Which feature belongs to a thermal power plant?", "Which feature belongs to a nuclear power plant?", "Which feature belongs to a hydroelectric power plant?", "Which feature belongs to a wind farm?", "Which feature belongs to a solar photovoltaic plant?"],
+    find: ["Which feature belongs to a coal or gas power plant?", "Which feature belongs to a nuclear power plant?", "Which feature belongs to a hydroelectric power plant?", "Which feature belongs to a wind farm?", "Which feature belongs to a solar photovoltaic plant?"],
   },
   renovable: {
     q: x => `${cap(x)}: is it a renewable or a nonrenewable energy source?`,

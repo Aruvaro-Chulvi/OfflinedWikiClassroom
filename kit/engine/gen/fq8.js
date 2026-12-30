@@ -120,7 +120,7 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
@@ -290,7 +290,7 @@ def("fq8.anoluz", (R, S, H) => {
     const mi = rdT(s / 60, 1); return num(T.al_q[1](name, H.n(d / 1e6)), mi, T.al_s[1](H.n(d), H.dec(rd(s, 1)), H.dec(mi)), 0.06);
   }
   if (k === 1) { const s = R.int(1, 60), d = 300000 * s; return num(T.al_q[2](s), d, T.al_s[2](s, H.n(d))); }
-  const [p, ua] = R.pick(T.al_planetas), mk = rd(ua * 150, 1);
+  const [p, ua] = R.pick(T.al_planetas), mk = rd(ua * (T.al_ua || 150), 1);   // 1 UA en la unidad del texto: 150 millones de km (hi: 15 करोड़)
   if (k === 2) return num(T.al_q[3](p, H.dec(ua)), mk, T.al_s[3](H.dec(ua), H.dec(mk)));
   return num(T.al_q[4](p, H.dec(mk)), ua, T.al_s[4](H.dec(mk), H.dec(ua)));
 });

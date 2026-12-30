@@ -72,7 +72,7 @@ Object.assign(S, {
   },
   ix_t: {
     q0: e => `Escribe como un solo radical: <b>${e}</b>`,
-    s0: (n1, n2, L, r1, r2, res) => `Las bases son distintas: hay que pasar a índice común, el m.c.m. de ${n1} y ${n2}, que es ${L}. Multiplicamos índice y exponente por el mismo número: ${r1} y ${r2}. Con el mismo índice se multiplican los radicandos: ${res}.`,
+    s0: (n1, n2, L, r1, r2, res) => `Las bases son distintas: hay que pasar a índice común, el m.c.m. de ${n1} y ${n2}, que es ${L}. Multiplicamos índice y exponente por el mismo número: ${[r1, r2].filter(r => { const [u, v] = r.split(" = "); return u !== v; }).join(" y ")}. Con el mismo índice se multiplican los radicandos: ${res}.`,
     q1: e => `Simplifica el índice del radical <b>${e}</b>.`,
     s1: (rad, x, pw, e, e2, r) => `Pasamos a potencia: ${x} = ${pw}, así que ${rad} = ${pw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/, "")}<sup>${e}</sup>. Simplificamos la fracción del exponente: ${e} = ${e2}. Volvemos a radical: <b>${r}</b>.`,
     q2: (p, e) => `Escribe como una potencia de ${p} y da el exponente: <b>${e}</b>`,

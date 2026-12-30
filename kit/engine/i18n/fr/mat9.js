@@ -11,6 +11,7 @@
 (function () {
 const G = window.WA.I18N.fr.gen;
 const S = G.m9 = G.m9 || {};
+const zf = (x, k) => { const [e, d = ""] = String(x).split(","); return `${e},${d.padEnd(k, "0")}`; };   // 1,3 → 1,30 (k decimales)
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const PL = ["au dixième", "au centième"];
 // Consignes des m9.* que citent aussi les leçons du lycée (glossaire §0) : impératif en 3e, infinitif quand la page
@@ -50,10 +51,10 @@ const T = {
   er_s: (x, a, e) => `En arrondissant, ${x} ≈ <b>${a}</b>. Erreur absolue = |valeur exacte − valeur approchée| = |${x} − ${a}| = <b>${e}</b>.`,
   err_q: (r, m) => `Une pièce mesure en réalité ${r} mm, mais une mesure donne ${m} mm. Quelle est l’erreur relative, en pourcentage? (Deux décimales.)`,
   err_s: (r, m, e, p, q, ex) => `Erreur absolue: |${r} − ${m}| = ${e} mm. Erreur relative: ${e}/${r} ${ex ? "=" : "≈"} ${q}; en pourcentage, ${q} × 100 = <b>${p} %</b>.`,
-  ct_q: (x, k, u) => `Une mesure a été arrondie ${PL[k - 1]}: <b>${x} ${u}</b>. Quel est le majorant de l’erreur absolue? Et celui de l’erreur relative, en pourcentage? (Une décimale.)`,
+  ct_q: (x, k, u) => `Une mesure a été arrondie ${PL[k - 1]}: <b>${zf(x, k)} ${u}</b>. Quel est le majorant de l’erreur absolue? Et celui de l’erreur relative, en pourcentage? (Une décimale.)`,
   ct_u: ["m", "kg", "L", "s", "cm"],
   ct_f: ["Majorant de l’erreur absolue", "Majorant de l’erreur relative (%)"],
-  ct_s: (k, c, x, q, p, u) => `En arrondissant ${PL[k - 1]}, l’erreur est au plus la moitié d’un ${["dixième", "centième"][k - 1]}: <b>${c} ${u}</b>. Majorant de l’erreur relative: ${c}/${x} ≈ ${q}; en pourcentage, ${q} × 100 ≈ <b>${p} %</b>.`,
+  ct_s: (k, c, x, q, p, u, e1, e2) => `En arrondissant ${PL[k - 1]}, l’erreur est au plus la moitié d’un ${["dixième", "centième"][k - 1]}: <b>${c} ${u}</b>. Majorant de l’erreur relative: ${c}/${zf(x, k)} ${e1} ${q}; en pourcentage, ${q} × 100 ${e2} <b>${p} %</b>.`,
   tr0_q: (x, k) => `${V("Donne", "Donner")} une valeur approchée de <b>${x}</b> ${PL[k - 1]}, par troncature et par arrondi.`,
   tr0_f: ["Troncature", "Arrondi"],
   tr0_s: (x, k, t, dig, up, r) => `Troncature: on supprime les chiffres en trop et on obtient <b>${t}</b>, valeur approchée par défaut (elle est inférieure à ${x}). Arrondi: le premier chiffre supprimé est un ${dig} (${dig >= 5 ? `5 ou plus), donc on ajoute une unité au dernier chiffre gardé et on obtient <b>${r}</b>, valeur approchée par excès (elle est supérieure à ${x})` : `moins de 5), donc on ne change rien et on obtient <b>${r}</b>, valeur approchée par défaut, comme la troncature`}.`,
@@ -161,7 +162,7 @@ const T = {
     (V, p, n) => `On place ${V} € à ${p} % d’intérêts composés par an. Quelle somme aura-t-on au bout de ${n} ans? (À la calculatrice; arrondis au centime.)`,
     (V, p, n) => `Un téléphone de ${V} € perd chaque année ${p} % de sa valeur. Combien vaudra-t-il au bout de ${n} ans? (À la calculatrice; arrondis au centime.)`,
   ],
-  pp_s: (up, p, f, V, n, fn, res) => `${up ? "Gagner" : "Perdre"} ${p} % chaque année, c’est multiplier par ${f}: c’est une suite géométrique de raison ${f}. Au bout de ${n} ans: ${V} · ${f}<sup>${n}</sup> = ${V} · ${fn} ≈ <b>${res} €</b>.`,
+  pp_s: (up, p, f, V, n, fn, res, e1, e2) => `${up ? "Gagner" : "Perdre"} ${p} % chaque année, c’est multiplier par ${f}: c’est une suite géométrique de raison ${f}. Au bout de ${n} ans: ${V} · ${f}<sup>${n}</sup> ${e1} ${V} · ${fn} ${e2} <b>${res} €</b>.`,
   sp3_q: [
     (a, d, n) => `Manon économise ${a} € la première semaine, puis chaque semaine ${d} € de plus que la précédente. Combien aura-t-elle économisé en tout en ${n} semaines?`,
     (a, d, n) => `Un théâtre a ${a} fauteuils au premier rang, et chaque rang en a ${d} de plus que le précédent. S’il y a ${n} rangs, combien de fauteuils y a-t-il en tout?`,
@@ -171,7 +172,7 @@ const T = {
     (a, d) => `C’est une suite arithmétique de premier terme u<sub>1</sub> = ${a} et de raison r = ${d}: il faut additionner ses termes.`,
   ],
   si2_q: t => `Calcule la somme infinie <b>${t} + …</b> (c’est une suite géométrique).`,
-  si2_s: (t1, t0, m, a1, omr, s) => `La raison est q = ${t1} : ${t0} = 1/${m}; comme |q| &lt; 1, la somme infinie existe: S = u<sub>1</sub> / (1 − q) = ${a1} / (1 − 1/${m}) = ${a1} : ${omr} = <b>${s}</b>.`,
+  si2_s: (t1, t0, m, a1, omr, s) => `La raison est q = ${t1} : ${t0} = 1/${m}; comme |q| &lt; 1, la somme infinie existe: S = u<sub>1</sub> / (1 − q) = ${a1} / (1 − 1/${m}) = ${a1} : (${omr}) = <b>${s}</b>.`,
   sg_q: (a1, r, n) => `Calcule la somme des ${n} premiers termes de la suite géométrique de premier terme u<sub>1</sub> = ${a1} et de raison q = ${r}.`,
   sg_s: (a1, r, n, s) => `S<sub>n</sub> = u<sub>1</sub> · (q<sup>n</sup> − 1) / (q − 1) = ${a1} · (${r}<sup>${n}</sup> − 1) / ${r - 1} = <b>${s}</b>.`,
 
@@ -222,7 +223,7 @@ const T = {
   er3_no: "Pas de solution",
   er3_s: (a, d, b, c, b1, ab1) => `Valeur interdite: x = ${a} (elle annule le dénominateur). On multiplie tout par (${d}): x + ${b === 1 ? "" : b}(${d}) = ${a}, c’est-à-dire ${b1}x ${c < 0 ? "−" : "+"} ${Math.abs(c)} = ${a}, et ${b1}x = ${ab1}: x = ${a}. Mais x = ${a} est la valeur interdite! C’est une solution parasite: l’équation <b>n’a pas de solution</b>.`,
   er4_q: e => `${V("Résous", "Résoudre")} l’équation <b>${e}</b>.`,
-  er4_s: (a, b, m, d2, n, d1, l, r, mn, rhs, x) => `Valeurs interdites: x = ${a} et x = ${b}. On multiplie les deux membres par (${d1})(${d2}): ${m === "1" ? "" : m === "−1" ? "−" : m}(${d2}) = ${n === "1" ? "" : n === "−1" ? "−" : n}(${d1}), c’est-à-dire ${l} = ${r}. On regroupe: ${mn} = ${rhs}, donc x = <b>${x}</b>, qui n’est pas une valeur interdite: elle convient.`,
+  er4_s: (a, b, m, d2, n, d1, l, r, mn, rhs, x) => `Valeurs interdites: x = ${a} et x = ${b}. On multiplie les deux membres par (${d1})(${d2}): ${m === "1" ? "" : m === "−1" ? "−" : m}(${d2}) = ${n === "1" ? "" : n === "−1" ? "−" : n}(${d1}), c’est-à-dire ${l} = ${r}. On regroupe: ${mn === "x" ? "" : `${mn} = ${rhs}, donc `}x = <b>${x}</b>, qui n’est pas une valeur interdite: elle convient.`,
   ep3_q: (c, d) => `Dans un triangle rectangle dont l’hypoténuse mesure ${c} cm, un côté de l’angle droit mesure ${d} cm de plus que l’autre. Combien mesure le plus petit côté de l’angle droit?`,
   ep3_s: (c, d, k2, K, D, r, a, b, e2, e1) => `Si le plus petit mesure x, l’autre mesure x + ${d}. Pythagore: x² + (x + ${d})² = ${c}², c’est-à-dire ${e2} = 0; en divisant par 2, ${e1} = 0. Formule: x = (−${d} ± √${D}) / 2 = (−${d} ± ${r}) / 2: x = <b>${a}</b> (l’autre solution est négative et ne convient pas pour une longueur). Les côtés de l’angle droit mesurent ${a} et ${b} cm.`,
   ep4_q: (v, H) => `On lance une balle vers le haut; sa hauteur est h = ${v}t − 5t² (h en mètres, t en secondes). À quels instants est-elle à ${H} m de hauteur?`,
@@ -258,7 +259,7 @@ const T = {
   sp_s: [
     (x, y, t, j, f) => `Avec x = âge de la mère et y = âge du fils: aujourd’hui, x = ${t}y. Dans ${j} ans: x + ${j} = ${f}(y + ${j}). On remplace x dans la seconde: ${t}y + ${j} = ${f}y + ${f * j}, donc ${t - f === 1 ? "" : `${t - f}y = ${f * j - j} et `}y = ${y}. Alors x = ${t} · ${y} = ${x}. La mère a <b>${x}</b> ans et le fils <b>${y}</b> ans. Vérification: dans ${j} ans, ${x + j} = ${f} · ${y + j} ✓.`,
     (a, b, n, T) => `Avec x = nombre de billets de 5 € et y = nombre de billets de 10 €: x + y = ${n}; 5x + 10y = ${T}. On soustrait à la seconde 5 fois la première: 5y = ${T} − ${5 * n} = ${T - 5 * n}, donc y = ${b}; x = ${n} − ${b} = ${a}. Il y a <b>${a}</b> billets de 5 € et <b>${b}</b> de 10 €.`,
-    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc) => `Avec x = prix du café et y = prix du croissant: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Combinaison: ${u === 1 ? "on garde la première" : `on multiplie la première par ${u}`} et on multiplie la seconde par ${p}, pour que x ait le même coefficient: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. On soustrait: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, donc y = ${t}. Dans la première: ${p}x = ${A} − ${qt} = ${pc}, donc x = ${c}. Café <b>${c} €</b>, croissant <b>${t} €</b>.`,
+    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc, may, k, kE) => `Avec x = prix du café et y = prix du croissant: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Combinaison: ${u === p ? `x a déjà le même coefficient dans les deux équations, on soustrait donc ${may ? "la première de la seconde" : "la seconde de la première"}: ${k === 1 ? "" : `${k}y = ${kE}, donc `}y = ${t}` : `${u === 1 ? "on garde la première" : `on multiplie la première par ${u}`} et on multiplie la seconde par ${p}, pour que x ait le même coefficient: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. On soustrait: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, donc y = ${t}`}. Dans la première: ${p}x = ${A} − ${qt} = ${pc}, donc x = ${c}. Café <b>${c} €</b>, croissant <b>${t} €</b>.`,
   ],
 
   // ── Fonctions ──
@@ -314,12 +315,12 @@ const T = {
   ip_q: [
     (a, b, c) => `${a} robinets identiques remplissent une cuve en ${b} heures. Combien d’heures faudrait-il à ${c} robinets?`,
     (a, b, c) => `Un train qui roule à ${a} km/h met ${b} heures pour faire un trajet. Combien d’heures mettrait-il à ${c} km/h?`,
-    (a, b, c) => `Une grande pizza est coupée en parts égales: quand on est ${a} amis, chacun a ${b} parts. Combien de parts chacun a-t-il si on est ${c} amis?`,
+    (a, b, c) => `Un paquet d’autocollants est partagé à parts égales: quand on est ${a} amis, chacun a ${b} autocollants. Combien d’autocollants chacun a-t-il si on est ${c} amis?`,
   ],
   ip_s: [
-    (a, b, k, c, r) => `Le nombre de robinets et la durée sont inversement proportionnels (deux fois plus de robinets, deux fois moins de temps): leur produit est constant, k = ${a} · ${b} = ${k}. Avec ${c} robinets: t = ${k} : ${c} = <b>${r}</b> heures.`,
-    (a, b, k, c, r) => `La vitesse et la durée sont inversement proportionnelles: k = ${a} · ${b} = ${k} km (la distance). À ${c} km/h: t = ${k} : ${c} = <b>${r}</b> heures.`,
-    (a, b, k, c, r) => `Le nombre d’amis et le nombre de parts par personne sont inversement proportionnels: k = ${a} · ${b} = ${k} parts en tout. À ${c}: ${k} : ${c} = <b>${r}</b> parts chacun.`,
+    (a, b, k, c, r) => `Le nombre de robinets et la durée sont inversement proportionnels (deux fois plus de robinets, deux fois moins de temps): leur produit est constant, k = ${a} · ${b} = ${k}. Avec ${c} robinets: t = ${k} : ${c} = <b>${r}</b> ${r < 2 ? "heure" : "heures"}.`,
+    (a, b, k, c, r) => `La vitesse et la durée sont inversement proportionnelles: k = ${a} · ${b} = ${k} km (la distance). À ${c} km/h: t = ${k} : ${c} = <b>${r}</b> ${r < 2 ? "heure" : "heures"}.`,
+    (a, b, k, c, r) => `Le nombre d’amis et le nombre d’autocollants par personne sont inversement proportionnels: k = ${a} · ${b} = ${k} autocollants en tout. À ${c}: ${k} : ${c} = <b>${r}</b> autocollants chacun.`,
   ],
   iq_q: k => `La fonction <b>y = ${k}/x</b>: dans quels quadrants sont ses branches et quel est son sens de variation sur chaque branche?`,
   iq_o: ["1er et 3e, décroissante sur chaque branche", "2e et 4e, croissante sur chaque branche", "1er et 3e, croissante sur chaque branche", "2e et 4e, décroissante sur chaque branche"],
@@ -419,7 +420,7 @@ const T = {
     g => `En un sommet d’un pavage se rejoignent ces polygones réguliers: ${g}. Combien de côtés a le polygone régulier qui complète le sommet?`,
   ],
   mo_s: [
-    (n, a, ok, k) => `Angle intérieur: (${n} − 2) · 180° / ${n} = ${a}°. Pour paver le plan, plusieurs polygones doivent faire 360° en chaque sommet: 360° : ${a}° = ${k}${ok ? `, un nombre entier: <b>oui</b> (il y en a ${k} en chaque sommet).` : `, qui n’est pas un nombre entier: <b>non</b>.`}`,
+    (n, a, ok, k, e1, e2) => `Angle intérieur: (${n} − 2) · 180° / ${n} ${e1} ${a}°. Pour paver le plan, plusieurs polygones doivent faire 360° en chaque sommet: 360° : ${a}° ${e2} ${k}${ok ? `, un nombre entier: <b>oui</b> (il y en a ${k} en chaque sommet).` : `, qui n’est pas un nombre entier: <b>non</b>.`}`,
     (n, a, k) => `Chaque angle intérieur mesure ${a}°, et en un sommet leur somme doit faire 360°: 360° : ${a}° = <b>${k}</b>.`,
     (s, sum, f, name, m) => `Angles: ${s} = ${sum}°. Il manque 360° − ${sum}° = ${f}°, qui est l’angle intérieur ${du_(name)}: <b>${m}</b> côtés.`,
   ],
@@ -455,7 +456,7 @@ const T = {
     (d, h) => `La Terre tourne de 360° en 24 heures, soit 15° par heure. ${d}° : 15 = <b>${h} h</b>.`,
     (d, k) => `Écart de latitude: ${d}°. Distance ≈ ${d} · 111 = <b>${k} km</b>.`,
     ok => `La latitude indique nord ou sud de l’équateur; la longitude, est ou ouest du méridien de Greenwich: <b>${ok.toLowerCase()}</b>.`,
-    (L, n, e, h0, h) => `${L}° : 15° = ${n} fuseau${n > 1 ? "x" : ""} ${e ? "à l’est" : "à l’ouest"} de Greenwich. Vers l’est, le Soleil se lève plus tôt, donc l’heure est en avance; vers l’ouest, en retard: ${h0} ${e ? "+" : "−"} ${n} = ${h0 + (e ? n : -n)}${h0 + (e ? n : -n) !== h ? ` (c’est-à-dire ${h} h ${h0 + (e ? n : -n) > 23 ? "le lendemain" : "la veille"})` : ""}. Il est <b>${h} h</b>.`,
+    (L, n, e, h0, h) => `${L}° : 15° = ${n} fuseau${n > 1 ? "x" : ""} ${e ? "à l’est" : "à l’ouest"} de Greenwich. Vers l’est, le Soleil se lève plus tôt, donc l’heure est en avance; vers l’ouest, en retard: ${h0} ${e ? "+" : "−"} ${n} = ${neg(h0 + (e ? n : -n))}${h0 + (e ? n : -n) !== h ? ` (c’est-à-dire ${h} h ${h0 + (e ? n : -n) > 23 ? "le lendemain" : "la veille"})` : ""}. Il est <b>${h} h</b>.`,
   ],
 
   // ── Solides ──
@@ -502,11 +503,11 @@ const T = {
   // ── Statistiques (effectifs n<sub>i</sub>) ──
   ds_q: d => `Calcule la moyenne, la variance et l’écart type de la série: ${d}. (Variance et écart type avec deux décimales.)`,
   ds_f: ["Moyenne", "Variance", "Écart type"],
-  ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Moyenne = (${sum}) / ${n} = ${tot} / ${n} = ${m}. Carrés des écarts à la moyenne: ${sq}; leur somme est ${ssq}. Variance = ${ssq} / ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Écart type = √(${ssq} / ${n}) ≈ <b>${s}</b>.`,
+  ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Moyenne = (${sum}) / ${n} = ${tot} / ${n} = ${m}. Carrés des écarts à la moyenne: ${sq}; leur somme est ${ssq}. Variance = ${ssq} / ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Écart type = √(${ssq} / ${n}) ${window.WA.H.eq(Math.sqrt(ssq / n), 2)} <b>${s}</b>.`,
   cv_q: (d, s) => `La série ${d} a un écart type de ${s}. Calcule le coefficient de variation, en pourcentage. (Une décimale.)`,
   cv_s: (s, m, cv) => `CV = (écart type / moyenne) × 100 = (${s} / ${m}) × 100 ≈ <b>${cv} %</b>.`,
   dt2_q: t => `Calcule la moyenne, la variance et l’écart type de la série de ce tableau, avec la formule simplifiée (deux décimales):${t}`,
-  dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Moyenne: (${xf}) / ${N} = ${sx} / ${N} = <b>${m}</b>. Formule simplifiée: variance = Σn<sub>i</sub>x<sub>i</sub>² / N − x̄². Σn<sub>i</sub>x<sub>i</sub>² = ${x2f} = ${sx2}; ${sx2} / ${N} ≈ ${a} et x̄² ≈ ${b}: variance ≈ <b>${v}</b>. Écart type ≈ <b>${s}</b>.`,
+  dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Moyenne: (${xf}) / ${N} = ${sx} / ${N} = <b>${m}</b>. Formule simplifiée: variance = Σn<sub>i</sub>x<sub>i</sub>² / N − x̄². Σn<sub>i</sub>x<sub>i</sub>² = ${x2f} = ${sx2}; ${sx2} / ${N} ${window.WA.H.eq(sx2 / N, 4)} ${a} et x̄² = ${b}: variance ${window.WA.H.eq(sx2 / N - (sx / N) ** 2, 2)} <b>${v}</b>. Écart type ${window.WA.H.eq(Math.sqrt(sx2 / N - (sx / N) ** 2), 2)} <b>${s}</b>.`,
   ft_table: (vals, fs) => {
     const B = 'style="border:1px solid #a2a9b1;padding:4px 10px;text-align:center"';
     return `<table style="border-collapse:collapse;margin:8px 0"><tr><th ${B}>Valeur x<sub>i</sub></th>${vals.map(v => `<td ${B}>${v}</td>`).join("")}</tr><tr><th ${B}>Effectif n<sub>i</sub></th>${fs.map(f => `<td ${B}>${f}</td>`).join("")}</tr></table>`;
@@ -522,7 +523,7 @@ const T = {
     t => `Quelle est la médiane de la série de ce tableau?${t}`,
   ],
   ag_s: [
-    (mk, xf, sx, N, m) => `Chaque classe est représentée par son centre (le milieu de la classe): ${sl(mk)}. Σn<sub>i</sub>x<sub>i</sub> = ${xf} = ${sx}, et N = ${N}. Moyenne ≈ ${sx} / ${N} ≈ <b>${m}</b>.`,
+    (mk, xf, sx, N, m, e) => `Chaque classe est représentée par son centre (le milieu de la classe): ${sl(mk)}. Σn<sub>i</sub>x<sub>i</sub> = ${xf} = ${sx}, et N = ${N}. Moyenne ≈ ${sx} / ${N} ${e} <b>${m}</b>.`,
     (c, f) => `La classe modale est celle qui a le plus grand effectif: <b>${c}</b>, avec ${f} données.`,
     (N, h, acc, c) => `La moitié de ${N} est ${h}. Effectifs cumulés: ${acc}. Le premier qui atteint ${h} est celui de <b>${c}</b>: c’est la classe qui contient la médiane.`,
     (N, h, acc, ent, pos, me) => `N = ${N}; la moitié est ${h}. Effectifs cumulés: ${acc}. ${ent ? `Comme ${h} est entier, la médiane est la moyenne des données de rang ${pos} et ${pos + 1}` : `La donnée du milieu est celle de rang ${Math.ceil(pos)}`}: médiane = <b>${me}</b>.`,
@@ -587,7 +588,7 @@ const T = {
   pt_ctx: [
     [(a, y, z) => `Il pleut ${a} % des jours. S’il pleut, le bus est en retard ${y} % du temps; s’il ne pleut pas, ${z} % du temps. Quelle est la probabilité que le bus soit en retard un jour quelconque?`, ["il pleut", "il ne pleut pas", "en retard"]],
     [(a, y, z) => `${a} % des élèves d’un collège viennent à vélo. Parmi ceux qui viennent à vélo, ${y} % arrivent avant 8 h 15; parmi les autres, ${z} %. Quelle est la probabilité qu’un élève choisi au hasard arrive avant 8 h 15?`, ["il vient à vélo", "il ne vient pas à vélo", "avant 8 h 15"]],
-    [(a, y, z) => `Dans une usine, la machine A fabrique ${a} % des pièces et la machine B le reste. ${y} % des pièces de A sont défectueuses, et ${z} % de celles de B. Quelle est la probabilité qu’une pièce prise au hasard soit défectueuse?`, ["elle vient de A", "elle vient de B", "défectueuse"]],
+    [(a, y, z) => `Dans une usine, la machine A fabrique ${a} % des pièces et la machine B le reste. ${y} % des pièces de A sont défectueuses, et ${z} % de celles de B. Quelle est la probabilité qu’une pièce prise au hasard soit défectueuse?`, ["elle vient de A", "elle vient de B", "défectueuse"], 10],
   ],
   pt_q: (f, a, y, z) => f(a, y, z),
   pt_s: (ev, a, y, pa, a2, z, pb, t) => `Arbre: d’abord, ${ev[0]} (${a}) ou ${ev[1]} (${a2}); ensuite, « ${ev[2]} » ou non. Deux chemins mènent à « ${ev[2]} »: ${a} · ${y} = ${pa} et ${a2} · ${z} = ${pb}. On additionne: P = ${pa} + ${pb} = <b>${t}</b>.`,

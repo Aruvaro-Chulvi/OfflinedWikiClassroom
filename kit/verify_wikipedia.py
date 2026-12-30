@@ -46,13 +46,17 @@ for i in range(0, len(titles), 50):
     chunk = titles[i:i + 50]
     q = urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": "2", "prop": "info|pageprops",
                                 "ppprop": "disambiguation", "titles": "|".join(chunk)})
-    req = urllib.request.Request(f"https://{lang}.wikipedia.org/w/api.php?{q}", headers={"User-Agent": "WikiAula-build/1.0 (https://www.offlined.org/)"})
+    req = urllib.request.Request(f"https://{lang}.wikipedia.org/w/api.php?{q}", headers={"User-Agent": "link-check/1.0"})
     data = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
     norm = {n["from"]: n["to"] for n in data["query"].get("normalized", [])}
     pages = {p["title"]: p for p in data["query"]["pages"]}
     for t in chunk:
         p = pages.get(norm.get(t, t), {})
-        if re.match(r"^(Anexo|Categoría|Portal|Wikipedia|Ayuda|Plantilla|Category|Appendix|Help|Template):", t):
+        if re.match(r"^(Anexo|Categoría|Portal|Wikipedia|Ayuda|Plantilla|Category|Appendix|Help|Template"
+                    r"|Категория|Портал|Википедия|Справка|Шаблон|Проект|Служебная"
+                    r"|श्रेणी|प्रवेशद्वार|विकिपीडिया|सहायता|साँचा|परियोजना|विशेष"
+                    r"|Kategorie|Hilfe|Vorlage|Datei|Benutzer|Benutzerin|Spezial|Diskussion|Modul|MediaWiki"
+                    r"|Categoria|Portale|Aiuto|Progetto|Utente|Speciale|Modulo|Discussione|Discussioni [a-z]+|File|Immagine):", t):
             print(f"FUERA DEL ZIM  {t} (los ZIM de Wikipedia solo llevan artículos)"); bad += 1
         elif p.get("missing"):
             print(f"NO EXISTE      {t}"); bad += 1

@@ -20,6 +20,7 @@ const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 const par = x => (/^[−-]/.test(x) ? `(${x})` : x);   // nombre négatif entre parenthèses dans un produit : × (−9)
 // « de » élidé devant une voyelle ou un h muet : noyau d’uranium, d’hélium, de thorium
 const de = x => (/^[aeiouyhéèêœ]/i.test(x) ? "d’" : "de ") + x;
+const rr = r => /[.,]\d{3}$/.test(r) ? "≈" : "=";   // distance arrondie à trois décimales : « ≈ »
 const G11 = "6,67 × 10<sup>−11</sup>", K9 = "9 × 10<sup>9</sup>", MU0 = "4π × 10<sup>−7</sup>", QE = "1,6 × 10<sup>−19</sup>";
 const GSI = "G = 6,67 × 10<sup>−11</sup> N·m²·kg⁻²", KSI = "k = 9 × 10<sup>9</sup> N·m²·C⁻²", MSI = "μ₀ = 4π × 10<sup>−7</sup> T·m·A⁻¹";
 const GMT = "(GM<sub>T</sub> = 3,98 × 10<sup>14</sup> m³·s⁻²; R<sub>T</sub> = 6370 km)";
@@ -45,8 +46,8 @@ Object.assign(S, {
   sa_q: [(h) => `À quelle vitesse (km·s⁻¹) tourne un satellite en orbite circulaire à ${h} km d’altitude autour de la Terre? ${GMT}`,
     (h) => `Quelle est la période de révolution (min) d’un satellite en orbite circulaire à ${h} km d’altitude? ${GMT}`,
     (rp, vp, ra) => `Une comète passe à ${rp} ua du Soleil à ${vp} km·s⁻¹. À quelle vitesse (km·s⁻¹) passe-t-elle à son aphélie, à ${ra} ua?`],
-  sa_s: [(h, r, vms, v) => `r = R<sub>T</sub> + h = 6370 km + ${h} km = ${r} m (distance au <b>centre</b> de la Terre, en mètres). v = √(GM<sub>T</sub>/r) = √(3,98 × 10<sup>14</sup> / ${r}) ≈ ${vms} m·s⁻¹ ≈ <b>${v} km·s⁻¹</b>`,
-    (h, r, ts, t) => `r = R<sub>T</sub> + h = 6370 km + ${h} km = ${r} m. T = 2π√(r³/GM<sub>T</sub>) = 2π√((${r})³ / 3,98 × 10<sup>14</sup>) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
+  sa_s: [(h, r, vms, v) => `r = R<sub>T</sub> + h = 6370 km + ${h} km = ${r} m (distance au <b>centre</b> de la Terre, en mètres). v = √(GM<sub>T</sub>/r) = √(3,98 × 10<sup>14</sup> / (${r})) ≈ ${vms} m·s⁻¹ ≈ <b>${v} km·s⁻¹</b>`,
+    (h, r, ts, t) => `r = R<sub>T</sub> + h = 6370 km + ${h} km = ${r} m. T = 2π√(r³/GM<sub>T</sub>) = 2π√((${r})³ / (3,98 × 10<sup>14</sup>)) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
     (rp, vp, ra, r) => `Au périhélie et à l’aphélie, la vitesse est perpendiculaire au rayon et le moment cinétique se conserve: r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub> ⇒ v<sub>a</sub> = r<sub>p</sub>v<sub>p</sub>/r<sub>a</sub> = ${rp} × ${vp} / ${ra} = <b>${r} km·s⁻¹</b> (les ua se simplifient).`],
   hu_q: [(d, h) => `Avec H₀ = ${h} km·s⁻¹·Mpc⁻¹, à quelle vitesse (km·s⁻¹) s’éloigne une galaxie située à ${d} Mpc?`, (v) => `Avec H₀ = 70 km·s⁻¹·Mpc⁻¹, à quelle distance (Mpc) se trouve une galaxie qui s’éloigne à ${v} km·s⁻¹?`],
   hu_s: [(h, d, r) => `v = H₀ d = ${h} × ${d} = <b>${r} km·s⁻¹</b>`, (v, r) => `d = v/H₀ = ${v} / 70 ≈ <b>${r} Mpc</b>`],
@@ -55,7 +56,7 @@ Object.assign(S, {
   hu_fv: "v (km·s⁻¹)", hu_fd: "d (Mpc)",
   hu_zs: (l, l0, z, v, d) => `z = (λ<sub>obs</sub> − λ<sub>émis</sub>)/λ<sub>émis</sub> = (${l} − ${l0}) / ${l0} = <b>${z}</b>. v = z c = ${z} × 300000 = <b>${v} km·s⁻¹</b>. d = v/H₀ = ${v} / 70 = <b>${d} Mpc</b>.`,
   hu_eq: h => `Si H₀ = ${h} km·s⁻¹·Mpc⁻¹, quel âge approximatif (en milliards d’années) donne 1/H₀? (1 Mpc = 3,09 × 10<sup>19</sup> km; 1 an = 3,16 × 10<sup>7</sup> s)`,
-  hu_es: (h, s, y) => `Les km se simplifient: 1/H₀ = 3,09 × 10<sup>19</sup> km / ${h} km·s⁻¹ ≈ ${s} s. En divisant par le nombre de secondes d’une année: ${s} / 3,16 × 10<sup>7</sup> ≈ <b>${y}</b> milliards d’années.`,
+  hu_es: (h, s, y) => `Les km se simplifient: 1/H₀ = 3,09 × 10<sup>19</sup> km / ${h} km·s⁻¹ ≈ ${s} s. En divisant par le nombre de secondes d’une année: ${s} / (3,16 × 10<sup>7</sup>) ≈ <b>${y}</b> milliards d’années.`,
   ce_q: [(q, r) => `Quel champ électrique (kN·C⁻¹) crée une charge de ${q} μC à ${r} m? (${KSI})`,
     (q1, q2, r) => `Avec quelle force (N) se repoussent deux charges de ${q1} μC et ${q2} μC séparées de ${r} m? (${KSI})`,
     (q, d) => `Une charge de +${q} μC et une charge de −${q} μC sont séparées de ${d} m. Que vaut le champ (kN·C⁻¹) au milieu du segment qui les joint?`,
@@ -71,13 +72,13 @@ Object.assign(S, {
     (V, d) => `Deux plaques séparées de ${d} cm sont soumises à une tension de ${V} V. Que vaut le champ (V·m⁻¹) entre elles?`,
     (Q, q, r1, r2) => `Quel travail (mJ) la force électrique due à une charge de ${Q} μC effectue-t-elle sur une charge de ${q} μC qui passe de ${r1} m à ${r2} m de celle-ci?`],
   po_s: [(q, r, v) => `V = kQ/r = ${K9} × ${q} × 10<sup>−6</sup> / ${r} = <b>${v} kV</b>`,
-    (V, r) => `½mv² = eU ⇒ v = √(2eU/m) = √(2 × ${QE} × ${V} / 9,1 × 10<sup>−31</sup>) ≈ <b>${r} × 10⁶ m·s⁻¹</b>`,
+    (V, r) => `½mv² = eU ⇒ v = √(2eU/m) = √(2 × ${QE} × ${V} / (9,1 × 10<sup>−31</sup>)) ≈ <b>${r} × 10⁶ m·s⁻¹</b>`,
     (V, d, r, aprox) => `E = U/d = ${V} V / ${d} m ${aprox ? "≈" : "="} <b>${r} V·m⁻¹</b>`,
     (Q, r1, r2, va, vb, q, dv, r) => `V<sub>A</sub> = ${K9} × ${Q} × 10<sup>−6</sup> / ${r1} = ${va} kV; V<sub>B</sub> = ${K9} × ${Q} × 10<sup>−6</sup> / ${r2} = ${vb} kV. W = q(V<sub>A</sub> − V<sub>B</sub>) = ${q} × 10<sup>−6</sup> C × ${dv} × 10³ V = <b>${r} mJ</b> (positif: la charge s’éloigne spontanément).`],
   ga_q: [(q) => `Quel flux du champ électrique (en 10⁵ N·m²·C⁻¹) traverse une surface fermée qui contient une charge de ${q} μC? (ε₀ = 8,85 × 10<sup>−12</sup> F·m⁻¹)`,
     (R, q, r) => `Une sphère conductrice de ${R} cm de rayon porte une charge de ${q} nC. Que vaut le champ (N·C⁻¹) à ${r} cm de son centre?`,
     (l, r) => `Un fil très long porte une charge linéique de ${l} nC·m⁻¹. Quel champ (N·C⁻¹) crée-t-il à ${r} cm de lui? (ε₀ = 8,85 × 10<sup>−12</sup> F·m⁻¹)`],
-  ga_s: [(q, F, r) => `Théorème de Gauss: Φ = Q/ε₀ = ${q} × 10<sup>−6</sup> / (8,85 × 10<sup>−12</sup>) ≈ ${F} N·m²·C⁻¹ = <b>${r} × 10⁵ N·m²·C⁻¹</b>, quelle que soit la forme de la surface.`,
+  ga_s: [(q, F, r) => `Théorème de Gauss: Φ = Q/ε₀ = ${q} × 10<sup>−6</sup> / (8,85 × 10<sup>−12</sup>) ≈ ${/10<sup>5</.test(F) ? "" : `${F} N·m²·C⁻¹ = `}<b>${r} × 10⁵ N·m²·C⁻¹</b>, quelle que soit la forme de la surface.`,
     (inside, q, r, e) => inside ? `À l’intérieur d’un conducteur en équilibre, le champ est nul: E = <b>0</b>; la charge se répartit à la surface.` : `À l’extérieur, la sphère se comporte comme une charge ponctuelle placée en son centre: E = kQ/r² = ${K9} × ${q} × 10<sup>−9</sup> / ${r}² ≈ <b>${e} N·C⁻¹</b>`,
     (l, r, e) => `Avec un cylindre coaxial comme surface de Gauss: E = λ/(2πε₀r) = ${l} × 10<sup>−9</sup> / (2π × 8,85 × 10<sup>−12</sup> × ${r}) ≈ <b>${e} N·C⁻¹</b>, perpendiculaire au fil.`],
   lo_p: ["proton", "électron"],
@@ -126,8 +127,8 @@ Object.assign(S, {
   on_q: (eq, what) => `Une onde a pour équation ${ond(eq)} (unités SI). Que vaut ${what}?`,
   on_w: ["sa longueur d’onde (m)", "sa fréquence (Hz)", "sa célérité (m·s⁻¹)", "la vitesse maximale de vibration d’un point du milieu (m·s⁻¹)"],
   on_s: [(o) => `Par identification avec y = A sin(ωt ∓ kx): k = ${o.k} rad·m⁻¹ ⇒ λ = 2π/k = <b>${o.l} m</b>`,
-    (o) => `Par identification avec y = A sin(ωt ∓ kx): ω = ${o.w} rad·s⁻¹ ⇒ f = ω/2π = <b>${o.f} Hz</b>`,
-    (o) => `ω = ${o.w} rad·s⁻¹ ⇒ f = ω/2π = ${o.f} Hz; k = ${o.k} rad·m⁻¹ ⇒ λ = 2π/k = ${o.l} m. v = λf = ${o.l} × ${o.f} = <b>${o.v} m·s⁻¹</b> (c’est aussi ω/k).`,
+    (o) => `Par identification avec y = A sin(ωt ∓ kx): ω = ${o.w} rad·s⁻¹ ⇒ f = ω/(2π) = <b>${o.f} Hz</b>`,
+    (o) => `ω = ${o.w} rad·s⁻¹ ⇒ f = ω/(2π) = ${o.f} Hz; k = ${o.k} rad·m⁻¹ ⇒ λ = 2π/k = ${o.l} m. v = λf = ${o.l} × ${o.f} = <b>${o.v} m·s⁻¹</b> (c’est aussi ω/k).`,
     (o) => `Chaque point vibre avec v<sub>y</sub> = Aω cos(ωt ∓ kx), maximale quand le cosinus vaut 1: v<sub>y,max</sub> = Aω = ${o.A} × ${o.w} ≈ <b>${o.r} m·s⁻¹</b>. Ce n’est pas la célérité de l’onde (v = λf = ${o.v} m·s⁻¹).`],
   fe_q: [(x1, x2, l) => `Deux sources cohérentes émettent en phase avec λ = ${l} m. En un point situé à ${x1} m de l’une et à ${x2} m de l’autre, quelles interférences observe-t-on?`,
     (L, v, n) => `Une corde de ${L} m, fixée à ses deux extrémités, transmet des ondes à ${v} m·s⁻¹. Quelle est la fréquence (Hz) de l’harmonique de rang ${n}?`,
@@ -231,7 +232,7 @@ S.PA = {
 S.DM = {
   q: (m1, m2, a, px, py) => `Une masse de ${m1} kg est placée en A(0; 0) et une autre de ${m2} kg en B(${a}; 0), coordonnées en mètres. Calculer les coordonnées du champ de gravitation en P(${px}; ${py}), en 10<sup>−9</sup> N·kg⁻¹. (${GSI})`,
   fx: "g_x (10⁻⁹ N·kg⁻¹)", fy: "g_y (10⁻⁹ N·kg⁻¹)",
-  paso: (i, m, r, g, dx, dy, ux, uy) => `Masse ${i}: r<sub>${i}</sub> = ${r} m; g<sub>${i}</sub> = Gm/r² = ${G11} × ${m} / ${r}² = ${g} × 10<sup>−9</sup> N·kg⁻¹, dirigé de P vers la masse: vecteur (${dx}; ${dy}), vecteur unitaire (${ux}; ${uy}).`,
+  paso: (i, m, r, g, dx, dy, ux, uy) => `Masse ${i}: r<sub>${i}</sub> ${rr(r)} ${r} m; g<sub>${i}</sub> = Gm/r² = ${G11} × ${m} / ${r}² = ${g} × 10<sup>−9</sup> N·kg⁻¹, dirigé de P vers la masse: vecteur (${dx}; ${dy}), vecteur unitaire (${ux}; ${uy}).`,
   suma: (gx, gy, ex, ey) => `En additionnant les coordonnées (valeur × vecteur unitaire): g<sub>x</sub> ${ex} <b>${gx}</b> et g<sub>y</sub> ${ey} <b>${gy}</b> (en 10<sup>−9</sup> N·kg⁻¹).`,
 };
 
@@ -239,7 +240,7 @@ S.DM = {
 S.TG = {
   q: (m1, m2, a, P, Q, m) => `Une masse de ${m1} kg est placée en A(0; 0) et une autre de ${m2} kg en B(${a}; 0), coordonnées en mètres. Calculer le potentiel de gravitation en P(${P[0]}; ${P[1]}) et en Q(${Q[0]}; ${Q[1]}) (en 10<sup>−8</sup> J·kg⁻¹, avec son signe), puis le travail (en 10<sup>−8</sup> J) de la force de gravitation quand une masse de ${m} kg va de P à Q. (${GSI})`,
   fp: "V_P (10⁻⁸ J·kg⁻¹)", fq: "V_Q (10⁻⁸ J·kg⁻¹)", fw: "W_PQ (10⁻⁸ J)",
-  s: (m1, m2, p1, p2, q1, q2, vp, vq, m, w, e) => `Le potentiel est un scalaire: on additionne ceux des deux masses, V = −Gm₁/r₁ − Gm₂/r₂. En P (r₁ = ${p1} m, r₂ = ${p2} m): V<sub>P</sub> = −${G11} × (${m1}/${p1} + ${m2}/${p2}) ${e[0]} <b>${vp}</b> × 10<sup>−8</sup> J·kg⁻¹. En Q (r₁ = ${q1} m, r₂ = ${q2} m): V<sub>Q</sub> ${e[1]} <b>${vq}</b> × 10<sup>−8</sup> J·kg⁻¹. Travail de la force de gravitation: W<sub>PQ</sub> = −m(V<sub>Q</sub> − V<sub>P</sub>) = ${m} × (${vp} − (${vq})) ${e[2]} <b>${w}</b> × 10<sup>−8</sup> J (s’il est positif, la masse va d’elle-même vers les potentiels plus bas).`,
+  s: (m1, m2, p1, p2, q1, q2, vp, vq, m, w, e) => `Le potentiel est un scalaire: on additionne ceux des deux masses, V = −Gm₁/r₁ − Gm₂/r₂. En P (r₁ ${rr(p1)} ${p1} m, r₂ ${rr(p2)} ${p2} m): V<sub>P</sub> = −${G11} × (${m1}/${p1} + ${m2}/${p2}) ${e[0]} <b>${vp}</b> × 10<sup>−8</sup> J·kg⁻¹. En Q (r₁ ${rr(q1)} ${q1} m, r₂ ${rr(q2)} ${q2} m): V<sub>Q</sub> = −${G11} × (${m1}/${q1} + ${m2}/${q2}) ${e[1]} <b>${vq}</b> × 10<sup>−8</sup> J·kg⁻¹. Travail de la force de gravitation: W<sub>PQ</sub> = −m(V<sub>Q</sub> − V<sub>P</sub>) ${e[0] + e[1] === "==" ? "=" : "≈"} ${m} × (${vp} − (${vq})) ${e[2]} <b>${w}</b> × 10<sup>−8</sup> J${/[1-9]/.test(w) ? /^−/.test(w) ? " (négatif: pour amener la masse vers les potentiels plus élevés, il faut fournir un travail de l’extérieur)" : " (positif: la masse va d’elle-même vers les potentiels plus bas)" : ""}.`,
 };
 
 // fis12.orbita (problème enchaîné sur les orbites)
@@ -259,7 +260,7 @@ S.OR = {
 S.DC = {
   q: (q1, q2, a, px, py) => `Une charge de ${q1} μC est placée à l’origine et une autre de ${q2} μC en (${a}; 0), coordonnées en mètres. Calculer les coordonnées du champ électrique en P(${px}; ${py}), en kN·C⁻¹. (${KSI})`,
   fx: "E_x (kN·C⁻¹)", fy: "E_y (kN·C⁻¹)",
-  paso: (i, q, r, e, posi, ux, uy, eq) => `Charge ${i} (${q} μC): r<sub>${i}</sub> = ${r} m; E<sub>${i}</sub> = k|q|/r² = ${K9} × ${q.replace(/^[+−]/, "")} × 10<sup>−6</sup> / ${r}² ${eq} ${e} kN·C⁻¹, ${posi ? "dirigé à l’opposé de la charge (elle est positive)" : "dirigé vers la charge (elle est négative)"}: vecteur unitaire (${ux}; ${uy}).`,
+  paso: (i, q, r, e, posi, ux, uy, eq) => `Charge ${i} (${q} μC): r<sub>${i}</sub> ${rr(r)} ${r} m; E<sub>${i}</sub> = k|q|/r² = ${K9} × ${q.replace(/^[+−]/, "")} × 10<sup>−6</sup> / ${r}² ${eq} ${e} kN·C⁻¹, ${posi ? "dirigé à l’opposé de la charge (elle est positive)" : "dirigé vers la charge (elle est négative)"}: vecteur unitaire (${ux}; ${uy}).`,
   suma: (ex, ey, sx, sy) => `En additionnant les coordonnées: E<sub>x</sub> ${sx} <b>${ex} kN·C⁻¹</b> et E<sub>y</sub> ${sy} <b>${ey} kN·C⁻¹</b>.`,
 };
 
@@ -296,7 +297,7 @@ S.DH = {
   q: (d, I1, I2, sale2, p1, p2, lugar, pos, v) => `Deux fils longs et parallèles, perpendiculaires à la feuille, sont séparés de ${d} cm: le fil 1, à gauche, est parcouru par un courant de ${I1} A sortant de la feuille (⊙), et le fil 2, à droite, par un courant de ${I2} A ${sale2 ? "sortant de la feuille (⊙)" : "entrant dans la feuille (⊗)"}. Le point P est sur la droite qui joint les fils, à ${p1} cm du fil 1 et à ${p2} cm du fil 2 (${["entre les deux fils", "à gauche du fil 1", "à droite du fil 2"][lugar]}). L’axe x est orienté vers la droite et l’axe y vers le haut. a) Que vaut B<sub>y</sub> en P (μT, avec son signe)? b) ${pos ? "Un proton" : "Un électron"} passe en P à ${v} × 10<sup>5</sup> m·s⁻¹, parallèlement aux fils, en sortant de la feuille. Quelle force F<sub>x</sub> subit-il (en 10<sup>−18</sup> N, avec son signe)? (${MSI})`,
   fb: "B_y (μT)", ff: "F_x (10⁻¹⁸ N)",
   paso: (i, I, r, b, der, sale, arriba, eq) => `Fil ${i}: B = μ₀I/(2πr) = 2 × 10<sup>−7</sup> × ${I} / ${r} ${eq} ${b} μT. Son courant ${sale ? "sort de la feuille: les doigts tournent dans le sens antihoraire" : "entre dans la feuille: les doigts tournent dans le sens horaire"} et P est à sa ${der ? "droite" : "gauche"}, donc son champ est dirigé vers ${arriba ? "le haut (+)" : "le bas (−)"}.`,
-  suma: (by, pos, v, fx, e) => `a) B<sub>y</sub> ${e[0]} <b>${by} μT</b>. b) $\\vec v = v\\,\\vec k$ et $\\vec B = B_y\\,\\vec j$: $\\vec v \\wedge \\vec B = v B_y\\,(\\vec k \\wedge \\vec j) = -v B_y\\,\\vec i$, donc F<sub>x</sub> = −q v B<sub>y</sub> = −(${pos ? "+" : "−"}1,6 × 10<sup>−19</sup>) × ${v} × 10<sup>5</sup> × (${by} × 10<sup>−6</sup>) ${e[1]} <b>${fx} × 10<sup>−18</sup> N</b>: ${fx.startsWith("−") ? "vers la gauche" : "vers la droite"}.`,
+  suma: (by, pos, v, fx, e) => `a) B<sub>y</sub> ${e[0]} <b>${by} μT</b>. b) $\\vec v = v\\,\\vec k$ et $\\vec B = B_y\\,\\vec j$: $\\vec v \\wedge \\vec B = v B_y\\,(\\vec k \\wedge \\vec j) = -v B_y\\,\\vec i$, donc F<sub>x</sub> = −q v B<sub>y</sub> = −(${pos ? "+" : "−"}1,6 × 10<sup>−19</sup>) × ${v} × 10<sup>5</sup> × (${by} × 10<sup>−6</sup>) ${e[1]} <b>${fx} × 10<sup>−18</sup> N</b>: ${!/[1-9]/.test(fx) ? "il n’y a pas de force" : fx.startsWith("−") ? "vers la gauche" : "vers la droite"}.`,
 };
 
 // fis12.faraday : sens, champ variable, champ sinusoïdal et bobine qui tourne
@@ -330,7 +331,7 @@ S.TR = {
   inst_s: (e0, t, ph, s, r) => `e = e<sub>max</sub> sin ωt, avec e<sub>max</sub> = NBSω ≈ ${e0} V et ω = 100π rad·s⁻¹. À t = ${t} ms: ωt = 100π × ${t} × 10<sup>−3</sup> ≈ ${ph} rad (calculatrice en mode radian!), sin ωt ≈ ${s}; e ≈ ${e0} × ${s} ≈ <b>${r} V</b>`,
   ef_q: (N, Sm, B) => `Une bobine de ${N} spires et de ${Sm} m² tourne à la fréquence de 50 Hz dans un champ magnétique de ${B} T. Quelle est la valeur efficace (V) de la f.é.m.?`,
   ef_s: (N, B, Sm, e0, r) => `e<sub>max</sub> = NBSω = ${N} × ${B} × ${Sm} × 100π ≈ ${e0} V; e<sub>eff</sub> = e<sub>max</sub>/√2 = ${e0} / 1,414 ≈ <b>${r} V</b>`,
-  lin_v: [15, 20, 63, 90, 225, 400],   // tensions des lignes du réseau français (kV) : HTA 15 et 20 kV, HTB 63, 90, 225 et 400 kV (RTE)
+  lin_v: [15, 20, 63, 90, 225, 400], lin_pmax: { 15: 2, 20: 4 },   // tensions des lignes du réseau français (kV) : HTA 15 et 20 kV, HTB 63, 90, 225 et 400 kV (RTE)
   lin_q: (P, V, R) => `Une ligne électrique de résistance ${R} Ω transporte une puissance de ${P} MW sous une tension de ${V} kV. Calculer l’intensité (A) et la puissance perdue par effet Joule dans les câbles (kW).`,
   fi: "I (A)", fp: "$\\mathcal{P}_\\text{pertes}$ (kW)",
   lin_s: (P, V, I, R, pp, pc) => `I = $\\mathcal{P}$/U = ${P} × 10<sup>6</sup> / (${V} × 10<sup>3</sup>) = <b>${I} A</b>. $\\mathcal{P}_\\text{pertes}$ = RI² = ${R} × ${I}² = <b>${pp} kW</b>, soit ${pc} % de la puissance transportée. Plus la tension est élevée, plus l’intensité est faible et plus les pertes sont réduites.`,
@@ -394,10 +395,10 @@ S.RE = {
 
 // fis12.frenado (h et W₀ à partir de deux mesures de la tension d’arrêt)
 S.FR = {
-  metales: [["le sodium", 2.3], ["le potassium", 2.3], ["le césium", 2.1], ["le lithium", 2.9], ["le calcium", 2.9], ["le zinc", 4.3], ["le cuivre", 4.7]],
+  metales: [["le sodium ou le potassium", 2.3], ["le sodium ou le potassium", 2.3], ["le césium", 2.1], ["le lithium ou le calcium", 2.9], ["le lithium ou le calcium", 2.9], ["le zinc", 4.3], ["le cuivre", 4.7]],
   q: (f1, V1, f2, V2) => `On éclaire un métal avec une lumière de fréquence ${f1} × 10<sup>15</sup> Hz: la tension d’arrêt vaut ${V1} V; avec ${f2} × 10<sup>15</sup> Hz, elle vaut ${V2} V. Calculer h (en 10<sup>−34</sup> J·s), le travail d’extraction (eV) et la fréquence seuil (en 10<sup>15</sup> Hz). (e = 1,6 × 10<sup>−19</sup> C)`,
   fh: "h (10⁻³⁴ J·s)", fw: "W₀ (eV)", ff: "ν₀ (10¹⁵ Hz)",
-  s: (V2, V1, f2, f1, s, h, hf, W, f0, met, e) => `eU₀ = hν − W₀, donc U₀ = (h/e)ν − W₀/e: c’est une droite de coefficient directeur h/e. Coefficient directeur = (${V2} − ${V1}) / ((${f2} − ${f1}) × 10<sup>15</sup>) ${e[0]} ${s} × 10<sup>−15</sup> V·s, et h = e × coefficient directeur = 1,6 × 10<sup>−19</sup> × ${s} × 10<sup>−15</sup> ${e[1]} <b>${h} × 10<sup>−34</sup> J·s</b>. Avec la première mesure, en eV: hν = ${s} × 10<sup>−15</sup> × ${f1} × 10<sup>15</sup> ${e[2]} ${hf} eV et W₀ = hν − eU₀ = ${hf} − ${V1} ${e[3]} <b>${W} eV</b> (c’est ${met}). ν₀ = W₀/h ${e[4]} <b>${f0} × 10<sup>15</sup> Hz</b>.`,
+  s: (V2, V1, f2, f1, s, h, hf, W, f0, met, e) => `eU₀ = hν − W₀, donc U₀ = (h/e)ν − W₀/e: c’est une droite de coefficient directeur h/e. Coefficient directeur = (${V2} − ${V1}) / ((${f2} − ${f1}) × 10<sup>15</sup>) ${e[0]} ${s} × 10<sup>−15</sup> V·s, et h = e × coefficient directeur ${e[0]} 1,6 × 10<sup>−19</sup> × ${s} × 10<sup>−15</sup> ${e[1]} <b>${h} × 10<sup>−34</sup> J·s</b>. Avec la première mesure, en eV: hν ${e[0]} ${s} × 10<sup>−15</sup> × ${f1} × 10<sup>15</sup> ${e[2]} ${hf} eV et W₀ = hν − eU₀ ${e[0] + e[2] === "==" ? "=" : "≈"} ${hf} − ${V1} ${e[3]} <b>${W} eV</b> (c’est ${met}). ν₀ = W₀/h ${e[4]} <b>${f0} × 10<sup>15</sup> Hz</b>.`,
 };
 
 // fis12.enlace : défaut de masse à partir des masses (masses des noyaux)

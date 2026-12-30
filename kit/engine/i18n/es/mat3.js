@@ -183,7 +183,7 @@ Object.assign(S, {
   mc_q: (a, g, b, p) => `¿Cuántos <b>${p}</b> son <b>${a} ${g} y ${b} ${p}</b>?`,
   mc_s: (a, g, b, p, f, af, r) => `1 ${g} = ${f} ${p}, así que ${a} ${g} = ${a} × ${f} = ${af} ${p}. Con los ${b} ${p}: ${af} + ${b} = <b>${r} ${p}</b>.`,
   mc2_q: (v, p, g) => `Escribe <b>${v} ${p}</b> en ${g} y ${p}.`,
-  mc2_s: (v, p, g, f, a, af, b) => `1 ${g} = ${f} ${p}. En ${v} ${p} caben ${a} ${g} (${af} ${p}) y sobran ${b} ${p}: <b>${a} ${g} y ${b} ${p}</b>.`,
+  mc2_s: (v, p, g, f, a, af, b) => `1 ${g} = ${f} ${p}. En ${v} ${p} ${a === 1 ? "cabe" : "caben"} ${a} ${g} (${af} ${p}) y sobran ${b} ${p}: <b>${a} ${g} y ${b} ${p}</b>.`,
   mc_w: ["es más largo", "pesa más", "tiene más capacidad"],
   mc_igual: "Son iguales",
   mc3_q: (w, a, b) => `¿Qué ${w}: <b>${a}</b> o <b>${b}</b>?`,
@@ -193,7 +193,7 @@ Object.assign(S, {
   hora_s: (h, m) => {
     if (!m) return `La aguja larga está en el 12: es en punto, 0 minutos. La aguja corta está en el ${h}. ${h === 1 ? "Es la" : "Son las"} <b>${hm(h, m)}</b>.`;
     const n = Math.floor(m / 5), r = m % 5, base = n ? `está en el ${n}: ${n} × 5 = ${n * 5} minutos` : "acaba de pasar el 12";
-    const larga = r ? `La aguja larga ${n ? `ha pasado el ${n} (${n} × 5 = ${n * 5} minutos)` : "ha pasado el 12"} y ${r === 1 ? "1 rayita más" : `${r} rayitas más`}: ${n * 5} + ${r} = ${m} minutos.` : `La aguja larga ${base}.`;
+    const larga = r ? `La aguja larga ${n ? `ha pasado el ${n} (${n} × 5 = ${n * 5} minutos)` : "ha pasado el 12"} y ${r === 1 ? "1 rayita más" : `${r} rayitas más`}: ${n * 5} + ${r} = ${m} ${m === 1 ? "minuto" : "minutos"}.` : `La aguja larga ${base}.`;
     return `${larga} La aguja corta ha pasado el ${h}. ${h === 1 ? "Es la" : "Son las"} <b>${hm(h, m)}</b>.`;
   },
   // cómo se dice la hora: «las tres y cuarto», «las cinco menos diez»
@@ -297,7 +297,7 @@ S.SR = {
   torre_q: k => `Mira cómo crecen las torres. Si siguen igual, ¿cuántos cubos tendrá la torre número ${k}?`,
   torre_s: (d, list, k, r) => `Cada torre tiene ${d} ${d === 1 ? "cubo" : "cubos"} más que la anterior: ${list}. La torre ${k} tiene <b>${r}</b> cubos.`,
   esc_q: e => `¿Qué número va en el hueco? <b>${e}</b>`,
-  salto: (a, t, x, b, y, r) => `Busco lo que le falta a ${a} para llegar a ${b}: del ${a} al ${t} van ${x}, y del ${t} al ${b}, ${y}. En total, ${x} + ${y} = <b>${r}</b>.`,
+  salto: (a, t, x, b, y, r) => `Busco lo que le falta a ${a} para llegar a ${b}: del ${a} al ${t} ${x === 1 ? "va" : "van"} ${x}, y del ${t} al ${b}, ${y}. En total, ${x} + ${y} = <b>${r}</b>.`,
   directo: (a, b, r) => `Busco lo que le falta a ${a} para llegar a ${b}: ${b} − ${a} = <b>${r}</b>.`,
   resta_s: (a, b, r) => `Si a ${b} le quito algo y quedan ${a}, he quitado lo que va de ${a} a ${b}: ${b} − ${a} = <b>${r}</b>.`,
   quita_s: (x, a, b) => `Si al número escondido le quito ${x} y quedan ${a}, antes de quitar había ${a} + ${x} = <b>${b}</b>.`,
@@ -335,7 +335,7 @@ S.MN = {
     : `Restar ${n} es restar ${r10} y devolver 1: ${a} − ${r10} = ${mid}, y ${mid} + 1 = <b>${r}</b>.`,
   cent_s: (A, a, b, add, r, R) => `Cuento en placas de cien: ${A} son ${a} placas. ${add ? `Con ${b} placas más` : `Si quito ${b} placas`}, ${a} ${add ? "+" : "−"} ${b} = ${r} placas de cien: <b>${R}</b>.`,
   desc_s: (a, b, d, u, m, r) => `Descompongo el ${b} en ${d} + ${u}. Primero las decenas: ${a} + ${d} = ${m}. Después las unidades: ${m} + ${u} = <b>${r}</b>.`,
-  salto: (x, y, n) => `del ${x} al ${y} van ${n}`,
+  salto: (x, y, n) => `del ${x} al ${y} ${n === 1 ? "va" : "van"} ${n}`,
   contar_s: (jumps, sum, r) => `Cuento hacia delante desde el pequeño, saltando a números redondos: ${jumps.join("; ")}. Junto los saltos: ${sum} = <b>${r}</b>.`,
   par_s: (x, y, m, t, r) => `Busco la pareja que suma ${t}: ${x} + ${y} = ${t}. Después sumo el que queda: ${t} + ${m} = <b>${r}</b>.`,
 };
@@ -412,7 +412,7 @@ S.CA = {
   semdia_s: (w, d, d2, add, r) => add % 7 === 0 ? `Del ${d} al ${d2} hay ${add} días: ${add === 7 ? "una semana justa" : "dos semanas justas"}. Vuelve a ser <b>${r}</b>.` : `Del ${d} al ${d2} ${add === 1 ? "hay 1 día" : `hay ${add} días`}: contamos ${add === 1 ? "un día" : `${add} días`} después del ${w}. Será <b>${r}</b>.`,
   faltan_q: (d1, m1, d2, m2) => `Hoy es ${d1} de ${m1}. ¿Cuántos días faltan para el ${d2} de ${m2}?`,
   faltan1_s: (d1, d2) => `${d2} − ${d1} = <b>${d2 - d1}</b> días. (El día de hoy no se cuenta).`,
-  faltan2_s: (m1, L, d1, d2, m2) => `${cap3(m1)} tiene ${L} días: del ${d1} al ${L} ${L - d1 === 1 ? "falta" : "faltan"} ${L} − ${d1} = ${L - d1} ${L - d1 === 1 ? "día" : "días"}. Después vienen ${d2} días de ${m2}: ${L - d1} + ${d2} = <b>${L - d1 + d2}</b> días.`,
+  faltan2_s: (m1, L, d1, d2, m2) => `${cap3(m1)} tiene ${L} días: del ${d1} al ${L} ${L - d1 === 1 ? "falta" : "faltan"} ${L} − ${d1} = ${L - d1} ${L - d1 === 1 ? "día" : "días"}. Después ${d2 === 1 ? "viene 1 día" : `vienen ${d2} días`} de ${m2}: ${L - d1} + ${d2} = <b>${L - d1 + d2}</b> días.`,
   hoja_q: d => `Mira la hoja del calendario. ¿Qué día de la semana es el <b>${d}</b>?`,
   hoja_s: (d, l, w) => `Busco el ${d} y subo por su columna hasta la letra: <b>${l}</b>. Es <b>${w}</b>.`,
   cuantos_q: w => `Mira la hoja del calendario. ¿Cuántos ${w === "sábado" || w === "domingo" ? w + "s" : w} tiene este mes?`,
@@ -450,7 +450,7 @@ S.EM = {
   min_q: n => `Andando, recorres 1 km en unos 15 minutos. ¿Cuántos minutos tardarás, más o menos, en recorrer ${n} km?`,
   min_s: n => `${n === 1 ? "1 km son" : `${n} km son ${n} veces`} 15 minutos: ${n} × 15 = <b>${15 * n}</b> minutos.`,
   clip_q: n => `Un clip pesa más o menos 1 g. ¿Cuántos gramos pesan, más o menos, ${n} clips?`,
-  clip_s: n => `Cada clip pesa unos 1 g: ${n} clips pesan unos <b>${n}</b> g.`,
+  clip_s: n => `Cada clip pesa más o menos 1 g: ${n} clips pesan unos <b>${n}</b> g.`,
   hojas_q: n => `10 hojas de papel juntas miden más o menos 1 mm de grosor. ¿Cuántos milímetros mide de grosor, más o menos, un cuaderno de ${n} hojas?`,
   hojas_s: n => `Cada 10 hojas, 1 mm: ${n} hojas son ${n / 10} grupos de 10. Mide unos <b>${n / 10}</b> mm.`,
   pisos_q: n => `Cada piso de un edificio mide unos 3 m de alto. ¿Cuántos metros mide, más o menos, un edificio de ${n} pisos?`,

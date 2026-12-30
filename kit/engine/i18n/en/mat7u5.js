@@ -20,7 +20,7 @@ Object.assign(S, {
   ],
   dc_per_q: f => `Write the repeating block of the decimal form of <b>${f}</b> (just the digits that repeat).`,
   dc_per_s: (f, dec, p, n, d, rests, r, ante) => `Divide: ${n} ÷ ${d}. The remainders are ${rests.join(", ")}… and then ${r} appears again: when a remainder repeats, the digits repeat. ` +
-    `${f} = ${dec}…${ante ? (ante.length > 1 ? ` The digits ${ante} come before the repeating block (the non-repeating part).` : ` The digit ${ante} comes before the repeating block (the non-repeating part).`) : ""} The digits that repeat are <b>${p}</b>.` +
+    `${f} = ${dec}…${ante ? (ante.length > 1 ? ` The digits ${ante} come before the repeating block (the non-repeating part).` : ` The digit ${ante} comes before the repeating block (the non-repeating part).`) : ""} The ${p.length === 1 ? "digit that repeats is" : "digits that repeat are"} <b>${p}</b>.` +
     (p[0] === "0" ? " The 0 is part of the repeating block, not of the non-repeating part." : ""),
   // Unit conversions (m7.dec.unidades)
   met_fam: [
@@ -70,6 +70,6 @@ Object.assign(S, {
     { q: (t, n) => `A ribbon ${t} m long is cut into ${n} equal pieces. How long is each piece, in meters?`, k: "div",
       s: (t, n, r) => `Divide: ${t} ÷ ${n} = <b>${r}</b> m.` },
   ],
-  dc_units: ["notebooks", "pens", "tickets", "ice cream cones"],
+  dc_units: ["notebooks", "pens", "postcards", "ice cream cones"],
 });
 })();

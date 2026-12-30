@@ -9,6 +9,7 @@
 (function () {
 const G = window.WA.I18N.fr.gen;
 const S = G.m8 = G.m8 || {};
+const ig = (a, b) => a * 1000 % b ? "≈" : "=";   // ¿a/b sale exacto con tres decimales?
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const dj = x => window.WA.H.jsn(String(x));   // décimal d’un nombre JS (virgule, sans groupement)
 const nn = x => window.WA.H.n(x);   // 1 000 · 10 500
@@ -61,9 +62,9 @@ const M8 = {
     // [grandeur, agents, unité ; « plus de… », « moins de… »]
     di_s: [["mètres", "ouvriers", "jours", "plus de mètres", "plus d’ouvriers", "plus de jours", "moins de jours"],
       ["pages", "imprimantes", "minutes", "plus de pages", "plus d’imprimantes", "plus de minutes", "moins de minutes"]].map(([w, x, u, pw, px, pu, mu]) => (d, m2, m, n, n2, num, den, r) =>
-      `${cap(w)} et ${u}: ${pw}, ${pu} → proportionnalité <b>directe</b>, facteur ${nn(m2)}/${nn(m)}. ${cap(x)} et ${u}: ${px}, ${mu} → proportionnalité <b>inverse</b>, on prend le facteur à l’envers, ${n}/${n2}. ${cap(u)}: ${d} × ${nn(m2)}/${nn(m)} × ${n}/${n2} = (${d} × ${nn(m2)} × ${n})/(${nn(m)} × ${n2}) = ${nn(num)}/${nn(den)} = <b>${nn(r)} ${u}</b>.`),
+      `${cap(w)} et ${u}: ${pw}, ${pu} → proportionnalité <b>directe</b>, facteur ${nn(m2)}/${nn(m)}. ${cap(x)} et ${u}: ${px}, ${mu} → proportionnalité <b>inverse</b>, on prend le facteur à l’envers, ${n}/${n2}. ${cap(u)}: ${d} × ${nn(m2)}/${nn(m)} × ${n}/${n2} = (${d} × ${nn(m2)} × ${n})/(${nn(m)} × ${n2}) = ${nn(num)}/${nn(den)} = <b>${nn(r)} ${r < 2 ? u.replace(/s$/, "") : u}</b>.`),
     ii_q: (n, d, c, n2, c2) => `Un refuge a de la nourriture pour ${n} alpinistes pendant ${d} jours, à raison de ${c} repas par jour. Arrivent ${n2} alpinistes qui prennent ${c2} repas par jour. Combien de jours la nourriture leur durera-t-elle?`,
-    ii_s: (d, n, n2, c, c2, num, den, r) => `Alpinistes et jours: plus d’alpinistes, moins de jours → proportionnalité <b>inverse</b>, facteur ${n}/${n2}. Repas par jour et jours: plus de repas, moins de jours → proportionnalité <b>inverse</b>, facteur ${c}/${c2}. Jours: ${d} × ${n}/${n2} × ${c}/${c2} = (${d} × ${n} × ${c})/(${n2} × ${c2}) = ${nn(num)}/${nn(den)} = <b>${nn(r)} jours</b>.`,
+    ii_s: (d, n, n2, c, c2, num, den, r) => `Alpinistes et jours: plus d’alpinistes, moins de jours → proportionnalité <b>inverse</b>, facteur ${n}/${n2}. Repas par jour et jours: plus de repas, moins de jours → proportionnalité <b>inverse</b>, facteur ${c}/${c2}. Jours: ${d} × ${n}/${n2} × ${c}/${c2} = (${d} × ${n} × ${c})/(${n2} × ${c2}) = ${nn(num)}/${nn(den)} = <b>${nn(r)} ${r < 2 ? "jour" : "jours"}</b>.`,
   },
   // m8.reparto
   RP: {
@@ -259,9 +260,9 @@ M8.FR = {
   // [ce qu’on lance, l’événement observé, l’événement contraire]
   objs: [["une punaise", "pointe en l’air", "sur le côté"], ["un bouchon", "à l’envers", "pas à l’envers"], ["un gobelet en plastique", "sur le côté", "pas sur le côté"], ["un dé truqué", "6", "pas de 6"], ["une pièce tordue", "face", "pile"]],
   h_q: (o, N, ev, f) => `On lance ${o} ${N} fois et on obtient ${f} fois le résultat « ${ev} ». Estime la probabilité de l’événement « ${ev} » (en écriture décimale; arrondis au millième si nécessaire).`,
-  h_s: (f, N, h) => `La fréquence est ${nn(f)}/${nn(N)} = ${h}. Avec autant de lancers, c’est une bonne estimation: P ≈ <b>${h}</b>.`,
+  h_s: (f, N, h) => `La fréquence est ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}. Avec autant de lancers, c’est une bonne estimation: P ≈ <b>${h}</b>.`,
   contr_q: (o, N, ev, f, other) => `On lance ${o} ${N} fois et on obtient ${f} fois le résultat « ${ev} ». Estime la probabilité de l’événement « ${other} » (en écriture décimale).`,
-  contr_s: (f, N, h, r, other) => `P ≈ ${nn(f)}/${nn(N)} = ${h} pour l’événement observé. Celle de « ${other} » est celle de l’événement contraire: 1 − ${h} = <b>${r}</b>.`,
+  contr_s: (f, N, h, r, other) => `P ≈ ${nn(f)}/${nn(N)} ${ig(f, N)} ${h} pour l’événement observé. Celle de « ${other} » est celle de l’événement contraire: 1 − ${h} = <b>${r}</b>.`,
   // [énoncé (N), issues favorables, issues possibles]
   esperado: [[N => `On lance un dé ${N} fois. Combien de fois peut-on s’attendre à obtenir le 4?`, 1, 6], [N => `On lance un dé ${N} fois. Combien de fois peut-on s’attendre à obtenir un nombre pair?`, 1, 2],
     [N => `On lance un dé ${N} fois. Combien de fois peut-on s’attendre à obtenir un multiple de 3?`, 1, 3], [N => `On lance une pièce ${N} fois. Combien de fois peut-on s’attendre à obtenir face?`, 1, 2],
@@ -270,14 +271,14 @@ M8.FR = {
   esp_s: (N, a, b, r) => `Nombre attendu = N × P(A) = ${N} × ${b === 20 ? "0,35" : `${a}/${b}`} = <b>${r}</b>. C’est une valeur approchée: en réalité, on obtiendra un nombre proche.`,
   vaso: ["sur le côté", "à l’endroit", "à l’envers"],
   tres_q: (N, ns, j) => `On lance un gobelet en plastique ${N} fois: il tombe sur le côté ${ns[0]} fois, à l’endroit ${ns[1]} fois et à l’envers ${ns[2]} fois. Estime la probabilité qu’il tombe <b>${["sur le côté", "à l’endroit", "à l’envers"][j]}</b> (en écriture décimale).`,
-  tres_s: (w, f, N, p) => `P(${w}) ≈ ${nn(f)}/${nn(N)} = <b>${p}</b>. Les trois estimations ont pour somme 1.`,
+  tres_s: (w, f, N, p) => `P(${w}) ≈ ${nn(f)}/${nn(N)} ${ig(f, N)} <b>${p}</b>. Les trois estimations ont pour somme 1.`,
   // [énoncé (N, f), probabilité, probabilité écrite, conclusion]
   juicio: [[(N, f) => `On lance une pièce ${N} fois et on obtient ${f} fois face.`, 0.5, "0,5", "la pièce serait truquée"], [(N, f) => `On lance un dé ${N} fois et le 6 sort ${f} fois.`, 1 / 6, "1/6 ≈ 0,167", "le dé serait truqué"]],
   juicio_q: (w, N, f) => `${w(N, f)} Que peut-on dire?`,
   juicio_o: ["Il y a très probablement une tricherie", "Avec si peu de lancers, on ne peut pas savoir", "Cela paraît normal: la fréquence est très proche de la probabilité"],
-  juicio_s: (c, f, N, h, p, obj) => [`La fréquence est ${nn(f)}/${nn(N)} = ${h}, très loin de ${p}. Avec ${N} lancers, un tel écart est très suspect: <b>il y a très probablement une tricherie</b> (${obj}).`,
-    `La fréquence est ${nn(f)}/${nn(N)} = ${h}, assez loin de ${p}, mais avec si peu de répétitions elle varie beaucoup et un tel résultat arrive souvent: <b>on ne peut pas savoir</b>. Il faudrait répéter l’expérience beaucoup plus de fois.`,
-    `La fréquence est ${nn(f)}/${nn(N)} = ${h}, très proche de ${p}: avec ${N} lancers, <b>cela paraît normal</b>, comme le dit la loi des grands nombres.`][c],
+  juicio_s: (c, f, N, h, p, obj) => [`La fréquence est ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}, très loin de ${p}. Avec ${N} lancers, un tel écart est très suspect: <b>il y a très probablement une tricherie</b> (${obj}).`,
+    `La fréquence est ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}, assez loin de ${p}, mais avec si peu de répétitions elle varie beaucoup et un tel résultat arrive souvent: <b>on ne peut pas savoir</b>. Il faudrait répéter l’expérience beaucoup plus de fois.`,
+    `La fréquence est ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}, très proche de ${p}: avec ${N} lancers, <b>cela paraît normal</b>, comme le dit la loi des grands nombres.`][c],
   falacia_q: n => `Une pièce équilibrée est tombée ${n} fois de suite sur face. Quelle est la probabilité d’obtenir pile au lancer suivant?`,
   falacia_o: ["0,5", "Plus de 0,5", "Moins de 0,5"],
   falacia_s: "Le hasard ne « compense » pas: la pièce n’a pas de mémoire et chaque lancer est indépendant des précédents. La probabilité reste <b>0,5</b>.",
@@ -323,10 +324,10 @@ M8.FB = {
   total_q: [(nm, a, c, r) => `${nm} dépense ${a} de son argent pour des baskets et ${c} de ce qui lui reste pour un jeu vidéo. Il lui reste encore ${r} €. Quelle était la somme de départ?`,
     (nm, a, c, r) => `${nm} lit ${a} d’un livre le samedi et ${c} de ce qui reste le dimanche. Il lui reste encore ${r} pages à lire. Combien de pages le livre a-t-il?`],
   total_s: (Q, r, qn, qd, j, tot, ctx) => { const u = ctx ? "pages" : "€"; return `Si ${Q} du total ${qn === 1 ? "correspond" : "correspondent"} à ${r} ${u}, ${qn === 1 ? "" : `1/${qd} correspond à ${r} : ${qn} = ${j} ${u}, et `}le total (${qd}/${qd}) vaut ${qd} × ${j} = <b>${tot} ${u}</b>.`; },
-  dep_q: (a, L, c) => `Une cuve est remplie jusqu’aux ${a} de sa capacité. Si on ajoute ${L} litres, elle est remplie jusqu’aux ${c}. Quelle est sa capacité, en litres?`,
+  dep_q: (a, L, c) => `Une cuve est remplie jusqu’${/^1\//.test(a) ? "à" : "aux"} ${a} de sa capacité. Si on ajoute ${L} litres, elle est remplie jusqu’${/^1\//.test(c) ? "à" : "aux"} ${c}. Quelle est sa capacité, en litres?`,
   dep_s: (dt, D, L, dn, dd, j, tot, a, va, c, vc) => `Les ${L} litres représentent la différence, soit ${dt} de la cuve. ${dn === 1 ? "" : `1/${dd} correspond à ${L} : ${dn} = ${j} L. `}Capacité: ${dd} × ${j} = <b>${tot} L</b>. Vérification: ${a} de ${tot}, c’est ${va} L; ${va} + ${L} = ${va + L}, et ${c} de ${tot}, c’est ${vc} L. ✓`,
   clase_q: (N, a, c) => `Dans une classe de ${N} élèves, ${a} vont au collège à pied et ${c} en bus; les autres y vont à vélo. Combien d’élèves vont au collège à vélo?`,
-  clase_s: (st, rt, r, N, ans) => `À pied ou en bus: ${st}. À vélo: ${rt} de la classe. Les ${r[0]}/${r[1]} de ${N}, c’est ${N} : ${r[1]} × ${r[0]} = <b>${ans}</b> élèves.`,
+  clase_s: (st, rt, r, N, ans) => `À pied ou en bus: ${st}. À vélo: ${rt} de la classe. ${r[0] === 1 ? "" : "Les "}${r[0]}/${r[1]} de ${N}, c’est ${N} : ${r[1]} × ${r[0]} = <b>${ans}</b> ${ans === 1 ? "élève" : "élèves"}.`,
 };
 // m8.periodico
 const bar = x => {   // « 0,2727… » → 0,27 avec une barre sur la période
@@ -388,7 +389,7 @@ M8.PV = {
   pp_ctx: [["Le taux de chômage"], ["Le pourcentage d’élèves qui viennent à vélo"], ["Le taux d’humidité de l’air"], ["Le pourcentage de voix d’un parti"]],
   pp_q: (w, a, b) => `${w} passe de ${a} % à ${b} %. Quelle est la variation en points de pourcentage? Et le pourcentage d’évolution? (Négatifs en cas de baisse.)`,
   pp_f: ["Points de pourcentage", "Pourcentage d’évolution"],
-  pp_s: (a, b, d, p) => `Points de pourcentage: la différence des deux pourcentages, ${b} − ${a} = <b>${neg(d)}</b> points. Le pourcentage d’évolution compare cette différence à la valeur initiale, ${neg(d)} : ${a} = ${dj(String(d / a)).replace("-", "−")}, c’est-à-dire <b>${dj(String(p)).replace("-", "−")} %</b>. Ce n’est pas la même chose: ${Math.abs(d)} points sur ${a}, c’est ${dj(String(Math.abs(p)))} % de ce qu’il y avait.`,
+  pp_s: (a, b, d, p) => `Points de pourcentage: la différence des deux pourcentages, ${b} − ${a} = <b>${neg(d)}</b> ${Math.abs(d) < 2 ? "point" : "points"}. Le pourcentage d’évolution compare cette différence à la valeur initiale, ${neg(d)} : ${a} = ${dj(String(d / a)).replace("-", "−")}, c’est-à-dire <b>${dj(String(p)).replace("-", "−")} %</b>. Ce n’est pas la même chose: ${Math.abs(d)} ${Math.abs(d) < 2 ? "point" : "points"} sur ${a}, c’est ${dj(String(Math.abs(p)))} % de ce qu’il y avait.`,
 };
 // m8.consumo
 M8.CO = {
@@ -399,8 +400,8 @@ M8.CO = {
     (n, m) => `L’offre « ${n} pour le prix de ${m} » (tu en emportes ${n} et tu en paies ${m}) correspond à quel pourcentage de remise? (Arrondis au dixième si nécessaire.)`,
     g => `Un shampoing est vendu avec « ${g} % gratuit » au même prix. À quel pourcentage de remise cela correspond-il? (Arrondis au dixième si nécessaire.)`],
   of_s: [(p, f, t, s, d) => `Pour 2 articles, tu paies 1 + ${f} = ${t}. Tu économises ${s} sur 2, soit ${s} : 2 = ${dj(String(+s.replace(",", ".") / 2))}, c’est-à-dire une remise de <b>${d} %</b> (et non de ${p} %).`,
-    (n, m, d) => `Tu en emportes ${n} et tu en paies ${m}: tu ne paies pas ${n - m} article${n - m > 1 ? "s" : ""} sur ${n}. ${n - m}/${n} = ${d} %, donc la remise est de <b>${d} %</b>.`,
-    (g, t, d) => `Pour le même prix, tu emportes ${t} au lieu de 100: ce que tu paierais pour les ${g} offerts représente ${g}/${t} du total, soit une remise de <b>${d} %</b> (et non de ${g} %).`],
+    (n, m, d) => `Tu en emportes ${n} et tu en paies ${m}: tu ne paies pas ${n - m} article${n - m > 1 ? "s" : ""} sur ${n}. ${n - m}/${n} ${ig(n - m, n)} ${d} %, donc la remise est de <b>${d} %</b>.`,
+    (g, t, d) => `Pour le même prix, tu emportes ${t} au lieu de 100: ce que tu paierais pour les ${g} offerts représente ${g}/${t} du total, soit une remise ${g * 1000 % t ? "d’environ " : "de "}<b>${d} %</b> (et non de ${g} %).`],
   pl_q: (C, n, q) => `Un ordinateur coûte ${C} € au comptant ou ${n} mensualités de ${q} €. Quel pourcentage de plus paie-t-on en payant en plusieurs fois?`,
   pl_s: (n, q, T, C, D, i, p) => `En plusieurs fois: ${n} × ${q} = ${T} €. On paie ${T} − ${C} = ${D} € de plus. Par rapport au prix au comptant, cela fait ${D} : ${C} = ${i}, c’est-à-dire <b>${p} %</b> de plus.`,
   tar: [["Une salle de sport", "Une autre", "frais d’inscription"], ["Un opérateur de téléphonie mobile", "Un autre", "frais de mise en service"], ["Une école de musique", "Une autre", "frais d’inscription"], ["Un club de natation", "Un autre", "frais d’inscription"]],
@@ -432,7 +433,7 @@ M8.ED = {
 // m8.ecproblema
 M8.EP = {
   ed_q: (k, n, m) => `Un père a ${k} fois l’âge de son fils. Dans ${n} ans, il aura ${m === 2 ? "le double de" : m === 3 ? "le triple de" : `${m} fois`} l’âge qu’aura alors son fils. Quel âge a le fils aujourd’hui?`,
-  ed_s: (k, n, m, km, d, x, kx) => `Inconnue: x = âge du fils aujourd’hui; le père a ${k}x. Dans ${n} ans, le fils aura x + ${n} ans et le père ${k}x + ${n}. Équation: ${k}x + ${n} = ${m}(x + ${n}). On résout: ${k}x + ${n} = ${m}x + ${m * n} → ${cx1(km)}x = ${m * n} − ${n} = ${d} → x = <b>${x}</b> ans. Vérification: aujourd’hui, ${x} et ${kx} ans; dans ${n} ans, ${x + n} et ${kx + n}, et ${kx + n} = ${m} × ${x + n}. ✓`,
+  ed_s: (k, n, m, km, d, x, kx) => `Inconnue: x = âge du fils aujourd’hui; le père a ${k}x. Dans ${n} ans, le fils aura x + ${n} ans et le père ${k}x + ${n}. Équation: ${k}x + ${n} = ${m}(x + ${n}). On résout: ${k}x + ${n} = ${m}x + ${m * n} → ${cx1(km)}x = ${m * n} − ${n} = ${km === 1 ? "" : `${d} → x = `}<b>${x}</b> ans. Vérification: aujourd’hui, ${x} et ${kx} ans; dans ${n} ans, ${x + n} et ${kx + n}, et ${kx + n} = ${m} × ${x + n}. ✓`,
   re_q: (A, d) => `Un potager rectangulaire a une aire de ${A} m² et sa longueur mesure ${d} m de plus que sa largeur. Combien de mètres mesure sa largeur?`,
   re_s: (d, A, D, sD, x, nn_, x2, L) => `Inconnue: x = largeur; la longueur vaut x + ${d}. Équation: x(x + ${d}) = ${A}, c’est-à-dire x² + ${cx1(d)}x − ${A} = 0. Δ = ${d}² + 4 × ${A} = ${D}, √${D} = ${sD}. x = (−${d} ± ${sD})/2: x₁ = ${x}; x₂ = ${neg(x2)} (négative: un côté ne peut pas avoir cette mesure, elle ne convient pas). Largeur: <b>${x} m</b> (et longueur, ${L} m). Vérification: ${x} × ${L} = ${A}. ✓`,
   co_q: P => `Le produit de deux entiers naturels consécutifs est ${P}. Quel est le plus petit?`,
@@ -545,7 +546,7 @@ M8.FC = {
   max_q: "Observe le graphique. En quel point la fonction atteint-elle son maximum?",
   max_s: (x, y) => `La fonction est croissante jusqu’à x = ${x}, puis décroissante: le point le plus haut est <b>(${x}; ${y})</b>. Ce point a deux coordonnées (x; y); ${y} n’est que la valeur du maximum, le y.`,
   cx_q: e => `Pour quelle valeur de x la courbe de <b>y = ${e}</b> coupe-t-elle l’axe des abscisses?`,
-  cx_s: (e, a, b, x) => `Sur l’axe des abscisses, la hauteur est 0, donc on pose y = 0. ${e} = 0 → ${a === 1 ? "" : a === -1 ? "−" : neg(a)}x = ${neg(-b)} → x = ${neg(-b)} : ${a < 0 ? `(${neg(a)})` : a} = <b>${neg(x)}</b>. La courbe coupe l’axe des abscisses en (${neg(x)}; 0).`,
+  cx_s: (e, a, b, x) => `Sur l’axe des abscisses, la hauteur est 0, donc on pose y = 0. ${e} = 0 → ${a === 1 ? "" : `${a === -1 ? "−" : neg(a)}x = ${neg(-b)} → `}x = ${a === 1 ? "" : `${neg(-b)} : ${a < 0 ? `(${neg(a)})` : a} = `}<b>${neg(x)}</b>. La courbe coupe l’axe des abscisses en (${neg(x)}; 0).`,
 };
 // m8.afin : [contexte, valeurs possibles de b, valeurs possibles de a]
 const AFQ = [
@@ -560,6 +561,7 @@ M8.AF = {
   mn_m: "a",   // coefficient directeur (es : m)
   ctx: [[0, [2.5, 3, 3.5, 4], [1, 1.2, 1.5, 2]], [1, [5, 10, 15], [8, 10, 12]], [2, [100, 120, 150, 200], [-5, -8, -10]], [3, [20, 24, 30], [-1.5, -2]], [4, [20, 30, 40], [15, 20, 25]]],
   f_q: (c, n, m) => `${AFQ[c](n, m)} On appelle x ${AFX[c][0]} et y ${AFX[c][1]}.`,
+  f0_q: "Quelle formule correspond?",
   f_s: (c, n, m, E) => `Au départ (x = 0), y vaut ${n}: c’est l’ordonnée à l’origine, b = ${n}. À chaque ${AFX[c][2]}, y varie de ${m.startsWith("−") ? `${m} (il diminue)` : `+${m}`}: c’est le coefficient directeur, a = ${m}. Formule: <b>${E}</b>.`,
   y_q: (c, x) => `Combien vaut y quand x = ${x}?`,
   y_s: (E, x, m, n, y, c) => `La formule est ${E}. On remplace x par ${x}: y = ${m} × ${x} + ${n} = <b>${y}</b>.`,
@@ -572,7 +574,7 @@ M8.AF = {
 M8.MU = {
   prop_ctx: [["Une cité scolaire compte", ["collégiens", "lycéens", "élèves de lycée professionnel"]], ["Dans un village, on compte", ["habitants du quartier Nord", "habitants du quartier Sud", "habitants du centre"]], ["Un club compte", ["enfants", "adolescents", "adultes"]]],
   prop_q: (ctx, nm, sz, n, j) => `${ctx} ${etl(sz.map((s, i) => `${s} ${nm[i]}`))}. On veut choisir un échantillon de ${n} personnes dans lequel chaque groupe est représenté dans la même proportion que dans l’ensemble. Combien ${/^[aeiouéh]/i.test(nm[j]) ? "d’" : "de "}${nm[j]} doit-il y avoir dans l’échantillon?`,
-  prop_s: (nm, s, T, p, t, n, r) => `Les ${nm} sont ${s} sur ${T}, c’est-à-dire ${nn(s)}/${nn(T)} = ${p}/${t} du total. Dans l’échantillon, il faut la même fraction; les ${p}/${t} de ${n}, c’est ${n} : ${t} × ${p} = <b>${r}</b>.`,
+  prop_s: (nm, s, T, p, t, n, r) => `Les ${nm} sont ${s} sur ${T}, c’est-à-dire ${nn(s)}/${nn(T)} = ${p}/${t} du total. Dans l’échantillon, il faut la même fraction; ${p === 1 ? "" : "les "}${p}/${t} de ${n}, c’est ${n} : ${t} × ${p} = <b>${r}</b>.`,
   // [situation, biaisé ?, pourquoi]
   ses: [["Pour savoir combien de sport font les habitants d’un village, on interroge les personnes qui sortent de la salle de sport.", 1, "les personnes qui sortent de la salle de sport font plus de sport que la moyenne, donc l’échantillon favorise un type d’habitants"],
     ["Pour savoir combien d’heures les Français passent sur Internet, on fait un sondage… sur Internet.", 1, "seuls ceux qui utilisent Internet répondent; ceux qui ne l’utilisent pas n’apparaissent jamais"],

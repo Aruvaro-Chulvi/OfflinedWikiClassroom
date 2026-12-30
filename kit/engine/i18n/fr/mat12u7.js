@@ -10,6 +10,7 @@
 "use strict";
 (function () {
 const G = window.WA.I18N.fr.gen;
+const ecT = z => parseFloat(String(z).replace(",", ".")) < 2 ? "écart type" : "écarts types";   // 1,645 écart type, 2,33 écarts types
 const S = G.m12 = G.m12 || {};
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const pn = n => n < 0 ? `(${neg(n)})` : String(n);
@@ -38,7 +39,7 @@ const T = {
   lc_e_q: e => `${e} est une forme indéterminée du type 1<sup>∞</sup>, égale à e<sup>L</sup>. Que vaut L?`,
   lc_e_s: (g, L) => `Avec le nombre e: la limite vaut e<sup>L</sup>, où L = lim g × (f − 1), f étant la base et g l’exposant. g × (f − 1) = ${g}. Donc <b>L = ${L}</b>.`,
   lc_as_eq: f => `Soit ${f}. Quelles sont les asymptotes horizontales de sa courbe? Écrire la valeur de y quand x → +∞ et quand x → −∞.`,
-  lc_as_es: (a, b, c, bc) => `Quand x → +∞, eˣ devient aussi grand qu’on veut: en divisant le numérateur et le dénominateur par eˣ, (${a} + ${ps(b)} × e<sup>−x</sup>)/(1 + ${c} × e<sup>−x</sup>) → ${a}: asymptote <b>y = ${a}</b>. Quand x → −∞, eˣ → 0: (0 + ${ps(b)})/(0 + ${c}) = ${bc}: asymptote <b>y = ${bc}</b>. On étudie chaque côté séparément.`,
+  lc_as_es: (a, b, c, bc) => `Quand x → +∞, eˣ devient aussi grand qu’on veut: en divisant le numérateur et le dénominateur par eˣ, ${b === "0" ? a : `(${a} + ${ps(b)} × e<sup>−x</sup>)`}/(1 + ${c === 1 ? "" : c + " × "}e<sup>−x</sup>) → ${a}: asymptote <b>y = ${a}</b>. Quand x → −∞, eˣ → 0: (0 + ${ps(b)})/(0 + ${c}) = ${bc}: asymptote <b>y = ${bc}</b>. On étudie chaque côté séparément.`,
   lc_as_oq: f => `Soit ${f}. Sa courbe admet une asymptote oblique y = mx + p. Calculer m et p.`,
   lc_as_os: (m, n, y, div, den) => `${m}; ${n}. L’asymptote a pour équation <b>${y}</b>. (Raccourci: par division euclidienne, ${div}, et le reste divisé par ${den} tend vers 0.)`,
   lc_as_rq: (f, s) => `Soit ${f}. Sa courbe admet une asymptote oblique y = mx + p quand x → ${s}. Calculer m et p.`,
@@ -68,9 +69,9 @@ const T = {
   dv_nsol_q: e => `Combien de solutions réelles l’équation ${e} admet-elle?`,
   dv_nsol_s: (m3, m, mm, fa, mp, fb, three, q) => `Avec f(x) = x³ − ${m3}x ${q}: f′(x) = 3x² − ${m3} ne s’annule qu’en x = ${mm} et x = ${mp}. D’après le théorème de Rolle, entre deux racines de f il y aurait une racine de f′, donc f a <b>au plus 3</b> racines, une sur chacun des intervalles ]−∞; ${mm}[, ]${mm}; ${mp}[ et ]${mp}; +∞[. f(${mm}) = ${fa} et f(${mp}) = ${fb}. ` + (three ? `f(${mm}) &gt; 0 &gt; f(${mp}), et f va de −∞ à +∞: d’après le théorème de Bolzano, il y a une racine sur chaque intervalle. <b>3 solutions</b>.` : `Ces deux valeurs sont de même signe, donc f ne change de signe que sur un des intervalles (Bolzano) et ne s’annule pas sur les autres (elle y est strictement monotone): <b>1 solution</b>.`),
   dv_tvm_q: (f, a, b) => `Soit ${f} sur [${a}; ${b}]. Déterminer le réel c que garantit le théorème des accroissements finis.`,
-  dv_tvm_s: (a, b, chord, m, fd, eq, c, extra) => `Hypothèses: f est une fonction polynôme, donc continue sur [${a}; ${b}] et dérivable sur ]${a}; ${b}[. Taux d’accroissement (pente de la corde): (f(${b}) − f(${a}))/(${b} − ${ps(a)}) = ${chord} = ${m}. Comme ${fd}, on cherche c tel que f′(c) = ${m}: ${eq} → <b>c = ${c}</b>, qui est dans ]${a}; ${b}[.${extra ? " " + extra : ""}`,
+  dv_tvm_s: (a, b, chord, m, fd, eq, c, extra, e = "=") => `Hypothèses: f est une fonction polynôme, donc continue sur [${a}; ${b}] et dérivable sur ]${a}; ${b}[. Taux d’accroissement (pente de la corde): (f(${b}) − f(${a}))/(${b} − ${ps(a)}) = ${chord} = ${m}. Comme ${fd}, on cherche c tel que f′(c) = ${m}: ${eq} → <b>c ${e} ${c}</b>, qui est dans ]${a}; ${b}[.${extra ? " " + extra : ""}`,
   dv_tvm_par: "(Pour une parabole, c est toujours le milieu de l’intervalle.)",
-  dv_tvm_cub: (b, c) => `(La racine négative, −${c}, est en dehors de l’intervalle.)`,
+  dv_tvm_cub: (b, c) => `(La racine négative, c ≈ −${c}, est en dehors de l’intervalle.)`,
   dv_dec: " (Arrondir au centième si le résultat n’est pas exact.)",
   dv_tvm_raiz: (a, b, chord, m, sc, c) => `Hypothèses: √x est continue sur [${a}; ${b}] et dérivable sur ]${a}; ${b}[ (elle n’est pas dérivable en x = 0, qui n’est pas à l’intérieur). Taux d’accroissement (pente de la corde): (√${b} − √${a})/(${b} − ${a}) = ${chord} = ${m}. Comme f′(x) = 1/(2√x), on cherche c tel que 1/(2√c) = ${m}: 2√c = ${m.replace("1/", "")}, √c = ${sc} → <b>c = ${c}</b>, qui est dans ]${a}; ${b}[.`,
   dv_rolle_q: (f, a, b) => `La fonction définie par ${f} vérifie f(${a}) = f(${b}). Déterminer le réel c de ]${a}; ${b}[ que garantit le théorème de Rolle.`,
@@ -96,7 +97,7 @@ const T = {
   dv_cajat_q: V => `On veut fabriquer une boîte <b>avec couvercle</b>, à base carrée et de volume ${V} cm³, en utilisant le moins de matériau possible. Quelles doivent être ses dimensions?`,
   dv_cajat_s: (V, V4, x, V8) => `Avec un côté x et une hauteur h: x²h = ${V}, donc h = ${V}/x². Surface avec couvercle: S(x) = 2x² + 4xh = 2x² + ${V4}/x. S′(x) = 4x − ${V4}/x² = 0 → x³ = ${V} → <b>x = ${x} cm</b> et <b>h = ${V}/${x * x} = ${x} cm</b>: c’est un cube. Vérification: S″(x) = 4 + ${V8}/x³ &gt; 0: minimum.`,
   dv_dep_q: (V, pb, pp) => `Un réservoir sans couvercle, à base carrée, doit avoir un volume de ${V} m³. Le matériau de la base coûte ${pb} €/m² et celui des parois ${pp} €/m². Quelles dimensions rendent le coût minimal?`,
-  dv_dep_s: (V, pb, pp, c4, pb2, x3, x, h, c8) => `Avec un côté x et une hauteur h: x²h = ${V}, h = ${V}/x². Coût: C(x) = ${pb}x² + ${pp} × 4xh = ${pb}x² + ${c4}/x. C′(x) = ${pb2}x − ${c4}/x² = 0 → x³ = ${c4}/${pb2} = ${x3} → <b>x = ${x} m</b> et <b>h = ${V}/${x * x} = ${h} m</b>. Vérification: C″(x) = ${pb2} + ${c8}/x³ &gt; 0: minimum.`,
+  dv_dep_s: (V, pb, pp, c4, pb2, x3, x, h, c8) => `Avec un côté x et une hauteur h: x²h = ${V}, h = ${V}/x². Coût: C(x) = ${pb}x² + ${pp === 1 ? "" : `${pp} × `}4xh = ${pb}x² + ${c4}/x. C′(x) = ${pb2}x − ${c4}/x² = 0 → x³ = ${c4}/${pb2} = ${x3} → <b>x = ${x} m</b> et <b>h = ${V}/${x * x} = ${h} m</b>. Vérification: C″(x) = ${pb2} + ${c8}/x³ &gt; 0: minimum.`,
   dv_min: "minimum", dv_max: "maximum",
   dv_es1_q: f => `Soit ${f}. Déterminer l’abscisse de son extremum local et celle de son point d’inflexion.`,
   dv_es1_f: ["Extremum (x)", "Inflexion (x)"],
@@ -151,7 +152,7 @@ const T = {
   id_br_s: (F, b, a, Fb, Fa, d, v, ng) => `Une primitive est ${F}. F(${b}) = ${Fb} et F(${a}) = ${Fa}${ng ? ` (attention aux signes quand on remplace x par un nombre négatif!)` : ""}. L’intégrale vaut F(${b}) − F(${a}) = ${d} = <b>${v}</b>.`,
   id_abs_s: (c, I, v1, v2, v) => `On supprime la valeur absolue en coupant en x = ${c}, où l’expression à l’intérieur s’annule: à gauche, elle est négative (on change son signe) et à droite, positive. ${I}. La première intégrale vaut ${v1} et la seconde ${v2} (ce sont des aires de triangles). Total: <b>${v}</b>.`,
   id_trs: [
-    (a, m, r) => `Une primitive de ${a}/x est ${a} ln x (sur [1; e<sup>${m}</sup>], x est positif). F(e<sup>${m}</sup>) − F(1) = ${ps(a)} × ${m} − ${ps(a)} × 0 = <b>${r}</b>, car ln e<sup>${m}</sup> = ${m} et ln 1 = 0.`,
+    (a, m, r) => `Une primitive de ${a}/x est ${a === "1" ? "" : a === "−1" ? "−" : a + " "}ln x (sur [1; ${m === 1 ? "e" : `e<sup>${m}</sup>`}], x est positif). F(${m === 1 ? "e" : `e<sup>${m}</sup>`}) − F(1) = ${ps(a)} × ${m} − ${ps(a)} × 0 = <b>${r}</b>, car ln ${m === 1 ? "e" : `e<sup>${m}</sup>`} = ${m} et ln 1 = 0.`,
     (a, k, r) => `Une primitive est ${a === 1 ? "" : a}e<sup>${k === 1 ? "" : k}x</sup>${k === 1 ? "" : `/${k}`}. F(1) − F(0) = ${a === 1 ? "" : a}${k === 1 ? "(e − 1)" : `(e<sup>${k}</sup> − 1)/${k}`} ≈ <b>${r}</b>.`,
     (a, half) => `Une primitive est −${a === 1 ? "" : a}cos x. ${half ? `F(π/2) − F(0) = −${a} × 0 − (−${a} × 1) = <b>${a}</b>` : `F(π) − F(0) = −${a} × (−1) − (−${a} × 1) = ${a} + ${a} = <b>${2 * a}</b>`}.`,
     () => `Par intégration par parties (u = x, dv = eˣ dx): une primitive est xeˣ − eˣ = eˣ(x − 1). F(1) − F(0) = e × 0 − (1 × (−1)) = <b>1</b>.`,
@@ -220,7 +221,7 @@ T.CD = {
   tabla_s: (k, txt, n, d, r) => `${k === 3 ? "On regarde le total de sa ligne" : "On ne regarde que la ligne ou la colonne de ce que l’on <b>sait</b> (la condition)"}: ${txt} = ${`${n}/${d}` === r ? `<b>${r}</b>` : `${n}/${d} = <b>${r}</b>`}.`,
   aparatos: [["alarmes", 1], ["détecteurs de fumée", 0], ["pompes à eau", 1], ["groupes électrogènes de secours", 0]],
   alarma_q: (w, f, ps) => `Un immeuble est équipé de ${ps.length} ${w} indépendant${f ? "e" : ""}s, qui tombent en panne avec les probabilités ${ps.slice(0, -1).join("; ")} et ${ps[ps.length - 1]}. Quelle est la probabilité qu’au moins ${f ? "une" : "un"} fonctionne? (Arrondir à quatre décimales si nécessaire.)`,
-  alarma_s: (f, prod, all, r) => `Le contraire de « au moins ${f ? "une" : "un"} fonctionne » est « ${f ? "toutes" : "tous"} tombent en panne ». Par indépendance: P(${f ? "toutes" : "tous"} en panne) = ${prod} = ${all}. P = 1 − ${all} = <b>${r}</b>.`,
+  alarma_s: (f, prod, all, r, e) => `Le contraire de « au moins ${f ? "une" : "un"} fonctionne » est « ${f ? "toutes" : "tous"} tombent en panne ». Par indépendance: P(${f ? "toutes" : "tous"} en panne) = ${prod} = ${all}. P = 1 − ${all} ${e} <b>${r}</b>.`,
   // [ce que l’on tire, favorables, total, féminin]
   extrac: [["deux as d’un jeu de 52 cartes (4 as)", 4, 52, 0], ["deux cœurs d’un jeu de 52 cartes (13 cœurs)", 13, 52, 0], ["deux boules rouges d’une urne contenant 5 boules rouges et 7 noires", 5, 12, 1], ["deux bonbons à la fraise d’un sachet contenant 6 bonbons à la fraise et 4 au citron", 6, 10, 0], ["deux figures d’un jeu de 52 cartes (12 figures)", 12, 52, 1]],
   extr_q: (w, repl, f) => `On tire ${w}, ${f ? "l’une après l’autre" : "l’un après l’autre"}, ${repl ? `avec remise (on remet ${f ? "la première" : "le premier"} avant de tirer ${f ? "la seconde" : "le second"})` : "sans remise"}. Quelle est la probabilité de cet événement? (Sous forme de fraction a/b.)`,
@@ -229,7 +230,7 @@ T.CD = {
   dados_s: (s, list, n, m, r) => `Les issues de somme ${s} sont ${list.replace(/\((\d),(\d)\)/g, "($1; $2)")}: ${m}, équiprobables. ${n} d’entre elles vérifient la condition. P = ${n}/${m}${`${n}/${m}` === r ? "" : ` = ${r}`}.`.replace(/P = ([^.]*)\.$/, "P = <b>$1</b>."),
   dm_u: "$P(A\\cup B)$", dm_n: "$P(\\overline{A}\\cap\\overline{B})$", dm_c: "$P_{\\overline{B}}(\\overline{A})$",
   dm_q: (pa, pb, pab, what) => `P(A) = ${pa}, P(B) = ${pb} et ${PB("A", "B")} = ${pab}. Calculer ${what}. (Arrondir à quatre décimales si nécessaire.)`,
-  dm_s: (w, pa, pb, pab, pi, pu, nn, nb, c) => `D’abord, P(A ∩ B) = P(B) × ${PB("A", "B")} = ${pb} × ${pab} = ${pi}. Ensuite, P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${pa} + ${pb} − ${pi} = ${w === 0 ? `<b>${pu}</b>` : pu}.` + (w >= 1 ? ` « Ni A ni B » est le contraire de « A ou B » (loi de De Morgan): $P(\\overline{A}\\cap\\overline{B})$ = 1 − P(A ∪ B) = 1 − ${pu} = ${w === 1 ? `<b>${nn}</b>` : nn}.` : "") + (w === 2 ? ` Et $P_{\\overline{B}}(\\overline{A}) = \\frac{P(\\overline{A}\\cap\\overline{B})}{P(\\overline{B})}$ = ${nn}/${nb} ≈ <b>${c}</b>.` : ""),
+  dm_s: (w, pa, pb, pab, pi, pu, nn, nb, c, e) => `D’abord, P(A ∩ B) = P(B) × ${PB("A", "B")} = ${pb} × ${pab} = ${pi}. Ensuite, P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${pa} + ${pb} − ${pi} = ${w === 0 ? `<b>${pu}</b>` : pu}.` + (w >= 1 ? ` « Ni A ni B » est le contraire de « A ou B » (loi de De Morgan): $P(\\overline{A}\\cap\\overline{B})$ = 1 − P(A ∪ B) = 1 − ${pu} = ${w === 1 ? `<b>${nn}</b>` : nn}.` : "") + (w === 2 ? ` Et $P_{\\overline{B}}(\\overline{A}) = \\frac{P(\\overline{A}\\cap\\overline{B})}{P(\\overline{B})}$ = ${nn}/${nb} ${e} <b>${c}</b>.` : ""),
   incomp_q: (pa, pb) => `A et B sont deux événements incompatibles, avec P(A) = ${pa} et P(B) = ${pb}. Sont-ils indépendants?`,
   incomp_s: (pa, pb, pp) => `Comme ils sont incompatibles, P(A ∩ B) = 0, mais P(A) × P(B) = ${pa} × ${pb} = ${pp} ≠ 0: ils <b>ne sont pas</b> indépendants. Si l’un se réalise, on est sûr que l’autre ne s’est pas réalisé.`,
 };
@@ -244,7 +245,7 @@ T.BI = {
   ms_q: (txt, n) => `${txt}. On observe ${n} cas au hasard et X compte les succès. Que valent l’espérance et l’écart type de X? (Arrondir au centième.)`,
   ms_s: (n, p, q, mu, npq, sd, ex) => `X suit la loi binomiale ${BIN(n, p)}: n épreuves indépendantes avec la même probabilité de succès. μ = E(X) = np = ${n} × ${p} = <b>${mu}</b> et σ = √(np(1 − p)) = √(${n} × ${p} × ${q}) = √${npq} ${ex ? "=" : "≈"} <b>${sd}</b>.`,
   eq_q: (txt, n, k) => `${txt}. Si l’on observe ${n} cas au hasard, quelle est la probabilité d’obtenir exactement ${k} succès? (Arrondir à quatre décimales.)`,
-  eq_s: (n, p, k, c, q, nk, v) => `X suit la loi binomiale ${BIN(n, p)}. P(X = ${k}) = $\\binom{${n}}{${k}}$ × ${p}<sup>${k}</sup> × ${q}<sup>${nk}</sup> = ${c} × ${p}<sup>${k}</sup> × ${q}<sup>${nk}</sup> ≈ <b>${v}</b>. ($\\binom{${n}}{${k}}$ compte les façons de placer les ${k} succès parmi les ${n} épreuves.)`,
+  eq_s: (n, p, k, c, q, nk, v) => `X suit la loi binomiale ${BIN(n, p)}. P(X = ${k}) = $\\binom{${n}}{${k}}$ × ${p}<sup>${k}</sup> × ${q}<sup>${nk}</sup> = ${c} × ${p}<sup>${k}</sup> × ${q}<sup>${nk}</sup> ≈ <b>${v}</b>. ($\\binom{${n}}{${k}}$ compte les façons de placer ${k === 1 ? "le succès" : `les ${k} succès`} parmi les ${n} épreuves.)`,
   w: ["au moins", "plus de", "au plus", "moins de"],
   rel: [k => `X ≥ ${k}`, k => `X &gt; ${k}, c’est-à-dire X ≥ ${k + 1}`, k => `X ≤ ${k}`, k => `X &lt; ${k}, c’est-à-dire X ≤ ${k - 1}`],
   tr_q: (txt, n, w, k) => `${txt}. Si l’on observe ${n} cas au hasard, quelle est la probabilité d’obtenir ${w} ${k} succès? (Arrondir à quatre décimales.)`,
@@ -265,7 +266,7 @@ T.NO = {
   c_f: ["Borne inférieure", "Borne supérieure"],
   c_s: (pc, cola, tail, z, mu, sd, zs, a, b) => `Si ${pc} % des cas sont au centre, il en reste ${cola} % dans chaque queue: la borne supérieure laisse au-dessous d’elle une proportion de ${tail}, donc z = ${z}. L’intervalle est μ ± zσ = ${mu} ± ${z} × ${sd} = ${mu} ± ${zs}: <b>[${a}; ${b}]</b>.`,
   p_q: (txt, p1, x1, p2, x2, datos) => `${txt} suit une loi normale. ${p1} % des cas sont au-dessous de ${x1} et ${p2} % au-dessus de ${x2}. Déterminer μ et σ (arrondir au dixième). (Valeurs de la table: ${datos}.)`,
-  p_s: (x1, z1, x2, z2, d, zs, s, m) => `On centre et on réduit chaque donnée avec le z de la table: ${x1} est à ${z1} écarts types au-dessous de l’espérance et ${x2}, à ${z2} écarts types au-dessus. Ainsi, μ − ${z1}σ = ${x1} et μ + ${z2}σ = ${x2}. En soustrayant: ${zs}σ = ${d}, σ ≈ <b>${s}</b>, et μ = ${x1} + ${z1}σ ≈ <b>${m}</b>.`,
+  p_s: (x1, z1, x2, z2, d, zs, s, m) => `On centre et on réduit chaque donnée avec le z de la table: ${x1} est à ${z1} ${ecT(z1)} au-dessous de l’espérance et ${x2}, à ${z2} ${ecT(z2)} au-dessus. Ainsi, μ − ${z1}σ = ${x1} et μ + ${z2}σ = ${x2}. En soustrayant: ${zs}σ = ${d}, σ ≈ <b>${s}</b>, et μ = ${x1} + ${z1}σ ≈ <b>${m}</b>.`,
 };
 T.DE = {
   k_q: (f, I) => `La variable aléatoire X a pour densité ${f} sur ${I.replace(", ", "\\,;")} (et 0 en dehors). Que vaut k?`,

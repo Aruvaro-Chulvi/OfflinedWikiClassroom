@@ -205,7 +205,7 @@ def("m7.dec.generatriz", (R, S, H) => {
   const num = all - noPer, den = +("9".repeat(per.length) + "0".repeat(ante.length));
   const r = F.make(num, den);
   const sep = H.ds;
-  const shown = `${ip}${sep}${ante}<span style="text-decoration:overline">${per}</span>`;
+  const shown = H.per(`${ip}${sep}${ante}`, per);   // barra encima (es) · 0,1(6) entre paréntesis (ru)
   return { q: S.m7.dc_gen_q(shown), kind: "frac", ans: r, simplest: true,
     sol: S.m7.dc_gen_s(`${all} − ${noPer} = ${num}`, S.m7.dc_gen_den(per.length, ante.length, den), H.frac(num, den), F.html(r, H)) };
 });
@@ -214,8 +214,10 @@ def("m7.dec.generatriz", (R, S, H) => {
 def("m7.dec.problema", (R, S, H) => {
   const P = R.pick(S.m7.dc_prob);
   // euros siempre con dos decimales (2,50 €) y precios creíbles; se paga con el billete justo por encima
-  if (P.k === "mul") { const n = R.int(2, 9), p = dv(R.int(30, 600), 2), r = rd(n * p, 2); return { q: P.q(n, fixed(H, p, 2), R.pick(S.m7.dc_units)), kind: "num", ans: r, sol: P.s(n, fixed(H, p, 2), fixed(H, r, 2)), ansHtml: fixed(H, r, 2) }; }
-  if (P.k === "sub") { const a = dv(R.int(120, 9500), 2), b = [5, 10, 20, 50, 100].find(x => x > a), r = rd(b - a, 2); return { q: P.q(fixed(H, a, 2), b), kind: "num", ans: r, sol: P.s(fixed(H, a, 2), b, fixed(H, r, 2)), ansHtml: fixed(H, r, 2) }; }
+  // Opcional por idioma (ru): escala del dinero S.m7.km[id] y rango del precio S.m7.rng[id]; sin ellos, lo de siempre
+  const km = (S.m7.km && S.m7.km["m7.dec.problema"]) || 1, rg = (S.m7.rng && S.m7.rng["m7.dec.problema.p"]) || [30, 600];
+  if (P.k === "mul") { const n = R.int(2, 9), p0 = dv(R.int(rg[0], rg[1]), 2), p = km === 1 ? p0 : rd(p0 * km, 2), r = rd(n * p, 2); return { q: P.q(n, fixed(H, p, 2), R.pick(S.m7.dc_units)), kind: "num", ans: r, sol: P.s(n, fixed(H, p, 2), fixed(H, r, 2)), ansHtml: fixed(H, r, 2) }; }
+  if (P.k === "sub") { const a0 = dv(R.int(120, 9500), 2), b0 = [5, 10, 20, 50, 100].find(x => x > a0), a = km === 1 ? a0 : rd(a0 * km, 2), b = b0 * km, r = rd(b - a, 2); return { q: P.q(fixed(H, a, 2), b), kind: "num", ans: r, sol: P.s(fixed(H, a, 2), b, fixed(H, r, 2)), ansHtml: fixed(H, r, 2) }; }
   const n = R.int(2, 8), each = dv(R.int(11, 250), 2), t = rd(n * each, 2);
   return { q: P.q(H.dec(t), n), kind: "num", ans: each, sol: P.s(H.dec(t), n, H.dec(each)) };
 });

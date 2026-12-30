@@ -123,13 +123,14 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
   return it;
 }
-const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
+// S.fis11.post (opcional): retoque final del ejercicio entero en un idioma, como S.fq8.post (hi: miles, espacios y it.unit). Sin él, nada cambia.
+const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); const it = fin(fn(R, S, HS(H), L), H); return it && S.fis11 && S.fis11.post ? S.fis11.post(it) : it; });
 const sig = (x, n = 3) => { const r = x === 0 ? 0 : +tp(x, n); return apunta(x, r, x, n, true); };   // n cifras significativas
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const rad = a => a * Math.PI / 180;
@@ -140,7 +141,11 @@ const choice = (R, q, opts, k, sol) => { const o = R.shuffle(opts.map((t, i) => 
 const fn = (label, ans) => ({ label, kind: "num", ans, tol: Math.max(0.011, Math.abs(ans) * 0.01) });
 const multi = (q, fields, sol) => ({ q, kind: "fields", fields, sol });
 // Formato: d = número tal cual; s = 3 cifras significativas; t = seno, coseno o tangente con 3 decimales
-const fx = H => ({ d: x => H.dec(x), s: (x, n = 3) => H.dec(sig(x, n)), t: x => H.dec(rd(x, 3)) });
+const fx = H => ({ d: x => H.dec(x), s: (x, n = 3) => H.dec(sig(x, n)), t: (x, n = 3) => H.dec(rd(x, n)) });
+// Pasos encadenados: cada paso se calcula con los anteriores tal como se escriben (sg: n cifras significativas; vd: n decimales,
+// como los escribe H.dec(rd(x, n))). enCadena busca las cifras (3 o más) con las que la última cuenta escrita da la respuesta r.
+const sg = (x, n) => x === 0 ? 0 : +tp(x, n), vd = (x, n) => pasoV({ x, r: rdD(x, n), n: 3 });
+const enCadena = (r, cuenta) => { for (let n = 3; n < 10; n++) { const p = cuenta(n); if (nearR(sg(p[p.length - 1], 3), r)) return [n, ...p]; } return [3, ...cuenta(3)]; };
 
 /* ── U1 · Cinemática vectorial ── */
 def("fis11.vectorial", (R, S, H) => {
@@ -165,11 +170,12 @@ def("fis11.intrinseca", (R, S, H) => {
   const T = S.fis11, f = fx(H), k = R.int(0, 4);
   // coche que frena en una curva (a_t negativa) y ángulo de la aceleración con la tangente
   if (k >= 3) { const v = R.pick([10, 15, 20, 25]), Rr = R.pick([50, 80, 100, 125, 200].filter(x => v * v / x <= 8)), at = R.pick([1, 2, 3, 4]), an = v * v / Rr, frena = k === 3 || R.r() < 0.5;
-    if (k === 3) { const r = sig(Math.hypot(at, an)); return num(T.it_q[3](v, Rr, at), r, T.it_s[3](v, Rr, f.s(an), at, f.d(r))); }
-    const r = sig(deg(Math.atan(an / at))); return num(T.it_q[4](v, Rr, at, frena), r, T.it_s[4](v, Rr, f.s(an), at, f.s(an / at), f.d(r), frena)); }
+    if (k === 3) { const r = sig(Math.hypot(at, an)), [n] = enCadena(r, n => [Math.hypot(at, sg(an, n))]); return num(T.it_q[3](v, Rr, at), r, T.it_s[3](v, Rr, f.s(an, n), at, f.d(r))); }
+    const r = sig(deg(Math.atan(an / at))), [n, A, q] = enCadena(r, n => { const A = sg(an, n), q = A / at; return [A, q, deg(Math.atan(sg(q, n)))]; });
+    return num(T.it_q[4](v, Rr, at, frena), r, T.it_s[4](v, Rr, f.s(an, n), at, f.s(q, n), f.d(r), frena)); }
   // coche en una curva: a_n ≤ 8 m/s² (lo que puede dar el rozamiento de los neumáticos)
-  if (k === 0) { const v = R.pick([10, 15, 20, 25]), Rr = R.pick([50, 100, 125, 200].filter(x => v * v / x <= 8)), at = R.pick([1, 2, 3, 4]), an = v * v / Rr, r = sig(Math.hypot(at, an));
-    return num(T.it_q[0](v, Rr, at), r, T.it_s[0](v, Rr, f.s(an), at, f.d(r))); }
+  if (k === 0) { const v = R.pick([10, 15, 20, 25]), Rr = R.pick([50, 100, 125, 200].filter(x => v * v / x <= 8)), at = R.pick([1, 2, 3, 4]), an = v * v / Rr, r = sig(Math.hypot(at, an)), [n] = enCadena(r, n => [Math.hypot(at, sg(an, n))]);
+    return num(T.it_q[0](v, Rr, at), r, T.it_s[0](v, Rr, f.s(an, n), at, f.d(r))); }
   if (k === 1) { const v = R.pick([5, 10, 12, 20, 30]), Rr = R.pick([10, 25, 40, 50, 100]), r = sig(v * v / Rr); return num(T.it_q[1](v, Rr), r, T.it_s[1](v, Rr, f.d(r))); }
   const v = R.pick([20, 30, 40, 50]), an = R.pick([0.5, 1, 1.5, 2]), r = sig(v * v / an); return num(T.it_q[2](v, f.d(an)), r, T.it_s[2](v, f.d(an), f.d(r)));
 });
@@ -219,19 +225,22 @@ def("fis11.parabolico", (R, S, H) => {
   const T = S.fis11, f = fx(H), k = R.int(0, 6), v = R.pick([10, 15, 20, 25, 30, 40]), a = R.pick([15, 30, 37, 45, 53, 60, 75]), sn = Math.sin(rad(a)), vy = v * sn;
   const c = Math.cos(rad(a)), vx = v * c, tv = 2 * vy / g;
   // altura en un instante (Ejemplo 2): t antes de caer
-  if (k === 4) { const t = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4].filter(x => x < 0.9 * tv)), y = vy * t - 4.9 * t * t, r = sig(y);
-    if (t !== undefined) return num(T.pa_q[4](v, a, f.d(t)), r, T.pa_s[4](v, a, f.t(sn), f.s(vy), f.d(t), f.s(vy * t), f.s(4.9 * t * t), f.d(r))); }
+  if (k === 4) { const t = R.pick([0.5, 1, 1.5, 2, 2.5, 3, 4].filter(x => x < 0.9 * tv)), y = vy * t - 4.9 * t * t, r = sig(y), p2 = 4.9 * t * t;
+    if (t !== undefined) { const [n, w, p1] = enCadena(r, n => { const w = v * vd(sn, n), p1 = sg(w, n) * t; return [w, p1, vd(p1, n - 1) - vd(p2, n - 1)]; });
+      return num(T.pa_q[4](v, a, f.d(t)), r, T.pa_s[4](v, a, f.t(sn, n), f.s(w, n), f.d(t), H.dec(rd(p1, n - 1)), H.dec(rd(p2, n - 1)), f.d(r))); } }
   // ¿a qué altura pasa por la barrera?: condición x = d → t → y (Ejemplo 3)
   if (k === 5) { const d = R.pick([5, 8, 10, 15, 20, 25, 30, 40].filter(x => x / vx < 0.85 * tv && x / vx > 0.15 * tv));
-    if (d !== undefined) { const t = d / vx, y = vy * t - 4.9 * t * t, r = sig(y);
-      return num(T.pa_q[5](v, a, d), r, T.pa_s[5](v, a, f.t(c), f.t(sn), f.s(vx), f.s(vy), d, f.s(t), f.s(vy * t), f.s(4.9 * t * t), f.d(r))); } }
+    if (d !== undefined) { const t0 = d / vx, r = sig(vy * t0 - 4.9 * t0 * t0);
+      const [n, wx, wy, t, p1, p2] = enCadena(r, n => { const wx = v * vd(c, n), wy = v * vd(sn, n), t = d / sg(wx, n), t1 = sg(t, n), p1 = sg(wy, n) * t1, p2 = 4.9 * t1 * t1; return [wx, wy, t, p1, p2, vd(p1, n - 1) - vd(p2, n - 1)]; });
+      return num(T.pa_q[5](v, a, d), r, T.pa_s[5](v, a, f.t(c, n), f.t(sn, n), f.s(wx, n), f.s(wy, n), d, f.s(t, n), H.dec(rd(p1, n - 1)), H.dec(rd(p2, n - 1)), f.d(r))); } }
   // salida desde una altura (Ejemplo 4): y = 0 con la ecuación de segundo grado
   if (k === 6) { const h0 = R.pick([1.5, 2, 5, 10, 20]), vv = R.pick([8, 10, 12, 15, 20]), aa = R.pick([20, 30, 37, 45, 53]), s2 = Math.sin(rad(aa)), c2 = Math.cos(rad(aa)),
-      vy2 = vv * s2, vx2 = vv * c2, disc = Math.sqrt(vy2 * vy2 + 4 * 4.9 * h0), t = (vy2 + disc) / 9.8, r = sig(vx2 * t);
-    return num(T.pa_q[6](vv, aa, H.raw.dec(h0)), r, T.pa_s[6](vv, aa, H.raw.dec(h0), f.s(vx2), f.s(vy2), f.s(disc), f.s(t), f.s((vy2 - disc) / 9.8), f.d(r))); }
-  if (k === 0) { const r = sig(vy * vy / (2 * g)); return num(T.pa_q[0](v, a), r, T.pa_s[0](v, a, f.t(sn), f.s(vy), f.d(r))); }
-  if (k === 1) { const s2 = Math.sin(rad(2 * a)), r = sig(v * v * s2 / g); return num(T.pa_q[1](v, a), r, T.pa_s[1](v, 2 * a, f.d(v * v), f.t(s2), f.d(r))); }
-  if (k === 2) { const r = sig(2 * vy / g); return num(T.pa_q[2](v, a), r, T.pa_s[2](v, a, f.t(sn), f.s(vy), f.d(r))); }
+      vy2 = vv * s2, vx2 = vv * c2, r = sig(vx2 * (vy2 + Math.sqrt(vy2 * vy2 + 4 * 4.9 * h0)) / 9.8);
+    const [n, disc, t, tn] = enCadena(r, n => { const w = sg(vy2, n), disc = Math.sqrt(w * w + 4 * 4.9 * h0), D = sg(disc, n), t = (w + D) / 9.8; return [disc, t, (w - D) / 9.8, sg(vx2, n) * sg(t, n)]; });
+    return num(T.pa_q[6](vv, aa, H.raw.dec(h0)), r, T.pa_s[6](vv, aa, H.raw.dec(h0), f.s(vx2, n), f.s(vy2, n), f.s(disc, n), f.s(t, n), f.s(tn, n), f.d(r))); }
+  if (k === 0) { const r = sig(vy * vy / (2 * g)), [n, w] = enCadena(r, n => { const w = v * vd(sn, n); return [w, sg(w, n) ** 2 / (2 * g)]; }); return num(T.pa_q[0](v, a), r, T.pa_s[0](v, a, f.t(sn, n), f.s(w, n), f.d(r))); }
+  if (k === 1) { const s2 = Math.sin(rad(2 * a)), r = sig(v * v * s2 / g), [n] = enCadena(r, n => [v * v * vd(s2, n) / g]); return num(T.pa_q[1](v, a), r, T.pa_s[1](v, 2 * a, f.d(v * v), f.t(s2, n), f.d(r))); }
+  if (k === 2) { const r = sig(2 * vy / g), [n, w] = enCadena(r, n => { const w = v * vd(sn, n); return [w, 2 * sg(w, n) / g]; }); return num(T.pa_q[2](v, a), r, T.pa_s[2](v, a, f.t(sn, n), f.s(w, n), f.d(r))); }
   const r = sig(v * v / g); return num(T.pa_q[3](v), r, T.pa_s[3](v, f.d(r)));
 });
 
@@ -272,19 +281,20 @@ def("fis11.newton", (R, S, H) => {
   if (k === 4) { const mm = R.pick([45, 50, 60, 70, 80]), a = R.pick([1, 1.5, 2, 2.5]), sube = R.r() < 0.5, r = sig(mm * (g + (sube ? a : -a)));
     return num(T.ne_q[4](mm, f.d(a), sube), r, T.ne_s[4](mm, f.d(a), sube, f.d(r))); }
   // plano inclinado sin rozamiento (Ejemplo 2)
-  if (k === 5) { const a = R.pick([10, 15, 20, 25, 30, 37, 45]), sn = Math.sin(rad(a)), r = sig(g * sn);
-    return num(T.ne_q[5](m, a), r, T.ne_s[5](a, f.t(sn), f.d(r))); }
+  if (k === 5) { const a = R.pick([10, 15, 20, 25, 30, 37, 45]), sn = Math.sin(rad(a)), r = sig(g * sn), [n] = enCadena(r, n => [g * vd(sn, n)]);
+    return num(T.ne_q[5](m, a), r, T.ne_s[5](a, f.t(sn, n), f.d(r))); }
   // lámpara colgada de dos cuerdas asimétricas: sistema con los dos ejes
   if (k === 6) { const [a1, a2] = R.pick([[30, 60], [60, 30], [30, 45], [45, 30], [45, 60], [60, 45], [37, 53], [53, 37], [20, 50]]), P = R.pick([40, 50, 60, 80, 100, 120]);
-    const c1 = Math.cos(rad(a1)), c2 = Math.cos(rad(a2)), s1 = Math.sin(rad(a1)), s2 = Math.sin(rad(a2)), q = c1 / c2, T1 = P / (s1 + q * s2), r = sig(T1);
-    return num(T.ne_q[6](P, a1, a2), r, T.ne_s[6](a1, a2, f.t(c1), f.t(c2), f.s(q), f.t(s1), f.t(s2), P, f.s(s1 + q * s2), f.d(r))); }
+    const c1 = Math.cos(rad(a1)), c2 = Math.cos(rad(a2)), s1 = Math.sin(rad(a1)), s2 = Math.sin(rad(a2)), den0 = s1 + c1 / c2 * s2, r = sig(P / den0);
+    const [n, q, den] = enCadena(r, n => { const q = vd(c1, n) / vd(c2, n), den = vd(s1, n) + sg(q, n) * vd(s2, n); return [q, den, P / sg(den, n)]; });
+    return num(T.ne_q[6](P, a1, a2), r, T.ne_s[6](a1, a2, f.t(c1, n), f.t(c2, n), f.s(q, n), f.t(s1, n), f.t(s2, n), P, near(den0, sg(den, n)) ? f.d(sg(den, n)) : f.s(den, n), f.d(r))); }
   // con F·sen α ≥ mg la caja se levantaría: se usa 20 kg
-  if (k === 0) { const F = R.pick([20, 40, 50, 100]), a = R.pick([30, 37, 45, 60]), mm = F * Math.sin(rad(a)) < m * g ? m : 20, c = Math.cos(rad(a)), Fx = F * c, r = sig(Fx / mm);
-    return num(T.ne_q[0](mm, F, a), r, T.ne_s[0](F, f.t(c), f.s(Fx), mm, f.d(r))); }
-  if (k === 1) { const F = R.pick([10, 20, 30, 40]), a = R.pick([30, 37, 45, 60]), sn = Math.sin(rad(a)), fy = F * sn, mm = fy >= m * g ? 20 : m, p = mm * g, r = sig(p - fy);
-    return num(T.ne_q[1](mm, F, a), r, T.ne_s[1](mm, F, f.t(sn), f.d(rd(p)), f.s(fy), f.d(r))); }
+  if (k === 0) { const F = R.pick([20, 40, 50, 100]), a = R.pick([30, 37, 45, 60]), mm = F * Math.sin(rad(a)) < m * g ? m : 20, c = Math.cos(rad(a)), r = sig(F * c / mm), [n, Fx] = enCadena(r, n => { const w = F * vd(c, n); return [w, sg(w, n) / mm]; });
+    return num(T.ne_q[0](mm, F, a), r, T.ne_s[0](F, f.t(c, n), f.s(Fx, n), mm, f.d(r))); }
+  if (k === 1) { const F = R.pick([10, 20, 30, 40]), a = R.pick([30, 37, 45, 60]), sn = Math.sin(rad(a)), fy = F * sn, mm = fy >= m * g ? 20 : m, p = mm * g, r = sig(p - fy), [n, w] = enCadena(r, n => { const w = F * vd(sn, n); return [w, rdD(p) - vd(w, n - 1)]; });
+    return num(T.ne_q[1](mm, F, a), r, T.ne_s[1](mm, F, f.t(sn, n), f.d(rd(p)), H.dec(rd(w, n - 1)), f.d(r))); }
   if (k === 2) { const [f1, f2] = R.pick([[3, 4], [6, 8], [5, 12], [8, 6], [12, 16]]), F = Math.hypot(f1, f2), r = sig(F / m); return num(T.ne_q[2](m, f1, f2), r, T.ne_s[2](f1, f2, f.d(F), m, f.d(r))); }
-  const mm = R.pick([2, 3, 4, 5]), a = R.pick([20, 30, 45, 60]), sn = Math.sin(rad(a)), r = sig(mm * g / (2 * sn)); return num(T.ne_q[3](mm, a), r, T.ne_s[3](mm, f.t(sn), f.d(r)));
+  const mm = R.pick([2, 3, 4, 5]), a = R.pick([20, 30, 45, 60]), sn = Math.sin(rad(a)), r = sig(mm * g / (2 * sn)), [n] = enCadena(r, n => [mm * g / (2 * vd(sn, n))]); return num(T.ne_q[3](mm, a), r, T.ne_s[3](mm, f.t(sn, n), f.d(r)));
 });
 def("fis11.rozamiento", (R, S, H) => {
   const T = S.fis11, f = fx(H), k = R.int(0, 7);

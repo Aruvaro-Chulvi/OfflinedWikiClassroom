@@ -67,7 +67,7 @@ def("m11.ap.param", (R, S, H) => {
     d2 = "2"; v2 = 2;
   }
   const N = S.m11.nota, P = N && N.pt ? N.pt(neg(p), neg(y)) : `(${neg(p)}, ${neg(y)})`;   // el punto (fr: (x ; y))
-  return { q: S.m11.ap_pa_q(f, P), kind: "fields", fields: [{ label: "a =", ans: A }, { label: "b =", ans: B }],
+  return { q: S.m11.ap_pa_q(f, P, neg(p), neg(y)), kind: "fields", fields: [{ label: "a =", ans: A }, { label: "b =", ans: B }],
     sol: S.m11.ap_pa_s(neg(p), neg(y), d, e1, P, e2, d2, neg(v2), v2 < 0) };
 });
 
@@ -100,7 +100,7 @@ def("m11.ap.optim", (R, S, H) => {
   if (k === 2) { const l = R.int(5, 30) * 4; return { q: S.m11.ap_op_q[2](l), kind: "num", ans: l / 4, sol: S.m11.ap_op_s[2](l, l / 4, l / 2, H.n(l * l / 8)) }; }
   if (k === 3) { const a = R.int(2, 10) * 6; return { q: S.m11.ap_op_q[3](a), kind: "num", ans: a / 6, sol: S.m11.ap_op_s[3](a, a / 6, H.n(a / 6 * (a - a / 3) ** 2)) }; }
   if (k === 4) { const r = R.int(2, 15), p = r * r; return { q: S.m11.ap_op_q[4](p), kind: "num", ans: 2 * r, sol: S.m11.ap_op_s[4](p, r, 2 * r) }; }
-  const a = R.int(1, 5), x = R.int(3, 40), b = 2 * a * x, c = R.int(10, 200);   // B(x) = −ax² + bx − c
+  const a = R.int(1, 5), x = R.int(3, 40), b = 2 * a * x, c0 = R.int(10, 200), top = a * x * x, c = c0 < top ? c0 : c0 % (top - 1) + 1;   // B(x) = −ax² + bx − c, con beneficio máximo positivo
   return { q: S.m11.ap_op_q[5](polyHtml([-a, b, -c])), kind: "num", ans: x, sol: S.m11.ap_op_s[5](polyHtml([-2 * a, b]), x, H.n(a * x * x - c)) };
 });
 })();

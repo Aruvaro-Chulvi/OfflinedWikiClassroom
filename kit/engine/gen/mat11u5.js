@@ -9,9 +9,10 @@ const { rnz, F } = WA.MATH;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
 const vec = (a, b) => P2(neg(a), neg(b));
-const vF = (H, a, b) => `(${H.dec(a)}${H.ds === "," ? ";" : ","} ${H.dec(b)})`;   // con coma decimal, «;» entre coordenadas
+const vF = (H, a, b) => `(${H.ap(a, 2)}${H.ds === "," ? ";" : ","} ${H.ap(b, 2)})`;   // con coma decimal, «;» entre coordenadas
 const fields2 = (S, a, b, kind) => [{ label: S.m11.ve_f[0], kind: kind || "int", ans: a }, { label: S.m11.ve_f[1], kind: kind || "int", ans: b }];
 const sq = (a, b) => { const m2 = a * a + b * b, r = Math.sqrt(m2); return Number.isInteger(r) ? String(r) : `√${m2}`; };
+const eq2 = (H, ...xs) => xs.every(x => H.eq(x, 2) === "=") ? "=" : "≈";   // «=» solo si todas las coordenadas caben en dos decimales
 const f2 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(2).replace(".", WA.H.ds);   // siempre dos decimales: 5,10
 const pn = n => n < 0 ? `(${neg(n)})` : String(n);                                // (−4) entre paréntesis
 const add = (a, b) => `${neg(a)} ${b < 0 ? "−" : "+"} ${Math.abs(b)}`;            // 4 − 9, −10 + 12
@@ -26,7 +27,7 @@ def("m11.ve.modulo", (R, S, H) => {
     const [p, q, h] = R.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [12, 5, 13], [9, 12, 15]]);
     const a = R.r() < 0.5 ? -p : p, b = R.r() < 0.5 ? -q : q, ua = rd(a / h, 2), ub = rd(b / h, 2);
     return { q: S.m11.ve_un_q(vec(a, b)), kind: "fields", fields: fields2(S, ua, ub, "num").map(f => Object.assign(f, { tol: 0.006 })),
-      sol: S.m11.ve_un_s(pn(a), pn(b), h, P2(`${neg(a)}/${h}`, `${neg(b)}/${h}`), vF(H, rd(a / h, 2), rd(b / h, 2))) };
+      sol: S.m11.ve_un_s(pn(a), pn(b), h, P2(`${neg(a)}/${h}`, `${neg(b)}/${h}`), vF(H, a / h, b / h), eq2(H, a / h, b / h)) };
   }
   let a = R.int(-9, 9), b = R.int(-9, 9);
   if (!a && !b) a = 3;
@@ -104,27 +105,27 @@ def("m11.ve.proyeccion", (R, S, H) => {
     let u; do u = [R.int(-6, 6), R.int(-6, 6)]; while (!(u[0] || u[1]) || u[0] * v[0] + u[1] * v[1] === 0);
     const dot = u[0] * v[0] + u[1] * v[1], P = [dot * v[0] / (h * h), dot * v[1] / (h * h)];
     return { q: S.m11.ve_pv_q(vec(...u), vec(...v)), kind: "fields", fields: fields2(S, rd(P[0], 2), rd(P[1], 2), "num").map(f => Object.assign(f, { tol: 0.006 })),
-      sol: S.m11.ve_pv_s(neg(dot), h * h, vec(...v), vF(H, rd(P[0], 2), rd(P[1], 2))) };
+      sol: S.m11.ve_pv_s(neg(dot), h * h, vec(...v), vF(H, ...P), eq2(H, ...P)) };
   }
   let u, v;
   do { u = [R.int(-6, 6), R.int(-6, 6)]; v = [R.int(-6, 6), R.int(-6, 6)]; } while (!(u[0] || u[1]) || !(v[0] || v[1]));
   const dot = u[0] * v[0] + u[1] * v[1], m = Math.hypot(...v), r = rd(dot / m, 2);
-  return { q: S.m11.ve_proy_q(vec(...u), vec(...v)), kind: "num", ans: r, tol: 0.011, sol: S.m11.ve_proy_s(neg(dot), sq(...v), Number.isInteger(r) ? neg(r) : f2(r), Number.isInteger(dot / m)) };
+  return { q: S.m11.ve_proy_q(vec(...u), vec(...v)), kind: "num", ans: r, tol: 0.011, sol: S.m11.ve_proy_s(neg(dot), sq(...v), H.ap(dot / m, 2), H.eq(dot / m, 2) === "=") };
 });
 // Lo nuevo de 1.º: del módulo y el ángulo a las componentes (lo usa Física), la dirección de un vector y las bases.
 def("m11.ve.base", (R, S, H) => {
   const T = S.m11.vb_t, k = R.pick([0, 0, 1, 2, 2]);
   if (k === 0) {   // v de módulo r y ángulo θ con el eje X → (r cos θ, r sen θ)
     const r = R.pick([5, 8, 10, 12, 15, 20, 25, 30, 40, 50]), th = R.pick([20, 25, 30, 35, 40, 45, 50, 53, 60, 65, 70, 120, 135, 150, 210, 300]);
-    const vx = rd(r * Math.cos(th * Math.PI / 180), 2), vy = rd(r * Math.sin(th * Math.PI / 180), 2);
+    const tx = r * Math.cos(th * Math.PI / 180), ty = r * Math.sin(th * Math.PI / 180), vx = rd(tx, 2), vy = rd(ty, 2);
     const ctx = R.pick(T.ctx);
     return { q: T.q0(ctx, r, th), kind: "fields", fields: fields2(S, vx, vy, "num").map(f => Object.assign(f, { tol: 0.011 })),
-      sol: T.s0(r, th, (Number.isInteger(vx) ? "= " : "≈ ") + H.dec(vx, 2), (Number.isInteger(vy) ? "= " : "≈ ") + H.dec(vy, 2), vF(H, vx, vy)) };
+      sol: T.s0(r, th, `${H.eq(tx, 2)} ${H.ap(tx, 2)}`, `${H.eq(ty, 2)} ${H.ap(ty, 2)}`, vF(H, tx, ty)) };
   }
   if (k === 1) {   // dirección: ángulo con el semieje X positivo
     let a, b; do { a = rnz(R, -9, 9); b = rnz(R, -9, 9); } while (Math.abs(a) === Math.abs(b));
     const calc = Math.atan(b / a) * 180 / Math.PI, add = a < 0 ? 180 : b < 0 ? 360 : 0, ang = Math.round((calc + add) * 100) / 100;
-    return { q: T.q1(vec(a, b)), kind: "num", ans: ang, tol: 0.02, sol: T.s1(neg(b), pn(a), H.dec(rd(calc, 2), 2), add, H.dec(ang, 2)) };
+    return { q: T.q1(vec(a, b)), kind: "num", ans: ang, tol: 0.02, sol: T.s1(neg(b), pn(a), H.ap(calc, 2), add, H.ap(calc + add, 2)) };
   }
   // base: w = a·u + b·v con u, v no paralelos
   let u, v; do { u = [rnz(R, -3, 3), R.int(-3, 3)]; v = [R.int(-3, 3), rnz(R, -3, 3)]; } while (u[0] * v[1] - u[1] * v[0] === 0);

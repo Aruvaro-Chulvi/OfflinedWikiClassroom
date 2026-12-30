@@ -457,7 +457,7 @@ const CA = {
   semdia_s: (w, d, d2, add, r) => add % 7 === 0 ? `Du ${jj(d)} au ${d2}, il y a ${add} jours : ${add === 7 ? "une semaine pile" : "deux semaines pile"}. C’est de nouveau <b>${r}</b>.` : `Du ${jj(d)} au ${d2}, il y a ${add === 1 ? "1 jour" : `${add} jours`} : on compte ${add === 1 ? "un jour" : `${add} jours`} après ${w}. Ce sera <b>${r}</b>.`,
   faltan_q: (d1, m1, d2, m2) => `Aujourd’hui, nous sommes le ${jj(d1)} ${m1}. Combien de jours reste-t-il jusqu’au ${jj(d2)} ${m2} ?`,
   faltan1_s: (d1, d2) => `${d2} − ${d1} = <b>${d2 - d1}</b> jours. (On ne compte pas le jour d’aujourd’hui.)`,
-  faltan2_s: (m1, L, d1, d2, m2) => `${cap(m1)} a ${L} jours : du ${d1} au ${L}, il reste ${L} − ${d1} = ${L - d1} ${L - d1 === 1 ? "jour" : "jours"}. Ensuite viennent ${d2 === 1 ? "1 jour" : `${d2} jours`} ${dv3(m2)} : ${L - d1} + ${d2} = <b>${L - d1 + d2}</b> jours.`,
+  faltan2_s: (m1, L, d1, d2, m2) => `${cap(m1)} a ${L} jours : du ${d1} au ${L}, il reste ${L} − ${d1} = ${L - d1} ${L - d1 === 1 ? "jour" : "jours"}. Ensuite ${d2 === 1 ? "vient 1 jour" : `viennent ${d2} jours`} ${dv3(m2)} : ${L - d1} + ${d2} = <b>${L - d1 + d2}</b> jours.`,
   hoja_q: d => `Regarde la page du calendrier. Quel jour de la semaine est le <b>${jj(d)}</b> ?`,
   hoja_s: (d, l, w) => `Je cherche le ${jj(d)} et je remonte sa colonne jusqu’à la lettre : <b>${l}</b>. C’est un <b>${w}</b>.`,
   cuantos_q: w => `Regarde la page du calendrier. Combien y a-t-il de ${w}s dans ce mois ?`,

@@ -3,6 +3,7 @@
 (function () {
 const G = window.WA.I18N.en.gen;
 const S = G.m9 = G.m9 || {};
+const zf = (x, k) => { const [e, d = ""] = String(x).split("."); return `${e}.${d.padEnd(k, "0")}`; };   // 1.3 → 1.30 (k decimales)
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const P_ = s => String(s).startsWith("−") ? `(${s})` : String(s);   // negatives in parentheses
 const BY = b => b === "1" ? "y" : b === "−1" ? "−y" : b + "y";   // 3y, −y, y
@@ -32,10 +33,10 @@ Object.assign(S, {
   er_s: (x, a, e) => `Rounded, ${x} ≈ <b>${a}</b>. Absolute error = |actual value − approximation| = |${x} − ${a}| = <b>${e}</b>.`,
   err_q: (r, m) => `A part actually measures ${r} mm, but a measurement gives ${m} mm. What is the relative error, as a percent? (Round to two decimal places.)`,
   err_s: (r, m, e, p, q, ex) => `Absolute error: |${r} − ${m}| = ${e} mm. Relative error: ${e}/${r} ${ex ? "=" : "≈"} ${q}; as a percent, ${q} · 100 = <b>${p}%</b>.`,
-  ct_q: (x, k, u) => `A measurement has been rounded to ${p1_PL[k - 1]}: <b>${x} ${u}</b>. What is the absolute error bound? And what is the relative error bound, as a percent? (Round to one decimal place.)`,
+  ct_q: (x, k, u) => `A measurement has been rounded to ${p1_PL[k - 1]}: <b>${zf(x, k)} ${u}</b>. What is the absolute error bound? And what is the relative error bound, as a percent? (Round to one decimal place.)`,
   ct_u: ["m", "kg", "L", "s", "cm"],
   ct_f: ["Absolute error bound", "Relative error bound (%)"],
-  ct_s: (k, c, x, q, p, u) => `When you round to ${p1_PL[k - 1]}, the error is at most half a ${["tenth", "hundredth"][k - 1]}: <b>${c} ${u}</b>. Relative error bound: ${c}/${x} ≈ ${q}; as a percent, ${q} · 100 ≈ <b>${p}%</b>.`,
+  ct_s: (k, c, x, q, p, u, e1, e2) => `When you round to ${p1_PL[k - 1]}, the error is at most half a ${["tenth", "hundredth"][k - 1]}: <b>${c} ${u}</b>. Relative error bound: ${c}/${zf(x, k)} ${e1} ${q}; as a percent, ${q} · 100 ${e2} <b>${p}%</b>.`,
   tr0_q: (x, k) => `Approximate <b>${x}</b> to ${p1_PL[k - 1]} by truncating and by rounding.`,
   tr0_f: ["Truncated", "Rounded"],
   tr0_s: (x, k, t, dig, up, r) => `Truncating: just cut off the extra digits: <b>${t}</b> (an approximation from below, because it is less than ${x}). Rounding: the first digit you drop is ${dig}, ${dig >= 5 ? `which is 5 or greater, so the last digit you keep goes up by one: <b>${r}</b>, which is greater than ${x}: an approximation from above` : `which is less than 5, so the last digit stays the same: <b>${r}</b>, an approximation from below, like the truncated value`}.`,
@@ -142,7 +143,7 @@ Object.assign(S, {
     (V, p, n) => `You invest ${money(V)} at ${p}% annual interest, compounded yearly. How much money will you have after ${n} years? (Use a calculator and round to the nearest cent.)`,
     (V, p, n) => `A cell phone bought for ${money(V)} loses ${p}% of its value every year. How much will it be worth after ${n} years? (Use a calculator and round to the nearest cent.)`,
   ],
-  pp_s: (up, p, f, V, n, fn, res) => `${up ? "Going up" : "Losing"} ${p}% every year means multiplying by ${f}: it is a geometric sequence with common ratio ${f}. After ${n} years: ${money(V)} · ${f}<sup>${n}</sup> = ${money(V)} · ${fn} ≈ <b>${money(res, true)}</b>.`,
+  pp_s: (up, p, f, V, n, fn, res, e1, e2) => `${up ? "Going up" : "Losing"} ${p}% every year means multiplying by ${f}: it is a geometric sequence with common ratio ${f}. After ${n} years: ${money(V)} · ${f}<sup>${n}</sup> ${e1} ${money(V)} · ${fn} ${e2} <b>${money(res, true)}</b>.`,
   sp3_q: [
     (a, d, n) => `Maya saves ${money(a)} the first week and, every week after that, ${money(d)} more than the week before. How much will she have saved in all after ${n} weeks?`,
     (a, d, n) => `A theater has ${a} seats in the first row, and each row has ${d} more than the row in front of it. If there are ${n} rows, how many seats are there in all?`,
@@ -152,7 +153,7 @@ Object.assign(S, {
     (a, d) => `This is an arithmetic sequence with a<sub>1</sub> = ${a} and d = ${d}: you need to add up its terms.`,
   ],
   si2_q: t => `Find the infinite sum <b>${t} + …</b> (its terms form a geometric sequence).`,
-  si2_s: (t1, t0, m, a1, omr, s) => `The common ratio is r = ${t1} ÷ ${t0} = 1/${m}; since |r| &lt; 1, the infinite sum exists: S = a<sub>1</sub> / (1 − r) = ${a1} / (1 − 1/${m}) = ${a1} ÷ ${omr} = <b>${s}</b>.`,
+  si2_s: (t1, t0, m, a1, omr, s) => `The common ratio is r = ${t1} ÷ ${t0} = 1/${m}; since |r| &lt; 1, the infinite sum exists: S = a<sub>1</sub> / (1 − r) = ${a1} / (1 − 1/${m}) = ${a1} ÷ (${omr}) = <b>${s}</b>.`,
   sg_q: (a1, r, n) => `Find the sum of the first ${n} terms of the geometric sequence with a<sub>1</sub> = ${a1} and r = ${r}.`,
   sg_s: (a1, r, n, s) => `S<sub>n</sub> = a<sub>1</sub> · (r<sup>n</sup> − 1) / (r − 1) = ${a1} · (${r}<sup>${n}</sup> − 1) / ${r - 1} = <b>${nn(s)}</b>.`,
 
@@ -201,7 +202,7 @@ Object.assign(S, {
   er3_no: "No solution",
   er3_s: (a, d, b, c, b1, ab1) => `Excluded value: x = ${a} (it makes the denominator zero). Multiply everything by (${d}): x + ${b === 1 ? "" : b}(${d}) = ${a}, that is, ${b1}x ${c < 0 ? "−" : "+"} ${Math.abs(c)} = ${a}, and ${b1}x = ${ab1}: x = ${a}. But x = ${a} is the excluded value! It is an extraneous solution: the equation has <b>no solution</b>.`,
   er4_q: e => `Solve the equation <b>${e}</b>.`,
-  er4_s: (a, b, m, d2, n, d1, l, r, mn, rhs, x) => `Excluded values: x = ${a} and x = ${b}. Multiply both sides by (${d1})(${d2}): ${m === "1" ? "" : m === "−1" ? "−" : m}(${d2}) = ${n === "1" ? "" : n === "−1" ? "−" : n}(${d1}), that is, ${l} = ${r}. Collect like terms: ${mn} = ${rhs}, so x = <b>${x}</b>, which is not an excluded value: it is valid.`,
+  er4_s: (a, b, m, d2, n, d1, l, r, mn, rhs, x) => `Excluded values: x = ${a} and x = ${b}. Multiply both sides by (${d1})(${d2}): ${m === "1" ? "" : m === "−1" ? "−" : m}(${d2}) = ${n === "1" ? "" : n === "−1" ? "−" : n}(${d1}), that is, ${l} = ${r}. Collect like terms: ${mn === "x" ? "" : `${mn} = ${rhs}, so `}x = <b>${x}</b>, which is not an excluded value: it is valid.`,
   ep3_q: (c, d) => `In a right triangle with a hypotenuse of ${c} cm, one leg is ${d} cm longer than the other. How long is the shorter leg?`,
   ep3_s: (c, d, k2, K, D, r, a, b, e2, e1) => `If the shorter leg is x, the other leg is x + ${d}. Pythagorean Theorem: x² + (x + ${d})² = ${c}², that is, ${e2} = 0; dividing by 2, ${e1} = 0. Quadratic formula: x = (−${d} ± √${nn(D)}) / 2 = (−${d} ± ${r}) / 2: x = <b>${a}</b> (the other solution is negative and doesn't work for a length). The legs measure ${a} cm and ${b} cm.`,
   ep4_q: (v, H) => `A ball is thrown straight up, and its height is h = ${v}t − 5t² (h in meters, t in seconds). At what times is it ${H} m high?`,
@@ -236,7 +237,7 @@ Object.assign(S, {
   sp_s: [
     (x, y, t, j, f) => `Let x = the mother's age and y = the son's age. Today, x = ${t}y. In ${j} ${j === 1 ? "year" : "years"}: x + ${j} = ${f}(y + ${j}). Substitute the first equation into the second: ${t}y + ${j} = ${f}y + ${f * j}, so ${t - f === 1 ? "" : `${t - f}y = ${f * j - j} and `}y = ${y}. Then x = ${t} · ${y} = ${x}. The mother is <b>${x}</b> years old, and the son is <b>${y}</b>. Check: in ${j} ${j === 1 ? "year" : "years"}, ${x + j} = ${f} · ${y + j} ✓.`,
     (a, b, n, T) => `Let x = the number of $5 bills and y = the number of $10 bills: x + y = ${n}; 5x + 10y = ${T}. Subtract 5 times the first equation from the second: 5y = ${T} − ${5 * n} = ${T - 5 * n}, so y = ${b}; x = ${n} − ${b} = ${a}. There are <b>${a}</b> five-dollar bills and <b>${b}</b> ten-dollar bills.`,
-    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc) => `Let x = the price of a coffee and y = the price of a muffin: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Elimination: ${u === 1 ? "leave the first equation as it is" : `multiply the first equation by ${u}`} and multiply the second by ${p}, so that x has the same coefficient in both: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. Subtract: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, so y = ${t}. In the first equation: ${p}x = ${A} − ${qt} = ${pc}, so x = ${c}. A coffee costs <b>$${c}</b>, and a muffin costs <b>$${t}</b>.`,
+    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc, may, k, kE) => `Let x = the price of a coffee and y = the price of a muffin: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Elimination: ${u === p ? `x already has the same coefficient in both, so subtract ${may ? "the first equation from the second" : "the second equation from the first"}: ${k === 1 ? "" : `${k}y = ${kE}, so `}y = ${t}` : `${u === 1 ? "leave the first equation as it is" : `multiply the first equation by ${u}`} and multiply the second by ${p}, so that x has the same coefficient in both: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. Subtract: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, so y = ${t}`}. In the first equation: ${p}x = ${A} − ${qt} = ${pc}, so x = ${c}. A coffee costs <b>$${c}</b>, and a muffin costs <b>$${t}</b>.`,
   ],
 
   pb_q: [
@@ -291,12 +292,12 @@ Object.assign(S, {
   ip_q: [
     (a, b, c) => `It takes ${a} identical faucets ${b} hours to fill a tank. How many hours would it take ${c} faucets?`,
     (a, b, c) => `A train traveling at ${a} km/h takes ${b} hours to make a trip. How many hours would it take at ${c} km/h?`,
-    (a, b, c) => `A family-size pizza is cut into equal slices: if ${a} friends share it, each one gets ${b} slices. How many slices does each one get if there are ${c} friends?`,
+    (a, b, c) => `A pack of stickers is shared equally: if ${a} friends share it, each one gets ${b} stickers. How many stickers does each one get if there are ${c} friends?`,
   ],
   ip_s: [
     (a, b, k, c, r) => `Faucets and hours are inversely proportional (twice as many faucets, half the time): the product is constant, k = ${a} · ${b} = ${k}. With ${c} faucets: t = ${k} ÷ ${c} = <b>${r}</b> ${r === 1 ? "hour" : "hours"}.`,
     (a, b, k, c, r) => `Speed and time are inversely proportional: k = ${a} · ${b} = ${k} km (the distance). At ${c} km/h: t = ${k} ÷ ${c} = <b>${r}</b> ${r === 1 ? "hour" : "hours"}.`,
-    (a, b, k, c, r) => `The number of friends and the number of slices per person are inversely proportional: k = ${a} · ${b} = ${k} slices in all. Shared among ${c}: ${k} ÷ ${c} = <b>${r}</b> slices each.`,
+    (a, b, k, c, r) => `The number of friends and the number of stickers per person are inversely proportional: k = ${a} · ${b} = ${k} stickers in all. Shared among ${c}: ${k} ÷ ${c} = <b>${r}</b> stickers each.`,
   ],
   iq_q: k => `In which quadrants are the branches of the function <b>y = ${k}/x</b>, and is it increasing or decreasing on each branch?`,
   iq_o: ["Quadrants I and III, decreasing on each branch", "Quadrants II and IV, increasing on each branch", "Quadrants I and III, increasing on each branch", "Quadrants II and IV, decreasing on each branch"],
@@ -390,7 +391,7 @@ Object.assign(S, {
     g => `At one vertex of a tessellation, these regular polygons meet: ${g}. How many sides does the regular polygon that completes the vertex have?`,
   ],
   mo_s: [
-    (n, a, ok, k) => `Interior angle: (${n} − 2) · 180° / ${n} = ${a}°. To cover the plane, several of them have to add up to 360° at each vertex: 360° ÷ ${a}° = ${k}${ok ? `, a whole number: <b>yes</b> (${k} of them meet at each vertex).` : `, which is not a whole number: <b>no</b>.`}`,
+    (n, a, ok, k, e1, e2) => `Interior angle: (${n} − 2) · 180° / ${n} ${e1} ${a}°. To cover the plane, several of them have to add up to 360° at each vertex: 360° ÷ ${a}° ${e2} ${k}${ok ? `, a whole number: <b>yes</b> (${k} of them meet at each vertex).` : `, which is not a whole number: <b>no</b>.`}`,
     (n, a, k) => `Each interior angle measures ${a}°, and at a vertex the angles have to add up to 360°: 360° ÷ ${a}° = <b>${k}</b>.`,
     (s, sum, f, name, m) => `Angles: ${s} = ${d(sum)}°. What's missing is 360° − ${d(sum)}° = ${d(f)}°, which is the interior angle of the ${name}: <b>${m}</b> sides.`,
   ],
@@ -461,11 +462,11 @@ Object.assign(S, {
 
   ds_q: d => `Find the mean, the variance, and the standard deviation of the data: ${d}. (Round the variance and the standard deviation to two decimal places.)`,
   ds_f: ["Mean", "Variance", "Standard deviation"],
-  ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Mean = (${sum}) ÷ ${n} = ${tot} ÷ ${n} = ${m}. Squared deviations: ${sq}; their sum is ${ssq}. Variance = ${ssq} ÷ ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Standard deviation = √(${ssq} ÷ ${n}) ≈ <b>${s}</b>.`,
+  ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Mean = (${sum}) ÷ ${n} = ${tot} ÷ ${n} = ${m}. Squared deviations: ${sq}; their sum is ${ssq}. Variance = ${ssq} ÷ ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Standard deviation = √(${ssq} ÷ ${n}) ${window.WA.H.eq(Math.sqrt(ssq / n), 2)} <b>${s}</b>.`,
   cv_q: (d, s) => `The data set ${d} has a standard deviation of ${s}. Find the coefficient of variation, as a percent. (Round to the nearest tenth.)`,
   cv_s: (s, m, cv) => `CV = (standard deviation ÷ mean) × 100 = (${s} ÷ ${m}) × 100 ≈ <b>${cv}%</b>.`,
   dt2_q: t => `Find the mean, the variance, and the standard deviation of the data in this table, using the shortcut formula (round to two decimal places):${t}`,
-  dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Mean: (${xf}) ÷ ${N} = ${nn(sx)} ÷ ${N} = <b>${m}</b>. Shortcut formula: variance = Σx<sub>i</sub>²f<sub>i</sub> / N − x̄². Σx<sub>i</sub>²f<sub>i</sub> = ${x2f} = ${nn(sx2)}; ${nn(sx2)} ÷ ${N} ≈ ${a} and x̄² ≈ ${b}, so variance ≈ <b>${v}</b>. Standard deviation ≈ <b>${s}</b>.`,
+  dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Mean: (${xf}) ÷ ${N} = ${nn(sx)} ÷ ${N} = <b>${m}</b>. Shortcut formula: variance = Σx<sub>i</sub>²f<sub>i</sub> / N − x̄². Σx<sub>i</sub>²f<sub>i</sub> = ${x2f} = ${nn(sx2)}; ${nn(sx2)} ÷ ${N} ${window.WA.H.eq(sx2 / N, 4)} ${a} and x̄² = ${b}, so variance ${window.WA.H.eq(sx2 / N - (sx / N) ** 2, 2)} <b>${v}</b>. Standard deviation ${window.WA.H.eq(Math.sqrt(sx2 / N - (sx / N) ** 2), 2)} <b>${s}</b>.`,
   ft_table: (vals, fs) => {
     const B = 'style="border:1px solid #a2a9b1;padding:4px 10px;text-align:center"';
     return `<table style="border-collapse:collapse;margin:8px 0"><tr><th ${B}>x<sub>i</sub></th>${vals.map(v => `<td ${B}>${v}</td>`).join("")}</tr><tr><th ${B}>f<sub>i</sub></th>${fs.map(f => `<td ${B}>${f}</td>`).join("")}</tr></table>`;
@@ -481,7 +482,7 @@ Object.assign(S, {
     t => `What is the median of the data in this table?${t}`,
   ],
   ag_s: [
-    (mk, xf, sx, N, m) => `Each class is represented by its class midpoint: ${mk}. Σx<sub>i</sub>f<sub>i</sub> = ${xf} = ${sx}, and N = ${N}. Mean ≈ ${sx} ÷ ${N} ≈ <b>${m}</b>.`,
+    (mk, xf, sx, N, m, e) => `Each class is represented by its class midpoint: ${mk}. Σx<sub>i</sub>f<sub>i</sub> = ${xf} = ${sx}, and N = ${N}. Mean ≈ ${sx} ÷ ${N} ${e} <b>${m}</b>.`,
     (c, f) => `The modal class is the one with the highest frequency: <b>${c}</b>, with ${f} data values.`,
     (N, h, acc, c) => `Half of ${N} is ${h}. Cumulative frequencies: ${acc}. The first one to reach ${h} is the one for <b>${c}</b>: that is the median class.`,
     (N, h, acc, ent, pos, me) => `N = ${N}; half of that is ${h}. Cumulative frequencies: ${acc}. ${ent ? `Since ${h} is a whole number, the median is the mean of the ${p3_ord(pos)} and ${p3_ord(pos + 1)} values` : `The value in the middle is the ${p3_ord(Math.ceil(pos))} one`}: median = <b>${me}</b>.`,
@@ -545,7 +546,7 @@ Object.assign(S, {
   pt_ctx: [
     [(a, y, z) => `It rains on ${a}% of days. If it rains, the bus is late ${y}% of the time; if it doesn't rain, ${z}% of the time. What is the probability that the bus is late on any given day?`, ["it rains", "it doesn't", "late"]],
     [(a, y, z) => `At a school, ${a}% of the students bike to school. Of those who bike, ${y}% arrive before 8:15 a.m.; of the others, ${z}%. What is the probability that a student chosen at random arrives before 8:15 a.m.?`, ["the student bikes", "doesn't", "before 8:15 a.m."]],
-    [(a, y, z) => `In a factory, machine A makes ${a}% of the parts and machine B makes the rest. Of the parts from A, ${y}% are defective; of those from B, ${z}%. What is the probability that a part chosen at random is defective?`, ["it comes from A", "from B", "defective"]],
+    [(a, y, z) => `In a factory, machine A makes ${a}% of the parts and machine B makes the rest. Of the parts from A, ${y}% are defective; of those from B, ${z}%. What is the probability that a part chosen at random is defective?`, ["it comes from A", "from B", "defective"], 10],
   ],
   pt_q: (f, a, y, z) => f(a, y, z),
   pt_s: (ev, a, y, pa, a2, z, pb, t) => `Tree diagram: first, whether ${ev[0]} (${a}) or ${ev[1]} (${a2}); then, “${ev[2]}” or not. Two paths end in “${ev[2]}”: ${a} · ${y} = ${pa} and ${a2} · ${z} = ${pb}. Add them: P = ${pa} + ${pb} = <b>${t}</b>.`,

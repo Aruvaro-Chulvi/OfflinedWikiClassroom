@@ -3,6 +3,7 @@
 (function () {
 const G = window.WA.I18N.en.gen;
 const S = G.m8 = G.m8 || {};
+const ig = (a, b) => a * 1000 % b ? "≈" : "=";   // ¿a/b sale exacto con tres decimales?
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const d = x => window.WA.H.jsn(String(x));   // decimal point (no grouping)
 const nn = x => window.WA.H.n(x);   // 1,000 · 10,500
@@ -244,9 +245,9 @@ S.FR = {
   // [what you toss, the event, its complement]
   objs: [["a thumbtack", "lands point up", "landing on its side"], ["a bottle cap", "lands upside down", "not landing upside down"], ["a plastic cup", "lands on its side", "not landing on its side"], ["a loaded number cube", "shows a 6", "not rolling a 6"], ["a bent coin", "lands heads up", "landing tails up"]],
   h_q: (o, N, ev, f) => `You ${tos8(o)} ${o} ${nn(N)} times, and it ${ev} on ${f} of those ${tos8(o)}${/cube/.test(o) ? "s" : "es"}. Estimate the probability that it ${ev} (as a decimal; round to the nearest thousandth if needed).`,
-  h_s: (f, N, h) => `The relative frequency is f/N = ${nn(f)}/${nn(N)} = ${h}. With this many trials, it is a good estimate: P ≈ <b>${h}</b>.`,
+  h_s: (f, N, h) => `The relative frequency is f/N = ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}. With this many trials, it is a good estimate: P ≈ <b>${h}</b>.`,
   contr_q: (o, N, ev, f, other) => `You ${tos8(o)} ${o} ${nn(N)} times, and it ${ev} on ${f} of those ${tos8(o)}${/cube/.test(o) ? "s" : "es"}. Estimate the probability of ${other} (as a decimal).`,
-  contr_s: (f, N, h, r, other) => `P ≈ ${nn(f)}/${nn(N)} = ${h} for the event you observed. The probability of ${other} is the probability of the complement: 1 − ${h} = <b>${r}</b>.`,
+  contr_s: (f, N, h, r, other) => `P ≈ ${nn(f)}/${nn(N)} ${ig(f, N)} ${h} for the event you observed. The probability of ${other} is the probability of the complement: 1 − ${h} = <b>${r}</b>.`,
   // [question (N), favorable outcomes, possible outcomes]
   esperado: [[N => `You roll a number cube ${nn(N)} times. How many times would you expect to roll a 4?`, 1, 6], [N => `You roll a number cube ${nn(N)} times. How many times would you expect to roll an even number?`, 1, 2],
     [N => `You roll a number cube ${nn(N)} times. How many times would you expect to roll a multiple of 3?`, 1, 3], [N => `You toss a coin ${nn(N)} times. How many heads would you expect?`, 1, 2],
@@ -255,14 +256,14 @@ S.FR = {
   esp_s: (N, a, b, r) => `Expected number = N · P(A) = ${nn(N)} · ${b === 20 ? "0.35" : `${a}/${b}`} = <b>${nn(r)}</b>. This is an estimate: in real life, you will get a number close to it.`,
   vaso: ["on its side", "right side up", "upside down"],
   tres_q: (N, ns, j) => `You toss a plastic cup ${nn(N)} times: it lands on its side ${ns[0]} times, right side up ${ns[1]} times, and upside down ${ns[2]} times. Estimate the probability that it lands <b>${["on its side", "right side up", "upside down"][j]}</b> (as a decimal).`,
-  tres_s: (w, f, N, p) => `P(${w}) ≈ ${f}/${nn(N)} = <b>${p}</b>. The three estimates add up to 1.`,
+  tres_s: (w, f, N, p) => `P(${w}) ≈ ${f}/${nn(N)} ${ig(f, N)} <b>${p}</b>. The three estimates add up to 1.`,
   // [question (N, f), probability, probability as text, what it would mean]
   juicio: [[(N, f) => `You toss a coin ${nn(N)} times, and it lands heads up ${nn(f)} times.`, 0.5, "0.5", "the coin is probably unfair"], [(N, f) => `You roll a number cube ${nn(N)} times, and a 6 comes up ${nn(f)} times.`, 1 / 6, "1/6 ≈ 0.167", "the number cube is probably loaded"]],
   juicio_q: (w, N, f) => `${w(N, f)} What can you conclude?`,
   juicio_o: ["Most likely, it is unfair", "With so few trials, you can't tell", "It looks normal: the relative frequency is very close to the probability"],
-  juicio_s: (c, f, N, h, p, obj) => [`The relative frequency is ${nn(f)}/${nn(N)} = ${h}, very far from ${p}. With ${nn(N)} trials, a difference like that is very suspicious: <b>most likely, it is unfair</b> (${obj}).`,
-    `The relative frequency is ${nn(f)}/${nn(N)} = ${h}, somewhat far from ${p}, but with so few trials it jumps around a lot, and a result like this happens often: <b>you can't tell</b>. You would need to repeat the experiment many more times.`,
-    `The relative frequency is ${nn(f)}/${nn(N)} = ${h}, very close to ${p}. With ${nn(N)} trials, <b>it looks normal</b>, just as the law of large numbers says.`][c],
+  juicio_s: (c, f, N, h, p, obj) => [`The relative frequency is ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}, very far from ${p}. With ${nn(N)} trials, a difference like that is very suspicious: <b>most likely, it is unfair</b> (${obj}).`,
+    `The relative frequency is ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}, somewhat far from ${p}, but with so few trials it jumps around a lot, and a result like this happens often: <b>you can't tell</b>. You would need to repeat the experiment many more times.`,
+    `The relative frequency is ${nn(f)}/${nn(N)} ${ig(f, N)} ${h}, very close to ${p}. With ${nn(N)} trials, <b>it looks normal</b>, just as the law of large numbers says.`][c],
   falacia_q: n => `A fair coin has landed heads up ${n} times in a row. What is the probability that the next toss lands tails up?`,
   falacia_o: ["0.5", "More than 0.5", "Less than 0.5"],
   falacia_s: "Chance doesn't “even out”: the coin has no memory, and each toss is independent of the ones before it. The probability is still <b>0.5</b>.",
@@ -387,8 +388,8 @@ S.CO = {
     (n, m) => `The deal “${n} for ${m}” (you take ${n} and pay for ${m}) is equal to what percent discount? (Round to the nearest tenth if needed.)`,
     g => `A bottle of shampoo comes with “${g}% more free” at the same price. What percent discount is that equal to? (Round to the nearest tenth if needed.)`],
   of_s: [(p, f, t, s, d) => `For 2 items, you pay 1 + ${f} = ${t} times the price of one. You save ${s} out of 2: ${s} ÷ 2 = ${window.WA.H.dec(+s.replace(/,/g, "") / 2)}; that is, <b>${d}%</b> (not ${p}%).`,
-    (n, m, d) => `You take ${n} and pay for ${m}: you don't pay for ${n - m} out of every ${n}. ${n - m}/${n} = ${d}%, so the discount is <b>${d}%</b>.`,
-    (g, t, d) => `For the same money, you get ${t} instead of 100: what you would pay for the free ${g} is ${g}/${t} of the total, a <b>${d}%</b> discount (not ${g}%).`],
+    (n, m, d) => `You take ${n} and pay for ${m}: you don't pay for ${n - m} out of every ${n}. ${n - m}/${n} ${ig(n - m, n)} ${d}%, so the discount is <b>${d}%</b>.`,
+    (g, t, d) => `For the same money, you get ${t} instead of 100: what you would pay for the free ${g} is ${g}/${t} of the total, ${g * 1000 % t ? "about " : ""}a <b>${d}%</b> discount (not ${g}%).`],
   pl_q: (C, n, q) => `A laptop costs $${nn(C)} if you pay all at once, or ${n} payments of $${nn(q)}. What percent more do you pay with the payment plan?`,
   pl_s: (n, q, T, C, D, i, p) => `With the payment plan: ${n} · $${nn(q)} = $${nn(T)}. You pay $${nn(T)} − $${nn(C)} = $${nn(D)} more. Compared with the price when you pay all at once: ${nn(D)} ÷ ${nn(C)} = ${i}; that is, <b>${p}%</b> more.`,
   tar: [["A gym", "Another gym", "sign-up fee"], ["A cell phone company", "Another company", "activation fee"], ["A music school", "Another music school", "registration fee"], ["A swim club", "Another swim club", "registration fee"]],
@@ -420,7 +421,7 @@ S.ED = {
 // m8.ecproblema
 S.EP = {
   ed_q: (k, n, m) => `A father is ${k} times as old as his son. In ${n} years, he will be ${m === 2 ? "twice" : m === 3 ? "three times" : `${m} times`} as old as his son will be then. How old is the son now?`,
-  ed_s: (k, n, m, km, d, x, kx) => `Let x = the son's age now; the father is ${k}x. In ${n} years, the son will be x + ${n} and the father ${k}x + ${n}. Equation: ${k}x + ${n} = ${m}(x + ${n}). Solve: ${k}x + ${n} = ${m}x + ${m * n} → ${cx1(km)}x = ${m * n} − ${n} = ${d} → x = <b>${x}</b> years. Check: now they are ${x} and ${kx} years old; in ${n} years, ${x + n} and ${kx + n}, and ${kx + n} = ${m} · ${x + n}. ✓`,
+  ed_s: (k, n, m, km, d, x, kx) => `Let x = the son's age now; the father is ${k}x. In ${n} years, the son will be x + ${n} and the father ${k}x + ${n}. Equation: ${k}x + ${n} = ${m}(x + ${n}). Solve: ${k}x + ${n} = ${m}x + ${m * n} → ${cx1(km)}x = ${m * n} − ${n} = ${km === 1 ? "" : `${d} → x = `}<b>${x}</b> years. Check: now they are ${x} and ${kx} years old; in ${n} years, ${x + n} and ${kx + n}, and ${kx + n} = ${m} · ${x + n}. ✓`,
   re_q: (A, d) => `A rectangular garden has an area of ${nn(A)} m², and its length is ${d} m more than its width. What is its width, in meters?`,
   re_s: (d, A, D, sD, x, _n, x2, L) => `Let x = the width; the length is x + ${d}. Equation: x(x + ${d}) = ${nn(A)}, that is, x² + ${cx1(d)}x − ${nn(A)} = 0. b² − 4ac = ${d}² + 4 · ${nn(A)} = ${nn(D)}, √${nn(D)} = ${sD}. x = (−${d} ± ${sD})/2: x₁ = ${x}, x₂ = ${neg(x2)} (negative: a side can't have that length, so it doesn't work). Width: <b>${x} m</b> (and length, ${L} m). Check: ${x} · ${L} = ${nn(A)}. ✓`,
   co_q: P => `The product of two consecutive whole numbers is ${nn(P)}. What is the smaller number?`,
@@ -531,7 +532,7 @@ S.FC = {
   max_q: "Look at the graph. At what point does the function reach its maximum?",
   max_s: (x, y) => `The function increases up to x = ${x} and then decreases: the highest point is <b>(${x}, ${y})</b>. The maximum is a point (x, y); ${y} is only the maximum value, the y-coordinate.`,
   cx_q: e => `At what value of x does the graph of <b>y = ${e}</b> cross the x-axis?`,
-  cx_s: (e, a, b, x) => `On the x-axis, the height is 0, so set y = 0 and solve ${e} = 0 → ${a === 1 ? "" : a === -1 ? "−" : neg(a)}x = ${neg(-b)} → x = ${neg(-b)} ÷ ${a < 0 ? `(${neg(a)})` : a} = <b>${neg(x)}</b>. It crosses the x-axis at (${neg(x)}, 0).`,
+  cx_s: (e, a, b, x) => `On the x-axis, the height is 0, so set y = 0 and solve ${e} = 0 → ${a === 1 ? "" : `${a === -1 ? "−" : neg(a)}x = ${neg(-b)} → `}x = ${a === 1 ? "" : `${neg(-b)} ÷ ${a < 0 ? `(${neg(a)})` : a} = `}<b>${neg(x)}</b>. It crosses the x-axis at (${neg(x)}, 0).`,
 };
 // m8.afin: [context, possible b values, possible m values]
 const usd3 = x => "$" + (/\.\d$/.test(x) ? x + "0" : x);   // $2.5 → $2.50
@@ -546,6 +547,7 @@ S.AF = {
   mn_n: "b",   // y-intercept
   ctx: [[0, [2.5, 3, 3.5, 4], [1, 1.2, 1.5, 2]], [1, [5, 10, 15], [8, 10, 12]], [2, [100, 120, 150, 200], [-5, -8, -10]], [3, [20, 24, 30], [-1.5, -2]], [4, [20, 30, 40], [15, 20, 25]]],
   f_q: (c, n, m) => `${AFQ[c](n, m)} Let x be ${AFX[c][0]} and y ${AFX[c][1]}.`,
+  f0_q: "Which equation matches?",
   f_s: (c, n, m, E) => `At the start (x = 0), y is ${n}: that is the y-intercept, b = ${n}. For each ${AFX[c][2]}, y changes by ${m.startsWith("−") ? `${m} (it goes down)` : `+${m}`}: that is the slope, m = ${m}. Equation: <b>${E}</b>.`,
   y_q: (c, x) => `What is the value of y when x = ${x}?`,
   y_s: (E, x, m, n, y, c) => `The equation is ${E}. Substitute x = ${x}: y = ${m} · ${x} + ${n} = <b>${y}</b>.`,

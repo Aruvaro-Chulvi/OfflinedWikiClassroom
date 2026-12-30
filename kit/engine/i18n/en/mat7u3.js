@@ -23,7 +23,7 @@ Object.assign(S, {
     { q: (a, b) => `At 6 a.m., the thermometer read ${a} °C. By noon, the temperature had gone up ${b} °C. What was the temperature at noon (in °C)?`,
       f: (a, b) => a + b, s: (a, b, r) => `Going up means adding: ${a} + ${b} = <b>${r}</b> °C.`, a: [-12, -1], b: [3, 18] },
     { q: (a, b) => `An elevator is on level ${a} and goes down ${b} levels. What level does it stop on? (Level 0 is street level, and the levels below the street are negative.)`,
-      f: (a, b) => a - b, s: (a, b, r) => `Going down means subtracting: ${a} − ${b} = <b>${r}</b>.`, a: [1, 6], b: [3, 10] },
+      f: (a, b) => a - b, s: (a, b, r) => `Going down means subtracting: ${a} − ${b} = <b>${r}</b>.`, a: [2, 6], b: [3, 7] },
     { q: (a, b) => `A submarine is at ${a} m (below sea level) and rises ${b} m. What is its new position, in meters?`,
       f: (a, b) => a + b, s: (a, b, r) => `Going up means adding: ${a} + ${b} = <b>${r}</b> m.`, a: [-300, -80], b: [20, 70], step: 10 },
     { q: (a, b) => `In a city, the high temperature was ${b} °C and the low was ${a} °C. What was the difference, in degrees?`,

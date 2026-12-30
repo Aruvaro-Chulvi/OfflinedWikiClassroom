@@ -6,7 +6,7 @@ const WA = window.WA;
 const def = WA.def;
 const SVG = WA.SVG, C = SVG.C;
 const { gcd, F } = WA.MATH;
-const X = "×";
+// el signo de multiplicar de Primaria es WA.H.times (es/en/fr «×», ru «·»)
 // los nombres de personas de los problemas están en S.m4.nombres (i18n/<lang>/mat4.js)
 const digitAt = (n, p) => Math.floor(n / 10 ** p) % 10;
 const rd = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
@@ -54,32 +54,35 @@ def("m4.mult3", (R, S, H) => {
   // la solución, como la lección: arriba el de más cifras y un producto por cada cifra de abajo (la fila del 0 se salta)
   const sw = String(a).length < String(b).length, top = sw ? b : a, bot = sw ? a : b;
   const rows = String(bot).split("").reverse().map((c, i) => [+c, i, top * +c * 10 ** i]);
-  return { q: S.m4.op_q(`${H.n(a)} ${X} ${b}`), kind: "int", ans: a * b, sol: S.m4.mult_s(top, bot, rows, a * b, sw, H.n) };
+  return { q: S.m4.op_q(`${H.n(a)} ${WA.H.times} ${b}`), kind: "int", ans: a * b, sol: S.m4.mult_s(top, bot, rows, a * b, sw, H.n) };
 });
 def("m4.jerarquia", (R, S) => {
   // de dos y de tres operaciones; también sumas y restas seguidas, × y : seguidas y una división con paréntesis
   const T = S.m4.JE, a = R.int(2, 20), b = R.int(2, 9), c = R.int(2, 9), k = R.int(0, 9);
   let E;
-  if (k === 0) E = [`${a} + ${b} ${X} ${c}`, a + b * c, "md", [`${b} ${X} ${c} = ${b * c}`, `${a} + ${b * c} = ${a + b * c}`]];
-  if (k === 1) E = [`(${a} + ${b}) ${X} ${c}`, (a + b) * c, "par", [`${a} + ${b} = ${a + b}`, `${a + b} ${X} ${c} = ${(a + b) * c}`]];
-  if (k === 2) E = [`${a * c + b} − ${a} ${X} ${c}`, b, "md", [`${a} ${X} ${c} = ${a * c}`, `${a * c + b} − ${a * c} = ${b}`]];
-  if (k === 3) { const d = R.int(2, 30), e = R.int(2, Math.min(9, d + a * b - 1)), s = d + a * b; E = [`${d} + ${a} ${X} ${b} − ${e}`, s - e, "mdlr", [`${a} ${X} ${b} = ${a * b}`, `${d} + ${a * b} = ${s}`, `${s} − ${e} = ${s - e}`]]; }
+  if (k === 0) E = [`${a} + ${b} ${WA.H.times} ${c}`, a + b * c, "md", [`${b} ${WA.H.times} ${c} = ${b * c}`, `${a} + ${b * c} = ${a + b * c}`]];
+  if (k === 1) E = [`(${a} + ${b}) ${WA.H.times} ${c}`, (a + b) * c, "par", [`${a} + ${b} = ${a + b}`, `${a + b} ${WA.H.times} ${c} = ${(a + b) * c}`]];
+  if (k === 2) E = [`${a * c + b} − ${a} ${WA.H.times} ${c}`, b, "md", [`${a} ${WA.H.times} ${c} = ${a * c}`, `${a * c + b} − ${a * c} = ${b}`]];
+  if (k === 3) { const d = R.int(2, 30), e = R.int(2, Math.min(9, d + a * b - 1)), s = d + a * b; E = [`${d} + ${a} ${WA.H.times} ${b} − ${e}`, s - e, "mdlr", [`${a} ${WA.H.times} ${b} = ${a * b}`, `${d} + ${a * b} = ${s}`, `${s} − ${e} = ${s - e}`]]; }
   if (k === 4) E = [`${a} + ${b * c} ${WA.H.div} ${b}`, a + c, "md", [`${b * c} ${WA.H.div} ${b} = ${c}`, `${a} + ${c} = ${a + c}`]];
-  if (k === 5) E = [`${b} ${X} (${a + c} − ${c})`, b * a, "par", [`${a + c} − ${c} = ${a}`, `${b} ${X} ${a} = ${b * a}`]];
+  if (k === 5) E = [`${b} ${WA.H.times} (${a + c} − ${c})`, b * a, "par", [`${a + c} − ${c} = ${a}`, `${b} ${WA.H.times} ${a} = ${b * a}`]];
   if (k === 6) { const x = R.int(20, 90), y = R.int(5, x - 5), z = R.int(2, 30); E = [`${x} − ${y} + ${z}`, x - y + z, "lr", [`${x} − ${y} = ${x - y}`, `${x - y} + ${z} = ${x - y + z}`]]; }
-  if (k === 7) { const p = R.int(1, 5), q = R.int(1, 5), d = R.int(2, 5), m = (p + q) * d, y = m + R.int(1, 30); E = [`${y} − (${p} + ${q}) ${X} ${d}`, y - m, "pmd", [`${p} + ${q} = ${p + q}`, `${p + q} ${X} ${d} = ${m}`, `${y} − ${m} = ${y - m}`]]; }
+  if (k === 7) { const p = R.int(1, 5), q = R.int(1, 5), d = R.int(2, 5), m = (p + q) * d, y = m + R.int(1, 30); E = [`${y} − (${p} + ${q}) ${WA.H.times} ${d}`, y - m, "pmd", [`${p} + ${q} = ${p + q}`, `${p + q} ${WA.H.times} ${d} = ${m}`, `${y} − ${m} = ${y - m}`]]; }
   if (k === 8) { const s = c * R.int(2, 12), x = R.int(1, s - 1); E = [`(${x} + ${s - x}) ${WA.H.div} ${c}`, s / c, "par", [`${x} + ${s - x} = ${s}`, `${s} ${WA.H.div} ${c} = ${s / c}`]]; }
-  if (k === 9) { const r = R.int(2, 9); E = [`${b * c} ${WA.H.div} ${b} ${X} ${r}`, c * r, "mdiz", [`${b * c} ${WA.H.div} ${b} = ${c}`, `${c} ${X} ${r} = ${c * r}`]]; }
+  if (k === 9) { const r = R.int(2, 9); E = [`${b * c} ${WA.H.div} ${b} ${WA.H.times} ${r}`, c * r, "mdiz", [`${b * c} ${WA.H.div} ${b} = ${c}`, `${c} ${WA.H.times} ${r} = ${c * r}`]]; }
   return { q: S.m4.jer_q(E[0]), kind: "int", ans: E[1], sol: T.s(E[2], E[3]) };
 });
-def("m4.combinados", (R, S, H) => {
-  const k = R.int(0, 3), N = R.pick(S.m4.nombres);
+// S.m4.km (opcional): escala del dinero en el idioma según el generador que lo usa (ru: m4.combinados ×100, 5 класс;
+// m4.dospasos ×10, 3 класс); sin ella, 1. Multiplica los importes después de sacar los números (misma serie).
+function combinados(R, S, H, id) {
+  const km = (S.m4.km && S.m4.km[id]) || 1, k = R.int(0, 3), N = R.pick(S.m4.nombres);
   // precios creíbles: libros de 6 a 20 €, cuadernos de 1 a 4 €, entradas de 4 a 25 €
-  if (k === 0) { const n = R.int(2, 6), p = R.int(6, 20), m = R.int(2, 8), q = R.int(1, 4), t = n * p + m * q; return { q: S.m4.cb_q[0](N, n, p, m, q), kind: "int", ans: t, sol: S.m4.cb_s[0](n, p, m, q, n * p, m * q, t) }; }
+  if (k === 0) { const n = R.int(2, 6), p = R.int(6, 20) * km, m = R.int(2, 8), q = R.int(1, 4) * km, t = n * p + m * q; return { q: S.m4.cb_q[0](N, n, p, m, q), kind: "int", ans: t, sol: S.m4.cb_s[0](n, p, m, q, n * p, m * q, t) }; }
   if (k === 1) { const cajas = R.int(4, 15), per = R.int(12, 48), vend = R.int(10, cajas * per - 1); return { q: S.m4.cb_q[1](cajas, per, vend), kind: "int", ans: cajas * per - vend, sol: S.m4.cb_s[1](cajas, per, cajas * per, vend, cajas * per - vend) }; }
   if (k === 2) { const sem = R.int(3, 9), dia = R.int(15, 60); return { q: S.m4.cb_q[2](N, dia, sem), kind: "int", ans: dia * 7 * sem, sol: S.m4.cb_s[2](dia, 7 * dia, sem, H.n(dia * 7 * sem)) }; }
-  const pers = R.int(3, 9), each = R.int(4, 25), total = Math.ceil(pers * each * (1 + R.r() * 0.6) / 10) * 10 + 10; return { q: S.m4.cb_q[3](total, pers, each), kind: "int", ans: total - pers * each, sol: S.m4.cb_s[3](pers, each, pers * each, total, total - pers * each) };
-});
+  const pers = R.int(3, 9), each0 = R.int(4, 25), total = (Math.ceil(pers * each0 * (1 + R.r() * 0.6) / 10) * 10 + 10) * km, each = each0 * km; return { q: S.m4.cb_q[3](total, pers, each), kind: "int", ans: total - pers * each, sol: S.m4.cb_s[3](pers, each, pers * each, total, total - pers * each) };
+}
+def("m4.combinados", (R, S, H) => combinados(R, S, H, "m4.combinados"));
 
 // ═════ Unidad 3 · División ═════
 // La cuenta de la lección, paso a paso: tomo las cifras necesarias, tanteo tapando la última cifra del divisor y
@@ -219,31 +222,36 @@ def("m4.sumadec", (R, S, H) => {
 });
 def("m4.dinero", (R, S, H) => {
   // importes con dos decimales (6,10 €) y precios creíbles (en céntimos, de 5 en 5)
-  const k = R.int(0, 2), eu = c => WA.MATH.eur(c / 100, H), c5 = (lo, hi) => R.int(lo / 5, hi / 5) * 5, money = c => ({ ansHtml: H.money(c / 100) });
+  // S.m4.km (opcional): escala del dinero en el idioma (ru, 4 класс: ×10); sin ella, 1
+  const km = (S.m4.km && S.m4.km["m4.dinero"]) || 1, k = R.int(0, 2), eu = c => WA.MATH.eur(c / 100, H), c5 = (lo, hi) => R.int(lo / 5, hi / 5) * 5 * km, money = c => ({ ansHtml: H.money(c / 100) });
   if (k === 0) { const a = c5(1500, 4500), b = c5(300, 1200), c = c5(100, 400), t = a + b + c; return Object.assign({ q: S.m4.ti_q(eu(a), eu(b), eu(c)), kind: "num", ans: t / 100, sol: S.m4.ti_s(eu(t)) }, money(t)); }
-  if (k === 1) { const p = c5(500, 4500), pay = [1000, 2000, 5000].find(x => x > p); return Object.assign({ q: S.m4.vu_q(eu(p), pay / 100), kind: "num", ans: (pay - p) / 100, sol: S.m4.vu_s(pay / 100, eu(p), eu(pay - p)) }, money(pay - p)); }
+  if (k === 1) { const p = c5(500, 4500), pay = [1000, 2000, 5000].map(x => x * km).find(x => x > p); return Object.assign({ q: S.m4.vu_q(eu(p), pay / 100), kind: "num", ans: (pay - p) / 100, sol: S.m4.vu_s(pay / 100, eu(p), eu(pay - p)) }, money(pay - p)); }
   const p = c5(300, 1200), n = R.int(2, 9); return Object.assign({ q: S.m4.ud_q(n, eu(p)), kind: "num", ans: n * p / 100, sol: S.m4.ud_s(n, eu(p), eu(n * p)) }, money(n * p));
 });
 
 // Mates 4 (m4.dinero sigue para Mates 5 y 6): las soluciones usan los métodos de la lección (sumar con las comas
 // en columna, contar hacia arriba desde el precio y, para varias cosas iguales, pasar a céntimos)
 def("m4.euros", (R, S, H) => {
-  const T = S.m4.EU, k = R.int(0, 2), eu = c => WA.MATH.eur(c / 100, H), eu2 = c => WA.MATH.eur(c / 100, H, true), c5 = (lo, hi) => R.int(lo / 5, hi / 5) * 5, money = c => ({ ansHtml: H.money(c / 100) });
-  if (k === 0) { const a = c5(1500, 4500), b = c5(300, 1200), c = c5(100, 400), t = a + b + c; return Object.assign({ q: S.m4.ti_q(eu(a), eu(b), eu(c)), kind: "num", ans: t / 100, sol: T.ti_s(eu2(a), eu2(b), eu2(c), eu2(a + b), eu(t)) }, money(t)); }
+  // T.ti_q, T.vu_q, T.ud_q (opcionales): enunciados propios de m4.euros (ru: objetos con los precios de 3 класс); sin ellos, los de m4.dinero
+  const T = S.m4.EU, k = R.int(0, 2), Q = { ti_q: T.ti_q || S.m4.ti_q, vu_q: T.vu_q || S.m4.vu_q, ud_q: T.ud_q || S.m4.ud_q }, eu = c => WA.MATH.eur(c / 100, H), eu2 = c => WA.MATH.eur(c / 100, H, true), km = (S.m4.km && S.m4.km["m4.euros"]) || 1, c5 = (lo, hi) => R.int(lo / 5, hi / 5) * 5 * km, money = c => ({ ansHtml: H.money(c / 100) });
+  if (k === 0) { const a = c5(1500, 4500), b = c5(300, 1200), c = c5(100, 400), t = a + b + c; return Object.assign({ q: Q.ti_q(eu(a), eu(b), eu(c)), kind: "num", ans: t / 100, sol: T.ti_s(eu2(a), eu2(b), eu2(c), eu2(a + b), eu(t)) }, money(t)); }
   if (k === 1) {
-    const p = c5(500, 4500), pay = [1000, 2000, 5000].find(x => x > p), J = [];
+    const p = c5(500, 4500), pay = [1000, 2000, 5000].map(x => x * km).find(x => x > p), J = [];
     let x = p;
-    // se cuenta hasta las cantidades «redondas»: 10 c, 50 c y 1 € (en dólares, hasta el siguiente quarter y el siguiente dólar)
-    for (const m of H.moneyCfg.code === "USD" ? [25, 100] : [10, 50, 100]) if (x % m) { const y = Math.ceil(x / m) * m; J.push([x, y]); x = y; }
+    // T.marcas (opcional): los saltos del idioma (hi: ₹1, ₹5, ₹10 y ₹100). Si no, se cuenta hasta las cantidades «redondas»: 10 c, 50 c y 1 € (en dólares, hasta el siguiente quarter y el siguiente dólar)
+    for (const m of T.marcas || (H.moneyCfg.code === "USD" ? [25, 100] : [10, 50, 100])) if (x % m && x < pay) { const y = Math.ceil(x / m) * m; J.push([x, y]); x = y; }
     if (x < pay) J.push([x, pay]);
-    return Object.assign({ q: S.m4.vu_q(eu(p), pay / 100), kind: "num", ans: (pay - p) / 100, sol: T.vu_s(J.map(([u, v]) => [eu(u), eu(v), v - u, eu(v - u)]), eu(pay - p), eu(pay), eu(p)) }, money(pay - p));
+    return Object.assign({ q: Q.vu_q(eu(p), pay / 100), kind: "num", ans: (pay - p) / 100, sol: T.vu_s(J.map(([u, v]) => [eu(u), eu(v), v - u, eu(v - u)]), eu(pay - p), eu(pay), eu(p)) }, money(pay - p));
   }
-  const p = c5(300, 1200), n = R.int(2, 9); return Object.assign({ q: S.m4.ud_q(n, eu(p)), kind: "num", ans: n * p / 100, sol: T.ud_s(n, eu2(p), p, H.n(n * p), Math.floor(n * p / 100), n * p % 100, eu(n * p)) }, money(n * p));
+  const p = c5(300, 1200), n = R.int(2, 9); return Object.assign({ q: Q.ud_q(n, eu(p)), kind: "num", ans: n * p / 100, sol: T.ud_s(n, eu2(p), p, H.n(n * p), Math.floor(n * p / 100), n * p % 100, eu(n * p)) }, money(n * p));
 });
 
 // ═════ Unidad 6 · Medida ═════
 const LU = ["km", "hm", "dam", "m", "dm", "cm", "mm"];
-function conv(units, R, S, H, base) {
+// S.m4.un (opcional): símbolo de cada unidad en el idioma (ru: км, м, кг, л…); sin él, el internacional
+const un4 = (S, u) => (S.m4.un && S.m4.un[u]) || u;
+function conv(units0, R, S, H, base) {
+  const units = units0.map(u => un4(S, u));
   let i, j; do { i = R.int(0, units.length - 1); j = R.int(0, units.length - 1); } while (i === j || Math.abs(i - j) > 3);
   const f = 10 ** Math.abs(i - j), v = R.int(1, 99) * (i > j ? f : 1) / (R.r() < 0.2 && i < j ? 10 : 1);
   const r = i < j ? rd(v * f, 6) : rd(v / f, 6);
@@ -254,7 +262,8 @@ def("m4.masacap", (R, S, H) => R.r() < 0.5 ? conv(["kg", "hg", "dag", "g", "dg",
 // Mates 4 (m4.longitud y m4.masacap siguen para Mates 5, 6 y 7): sin decimales (multiplicarlos por 10, 100 o 1000
 // es de 5.º), sobre todo con las unidades más usadas, medidas con dos unidades y la solución contando peldaños
 const LM = ["kg", "hg", "dag", "g", "dg", "cg", "mg"], LC = ["kL", "hL", "daL", "L", "dL", "cL", "mL"];
-function conv4(R, S, H, L, common) {   // common: pares [i, j] de la escalera (i, la unidad mayor)
+function conv4(R, S, H, L0, common) {   // common: pares [i, j] de la escalera (i, la unidad mayor)
+  const L = L0.map(u => un4(S, u));
   let i, j;
   if (R.r() < 0.8) [i, j] = R.pick(common); else do { i = R.int(0, 6); j = R.int(0, 6); } while (i >= j || j - i > 3);
   const down = R.r() < 0.5, k = j - i, f = 10 ** k, from = down ? L[i] : L[j], to = down ? L[j] : L[i];
@@ -263,18 +272,18 @@ function conv4(R, S, H, L, common) {   // common: pares [i, j] de la escalera (i
   return { q: S.m4.cv_q(H.n(v), from, to), kind: "int", ans: r, sol: S.m4.cv4_s(from, to, k, down, chain, H.n(f), H.n(v), H.n(r)) };
 }
 function dos4(R, S, H, pairs) {   // [mayor, menor, factor, máximo de la menor]
-  const [big, small, f, bmax] = R.pick(pairs), a = R.int(1, 9), b = R.int(1, bmax);
+  const [big0, small0, f, bmax] = R.pick(pairs), big = un4(S, big0), small = un4(S, small0), a = R.int(1, 9), b = R.int(1, bmax);
   return { q: S.m4.dos_q(a, big, b, small), kind: "int", ans: a * f + b, sol: S.m4.dos_s(a, big, b, small, H.n(f), H.n(a * f), H.n(a * f + b)) };
 }
 
 function partir4(R, S, H, opts) {   // escribir con dos unidades: 4500 m = 4 km y 500 m
-  const [big, small, f] = R.pick(opts); let n; do n = R.int(f + 1, 9 * f + f - 1); while (n % f === 0);
+  const [big0, small0, f] = R.pick(opts), big = un4(S, big0), small = un4(S, small0); let n; do n = R.int(f + 1, 9 * f + f - 1); while (n % f === 0);
   return { q: S.m4.par_q(H.n(n), small, big), kind: "fields", fields: [{ label: big, ans: Math.floor(n / f) }, { label: small, ans: n % f }], sol: S.m4.par_s(H.n(n), small, big, H.n(f), Math.floor(n / f), H.n(Math.floor(n / f) * f), H.n(n % f)) };
 }
 def("m4.convlong", (R, S, H) => { const x = R.r(); return x < 0.6 ? conv4(R, S, H, LU, [[0, 3], [3, 5], [5, 6], [3, 6], [3, 4], [4, 5]]) : x < 0.85 ? dos4(R, S, H, [["km", "m", 1000, 999], ["m", "cm", 100, 99], ["cm", "mm", 10, 9]]) : partir4(R, S, H, [["km", "m", 1000], ["m", "cm", 100], ["cm", "mm", 10]]); });
 def("m4.convmasa", (R, S, H) => {
   const masa = R.r() < 0.5, x = R.r();
-  if (masa && x < 0.15) { const a = R.int(2, 40), down = R.r() < 0.5; return down ? { q: S.m4.cv_q(a, "t", "kg"), kind: "int", ans: a * 1000, sol: S.m4.tkg_s(true, a, H.n(a * 1000)) } : { q: S.m4.cv_q(H.n(a * 1000), "kg", "t"), kind: "int", ans: a, sol: S.m4.tkg_s(false, a, H.n(a * 1000)) }; }
+  if (masa && x < 0.15) { const a = R.int(2, 40), down = R.r() < 0.5; return down ? { q: S.m4.cv_q(a, un4(S, "t"), un4(S, "kg")), kind: "int", ans: a * 1000, sol: S.m4.tkg_s(true, a, H.n(a * 1000)) } : { q: S.m4.cv_q(H.n(a * 1000), un4(S, "kg"), un4(S, "t")), kind: "int", ans: a, sol: S.m4.tkg_s(false, a, H.n(a * 1000)) }; }
   if (x < 0.55) return masa ? conv4(R, S, H, LM, [[0, 3]]) : conv4(R, S, H, LC, [[3, 6], [3, 5], [5, 6], [3, 4]]);
   if (x < 0.68) return partir4(R, S, H, masa ? [["kg", "g", 1000]] : [["L", "mL", 1000]]);
   if (!masa && x < 0.8) {   // problema: ¿cuántos vasos se llenan?
@@ -338,7 +347,7 @@ def("m4.area", (R, S) => {
       if (on) n++;
       b += `<rect x="${6 + x * u}" y="${6 + y * u}" width="${u}" height="${u}" fill="${on ? "#cfe0ff" : "#fff"}" stroke="${C.grey}"/>`;
     }
-    return { q: S.m4.ar_q + "<br>" + SVG.svg(12 + w * u, 12 + h * u, b), kind: "int", ans: n, sol: S.m4.ar_s(n, cut ? null : `${w} ${X} ${h}`) };
+    return { q: S.m4.ar_q + "<br>" + SVG.svg(12 + w * u, 12 + h * u, b), kind: "int", ans: n, sol: S.m4.ar_s(n, cut ? null : `${w} ${WA.H.times} ${h}`) };   // × de Primaria del idioma (ru «·»)
   }
   const l = R.int(3, 25), w = R.int(2, 15);
   return { q: S.m4.arr_q(l, w), kind: "int", ans: l * w, sol: S.m4.arr_s(l, w, l * w) };
@@ -364,10 +373,10 @@ def("m4.frecuencias", (R, S) => {
 });
 def("m4.media", (R, S) => {
   // datos dentro del rango propio de cada magnitud (notas de 0 a 10, goles de 0 a 6…) y media exacta
-  const [ctx, lo, hi] = R.pick(S.m4.media_ctx), n = R.int(3, 6);
+  const [ctx, lo, hi, u] = R.pick(S.m4.media_ctx), n = R.int(3, 6);
   let xs, m;
   do { xs = Array.from({ length: n }, () => R.int(lo, hi)); m = xs.reduce((a, b) => a + b, 0) / n; } while (!Number.isInteger(m) || new Set(xs).size < 2);
-  return { q: S.m4.media_q(ctx, xs.join(", ")), kind: "int", ans: m, sol: S.m4.media_s(xs.join(" + "), m * n, n, m) };
+  return { q: S.m4.media_q(ctx, xs.join(", ")), kind: "int", ans: m, sol: S.m4.media_s(xs.join(" + "), m * n, n, m, u) };
 });
 function ruleta(n, c) {
   let b = ""; for (let i = 0; i < n; i++) { const a0 = i / n * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / n * 2 * Math.PI - Math.PI / 2; b += `<path d="M60,60 L${60 + 50 * Math.cos(a0)},${60 + 50 * Math.sin(a0)} A50,50 0 0,1 ${60 + 50 * Math.cos(a1)},${60 + 50 * Math.sin(a1)} Z" fill="${i < c ? C.red : C.light}" stroke="${C.dark}" stroke-width="1.5"/>`; }
@@ -434,9 +443,9 @@ def("m4.calendario", (R, S) => {
     const lp = y - y % 4;
     return { q: T.sera_q(y), kind: "choice", opts: T.sino, correct: leap(y) ? 0 : 1, shuffle: false, sol: T.sera_s(y, leap(y), [lp - 4, lp, lp + 4].join(", ")) };
   }
-  if (k === 3) {   // trimestres, semestres, quincenas, décadas y siglos
+  if (k === 3) {   // trimestres, semestres, quincenas, décadas y siglos (T.quinD, opcional: días del periodo de quin_q; de: 7, semanas)
     const v = R.int(0, 5), n = R.int(2, 6);
-    const qa = [[T.trim_q(n), 3 * n, T.trim_s(n)], [T.sem_q(n), 6 * n, T.sem_s(n)], [T.quin_q(n), 15 * n, T.quin_s(n)], [T.medio_q(n), 12 * n + 6, T.medio_s(n)], [T.dec_q(n), 10 * n, T.dec_s(n)], [T.sig_q(n), 100 * n, T.sig_s(n)]][v];
+    const qa = [[T.trim_q(n), 3 * n, T.trim_s(n)], [T.sem_q(n), 6 * n, T.sem_s(n)], [T.quin_q(n), (T.quinD || 15) * n, T.quin_s(n)], [T.medio_q(n), 12 * n + 6, T.medio_s(n)], [T.dec_q(n), 10 * n, T.dec_s(n)], [T.sig_q(n), 100 * n, T.sig_s(n)]][v];
     return { q: qa[0], kind: "int", ans: qa[1], sol: qa[2] };
   }
   if (k === 4) {   // los días de un trimestre
@@ -545,10 +554,14 @@ function escSvg(T, h, v, val, a, b) {   // camino de a a b: h cuadritos en horiz
   const [ax, ay] = P(a[0], a[1]), [cx, cy] = P(a[0] + h, a[1]), [bx, by] = P(a[0] + h, a[1] - v);
   s += `<polyline points="${ax},${ay} ${cx},${cy} ${bx},${by}" fill="none" stroke="${C.red}" stroke-width="4" stroke-linejoin="round"/>`;
   s += `<circle cx="${ax}" cy="${ay}" r="7" fill="${C.blue}" stroke="#fff" stroke-width="2"/><circle cx="${bx}" cy="${by}" r="7" fill="${C.green}" stroke="#fff" stroke-width="2"/>`;
-  s += SVG.txt(ax, ay + (ay > y0 + Hh * z - 20 ? -12 : 22), a[2], 12, C.blue, "middle", "bold") + SVG.txt(bx, by + (by < y0 + 20 ? 22 : -12), b, 12, C.green, "middle", "bold");
+  const lab = (x, y, t, col) => {   // un rótulo largo junto al borde se arrima a él para no salirse del dibujo
+    const w = t.replace(/\p{M}/gu, "").length * 7.2 / 2, W1 = x0 + W * z + 10;
+    return x - w < 2 ? SVG.txt(2, y, t, 12, col, "start", "bold") : x + w > W1 ? SVG.txt(W1, y, t, 12, col, "end", "bold") : SVG.txt(x, y, t, 12, col, "middle", "bold");
+  };
+  s += lab(ax, ay + (ay > y0 + Hh * z - 20 ? -12 : 22), a[2], C.blue) + lab(bx, by + (by < y0 + 20 ? 22 : -12), b, C.green);
   const sy = y0 + Hh * z + 22;
   for (let i = 0; i < 3; i++) s += `<rect x="${x0 + i * z}" y="${sy}" width="${z}" height="8" fill="${i % 2 ? "#fff" : C.dark}" stroke="${C.dark}"/>` ;
-  for (let i = 0; i <= 3; i++) s += SVG.txt(x0 + i * z, sy + 22, i * val, 11);
+  for (let i = 0; i <= 3; i++) s += SVG.txt(x0 + i * z, sy + 22, T.regla ? T.regla(i * val) : i * val, 11);
   s += SVG.txt(x0 + 3 * z + 14, sy + 8, T.metros, 11, C.dark, "start");
   return SVG.svg(x0 + W * z + 12, sy + 30, s);
 }
@@ -577,11 +590,14 @@ function bigNum(R) {   // 6 o 7 cifras; algo más de la mitad, con grupos que ll
   const T = seven ? (z ? zgrp(R) : R.int(100, 999)) : (z ? R.int(1, 9) * 100 + R.pick([0, R.int(1, 9), R.int(1, 9) * 10]) : R.int(100, 999));
   return (seven ? R.int(1, 9) * 1e6 : 0) + T * 1000 + (z ? zgrp(R) : R.int(100, 999));
 }
-const groups = n => (n >= 1e6 ? [Math.floor(n / 1e6)] : []).concat([Math.floor(n / 1000) % 1000, n % 1000]);
-const gtxt = n => groups(n).map((g, i) => i ? String(g).padStart(3, "0") : String(g)).join(" | ");
-const fromGroups = g => g.reduce((a, x) => a * 1000 + x, 0);
+// Grupos: es [millones,] millares, unidades; hi लाख, हज़ार, इकाई (H.classes). Los nombres (T.gnom), de arriba abajo; se
+// alinean por el final: a un número con menos grupos le faltan los primeros
+const groups = n => WA.H.classes(n).map(c => c.v), glen = n => WA.H.classes(n).map(c => c.len);
+const gtxt = n => WA.H.classes(n).map(c => c.s).join(" | ");
+const fromGroups = g => WA.H.fromClasses(g);
+const gnames = (T, len) => T.gnom.slice(-len);
 // [nombre del grupo, cómo se dice (vacío si es 000), cifras]
-const gparts = (n, T, L) => { const g = groups(n), nm = g.length === 3 ? T.gnom : T.gnom.slice(1); return g.map((x, i) => [nm[i], x ? L.words(x * 1000 ** (g.length - 1 - i)) : "", i ? String(x).padStart(3, "0") : String(x)]); };
+const gparts = (n, T, L) => { const g = WA.H.classes(n), nm = gnames(T, g.length); return g.map((c, i) => [nm[i], c.v ? L.words(c.v * 10 ** c.e) : "", c.s]); };
 def("m4.grandes", (R, S, H, L) => {
   const T = S.m4.GR, n = bigNum(R), k = R.int(0, 3);
   if (k === 0) {   // ¿cuánto vale la cifra…? (solo cifras que salen una vez)
@@ -591,13 +607,14 @@ def("m4.grandes", (R, S, H, L) => {
   }
   if (k <= 1) return { q: S.m4.letras_q(L.words(n)), kind: "int", ans: n, sol: T.escr_s(gparts(n, T, L), H.n(n)) };
   if (k === 2) {   // ¿cómo se lee? Los distractores tienen un cero de más o de menos en un grupo
-    const g = groups(n), alt = new Set();
+    const g = groups(n), len = glen(n), alt = new Set();
     g.forEach((x, i) => {
       const put = y => alt.add(fromGroups(g.map((v, j) => j === i ? y : v)));
       if (i === 0) { if (g.length === 3) put(x * 10); return; }
-      if (x && x * 10 < 1000) put(x * 10);
+      const max = 10 ** len[i];
+      if (x && x * 10 < max) put(x * 10);
       if (x && x % 10 === 0) put(x / 10);
-      if (x && x * 100 < 1000) put(x * 100);
+      if (x && x * 100 < max) put(x * 100);
     });
     [n + 100000, n - 10000, n + 1000, n + 10000].forEach(y => alt.add(y));
     alt.delete(n);
@@ -609,15 +626,15 @@ def("m4.grandes", (R, S, H, L) => {
   let a = n, b;
   if (R.r() < 0.3) b = n >= 1e6 ? R.pick([R.int(900000, 999999), R.int(100000, 999999)]) : R.int(1000000, 1099999);
   else {
-    const g = groups(n), j = R.int(1, g.length - 1), x = g[j], ds = String(x).padStart(3, "0").split("");
-    let y; do { y = R.r() < 0.6 ? +R.shuffle(ds.slice()).join("") : R.int(0, 999); } while (y === x);
+    const g = groups(n), j = R.int(1, g.length - 1), x = g[j], len = glen(n)[j], ds = String(x).padStart(len, "0").split("");
+    let y; do { y = R.r() < 0.6 ? +R.shuffle(ds.slice()).join("") : R.int(0, 10 ** len - 1); } while (y === x);
     b = fromGroups(g.map((v, i) => i === j ? y : v));
   }
   if (R.r() < 0.5) [a, b] = [b, a];
   const cr = a > b ? 0 : 1, ga = groups(a), gb = groups(b);
   let sol;
   if (ga.length !== gb.length) sol = T.cmp1_s(H.n(a), String(a).length, H.n(b), String(b).length, cr);
-  else { const j = ga.findIndex((v, i) => v !== gb[i]), nm = ga.length === 3 ? T.gnom : T.gnom.slice(1); sol = T.cmp2_s(String(a).length, ga.slice(0, j).map((v, i) => [nm[i], i ? String(v).padStart(3, "0") : v]), nm[j], j ? String(ga[j]).padStart(3, "0") : ga[j], j ? String(gb[j]).padStart(3, "0") : gb[j], H.n(a), H.n(b), cr); }
+  else { const j = ga.findIndex((v, i) => v !== gb[i]), nm = gnames(T, ga.length), sa = H.classes(a).map(c => c.s), sb = H.classes(b).map(c => c.s); sol = T.cmp2_s(String(a).length, sa.slice(0, j).map((v, i) => [nm[i], v]), nm[j], sa[j], sb[j], H.n(a), H.n(b), cr); }
   return { q: T.cmp_q(H.n(a), H.n(b)), kind: "choice", opts: [">", "<", "="], correct: cr, shuffle: false, sol };
 });
 def("m4.ordenes", (R, S, H) => {
@@ -667,17 +684,17 @@ def("m4.mental", (R, S, H) => {
   const T = S.m4.ME, k = R.int(0, 5);
   if (k === 0) { const c = R.pick([99, 199, 299, 98, 198]), a = R.int(120, 2900), up = Math.ceil(c / 100) * 100; return { q: T.q(`${H.n(a)} + ${c}`), kind: "int", ans: a + c, sol: T.suma_s(H.n(a), up, up - c, H.n(a + up), H.n(a + c)) }; }
   if (k === 1) { const c = R.pick([99, 199, 98, 198, 299]), a = R.int(c + 60, 3000), up = Math.ceil(c / 100) * 100; return { q: T.q(`${H.n(a)} − ${c}`), kind: "int", ans: a - c, sol: T.resta_s(H.n(a), up, up - c, H.n(a - up), H.n(a - c)) }; }
-  if (k === 2) { const n = R.int(12, 98); return { q: T.q(`${n} ${X} 5`), kind: "int", ans: 5 * n, sol: T.por5_s(n, 10 * n, 5 * n) }; }
-  if (k === 3) { const n = R.int(12, 60); return { q: T.q(`${n} ${X} 9`), kind: "int", ans: 9 * n, sol: T.por9_s(n, 10 * n, 9 * n) }; }
+  if (k === 2) { const n = R.int(12, 98); return { q: T.q(`${n} ${WA.H.times} 5`), kind: "int", ans: 5 * n, sol: T.por5_s(n, 10 * n, 5 * n) }; }
+  if (k === 3) { const n = R.int(12, 60); return { q: T.q(`${n} ${WA.H.times} 9`), kind: "int", ans: 9 * n, sol: T.por9_s(n, 10 * n, 9 * n) }; }
   if (k === 4) {   // parejas amigas
-    if (R.r() < 0.5) { const [x, y] = R.pick([[25, 4], [2, 50], [5, 2], [4, 25], [50, 2], [20, 5]]), m = R.int(3, 19); return { q: T.q(`${x} ${X} ${m} ${X} ${y}`), kind: "int", ans: x * y * m, sol: T.parm_s(x, y, x * y, m, H.n(x * y * m)) }; }
+    if (R.r() < 0.5) { const [x, y] = R.pick([[25, 4], [2, 50], [5, 2], [4, 25], [50, 2], [20, 5]]), m = R.int(3, 19); return { q: T.q(`${x} ${WA.H.times} ${m} ${WA.H.times} ${y}`), kind: "int", ans: x * y * m, sol: T.parm_s(x, y, x * y, m, H.n(x * y * m)) }; }
     let a; do a = R.int(11, 89); while (a % 10 === 0);
     const b = R.int(11, 89);
     return { q: T.q(`${a} + ${b} + ${100 - a}`), kind: "int", ans: 100 + b, sol: T.pars_s(a, 100 - a, b, 100 + b) };
   }
   let n; do n = R.int(12, 39); while (n % 10 === 0);
   const a = R.int(3, 9), t = n - n % 10, u = n % 10;
-  return { q: T.q(`${a} ${X} ${n}`), kind: "int", ans: a * n, sol: T.desc_s(a, n, t, u, a * t, a * u, a * n) };
+  return { q: T.q(`${a} ${WA.H.times} ${n}`), kind: "int", ans: a * n, sol: T.desc_s(a, n, t, u, a * t, a * u, a * n) };
 });
 def("m4.series", (R, S, H) => {
   const T = S.m4.SE, x = R.r();
@@ -715,8 +732,8 @@ def("m4.hueco", (R, S) => {   // el número escondido, con la operación que lo 
     [`${a} + ☐ = ${c}`, b, T.s_suma(c, a, b, `${a} + ${b} = ${c}`)],
     [`☐ − ${b} = ${a}`, c, T.s_ini(a, b, c)],
     [`${c} − ☐ = ${a}`, b, T.s_quita(c, a, b)],
-    [`☐ × ${b} = ${c}`, a, T.s_mul(c, b, a, `${a} × ${b} = ${c}`)],
-    [`${a} × ☐ = ${c}`, b, T.s_mul(c, a, b, `${a} × ${b} = ${c}`)],
+    [`☐ ${WA.H.times} ${b} = ${c}`, a, T.s_mul(c, b, a, `${a} ${WA.H.times} ${b} = ${c}`)],
+    [`${a} ${WA.H.times} ☐ = ${c}`, b, T.s_mul(c, a, b, `${a} ${WA.H.times} ${b} = ${c}`)],
     [`☐ ${WA.H.div} ${b} = ${a}`, c, T.s_div(a, b, c)],
     [`${c} ${WA.H.div} ☐ = ${a}`, b, T.s_entre(c, a, b)],
   ][k];
@@ -724,7 +741,7 @@ def("m4.hueco", (R, S) => {   // el número escondido, con la operación que lo 
 });
 def("m4.dospasos", (R, S, H) => {   // los cuatro tipos de m4.combinados, comparación con barras y multiplicar y repartir
   const T = S.m4.DP, k = R.int(0, 3);
-  if (k < 2) return WA.GEN["m4.combinados"](R, S, H);
+  if (k < 2) return combinados(R, S, H, "m4.dospasos");
   if (k === 2) {
     const [N1, N2] = R.shuffle(S.m4.nombres).slice(0, 2), [obj, fem] = R.pick(T.objs), a = R.int(40, 300), d = R.int(10, Math.min(90, a - 10)), mas = R.r() < 0.5, b = mas ? a + d : a - d;
     return { q: T.comp_q(N1, a, obj, N2, d, mas, fem), kind: "int", ans: a + b, sol: T.comp_s(N1, N2, a, d, b, a + b, mas, obj, fem) };

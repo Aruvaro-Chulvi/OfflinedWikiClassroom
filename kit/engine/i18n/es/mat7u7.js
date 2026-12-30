@@ -99,7 +99,7 @@ Object.assign(S, {
         + `Ecuación: ${M} + x = ${k}(${h} + x) → ${M} + x = ${k * h} + ${k}x<br>`
         + `Juntamos las x a la derecha, donde hay más: ${M} − ${k * h} = ${k}x − x → `
         + (k1 === 1 ? `<b>x = ${D}</b>` : `${D} = ${k1}x → x = ${D} : ${k1} = <b>${x}</b>`)
-        + `<br>Comprobación: dentro de ${x} años tendrán ${M + x} y ${h + x}, y ${k} · ${h + x} = ${M + x} ✓`;
+        + `<br>Comprobación: dentro de ${x} ${x === 1 ? "año" : "años"} tendrán ${M + x} y ${h + x}, y ${k} · ${h + x} = ${M + x} ✓`;
     },
     // A y B: lo que vale cada cosa grande y pequeña; n: [mín, máx] del total de cosas
     ctx: [

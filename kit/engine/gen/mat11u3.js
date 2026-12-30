@@ -117,7 +117,7 @@ def("m11.al.ecfalsa", (R, S, H) => {
       const rs = [...new Set([(-B + sq) / 2, (-B - sq) / 2])].sort((u, v) => u - v);
       if (!rs.every(Number.isInteger)) continue;
       const ok = rs.filter(r => r + a >= 0 && Math.abs(Math.sqrt(r + a) + b - r) < 1e-9);
-      const chk = rs.map(r => S.m11.irr_chk(neg(r), r + a < 0 ? null : `√${r + a} ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${Math.sqrt(r + a) + b}`, neg(r), ok.includes(r)));
+      const chk = rs.map(r => S.m11.irr_chk(neg(r), r + a < 0 ? null : `√${r + a} ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${neg(Math.sqrt(r + a) + b)}`, neg(r), ok.includes(r)));
       return { q: S.m11.ec_q(`√(${lin(1, a)}) ${b < 0 ? "−" : "+"} ${Math.abs(b)} = x`), kind: "set", ans: ok, hint: S.m11.ec_hint_set,
         sol: T.s2(`√(${lin(1, a)}) = ${lin(1, -b)}`, `${lin(1, a)} = (${lin(1, -b)})² → x²${sgnT(B, "x")}${sgnT(C, "")} = 0 → x = ${listS(rs)}`, chk.join("; "), listS(ok)) };
     }
@@ -141,7 +141,7 @@ def("m11.al.ecfalsa", (R, S, H) => {
     const gcdI = (u, v) => { u = Math.abs(u); v = Math.abs(v); while (v) [u, v] = [v, u % v]; return u; };
     const gg = gcdI(gcdI(A2, B2), C2), A3 = A2 / gg, B3 = B2 / gg, C3 = C2 / gg;
     const sr = v => v >= 0 ? `√${v} = ${Math.sqrt(v)}` : null;
-    const chk = rs.map(x => S.m11.irr_chk(neg(x), sr(p * x + q) && sr(x + r) ? `√${p * x + q} − √${x + r} = ${Math.sqrt(p * x + q)} − ${Math.sqrt(x + r)} = ${Math.sqrt(p * x + q) - Math.sqrt(x + r)}` : null, d, ok.includes(x)));
+    const chk = rs.map(x => S.m11.irr_chk(neg(x), sr(p * x + q) && sr(x + r) ? `√${p * x + q} − √${x + r} = ${Math.sqrt(p * x + q)} − ${Math.sqrt(x + r)} = ${neg(Math.sqrt(p * x + q) - Math.sqrt(x + r))}` : null, d, ok.includes(x)));
     const L = lin(p - 1, K), Rr = lin(1, r);
     return { q: S.m11.ec_q(`√(${lin(p, q)}) − √(${Rr}) = ${d}`), kind: "set", ans: ok, hint: S.m11.ec_hint_set,
       sol: T.s3(`√(${lin(p, q)}) = ${d} + √(${Rr})`, `${lin(p, q)} = ${d * d} + ${2 * d}√(${Rr}) + ${Rr}`,
@@ -293,7 +293,7 @@ def("m11.al.gauss", (R, S, H) => {
     r2[1] === 1 && !r2[2] ? `y = ${neg(y)}` : `${cy(r2[1])}y${sgnT(r2[2] * z, "")} = ${neg(dot(r2))} → y = ${neg(y)}`,
     `x${sgnT(r1[1] * y, "")}${sgnT(r1[2] * z, "")} = ${neg(dot(r1))} → x = ${neg(x)}`];
   return { q: S.m11.ga_q(sys(rows)), kind: "fields", fields: [{ label: "x", ans: x }, { label: "y", ans: y }, { label: "z", ans: z }],
-    sol: S.m11.ga_s(ops.join(". "), sys(tri), back, neg(x), neg(y), neg(z)) };
+    sol: S.m11.ga_s(WA.H.join(ops), sys(tri), back, neg(x), neg(y), neg(z)) };
 });
 def("m11.al.gausstipo", (R, S, H) => {
   const k = R.int(0, 2), a = rnz(R, -4, 4), b = R.int(-4, 4), c = rnz(R, -4, 4), d = R.int(-9, 9), e = R.int(-9, 9);

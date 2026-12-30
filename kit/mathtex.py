@@ -31,7 +31,9 @@ SYM = {"−": "-", "–": "-", "·": r"\cdot ", "×": r"\times ", "÷": r"\div "
 ROOT_CH = "√∛∜"
 ARG_CH = r"0-9A-Za-zÀ-ÿα-ωΑ-Ω,'′" + "".join(SUP) + "".join(SUB)
 _ARG_RE = re.compile(f"[{ARG_CH}]+")
-DOLLAR_RE = re.compile(r"\$\$(.+?)\$\$|(?<!\\)\$(?!\d[\d.,{}]*[,;:.]?\s+[^\W\d_]{2,})([^$\n]+?)\$(?!\w)", re.S)   # $$…$$ en bloque, $…$ en línea; no cierra delante de letra/cifra: «$45. You have $15» (dinero) no es fórmula, «p$K_a$» sí
+DOLLAR_RE = re.compile(r"\$\$(.+?)\$\$|(?<!\\)\$(?!\d[\d.,{}]*[,;:.]?\s+[^\W\d_]{2,})([^$\n]+?)\$(?![^\W\u0900-\u097f])", re.S)   # $$…$$ en bloque, $…$ en línea; no cierra delante de letra/cifra: «$45. You have $15» (dinero) no es fórmula, «p$K_a$» sí (ni «$x$ का» ni «$x$का»: el devanagari no cuenta como letra que impide cerrar)
+# Comas de la agrupación india dentro de una fórmula (Math.indian): 1,00,000 → 1{,}00{,}000
+INDIAN_RE = re.compile(r"(?<![\d,.])\d{1,2}(?:,\d{2})*,\d{3}(?!\d)")
 
 
 def _balanced(s: str, i: int) -> int:
@@ -95,7 +97,10 @@ def _plain_tex(s: str) -> str:
     s = re.sub(f"[{''.join(SUB)}]+", lambda m: "_{" + "".join(SUB[c] for c in m.group(0)) + "}", s)
     s = "".join(SYM.get(c, c) for c in s)
     s = re.sub(r"(\d),(\d)", r"\1{,}\2", s)                       # 2,5: coma decimal
-    s = re.sub(r"(?<![\\A-Za-z])(sen|cos|tg|tan|ln|log|arcsen|arccos|arctg|lim)(?![A-Za-z])", r"\\operatorname{\1}", s)
+    s = re.sub(r"(?<![\\A-Za-z])(sen|cos|tg|ctg|tan|ln|log|arcsen|arccos|arctg|arcctg|lim)(?![A-Za-z])", r"\\operatorname{\1}", s)
+    s = re.sub(r"[\u0400-\u04ff]+", lambda m: r"\text{" + m.group(0) + "}", s)   # cirílico (ru): siempre texto («м», «км»)
+    s = re.sub(r"[\u0900-\u0963\u0970-\u097f\u200c\u200d]+(?:\s+[\u0900-\u0963\u0970-\u097f\u200c\u200d]+)*",
+               lambda m: r"\text{" + m.group(0) + "}", s)                      # devanagari (hi): igual, sin partir las palabras
     s = re.sub(r"(?<![\\{A-Za-z])([A-Za-zÁÉÍÓÚáéíóúñÑ]{3,})", r"\\text{\1}", s)
     return s
 
@@ -107,10 +112,13 @@ class Math:
     def __init__(self):
         self.items: list[tuple[str, bool]] = []
         self.index: dict[tuple[str, bool], int] = {}
+        self.indian = False          # hi: miles a la india en las fórmulas (build.py)
 
     def mark(self, tex: str, display: bool = False) -> str:
         # KaTeX no admite «·» en modo texto (\text{N·m} sale como «N\cdotpm»): se saca fuera
         tex = re.sub(r"\\text\{([^{}]*·[^{}]*)\}", lambda m: r"\text{" + m.group(1).replace("·", r"}\cdot\text{") + "}", tex)
+        if self.indian:
+            tex = INDIAN_RE.sub(lambda m: m.group(0).replace(",", "{,}"), tex)
         key = (tex.strip(), display)
         if key not in self.index:
             self.index[key] = len(self.items)

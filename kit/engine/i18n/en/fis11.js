@@ -101,11 +101,11 @@ Object.assign(S, {
     (s, mu, c, r) => `Positive down the incline: mg·sin α − μmg·cos α = ma ⇒ a = g(sin α − μ·cos α) = 9.8 · (${s} − ${mu} · ${c}) = <b>${r} m/s²</b>`,
     (a, r) => `On the verge of sliding: mg·sin α = μₛmg·cos α ⇒ μₛ = tan α = tan ${a}° = <b>${r}</b>`,
     (m1, m2, mu, P2, fr, M, r) => `Positive in the direction of motion. Hanging block: ${m2} · 9.8 − T = ${m2}a. Block on the table: T − ${mu} · ${m1} · 9.8 = ${m1}a. Adding the two: ${P2} − ${fr} = ${M}a ⇒ a = <b>${r} m/s²</b>`],
-  ci_q: [(mu, R) => `What is the maximum speed (m/s) at which a car can take a flat curve with a radius of ${R} m if μ = ${mu}? (g = 9.8)`,
+  ci_q: [(mu, R) => `What is the maximum speed (m/s) at which a car can take a flat curve with a radius of ${R} m if μₛ = ${mu}? (g = 9.8)`,
     (R, a) => `At what speed (m/s) must a car take a curve with a radius of ${R} m, banked at ${a}°, so that it does not depend on friction? (g = 9.8)`,
     (R) => `What minimum speed (m/s) does a roller coaster car need at the top of a loop with a radius of ${R} m? (g = 9.8)`,
     (m, L, f) => `${AN(m)} ${m} kg stone tied to ${aN(L)} ${L} m string spins at ${f} ${f === 1 ? "revolution" : "revolutions"} per second (in a horizontal plane, ignoring its weight). What is the tension (N) in the string?`],
-  ci_s: [(mu, R, r) => `Sideways friction is the force toward the center: μmg = mv²/R ⇒ v = √(μgR) = √(${mu} · 9.8 · ${R}) = <b>${r} m/s</b>`,
+  ci_s: [(mu, R, r) => `Sideways friction is the force toward the center: μₛmg = mv²/R ⇒ v = √(μₛgR) = √(${mu} · 9.8 · ${R}) = <b>${r} m/s</b>`,
     (R, a, t, r) => `N·cos θ = mg and N·sin θ = mv²/R; dividing, tan θ = v²/(gR) ⇒ v = √(gR·tan θ) = √(9.8 · ${R} · tan ${a}°) = √(9.8 · ${R} · ${t}) = <b>${r} m/s</b>`,
     (R, r) => `At the top, at the minimum speed the normal force is zero: mg = mv²/R ⇒ v = √(gR) = √(9.8 · ${R}) = <b>${r} m/s</b>`,
     (f, w, m, L, r) => `ω = 2πf = 2π · ${f} = ${w} rad/s. The tension is the force toward the center: T = mω²L = ${m} · ${w}² · ${L} = <b>${r} N</b>`],
@@ -176,7 +176,7 @@ Object.assign(S, {
   ba_s: [(m, h, v, ep, ec, r) => `At the top: U<sub>g</sub> = mgh = ${m} · 9.8 · ${h} = ${ep} J. At the bottom: K = ½mv² = ½ · ${m} · ${v}² = ${ec} J. Lost: ${ep} − ${ec} = <b>${r} J</b>`,
     (m, v, F, ec, r) => `Work–energy theorem: −F·d = 0 − ½mv² ⇒ d = ½ · ${m} · ${v}² / ${F} = ${ec} / ${F} = <b>${r} m</b>`,
     (L, s, h, m, ep, mu, c, wr, ec, r) => `h = L·sin α = ${L} · ${s} = ${h} m; U<sub>g</sub> = ${m} · 9.8 · ${h} = ${ep} J. W<sub>fric</sub> = −μ·mg·cos α·L = −${mu} · ${m} · 9.8 · ${c} · ${L} = −${wr} J. K = ${ep} − ${wr} = ${ec} J ⇒ v = √(2 · ${ec} / ${m}) = <b>${r} m/s</b>`,
-    (m, h, u, P, t, c, r) => `Useful: mgh = ${m} · 9.8 · ${h} = ${u} J. Input: P·t = ${P} · ${t} = ${c} J. η = ${u} / ${c} · 100 = <b>${r}%</b>`],
+    (m, h, u, P, t, c, r) => `Useful: mgh = ${m} · 9.8 · ${h} = ${u} J. Input: P·t = ${P} · ${t} = ${c} J. η = ${u} / ${c} · 100% = <b>${r}%</b>`],
   ca_q: [(m1, t1, m2, t2) => `You mix ${m1} g of water at ${t1} °C with ${m2} g of water at ${t2} °C. What is the equilibrium temperature (°C)?`,
     (m, t1, mw, t2, te) => `${AN(m)} ${m} g piece of metal at ${t1} °C is dropped into ${mw} g of water at ${t2} °C, and the equilibrium temperature is ${te} °C. What is the specific heat of the metal (J/(kg·K))? (c<sub>water</sub> = 4,180)`,
     (L0, dT) => `${AN(L0)} ${L0} m steel rail is heated by ${dT} °C. How much longer (mm) does it get? (α = 1.2 × 10⁻⁵ K⁻¹)`,
@@ -198,7 +198,7 @@ Object.assign(S, {
     (qf, w) => `A refrigerator removes ${qf} J from its interior for every ${w} J of electrical energy. What is its COP?`,
     (cop, w) => `A heat pump with COP = ${cop} uses ${w} J. How much heat (J) does it deliver to the house?`],
   mq_s: [(tc, tf, Tc, Tf, r) => `In kelvins: T<sub>H</sub> = ${tc} + 273 = ${Tc} K; T<sub>C</sub> = ${tf} + 273 = ${Tf} K. η = 1 − T<sub>C</sub>/T<sub>H</sub> = 1 − ${Tf}/${Tc} = <b>${r}%</b>`,
-    (qc, qf, w, r) => `W = Q<sub>H</sub> − Q<sub>C</sub> = ${qc} − ${qf} = ${w} J; η = W/Q<sub>H</sub> = ${w} / ${qc} · 100 = <b>${r}%</b>`,
+    (qc, qf, w, r) => `W = Q<sub>H</sub> − Q<sub>C</sub> = ${qc} − ${qf} = ${w} J; η = W/Q<sub>H</sub> = ${w} / ${qc} · 100% = <b>${r}%</b>`,
     (qf, w, r) => `COP = Q<sub>C</sub>/W = ${qf} / ${w} = <b>${r}</b>`,
     (cop, w, r) => `Q<sub>H</sub> = COP · W = ${cop} · ${w} = <b>${r} J</b>`],
 });
@@ -230,8 +230,8 @@ S.ve_s.push(
   (a, c, b, d0, ax, ay, va, r) => `${c ? `x = ${k1(a)}t + ½·${ax}·t² describes motion with constant acceleration: a<sub>x</sub> = ${ax} m/s²` : `x = ${k1(a)}t describes motion at constant velocity: a<sub>x</sub> = 0`}. y = ${mrua(d0, ay)} describes motion with constant acceleration: a<sub>y</sub> = ${ay} m/s². a = ${va} m/s² (constant); |a| = √(${ax}² + ${ay}²) = <b>${r} m/s²</b>`,
   (a, a2, d0, t, vy, tg, r) => `x = ${k1(a)}t describes motion at constant velocity: v<sub>x</sub> = ${a} m/s. y = ${mrua(d0, a2)} describes motion with constant acceleration: v<sub>y</sub> = ${a2}t = ${a2} · ${t} = ${vy} m/s. tan α = v<sub>y</sub>/v<sub>x</sub> = ${vy} / ${a} = ${tg} ⇒ α = arctan ${tg} = <b>${r}°</b>`,
   (kind, a, b, ds, R) => kind === 2 ? `x² + y² = ${R}²·cos² t + ${R}²·sin² t = ${R}²·(cos² t + sin² t) = ${R * R}: the path is a <b>circle</b> with a radius of ${R} m, centered at the origin`
-    : kind === 0 ? `From x = ${k1(a)}t, t = ${tx(a)}; substituting, y = ${b}·${tx(a)}${dsx(ds)}: y is a first-degree function of x, so the path is a <b>straight line</b>`
-    : `From x = ${k1(a)}t, t = ${tx(a)}; substituting, y = ${a === 1 ? `${k1(b)}x²${dsx(ds)}` : `${b}·(x/${a})²${dsx(ds)} = ${fr2(b, a * a)}x²${dsx(ds)}`}: x appears squared, so the path is a <b>parabola</b>`);
+    : kind === 0 ? `From x = ${k1(a)}t, t = ${tx(a)}; substituting, y = ${b === 1 ? "" : `${b}·`}${tx(a)}${dsx(ds)}: y is a first-degree function of x, so the path is a <b>straight line</b>`
+    : `From x = ${k1(a)}t, t = ${tx(a)}; substituting, y = ${a === 1 ? `${k1(b)}x²${dsx(ds)}` : `${b === 1 ? "" : `${b}·`}(x/${a})²${dsx(ds)} = ${fr2(b, a * a)}x²${dsx(ds)}`}: x appears squared, so the path is a <b>parabola</b>`);
 S.it_q.push(
   (v, R, at) => `A car goes around a curve with a radius of ${R} m at ${v} m/s while braking at a rate of ${at} m/s². What is the magnitude of its total acceleration (m/s²)?`,
   (v, R, at, frena) => `A car goes around a curve with a radius of ${R} m at ${v} m/s while ${frena ? "braking" : "speeding up"} at a rate of ${at} m/s². What angle (°) does its acceleration make with the tangent to the curve?`);

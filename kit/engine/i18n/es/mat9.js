@@ -3,6 +3,7 @@
 (function () {
 const G = window.WA.I18N.es.gen;
 const S = G.m9 = G.m9 || {};
+const zf = (x, k) => { const [e, d = ""] = String(x).split(","); return `${e},${d.padEnd(k, "0")}`; };   // 1,3 → 1,30 (k decimales)
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
 const PL = ["las décimas", "las centésimas"];
 const P_ = s => String(s).startsWith("−") ? `(${s})` : String(s);   // negativos entre paréntesis
@@ -23,10 +24,10 @@ Object.assign(S, {
   er_s: (x, a, e) => `Al redondear, ${x} ≈ <b>${a}</b>. Error absoluto = |valor real − aproximación| = |${x} − ${a}| = <b>${e}</b>.`,
   err_q: (r, m) => `Una pieza mide en realidad ${r} mm, pero una medición da ${m} mm. ¿Cuál es el error relativo, en porcentaje? (Dos decimales.)`,
   err_s: (r, m, e, p, q, ex) => `Error absoluto: |${r} − ${m}| = ${e} mm. Error relativo: ${e}/${r} ${ex ? "=" : "≈"} ${q}; en porcentaje, ${q} · 100 = <b>${p} %</b>.`,
-  ct_q: (x, k, u) => `Una medida se ha redondeado a ${PL[k - 1]}: <b>${x} ${u}</b>. ¿Cuál es la cota del error absoluto? ¿Y la cota del error relativo, en porcentaje? (Una cifra decimal.)`,
+  ct_q: (x, k, u) => `Una medida se ha redondeado a ${PL[k - 1]}: <b>${zf(x, k)} ${u}</b>. ¿Cuál es la cota del error absoluto? ¿Y la cota del error relativo, en porcentaje? (Una cifra decimal.)`,
   ct_u: ["m", "kg", "L", "s", "cm"],
   ct_f: ["Cota del error absoluto", "Cota del error relativo (%)"],
-  ct_s: (k, c, x, q, p, u) => `Al redondear a ${PL[k - 1]}, el error es como mucho media ${["décima", "centésima"][k - 1]}: <b>${c} ${u}</b>. Cota del error relativo: ${c}/${x} ≈ ${q}; en porcentaje, ${q} · 100 ≈ <b>${p} %</b>.`,
+  ct_s: (k, c, x, q, p, u, e1, e2) => `Al redondear a ${PL[k - 1]}, el error es como mucho media ${["décima", "centésima"][k - 1]}: <b>${c} ${u}</b>. Cota del error relativo: ${c}/${zf(x, k)} ${e1} ${q}; en porcentaje, ${q} · 100 ${e2} <b>${p} %</b>.`,
   tr0_q: (x, k) => `Aproxima <b>${x}</b> a ${PL[k - 1]} truncando y redondeando.`,
   tr0_f: ["Truncamiento", "Redondeo"],
   tr0_s: (x, k, t, dig, up, r) => `Truncar: se cortan las cifras que sobran: <b>${t}</b> (por defecto, porque es menor que ${x}). Redondear: la primera cifra que se suprime es un ${dig}, ${dig >= 5 ? `5 o mayor, así que se sube una unidad la última: <b>${r}</b>, que es mayor que ${x}: por exceso` : `menor que 5, así que se deja igual: <b>${r}</b>, por defecto, como el truncamiento`}.`,
@@ -132,7 +133,7 @@ Object.assign(S, {
     (V, p, n) => `Se invierten ${V} € al ${p} % de interés compuesto anual. ¿Cuánto dinero habrá al cabo de ${n} años? (Con calculadora; redondea a los céntimos.)`,
     (V, p, n) => `Un móvil de ${V} € pierde cada año el ${p} % de su valor. ¿Cuánto valdrá al cabo de ${n} años? (Con calculadora; redondea a los céntimos.)`,
   ],
-  pp_s: (up, p, f, V, n, fn, res) => `${up ? "Ganar" : "Perder"} un ${p} % cada año es multiplicar por ${f}: es una progresión geométrica de razón ${f}. Al cabo de ${n} años: ${V} · ${f}<sup>${n}</sup> = ${V} · ${fn} ≈ <b>${res} €</b>.`,
+  pp_s: (up, p, f, V, n, fn, res, e1, e2) => `${up ? "Ganar" : "Perder"} un ${p} % cada año es multiplicar por ${f}: es una progresión geométrica de razón ${f}. Al cabo de ${n} años: ${V} · ${f}<sup>${n}</sup> ${e1} ${V} · ${fn} ${e2} <b>${res} €</b>.`,
   sp3_q: [
     (a, d, n) => `Marta ahorra ${a} € la primera semana y cada semana ${d} € más que la anterior. ¿Cuánto habrá ahorrado en total en ${n} semanas?`,
     (a, d, n) => `Un teatro tiene ${a} butacas en la primera fila y cada fila tiene ${d} más que la anterior. Si hay ${n} filas, ¿cuántas butacas tiene en total?`,
@@ -142,7 +143,7 @@ Object.assign(S, {
     (a, d) => `Es una progresión aritmética con a<sub>1</sub> = ${a} y d = ${d}: hay que sumar sus términos.`,
   ],
   si2_q: t => `Calcula la suma infinita <b>${t} + …</b> (es una progresión geométrica).`,
-  si2_s: (t1, t0, m, a1, omr, s) => `La razón es r = ${t1} : ${t0} = 1/${m}; como |r| &lt; 1, la suma infinita existe: S = a<sub>1</sub> / (1 − r) = ${a1} / (1 − 1/${m}) = ${a1} : ${omr} = <b>${s}</b>.`,
+  si2_s: (t1, t0, m, a1, omr, s) => `La razón es r = ${t1} : ${t0} = 1/${m}; como |r| &lt; 1, la suma infinita existe: S = a<sub>1</sub> / (1 − r) = ${a1} / (1 − 1/${m}) = ${a1} : (${omr}) = <b>${s}</b>.`,
   sg_q: (a1, r, n) => `Calcula la suma de los ${n} primeros términos de la progresión geométrica con a<sub>1</sub> = ${a1} y r = ${r}.`,
   sg_s: (a1, r, n, s) => `S<sub>n</sub> = a<sub>1</sub> · (r<sup>n</sup> − 1) / (r − 1) = ${a1} · (${r}<sup>${n}</sup> − 1) / ${r - 1} = <b>${s}</b>.`,
 
@@ -191,7 +192,7 @@ Object.assign(S, {
   er3_no: "No tiene solución",
   er3_s: (a, d, b, c, b1, ab1) => `Valor prohibido: x = ${a} (anula el denominador). Multiplicamos todo por (${d}): x + ${b === 1 ? "" : b}(${d}) = ${a}, es decir, ${b1}x ${c < 0 ? "−" : "+"} ${Math.abs(c)} = ${a}, y ${b1}x = ${ab1}: x = ${a}. ¡Pero x = ${a} es el valor prohibido! Es una solución falsa: la ecuación <b>no tiene solución</b>.`,
   er4_q: e => `Resuelve la ecuación <b>${e}</b>.`,
-  er4_s: (a, b, m, d2, n, d1, l, r, mn, rhs, x) => `Valores prohibidos: x = ${a} y x = ${b}. Multiplicamos los dos lados por (${d1})(${d2}): ${m === "1" ? "" : m === "−1" ? "−" : m}(${d2}) = ${n === "1" ? "" : n === "−1" ? "−" : n}(${d1}), es decir, ${l} = ${r}. Agrupamos: ${mn} = ${rhs}, así que x = <b>${x}</b>, que no es ningún valor prohibido: vale.`,
+  er4_s: (a, b, m, d2, n, d1, l, r, mn, rhs, x) => `Valores prohibidos: x = ${a} y x = ${b}. Multiplicamos los dos lados por (${d1})(${d2}): ${m === "1" ? "" : m === "−1" ? "−" : m}(${d2}) = ${n === "1" ? "" : n === "−1" ? "−" : n}(${d1}), es decir, ${l} = ${r}. Agrupamos: ${mn === "x" ? "" : `${mn} = ${rhs}, así que `}x = <b>${x}</b>, que no es ningún valor prohibido: vale.`,
   ep3_q: (c, d) => `En un triángulo rectángulo de hipotenusa ${c} cm, un cateto mide ${d} cm más que el otro. ¿Cuánto mide el cateto menor?`,
   ep3_s: (c, d, k2, K, D, r, a, b, e2, e1) => `Si el cateto menor mide x, el otro mide x + ${d}. Pitágoras: x² + (x + ${d})² = ${c}², es decir, ${e2} = 0; dividiendo entre 2, ${e1} = 0. Fórmula: x = (−${d} ± √${D}) / 2 = (−${d} ± ${r}) / 2: x = <b>${a}</b> (la otra solución es negativa y no vale para una longitud). Los catetos miden ${a} y ${b} cm.`,
   ep4_q: (v, H) => `Se lanza una pelota hacia arriba y su altura es h = ${v}t − 5t² (h en metros, t en segundos). ¿En qué instantes está a ${H} m de altura?`,
@@ -199,7 +200,7 @@ Object.assign(S, {
   ep_q: [
     p => `El producto de dos números naturales consecutivos es ${p}. ¿Cuál es el menor?`,
     (P, A) => `Un rectángulo tiene ${P} m de perímetro y ${A} m² de área. ¿Cuánto miden sus lados?`,
-    (d, A) => `Si al lado de un cuadrado se le suman ${d} cm, el área del nuevo cuadrado es ${A} cm². ¿Cuánto mide el lado del cuadrado original?`,
+    (d, A) => `Si al lado de un cuadrado se le ${d === 1 ? "suma" : "suman"} ${d} cm, el área del nuevo cuadrado es ${A} cm². ¿Cuánto mide el lado del cuadrado original?`,
   ],
   ep_s: [
     (p, x, y) => `Si el menor es x, el siguiente es x + 1: x(x + 1) = ${p}, es decir, x² + x − ${p} = 0. Fórmula: x = (−1 ± √(1 + ${4 * p})) / 2 = (−1 ± √${1 + 4 * p}) / 2 = (−1 ± ${2 * x + 1}) / 2 (la raíz, con calculadora). x = <b>${x}</b>; la otra, −${y}, no es natural. Comprobación: ${x} · ${y} = ${p} ✓.`,
@@ -226,7 +227,7 @@ Object.assign(S, {
   sp_s: [
     (x, y, t, j, f) => `Con x = edad de la madre e y = la del hijo: hoy, x = ${t}y. Dentro de ${j} años: x + ${j} = ${f}(y + ${j}). Sustituimos la primera en la segunda: ${t}y + ${j} = ${f}y + ${f * j}, así que ${t - f === 1 ? "" : `${t - f}y = ${f * j - j} e `}y = ${y}. Entonces x = ${t} · ${y} = ${x}. Madre <b>${x}</b> años, hijo <b>${y}</b> años. Comprobación: dentro de ${j} años, ${x + j} = ${f} · ${y + j} ✓.`,
     (a, b, n, T) => `Con x = billetes de 5 € e y = billetes de 10 €: x + y = ${n}; 5x + 10y = ${T}. Restamos a la segunda 5 veces la primera: 5y = ${T} − ${5 * n} = ${T - 5 * n}, así que y = ${b}; x = ${n} − ${b} = ${a}. Hay <b>${a}</b> billetes de 5 € y <b>${b}</b> de 10 €.`,
-    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc) => `Con x = precio del café e y = precio de la tostada: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Reducción: ${u === 1 ? "dejamos la primera" : `multiplicamos la primera por ${u}`} y multiplicamos la segunda por ${p}, para que la x tenga el mismo coeficiente: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. Restamos: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, así que y = ${t}. En la primera: ${p}x = ${A} − ${qt} = ${pc}, así que x = ${c}. Café <b>${c} €</b>, tostada <b>${t} €</b>.`,
+    (c, t, p, q, A, u, v, B, uA, pB, uq, pv, dv, dE, qt, pc, may, k, kE) => `Con x = precio del café e y = precio de la tostada: ${p}x + ${q === 1 ? "" : q}y = ${A}; ${u === 1 ? "" : u}x + ${v}y = ${B}. Reducción: ${u === p ? `la x ya tiene el mismo coeficiente en las dos, así que restamos ${may ? "la primera a la segunda" : "la segunda a la primera"}: ${k === 1 ? "" : `${k}y = ${kE}, así que `}y = ${t}` : `${u === 1 ? "dejamos la primera" : `multiplicamos la primera por ${u}`} y multiplicamos la segunda por ${p}, para que la x tenga el mismo coeficiente: ${u * p}x + ${BY(String(uq))} = ${uA}; ${u * p}x + ${BY(String(pv))} = ${pB}. Restamos: ${BY(neg(dv))} = ${String(dE).replace("-", "−")}, así que y = ${t}`}. En la primera: ${p}x = ${A} − ${qt} = ${pc}, así que x = ${c}. Café <b>${c} €</b>, tostada <b>${t} €</b>.`,
   ],
 
   pb_q: [
@@ -281,12 +282,12 @@ Object.assign(S, {
   ip_q: [
     (a, b, c) => `${a} grifos iguales llenan un depósito en ${b} horas. ¿Cuántas horas tardarían ${c} grifos?`,
     (a, b, c) => `Un tren a ${a} km/h tarda ${b} horas en hacer un trayecto. ¿Cuántas horas tardaría a ${c} km/h?`,
-    (a, b, c) => `Una pizza familiar se reparte en trozos iguales: entre ${a} amigos tocan ${b} trozos a cada uno. ¿Cuántos trozos tocan si son ${c} amigos?`,
+    (a, b, c) => `Un paquete de pegatinas se reparte a partes iguales: entre ${a} amigos tocan ${b} pegatinas a cada uno. ¿Cuántas pegatinas tocan si son ${c} amigos?`,
   ],
   ip_s: [
-    (a, b, k, c, r) => `Grifos y horas son inversamente proporcionales (el doble de grifos, la mitad de tiempo): el producto es constante, k = ${a} · ${b} = ${k}. Con ${c} grifos: t = ${k} : ${c} = <b>${r}</b> horas.`,
-    (a, b, k, c, r) => `Velocidad y tiempo son inversamente proporcionales: k = ${a} · ${b} = ${k} km (la distancia). A ${c} km/h: t = ${k} : ${c} = <b>${r}</b> horas.`,
-    (a, b, k, c, r) => `Amigos y trozos por persona son inversamente proporcionales: k = ${a} · ${b} = ${k} trozos en total. Entre ${c}: ${k} : ${c} = <b>${r}</b> trozos cada uno.`,
+    (a, b, k, c, r) => `Grifos y horas son inversamente proporcionales (el doble de grifos, la mitad de tiempo): el producto es constante, k = ${a} · ${b} = ${k}. Con ${c} grifos: t = ${k} : ${c} = <b>${r}</b> ${r === 1 ? "hora" : "horas"}.`,
+    (a, b, k, c, r) => `Velocidad y tiempo son inversamente proporcionales: k = ${a} · ${b} = ${k} km (la distancia). A ${c} km/h: t = ${k} : ${c} = <b>${r}</b> ${r === 1 ? "hora" : "horas"}.`,
+    (a, b, k, c, r) => `Amigos y pegatinas por persona son inversamente proporcionales: k = ${a} · ${b} = ${k} pegatinas en total. Entre ${c}: ${k} : ${c} = <b>${r}</b> pegatinas cada uno.`,
   ],
   iq_q: k => `La función <b>y = ${k}/x</b>, ¿en qué cuadrantes tiene sus ramas y cómo es en cada rama?`,
   iq_o: ["1.º y 3.º, decreciente en cada rama", "2.º y 4.º, creciente en cada rama", "1.º y 3.º, creciente en cada rama", "2.º y 4.º, decreciente en cada rama"],
@@ -379,12 +380,12 @@ Object.assign(S, {
   mo_n: ["", "", "", "triángulo equilátero", "cuadrado", "pentágono regular", "hexágono regular", "heptágono regular", "octógono regular", "eneágono regular", "decágono regular", "endecágono regular", "dodecágono regular"],
   mo_o: ["Sí", "No"],
   mo_q: [
-    (n, f) => `¿Se puede cubrir el plano, sin huecos ni solapamientos, solo con ${f}s iguales (${n} lados)?`,
-    f => `En el mosaico regular de ${f}s, ¿cuántos ${f}s se juntan en cada vértice?`,
+    (n, f) => `¿Se puede cubrir el plano, sin huecos ni solapamientos, solo con ${f.split(" ").map(w => w + (/[aeiou]$/.test(w) ? "s" : "es")).join(" ")} iguales (${n} lados)?`,
+    f => { f = f.split(" ").map(w => w + (/[aeiou]$/.test(w) ? "s" : "es")).join(" "); return `En el mosaico regular de ${f}, ¿cuántos ${f} se juntan en cada vértice?`; },
     g => `En un vértice de un mosaico se juntan estos polígonos regulares: ${g}. ¿Cuántos lados tiene el polígono regular que completa el vértice?`,
   ],
   mo_s: [
-    (n, a, ok, k) => `Ángulo interior: (${n} − 2) · 180° / ${n} = ${a}°. Para cubrir el plano, varios tienen que completar 360° en cada vértice: 360° : ${a}° = ${k}${ok ? `, un número entero: <b>sí</b> (se juntan ${k} en cada vértice).` : `, que no es un número entero: <b>no</b>.`}`,
+    (n, a, ok, k, e1, e2) => `Ángulo interior: (${n} − 2) · 180° / ${n} ${e1} ${a}°. Para cubrir el plano, varios tienen que completar 360° en cada vértice: 360° : ${a}° ${e2} ${k}${ok ? `, un número entero: <b>sí</b> (se juntan ${k} en cada vértice).` : `, que no es un número entero: <b>no</b>.`}`,
     (n, a, k) => `Cada ángulo interior mide ${a}°, y en un vértice tienen que sumar 360°: 360° : ${a}° = <b>${k}</b>.`,
     (s, sum, f, name, m) => `Ángulos: ${s} = ${sum}°. Faltan 360° − ${sum}° = ${f}°, que es el ángulo interior del ${name}: <b>${m}</b> lados.`,
   ],
@@ -418,7 +419,7 @@ Object.assign(S, {
     (d, h) => `La Tierra gira 360° en 24 horas: 15° por hora. ${d}° : 15 = <b>${h} h</b>.`,
     (d, k) => `Diferencia de latitud: ${d}°. Distancia ≈ ${d} · 111 = <b>${k} km</b>.`,
     ok => `La latitud indica norte o sur del ecuador; la longitud, este u oeste del meridiano de Greenwich: <b>${ok.toLowerCase()}</b>.`,
-    (L, n, e, h0, h) => `${L}° : 15° = ${n} husos ${e ? "al este" : "al oeste"} de Greenwich. Hacia el este el sol sale antes, así que la hora va adelantada; hacia el oeste, atrasada: ${h0} ${e ? "+" : "−"} ${n} = ${h0 + (e ? n : -n)}${h0 + (e ? n : -n) !== h ? ` (es decir, las ${h} del día ${h0 + (e ? n : -n) > 23 ? "siguiente" : "anterior"})` : ""}. Son las <b>${h}:00</b>.`,
+    (L, n, e, h0, h) => `${L}° : 15° = ${n} ${n === 1 ? "huso" : "husos"} ${e ? "al este" : "al oeste"} de Greenwich. Hacia el este el sol sale antes, así que la hora va adelantada; hacia el oeste, atrasada: ${h0} ${e ? "+" : "−"} ${n} = ${neg(h0 + (e ? n : -n))}${h0 + (e ? n : -n) !== h ? ` (es decir, ${h === 1 ? "la" : "las"} ${h} del día ${h0 + (e ? n : -n) > 23 ? "siguiente" : "anterior"})` : ""}. ${h === 1 ? "Es la" : "Son las"} <b>${h}:00</b>.`,
   ],
   ph_sol: [
     [[[4, 3]], 3, "un tetraedro"], [[[6, 4]], 3, "un cubo"], [[[8, 3]], 4, "un octaedro"], [[[12, 5]], 3, "un dodecaedro"], [[[20, 3]], 5, "un icosaedro"],
@@ -462,11 +463,11 @@ Object.assign(S, {
 
   ds_q: d => `Calcula la media, la varianza y la desviación típica de los datos: ${d}. (Varianza y desviación con dos decimales.)`,
   ds_f: ["Media", "Varianza", "Desviación típica"],
-  ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Media = (${sum}) / ${n} = ${tot} / ${n} = ${m}. Desviaciones al cuadrado: ${sq}; suman ${ssq}. Varianza = ${ssq} / ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Desviación típica = √(${ssq} / ${n}) ≈ <b>${s}</b>.`,
+  ds_s: (m, sq, n, v, s, sum, tot, sqs, ssq, exact) => `Media = (${sum}) / ${n} = ${tot} / ${n} = ${m}. Desviaciones al cuadrado: ${sq}; suman ${ssq}. Varianza = ${ssq} / ${n} ${exact ? "=" : "≈"} <b>${v}</b>. Desviación típica = √(${ssq} / ${n}) ${window.WA.H.eq(Math.sqrt(ssq / n), 2)} <b>${s}</b>.`,
   cv_q: (d, s) => `Los datos ${d} tienen una desviación típica de ${s}. Calcula el coeficiente de variación, en porcentaje. (Una cifra decimal.)`,
   cv_s: (s, m, cv) => `CV = (desviación típica / media) · 100 = (${s} / ${m}) · 100 ≈ <b>${cv} %</b>.`,
   dt2_q: t => `Calcula la media, la varianza y la desviación típica de los datos de esta tabla, con la fórmula abreviada (dos decimales):${t}`,
-  dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Media: (${xf}) / ${N} = ${sx} / ${N} = <b>${m}</b>. Fórmula abreviada: varianza = Σx<sub>i</sub>²f<sub>i</sub> / N − x̄². Σx<sub>i</sub>²f<sub>i</sub> = ${x2f} = ${sx2}; ${sx2} / ${N} ≈ ${a} y x̄² ≈ ${b}: varianza ≈ <b>${v}</b>. Desviación típica ≈ <b>${s}</b>.`,
+  dt2_s: (xf, sx, N, m, x2f, sx2, a, b, v, s) => `N = ${N}. Media: (${xf}) / ${N} = ${sx} / ${N} = <b>${m}</b>. Fórmula abreviada: varianza = Σx<sub>i</sub>²f<sub>i</sub> / N − x̄². Σx<sub>i</sub>²f<sub>i</sub> = ${x2f} = ${sx2}; ${sx2} / ${N} ${window.WA.H.eq(sx2 / N, 4)} ${a} y x̄² = ${b}: varianza ${window.WA.H.eq(sx2 / N - (sx / N) ** 2, 2)} <b>${v}</b>. Desviación típica ${window.WA.H.eq(Math.sqrt(sx2 / N - (sx / N) ** 2), 2)} <b>${s}</b>.`,
   ft_table: (vals, fs) => {
     const B = 'style="border:1px solid #a2a9b1;padding:4px 10px;text-align:center"';
     return `<table style="border-collapse:collapse;margin:8px 0"><tr><th ${B}>x<sub>i</sub></th>${vals.map(v => `<td ${B}>${v}</td>`).join("")}</tr><tr><th ${B}>f<sub>i</sub></th>${fs.map(f => `<td ${B}>${f}</td>`).join("")}</tr></table>`;
@@ -482,7 +483,7 @@ Object.assign(S, {
     t => `¿Cuál es la mediana de los datos de esta tabla?${t}`,
   ],
   ag_s: [
-    (mk, xf, sx, N, m) => `Cada clase se representa por su marca de clase (el punto medio): ${mk}. Σx<sub>i</sub>f<sub>i</sub> = ${xf} = ${sx}, y N = ${N}. Media ≈ ${sx} / ${N} ≈ <b>${m}</b>.`,
+    (mk, xf, sx, N, m, e) => `Cada clase se representa por su marca de clase (el punto medio): ${mk}. Σx<sub>i</sub>f<sub>i</sub> = ${xf} = ${sx}, y N = ${N}. Media ≈ ${sx} / ${N} ${e} <b>${m}</b>.`,
     (c, f) => `La clase modal es la de mayor frecuencia: <b>${c}</b>, con ${f} datos.`,
     (N, h, acc, c) => `La mitad de ${N} es ${h}. Frecuencias acumuladas: ${acc}. La primera que llega a ${h} es la de <b>${c}</b>: esa es la clase mediana.`,
     (N, h, acc, ent, pos, me) => `N = ${N}; la mitad es ${h}. Frecuencias acumuladas: ${acc}. ${ent ? `Como ${h} es entera, la mediana es la media de los datos ${pos}.º y ${pos + 1}.º` : `El dato que está en el medio es el ${Math.ceil(pos)}.º`}: Me = <b>${me}</b>.`,
@@ -546,7 +547,7 @@ Object.assign(S, {
   pt_ctx: [
     [(a, y, z) => `Llueve el ${a} % de los días. Si llueve, el autobús llega tarde el ${y} % de las veces; si no llueve, el ${z} %. ¿Cuál es la probabilidad de que el autobús llegue tarde un día cualquiera?`, ["llueve", "no llueve", "tarde"]],
     [(a, y, z) => `Un ${a} % de los alumnos de un instituto va en bici. De los que van en bici, el ${y} % llega antes de las 8:15; de los demás, el ${z} %. ¿Cuál es la probabilidad de que un alumno elegido al azar llegue antes de las 8:15?`, ["va en bici", "no va en bici", "antes de las 8:15"]],
-    [(a, y, z) => `En una fábrica, la máquina A hace el ${a} % de las piezas y la B, el resto. El ${y} % de las piezas de A son defectuosas, y el ${z} % de las de B. ¿Cuál es la probabilidad de que una pieza al azar sea defectuosa?`, ["es de A", "es de B", "defectuosa"]],
+    [(a, y, z) => `En una fábrica, la máquina A hace el ${a} % de las piezas y la B, el resto. El ${y} % de las piezas de A son defectuosas, y el ${z} % de las de B. ¿Cuál es la probabilidad de que una pieza al azar sea defectuosa?`, ["es de A", "es de B", "defectuosa"], 10],
   ],
   pt_q: (f, a, y, z) => f(a, y, z),
   pt_s: (ev, a, y, pa, a2, z, pb, t) => `Árbol: primero, si ${ev[0]} (${a}) o si ${ev[1]} (${a2}); después, ${ev[2]} o no. Dos caminos acaban en «${ev[2]}»: ${a} · ${y} = ${pa} y ${a2} · ${z} = ${pb}. Se suman: P = ${pa} + ${pb} = <b>${t}</b>.`,

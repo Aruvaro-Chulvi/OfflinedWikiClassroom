@@ -69,7 +69,12 @@ WA.I18N.fr = {
   sym: { mul: "×", times: "×", div: ":", sci: "×", sciSpace: true },
   // Argent (H.money, H.cents, SVG.money ; voir MOTOR.md) : euros comme en espagnol, symbole après
   // une espace insécable (2,50 €), centimes « c » comme dans les manuels de l’école (46 c)
-  money: { code: "EUR", sym: "€", before: false, space: " ", cent: " c", coins: [1, 2, 5, 10, 20, 50, 100, 200], bills: [500, 1000, 2000, 5000, 10000, 20000, 50000] },
+  // Unidades escritas con su nombre en las respuestas (wikiaula.js, unitKey): raíces de palabra, sin depender del plural
+  units: {
+    re: [[/\bpour ?cent\b/gi, "%"], [/\bdegrés? celsius\b/gi, "°C"], [/ par /gi, "/"], [/ (?:au carré|carrée?s?)(?![\p{L}])/giu, "^2"], [/ (?:au cube|cubes?)(?![\p{L}])/giu, "^3"]],
+    words: { m: "mètre", cm: "centimètre", mm: "millimètre", km: "kilomètre", dm: "décimètre", dam: "décamètre", hm: "hectomètre", nm: "nanomètre", g: "gramme", kg: "kilogramme kilo", mg: "milligramme", t: "tonne", L: "litre l", mL: "millilitre ml", cL: "centilitre cl", dL: "décilitre dl", s: "seconde sec", min: "minute", h: "heure", N: "newton", J: "joule", kJ: "kilojoule", W: "watt", V: "volt", A: "ampère", Pa: "pascal", Hz: "hertz", K: "kelvin", M: "molaire", atm: "atmosphère", rad: "radian", "Ω": "ohm", "°": "degré", "€": "euro" }
+  },
+  money: { code: "EUR", sym: "€", before: false, space: " ", cent: " c", coins: [1, 2, 5, 10, 20, 50, 100, 200], bills: [500, 1000, 2000, 5000, 10000, 20000, 50000], typed: /€|euros?|EUR/gi },
   // Heures (H.time) : 19 h 05, 8 h, 14 h 30 (un écran d’horloge numérique s’écrit 19:05 :
   // le texte du générateur le décide, p. ex. S.m2.ampm = false)
   time: (h, m) => m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`,
@@ -92,6 +97,8 @@ WA.I18N.fr = {
     goalDone: "Objectif du jour atteint !",
     practice: "Entraînement",
     practiceStart: "Commencer l’entraînement",
+    practiceNoLoad: "Les exercices n’ont pas pu être chargés. Recharge la page ; si cela ne change rien, le fichier du cours est peut-être incomplet et il faut le télécharger à nouveau.",
+    reload: "Recharger la page",
     practiceAgain: "S’entraîner encore",
     practiceIntro: "{n} exercices différents à chaque fois. Ceux que tu rates reviennent plus tard dans la révision.",
     check: "Vérifier",

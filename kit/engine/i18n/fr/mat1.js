@@ -115,7 +115,7 @@ Object.assign(S, {
   colq_q: (a, b, plus) => `Calcule <b>${a} ${plus ? "+" : "−"} ${b}</b> en colonnes. Commence par les unités.`,
   // titres des colonnes sur le dessin de l’opération : dizaines et unités
   col_h: ["D", "U"],
-  figura_q: "Quelle est cette figure ?",
+  figura_q: "Quel nom lui va <b>le mieux</b> ?",
   girada_s: "Même si elle est tournée, c’est toujours la même figure.",
   figuras: ["Disque", "Carré", "Triangle", "Rectangle"],
   figura_s: ["Elle est ronde, elle n’a ni côtés ni sommets : c’est un <b>disque</b>.", "Elle a 4 côtés égaux : c’est un <b>carré</b>.", "Elle a 3 côtés : c’est un <b>triangle</b>.", "Elle a 4 côtés, deux longs et deux courts : c’est un <b>rectangle</b>."],

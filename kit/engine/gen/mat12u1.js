@@ -8,17 +8,17 @@ const WA = window.WA;
 // las fija cada generador antes de llamar a las utilidades de filas.
 // S.m12.nota (opcional; fr): flecha de las operaciones de fila (arr), producto (cdot), traspuesta (tr), la terna
 // solución (sol3) y la letra de las filas en los sistemas m12.si.* (row_si: E de «équation»). Sin ella, la salida es
-// la de siempre.
-let RW = "F", TP = "t", NT = null, AR = "\\to", CD = "\\cdot", TK = "";
+// la de siempre. row_rom (de): {op, sw}, operaciones de fila de m12.si.* con números romanos (II − 2·I).
+let RW = "F", TP = "t", NT = null, AR = "\\to", CD = "\\cdot", TK = "", ROM = null;
 const def = (id, g) => WA.def(id, (R, S, ...a) => { NT = (S.m12 && S.m12.nota) || null;
-  RW = (id.startsWith("m12.si.") && NT && NT.row_si) || (S.m12 && S.m12.row_l) || "F"; TP = (S.m12 && S.m12.tr_l) || "t"; AR = (NT && NT.arr) || "\\to"; CD = (NT && NT.cdot) || "\\cdot"; TK = (S.m12 && S.m12.tex_k) || ""; return g(R, S, ...a); });
+  ROM = (id.startsWith("m12.si.") && NT && NT.row_rom) || null; RW = (id.startsWith("m12.si.") && NT && NT.row_si) || (S.m12 && S.m12.row_l) || "F"; TP = (S.m12 && S.m12.tr_l) || "t"; AR = (NT && NT.arr) || "\\to"; CD = (NT && NT.cdot) || "\\cdot"; TK = (S.m12 && S.m12.tex_k) || ""; return g(R, S, ...a); });
 const TR = M => NT && NT.tr ? NT.tr(M) : `${M}^{${TP}}`;   // traspuesta (fr: ᵗA)
 const { rnz, F, gcd } = WA.MATH;
 
 // ── Utilidades de matrices (enteros) ──
 const SUBI = ["₁", "₂", "₃", "₄"];
-// S.m12.tex_k (opcional; en: «{,}»): separador de miles de los enteros de 4+ cifras dentro de las matrices (2{,}187)
-const tk = x => TK && /^-?\d{4,}$/.test(String(x)) ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, TK) : x;
+// S.m12.tex_k (opcional; en: «{,}»): separador de miles de los enteros de 4+ cifras dentro de las matrices (2{,}187; hi: 1{,}00{,}000)
+const tk = x => TK && /^-?\d{4,}$/.test(String(x)) ? WA.H.group(x, TK) : x;
 const tex = M => "\\begin{pmatrix}" + M.map(r => r.map(tk).join(" & ")).join(" \\\\ ") + "\\end{pmatrix}";
 const vtex = M => "\\begin{vmatrix}" + M.map(r => r.map(tk).join(" & ")).join(" \\\\ ") + "\\end{vmatrix}";
 const $ = s => `$${s}$`;
@@ -71,6 +71,7 @@ const coefTex = k => k === 1 ? "" : k === -1 ? "-" : String(k);
 // F_i → αF_i − βF_j (α > 0); con α = 1 es la resta de un múltiplo de otra fila
 function rowOp(M, i, j, alpha, beta) {
   M[i] = M[i].map((x, c) => alpha * x - beta * M[j][c]);
+  if (ROM) return ROM.op(i, alpha, j, beta);
   return `${RW}_{${i + 1}}${AR} ${coefTex(alpha)}${RW}_{${i + 1}}${beta < 0 ? "+" : "-"}${Math.abs(beta) === 1 ? "" : Math.abs(beta)}${RW}_{${j + 1}}`;
 }
 // hace 0 el elemento (i, c) usando la fila del pivote p
@@ -89,7 +90,7 @@ function gaussSteps(A, n = A[0].length) {
     const ops = [];
     let p = M.findIndex((r, i) => i >= rk && r[c] !== 0);
     if (p < 0) continue;
-    if (p !== rk) { [M[rk], M[p]] = [M[p], M[rk]]; ops.push(`${RW}_{${rk + 1}}\\leftrightarrow ${RW}_{${p + 1}}`); }
+    if (p !== rk) { [M[rk], M[p]] = [M[p], M[rk]]; ops.push(ROM ? ROM.sw(rk, p) : `${RW}_{${rk + 1}}\\leftrightarrow ${RW}_{${p + 1}}`); }
     for (let i = rk + 1; i < M.length; i++) if (M[i][c] !== 0) ops.push(zeroOut(M, i, rk, c));
     if (ops.length) steps.push({ ops, M: M.map(r => r.slice()) });
     rk++;
@@ -115,7 +116,7 @@ function gaussJordanSteps(A) {
   if (ops.length) steps.push({ ops, M: M.map(r => r.slice()) });
   return steps;
 }
-const stepsTex = (steps, n) => steps.map(s => s.ops.map($).join(", ") + ": " + $(n ? augTex(s.M, n) : tex(s.M))).join(". ");
+const stepsTex = (steps, n) => WA.H.join(steps.map(s => s.ops.map($).join(", ") + ": " + $(n ? augTex(s.M, n) : tex(s.M))));
 
 // ═════ Unidad 1 · Matrices ═════
 def("m12.ma.tipo", (R, S) => {
@@ -169,7 +170,7 @@ def("m12.ma.inversa", (R, S) => {
   let A;
   if (R.r() < 0.3) {   // 3 × 3 triangular inferior con unos en la diagonal, como el «Inténtalo» de L
     do A = [[1, 0, 0], [R.int(-3, 3), 1, 0], [R.int(-3, 3), R.int(-3, 3), 1]]; while (!A[1][0] && !A[2][0] || !A[2][1]);
-  } else A = unimod2(R);
+  } else do A = unimod2(R); while (A[0][0] === 1 && A[1][1] === 1 && !A[0][1] && !A[1][0]);   // la identidad no
   const n = A.length, I = n === 2 ? inv2(A) : adjInv3(A), steps = gaussJordanSteps(A);
   const start = A.map((r, i) => [...r, ...A.map((_, j) => i === j ? 1 : 0)]);
   return { q: S.m12.ma_op_q($(`A = ${tex(A)}`), "$A^{-1}$", true), kind: "fields", fields: fieldsOf(I),
@@ -200,7 +201,7 @@ def("m12.ma.ecuacion", (R, S) => {
     const Xl = `\\begin{pmatrix} ${x} & ${y} \\\\ z & t \\end{pmatrix}`;
     return { q: S.m12.ma_cm_q($(`A = ${tex(A)}`), $(`X = ${Xl}`)), kind: "fields", fields: [{ label: "z", ans: z }, { label: "t", ans: tt }],
       sol: S.m12.ma_cm_s(
-        $(`AX = \\begin{pmatrix} ${pn(p)}${CD}${pn(x)} + ${pn(q)}z & ${pn(p)}${CD}${pn(y)} + ${pn(q)}t \\\\ \\dots & \\dots \\end{pmatrix}`),
+        $(`AX = \\begin{pmatrix} ${pn(p)}${CD}${pn(x)} ${q < 0 ? "-" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}z & ${pn(p)}${CD}${pn(y)} ${q < 0 ? "-" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}t \\\\ \\dots & \\dots \\end{pmatrix}`),
         $(`XA = \\begin{pmatrix} ${pn(x)}${CD}${pn(p)} + ${pn(y)}${CD}${pn(r)} & ${pn(x)}${CD}${pn(q)} + ${pn(y)}${CD}${pn(s0)} \\\\ \\dots & \\dots \\end{pmatrix}`),
         $(`${q === 1 ? "" : q === -1 ? "-" : q}z = ${y * r}`), neg(z), $(`${p * y} ${q < 0 ? "-" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}t = ${x * q + y * s0}`), neg(tt),
         $(`X = ${tex([[x, y], [z, tt]])}`)) };
@@ -285,7 +286,7 @@ def("m12.ma.rangoparam", (R, S) => {
   const op2 = $(`${RW}_{3}${AR} ${RW}_{3}${l2 < 0 ? "+" : "-"}${Math.abs(l2) === 1 ? "" : Math.abs(l2)}${RW}_{2}`);
   const Aq = $(`A = ${pTex(A, "a")}`), ask = R.r() < 0.5;
   const v = ask ? a0 : R.r() < 0.5 ? a0 : a0 + R.pick([1, -1, 2, -2]), rk = v === a0 ? 2 : 3;
-  const body = S.m12.ma_rp_s(ops1 ? `${ops1}: ${$(st1)}. ` : "", op2, $(st2), $(aTex(o)), neg(a0));
+  const body = S.m12.ma_rp_s(ops1 ? WA.H.end(`${ops1}: ${$(st1)}`) + " " : "", op2, $(st2), $(aTex(o)), neg(a0));
   if (ask) return { q: S.m12.ma_rp_q(Aq), kind: "int", ans: a0, sol: body + S.m12.ma_rp_end(neg(a0)) };
   return { q: S.m12.ma_rp2_q(Aq, neg(v)), kind: "int", ans: rk, sol: body + S.m12.ma_rp2_end(neg(v), rk) };
 });
@@ -390,7 +391,7 @@ const detTex = (c, a0) => a0 === 0 ? (c === 1 ? "a" : c === -1 ? "−a" : `${neg
 const sysTex = (A, b) => "$\\left\\{\\begin{aligned}" + A.map((r, i) => eqTex(r, b[i]).replace(" = ", " &= ")).join(" \\\\ ") + "\\end{aligned}\\right.$";
 def("m12.si.ampliada", (R, S) => {
   const n = R.int(2, 3), b = Array.from({ length: n }, () => R.int(-9, 9));
-  let A; do A = rand(R, n, n, -4, 4); while (A.some(r => r.every(x => !x)));   // sin ecuaciones «0 = k»
+  let A; do A = rand(R, n, n, -4, 4); while (A.some(r => r.every(x => !x)) || T(A).some(r => r.every(x => !x)));   // sin ecuaciones «0 = k» ni incógnitas que falten en todas
   const aug = (M, v) => "$\\left(\\begin{array}{" + "c".repeat(n) + "|c}" + M.map((r, i) => [...r, v[i]].join(" & ")).join(" \\\\ ") + "\\end{array}\\right)$";
   const ok = aug(A, b), alts = [aug(T(A), b), aug(A, b.map(x => -x)), aug(A.map(r => r.map(x => -x)), b)];
   const opts = R.shuffle([ok, ...[...new Set(alts)].filter(x => x !== ok)].slice(0, 4));
@@ -407,7 +408,7 @@ def("m12.si.rouche", (R, S) => {
     if (k === 2) b[2] += rnz(R, -3, 3);
     const ra = rank(A), rb = rank(A.map((r, i) => [...r, b[i]]));
     const kk = ra === rb ? (ra === n ? 0 : 1) : 2;
-    if (kk === k && ra >= 2) break;
+    if (kk === k && ra >= 2 && !T(A).some(c => c.every(x => !x))) break;   // ninguna incógnita falta en todas las ecuaciones
   }
   const ra = rank(A), rb = rank(A.map((r, i) => [...r, b[i]]));
   // los pasos: |A| por Sarrus; si es 0, un menor de orden 2 de las filas 1 y 2 y su orlado con la columna B
@@ -518,10 +519,11 @@ def("m12.si.gauss", (R, S) => {
   }
   // sustitución hacia atrás con los números de la matriz escalonada
   const term = (c, v, val) => `${c === 1 ? "" : c === -1 ? "−" : neg(c)}${v}`;
+  const add = (c, val) => c ? ` ${c < 0 ? "−" : "+"} ${Math.abs(c) === 1 ? "" : `${Math.abs(c)}·`}${pn(val)}` : "";   // + 3·2, − 2 (sin «1·»)
   const z = sol[2], y = sol[1], x = sol[0];
   const sz = `${term(M[2][2], "z")} = ${neg(M[2][3])} → z = ${neg(z)}`;
-  const sy = `${term(M[1][1], "y")}${M[1][2] ? ` ${M[1][2] < 0 ? "−" : "+"} ${Math.abs(M[1][2])}·${pn(z)}` : ""} = ${neg(M[1][3])} → y = ${neg(y)}`;
-  const sx = `${term(M[0][0], "x")}${M[0][1] ? ` ${M[0][1] < 0 ? "−" : "+"} ${Math.abs(M[0][1])}·${pn(y)}` : ""}${M[0][2] ? ` ${M[0][2] < 0 ? "−" : "+"} ${Math.abs(M[0][2])}·${pn(z)}` : ""} = ${neg(M[0][3])} → x = ${neg(x)}`;
+  const sy = `${term(M[1][1], "y")}${add(M[1][2], z)} = ${neg(M[1][3])} → y = ${neg(y)}`;
+  const sx = `${term(M[0][0], "x")}${add(M[0][1], y)}${add(M[0][2], z)} = ${neg(M[0][3])} → x = ${neg(x)}`;
   return { q: S.m12.si_gs_q(sysTex(A, b)), kind: "fields", fields: sol.map((v, j) => ({ label: VARS[j], ans: v })),
     sol: S.m12.si_gs_s(start, steps, sz, sy, sx) };
 });

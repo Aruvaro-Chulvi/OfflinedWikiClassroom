@@ -90,8 +90,8 @@ const T = {
   pb_colores: [["rouge", "rouges"], ["bleue", "bleues"], ["verte", "vertes"], ["jaune", "jaunes"]],
   // m7.pb.frecrel (leçon « Hasard et fréquence »)
   pb_fr: {
-    exps: [["une punaise", "pointe en l’air"], ["un gobelet en plastique", "debout"], ["un bouchon de bouteille", "à l’endroit"], ["une pièce tordue", "sur face"], ["un dé à 4 faces", "sur le 1"], ["une pince à linge", "sur le côté"]],
-    est_q: (obj, n, suc, k) => `On lance ${obj} ${n} fois et ${ilElle(obj)} retombe ${suc} à ${k} reprises. Estime la probabilité qu’${ilElle(obj)} retombe ${suc} (sous forme décimale).`,
+    exps: [["une punaise", "pointe en l’air"], ["un gobelet en plastique", "debout"], ["un bouchon de bouteille", "à l’endroit"], ["une pièce tordue", "sur face"], ["un dé truqué à 4 faces", "sur le 1"], ["une pince à linge", "sur le côté"]],
+    est_q: (obj, n, suc, k) => `On lance ${obj} ${n} fois et, ${k} fois, ${ilElle(obj)} retombe ${suc}. Estime la probabilité qu’${ilElle(obj)} retombe ${suc} (sous forme décimale).`,
     est_s: (k, n, f) => `On estime la probabilité par la fréquence, qui s’en rapproche quand on répète l’expérience un grand nombre de fois : ${k} : ${n} = <b>${f}</b>.`,
     probs: [[[1, 6], "obtenir un 5 avec un dé"], [[1, 2], "obtenir face avec une pièce"], [[1, 4], "tirer un cœur dans un jeu de 52 cartes"], [[1, 3], "que la roue (à 3 secteurs égaux) s’arrête sur le rouge"], [[2, 5], "tirer une boule bleue d’un sac qui contient 2 boules bleues et 3 rouges"], [[3, 10], "gagner un lot à une tombola qui a 3 billets gagnants sur 10"]],
     esp_q: (txt, p, n) => `La probabilité ${/^que /.test(txt) ? "" : /^[aeiouyéh]/i.test(txt) ? "d’" : "de "}${txt} est ${p}. Si on répète l’expérience ${n} fois, combien de fois peut-on s’attendre, à peu près, à ce que cela se produise ?`,

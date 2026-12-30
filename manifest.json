@@ -1,19 +1,54 @@
 {
   "name": "WikiClassroom",
-  "version": "2026-12",
-  "updated": "2026-12-11",
+  "version": "2027-01",
+  "updated": "2026-12-30",
   "languages": [
     {
       "lang": "es",
       "name": "Español",
-      "file": "wikiaula_es_all_2026-12.zim",
-      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2026-12/wikiaula_es_all_2026-12.zim",
-      "size": 13593170,
-      "md5": "637f1ba687b95f65ae5ae735eee3105a",
-      "sha256": "96aa92b112863588ac3494320f0bb6408870cd95088dc562ed67db2d0090f318",
+      "file": "wikiaula_es_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_es_all_2027-01.zim",
+      "size": 13625920,
+      "md5": "63d765108875e8e858e82abc562660b6",
+      "sha256": "b8895f38b3520a695b67f99f84cca5b43f991d31a94e0123c928e7be0f4e143b",
       "title": "Offlined WikiAula",
-      "date": "2026-12-11",
+      "date": "2026-12-30",
       "courses": 19,
+      "lessons": 722,
+      "grades": [
+        1,
+        12
+      ],
+      "subjects": {
+        "math": [
+          1,
+          12
+        ],
+        "physics-chemistry": [
+          8,
+          10
+        ],
+        "physics": [
+          11,
+          12
+        ],
+        "chemistry": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "file": "wikiaula_de_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_de_all_2027-01.zim",
+      "size": 14609255,
+      "md5": "cd92c67d94cb08b62c1661e5823876c9",
+      "sha256": "d2b3f513c4ea4462ab37443877ed66b03c7dfeac74fe09d29855b3214866d9ff",
+      "title": "Offlined WikiAula",
+      "date": "2026-12-30",
+      "courses": 22,
       "lessons": 722,
       "grades": [
         1,
@@ -41,13 +76,13 @@
     {
       "lang": "en",
       "name": "English",
-      "file": "wikiaula_en_all_2026-12.zim",
-      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2026-12/wikiaula_en_all_2026-12.zim",
-      "size": 13390060,
-      "md5": "f10360d76691a27df88c6e5f33dbe2cf",
-      "sha256": "5cd74e09158522e1a6694354acc050304dec53849ce78d60db007b22b9fd529b",
+      "file": "wikiaula_en_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_en_all_2027-01.zim",
+      "size": 13439314,
+      "md5": "c375c609fcf76b617094f4dd041299c8",
+      "sha256": "057504817293ec47b3a9b9252030e38563cb0be71e5ef8c29275d109684dd3d4",
       "title": "Offlined WikiAula",
-      "date": "2026-12-11",
+      "date": "2026-12-30",
       "courses": 19,
       "lessons": 722,
       "grades": [
@@ -76,14 +111,119 @@
     {
       "lang": "fr",
       "name": "Français",
-      "file": "wikiaula_fr_all_2026-12.zim",
-      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2026-12/wikiaula_fr_all_2026-12.zim",
-      "size": 14367286,
-      "md5": "2073666b807886449434415928c951f9",
-      "sha256": "ef13c99a304d7d07f02de96d535ce3a6f1791ac53fef8298633ef10712379783",
+      "file": "wikiaula_fr_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_fr_all_2027-01.zim",
+      "size": 14396343,
+      "md5": "f93319b5a5c8016a3b4c6b60e0624562",
+      "sha256": "e0eb49764987e7c2af88d2be12ccfe449bec0fb11d13eec2119eda48caa9a8fa",
       "title": "Offlined WikiAula",
-      "date": "2026-12-11",
+      "date": "2026-12-30",
       "courses": 19,
+      "lessons": 722,
+      "grades": [
+        1,
+        12
+      ],
+      "subjects": {
+        "math": [
+          1,
+          12
+        ],
+        "physics-chemistry": [
+          8,
+          10
+        ],
+        "physics": [
+          11,
+          12
+        ],
+        "chemistry": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "lang": "hi",
+      "name": "हिन्दी",
+      "file": "wikiaula_hi_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_hi_all_2027-01.zim",
+      "size": 9756218,
+      "md5": "39b9f1d89414b7bcfc740daba7f73ea9",
+      "sha256": "c2b813f1eb061d4edef429fb9062790e90f6ed4cc3748a0049a8194b03f81a53",
+      "title": "Offlined WikiAula",
+      "date": "2026-12-30",
+      "courses": 19,
+      "lessons": 722,
+      "grades": [
+        1,
+        12
+      ],
+      "subjects": {
+        "math": [
+          1,
+          12
+        ],
+        "physics-chemistry": [
+          8,
+          10
+        ],
+        "physics": [
+          11,
+          12
+        ],
+        "chemistry": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "file": "wikiaula_it_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_it_all_2027-01.zim",
+      "size": 13617507,
+      "md5": "e9c6c9df6f112fa8552a71b6b65bbd6a",
+      "sha256": "9e6e299a2eb44f81f28290fba625b9fd8f24b1da0e51b26dda8b7b5e2601f410",
+      "title": "Offlined WikiAula",
+      "date": "2026-12-30",
+      "courses": 22,
+      "lessons": 722,
+      "grades": [
+        1,
+        12
+      ],
+      "subjects": {
+        "math": [
+          1,
+          12
+        ],
+        "physics-chemistry": [
+          8,
+          10
+        ],
+        "physics": [
+          11,
+          12
+        ],
+        "chemistry": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "file": "wikiaula_ru_all_2027-01.zim",
+      "url": "https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_ru_all_2027-01.zim",
+      "size": 41426295,
+      "md5": "3a5f5f702a1c386040d2a3ba7432e135",
+      "sha256": "35299bae74224e3414e8ea2ec1ec541bfb6bfdc0879de2429a06e53783138808",
+      "title": "Offlined WikiAula",
+      "date": "2026-12-30",
+      "courses": 22,
       "lessons": 722,
       "grades": [
         1,

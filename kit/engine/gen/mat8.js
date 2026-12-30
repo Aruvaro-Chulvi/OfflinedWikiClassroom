@@ -8,6 +8,10 @@ const SVG = WA.SVG, C = SVG.C;
 const { rnz, F, gcd, polyHtml, polyText, lin } = WA.MATH;
 const rd = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
 const neg = n => n < 0 ? "−" + Math.abs(n) : String(n);
+// Opcional por idioma (ru): escala del dinero S.m8.km[id]; sin ella, 1 (salida de siempre)
+const KM = (S, id) => (S.m8.km && S.m8.km[id]) || 1;
+// Opcional por idioma (ru): lista de tipos de interés S.m8.ts[id] (misma longitud que la de siempre); sin ella, la del código
+const TS = (S, id, d) => (S.m8.ts && S.m8.ts[id]) || d;
 
 // ── Potencias de exponente negativo ──
 def("m8.potneg", (R, S, H) => {
@@ -56,7 +60,7 @@ def("m8.cientops", (R, S, H) => {
 def("m8.compuesta", (R, S) => {
   const T = S.m8.CP, t = R.r();
   if (t < 0.4) {   // directa + directa: reducción a la unidad
-    const c = R.int(0, 3), u = R.pick([[50, 75, 100, 120, 150], [15, 20, 25, 30, 40], [4, 5, 6, 8, 12], [10, 12, 15, 20]][c]);
+    const c = R.int(0, 3), u = R.pick([[50, 75, 100, 120, 150], [15, 20, 25, 30, 40], [4, 5, 6, 8, 12], [10, 12, 15, 20]][c]) * (c === 2 ? KM(S, "m8.compuesta") : 1);
     let a, d, a2, d2; do { a = R.int(2, 8); d = R.int(2, 10); a2 = R.int(2, 12); d2 = R.int(2, 12); } while (a2 === a || d2 === d);
     return { q: T.dd_q[c](a, d, u * a * d, a2, d2), kind: "int", ans: u * a2 * d2, sol: T.dd_s[c](a, d, u * a * d, a * d, u, a2, d2, u * a2 * d2) };
   }
@@ -79,22 +83,22 @@ def("m8.reparto", (R, S) => {
   const T = S.m8.RP, n = R.int(2, 3), names = R.shuffle(S.m8.NAMES).slice(0, n);
   if (R.r() < 0.4) {   // inverso
     let a; do a = R.shuffle([2, 3, 4, 5, 6]).slice(0, n).sort((x, y) => x - y); while (n === 3 && a.includes(5) && a.includes(6));
-    const L = a.reduce((x, y) => lcm(x, y)), w = a.map(x => L / x), W = w.reduce((x, y) => x + y, 0), u = R.int(2, 20) * (W > 15 ? 5 : 10), Tot = W * u;
+    const L = a.reduce((x, y) => lcm(x, y)), w = a.map(x => L / x), W = w.reduce((x, y) => x + y, 0), u = R.int(2, 20) * (W > 15 ? 5 : 10) * KM(S, "m8.reparto.inv"), Tot = W * u;
     return { q: T.ri_q(Tot, names, a), kind: "fields", fields: names.map((nm, i) => ({ label: nm, ans: w[i] * u })), sol: T.ri_s(a, L, w, W, Tot, u) };
   }
   let p; do p = Array.from({ length: n }, () => R.int(1, 8)); while (new Set(p).size < n);
-  const g = p.reduce((x, y) => gcd(x, y)), q = p.map(x => x / g), sum = q.reduce((x, y) => x + y, 0), u = R.int(3, 40) * (sum > 10 ? 5 : 10), Tot = sum * u;
+  const g = p.reduce((x, y) => gcd(x, y)), q = p.map(x => x / g), sum = q.reduce((x, y) => x + y, 0), u = R.int(3, 40) * (sum > 10 ? 5 : 10) * KM(S, "m8.reparto"), Tot = sum * u;
   return { q: T.rp_q(Tot, names, p), kind: "fields", fields: names.map((nm, i) => ({ label: nm, ans: q[i] * u })), sol: T.rp_s(Tot, p, g, q, sum, u) };
 });
 def("m8.encadenados", (R, S, H) => {
   const P = R.int(20, 400), a = R.pick([10, 20, 25, 30, 40]), b = R.pick([10, 15, 20, 25, 50]), k = R.int(0, 4);
-  const fa = 1 + a / 100, fb = 1 - b / 100, T = S.m8;
+  const fa = 1 + a / 100, fb = 1 - b / 100, T = S.m8, K = KM(S, "m8.encadenados");
   if (k === 0) {   // con enteros (diezmilésimas de euro): solo precios finales exactos en céntimos
     let P2 = P, g = 0;
     while ((P2 * (100 + a) * (100 - b)) % 100 !== 0 && g++ < 100) P2 = R.int(20, 400);
     if ((P2 * (100 + a) * (100 - b)) % 100 !== 0) P2 = 100 * R.int(1, 4);
-    const v = P2 * (100 + a) * (100 - b) / 10000, mid = P2 * (100 + a) / 100, E = WA.MATH.eur(v, H);
-    return { q: T.en_q(P2, a, b), kind: "num", ans: v, tol: 0.001, ansHtml: H.money(v), sol: T.en_s(P2, H.dec(fa), H.dec(fb), WA.MATH.eur(mid, H), E, H.dec((100 + a) * (100 - b) / 10000)) };
+    const v = P2 * (100 + a) * (100 - b) * K / 10000, mid = P2 * (100 + a) * K / 100, E = WA.MATH.eur(v, H);
+    return { q: T.en_q(P2 * K, a, b), kind: "num", ans: v, tol: 0.001, ansHtml: H.money(v), sol: T.en_s(P2 * K, H.dec(fa), H.dec(fb), WA.MATH.eur(mid, H), E, H.dec((100 + a) * (100 - b) / 10000)) };
   }
   if (k === 1) { const t = ((100 + a) * (100 - b) - 10000) / 100; return { q: T.en2_q(a, b), kind: "num", ans: t, tol: 0.001, sol: T.en2_s(H.dec(fa), H.dec(fb), H.dec(rd(fa * fb, 4)), H.dec(t)) }; }
   if (k === 2) {   // dos descuentos seguidos
@@ -109,19 +113,19 @@ def("m8.encadenados", (R, S, H) => {
   for (let g = 0; g < 80; g++) {
     const P0 = R.int(4, 80) * 5, num = P0 * (100 + a) * (100 - b);
     if (num % 100) continue;
-    const v = num / 10000, E = WA.MATH.eur(v, H);
-    return { q: T.en5_q(a, b, E), kind: "num", ans: P0, tol: 0.001, sol: T.en5_s(H.dec(fa), H.dec(fb), H.dec((100 + a) * (100 - b) / 10000), E, P0, WA.MATH.eur(P0 * (100 + a) / 100, H)) };
+    const v = num * K / 10000, E = WA.MATH.eur(v, H);
+    return { q: T.en5_q(a, b, E), kind: "num", ans: P0 * K, tol: 0.001, sol: T.en5_s(H.dec(fa), H.dec(fb), H.dec((100 + a) * (100 - b) / 10000), E, P0 * K, WA.MATH.eur(P0 * (100 + a) * K / 100, H)) };
   }
   return null;
 });
 // Interés simple: el interés (años o meses) o el dato que falta (rédito, tiempo, capital), sustituyendo y resolviendo como en la lección
 def("m8.interes", (R, S, H) => {
-  const T = S.m8, eu = x => WA.MATH.eur(x, H), k = R.r();
-  const C0 = R.int(5, 100) * 100, r = R.pick([1, 1.5, 2, 2.5, 3, 4, 5]), t = R.int(1, 8), I = rd(C0 * r * t / 100), A = rd(C0 * r / 100);
+  const T = S.m8, eu = x => WA.MATH.eur(x, H), k = R.r(), K = KM(S, "m8.interes");
+  const C0 = R.int(5, 100) * 100 * K, r = R.pick(TS(S, "m8.interes.r", [1, 1.5, 2, 2.5, 3, 4, 5])), t = R.int(1, 8), I = rd(C0 * r * t / 100), A = rd(C0 * r / 100);
   if (k < 0.35) return { q: T.is_q(H.n(C0), H.dec(r), t), kind: "num", ans: I, tol: 0.011, ansHtml: H.money(I), sol: T.is_s(H.n(C0), H.dec(r), t, eu(I)) };
   if (k < 0.55) {   // tiempo en meses: se pasa a años
     for (let g = 0; g < 60; g++) {
-      const C = R.int(6, 120) * 100, rr = R.pick([1, 2, 2.5, 3, 4, 5, 6]), m = R.pick([2, 3, 4, 5, 6, 8, 9, 10, 15, 18]), cents = C * rr * m / 12;   // interés en céntimos
+      const C = R.int(6, 120) * 100 * K, rr = R.pick(TS(S, "m8.interes.rm", [1, 2, 2.5, 3, 4, 5, 6])), m = R.pick([2, 3, 4, 5, 6, 8, 9, 10, 15, 18]), cents = C * rr * m / 12;   // interés en céntimos
       if (Math.abs(cents - Math.round(cents)) > 1e-9) continue;
       return { q: T.ism_q(H.n(C), H.dec(rr), m), kind: "num", ans: cents / 100, tol: 0.011, ansHtml: H.money(cents / 100), sol: T.ism_s(H.n(C), H.dec(rr), m, eu(C * rr / 100), eu(cents / 100)) };
     }
@@ -413,7 +417,7 @@ def("m8.lineal", (R, S, H) => {
     return { q: big ? T.inc_q : T.inc2_q, kind: "choice", opts: eqs, correct: j, shuffle: false, sol: T.inc_s(ms.map(x => `|${H.dec(x)}| = ${H.dec(Math.abs(x))}`).join("; "), eqs[j], big) };
   }
   const m = R.pick([2, 3, 4, 5, 1.5, 2.5]), n = R.r() < 0.5 ? 0 : rnz(R, -4, 4), xs = R.shuffle([1, 2, 3, 4, 5, 6, 8, 10]).slice(0, 3).sort((a, b) => a - b), ys = xs.map(x => m * x + n);
-  const quots = xs.map((x, i) => `${H.dec(ys[i])} ${WA.H.div} ${x} = ${H.dec(Math.round(ys[i] / x * 1000) / 1000)}${Number.isInteger(ys[i] * 1000 / x) ? "" : "…"}`).join("; ");
+  const quots = xs.map((x, i) => `${H.dec(ys[i])} ${WA.H.div} ${x} ${Number.isInteger(ys[i] * 1000 / x) ? "=" : "≈"} ${H.dec(Math.round(ys[i] / x * 1000) / 1000)}`).join("; ");
   return { q: T.es_q(xs.join("; "), ys.map(y => H.dec(y)).join("; ")), kind: "choice", opts: T.sino, correct: n === 0 ? 0 : 1, shuffle: false, sol: T.es_s(quots, n === 0, eqm(m)) };
 });
 
@@ -489,8 +493,8 @@ def("m8.inecuacion", (R, S, H) => {
     const t = R.int(0, 3);
     if (t === 0) { const F0 = R.pick([100, 150, 200, 250]), p = R.pick([8, 10, 12, 15, 20]), xm = R.int(10, 40), B = F0 + p * xm + R.int(0, p - 1) - (R.r() < 0.5 ? 0 : 0); const B2 = Math.round(B / 10) * 10, ans = Math.floor((B2 - F0) / p); return { q: T.sala_q(F0, p, B2), kind: "int", ans, sol: T.sala_s(F0, p, B2, cot(B2 - F0, p, H), ans) }; }
     if (t === 1) { const m0 = R.int(60, 95), w = R.pick([20, 25, 30, 35, 40]), M = R.pick([450, 600, 630, 800, 1000]), ans = Math.floor((M - m0) / w); return { q: T.asc_q(M, m0, w), kind: "int", ans, sol: T.asc_s(m0, w, M, cot(M - m0, w, H), ans) }; }
-    if (t === 2) { const b = R.int(5, 12), p = R.pick([1.5, 2, 2.5, 3]), B = R.int(b + 3 * p, b + 12 * p), ans = Math.floor((B - b) / p); const eu = x => WA.MATH.eur(x, H); return { q: T.movil_q(eu(b), eu(p), eu(B)), kind: "int", ans, sol: T.movil_s(eu(b), eu(p), eu(B), eu(B - b), cot(B - b, p, H), ans) }; }
-    const s0 = R.int(0, 10) * 5, a = R.pick([5, 6, 8, 10, 12, 15, 20]), G0 = R.int(8, 30) * 10, ans = Math.ceil((G0 - s0) / a);
+    if (t === 2) { const b = R.int(5, 12), p = R.pick([1.5, 2, 2.5, 3]), B = R.int(b + 3 * p, b + 12 * p), ans = Math.floor((B - b) / p), K = KM(S, "m8.inecuacion.movil"); const eu = x => WA.MATH.eur(x * K, H); return { q: T.movil_q(eu(b), eu(p), eu(B)), kind: "int", ans, sol: T.movil_s(eu(b), eu(p), eu(B), eu(B - b), cot(B - b, p, H), ans) }; }
+    const s0 = R.int(0, 10) * 5 || 5, a = R.pick([5, 6, 8, 10, 12, 15, 20]), G0 = R.int(8, 30) * 10, ans = Math.ceil((G0 - s0) / a);
     if (G0 <= s0) return null;
     return { q: T.ahorro_q(s0, a, G0), kind: "int", ans, sol: T.ahorro_s(s0, a, G0, G0 - s0, cot(G0 - s0, a, H), ans) };
   }
@@ -656,7 +660,7 @@ def("m8.frprob", (R, S) => {
       const ctx = R.int(0, 1), lo = ctx ? 60 : 30, hi = ctx ? 600 : 400;
       const ks = []; for (let j = 1; Q[1] * j <= hi; j++) if (Q[1] * j >= lo) ks.push(j);
       if (!ks.length) continue;
-      const j = R.pick(ks), Tot = Q[1] * j, Rest = Q[0] * j;
+      const K = ctx ? 1 : KM(S, "m8.frprob"), j = R.pick(ks) * K, Tot = Q[1] * j, Rest = Q[0] * j;
       return { q: T.total_q[ctx](nm, ft(A), ft(Cc), Rest), kind: "int", ans: Tot,
         sol: steps.concat(T.total_s(ft(Q), Rest, Q[0], Q[1], j, Tot, ctx)).join(" ") };
     }
@@ -771,10 +775,11 @@ def("m8.pcvar", (R, S, H) => {
     }
     return null;
   }
-  const big = R.r() < 0.3, [obj, u, As, cts] = R.pick(T.ctx);
+  const big = R.r() < 0.3, [obj, u, As, cts, lim] = R.pick((big && T.big) || T.ctx);   // big y lim: solo hi (cambios creíbles)
   for (let g = 0; g < 80; g++) {
     const A = R.pick(As);
     const p = big ? R.pick([120, 150, 200, 250, 300]) : R.pick([-60, -45, -40, -30, -25, -20, -15, -12, -10, -5, 5, 8, 10, 15, 20, 25, 30, 40, 60, 75, 90]);
+    if (lim && !big && (p < lim[0] || p > lim[1])) continue;
     const B = A * (100 + p) / 100;
     if (!Number.isInteger(cts ? Math.round(B * 1e6) / 1e4 : B) || B <= 0) continue;
     const i = B / A;
@@ -786,13 +791,15 @@ def("m8.pcvar", (R, S, H) => {
 
 // ── Consumo responsable: precio por unidad, ofertas, plazos y tarifas ──
 def("m8.consumo", (R, S, H) => {
-  const T = S.m8.CO, eu = x => WA.MATH.eur(x, H, true), v = R.int(0, 3);
+  const T = S.m8.CO, K = KM(S, "m8.consumo"), eu = x => WA.MATH.eur(x, H, K === 1), v = R.int(0, 3);
   if (v === 0) {   // dos formatos: ¿cuál sale más barato por kilo o litro?
-    const [prod, U, sub] = R.pick(T.prods), sz = R.shuffle([250, 500, 750, 1000, 1500, 2000]).slice(0, 2).sort((x, y) => y - x);
-    let k1, k2; do { k1 = 20 * R.int(15, 90); k2 = 20 * R.int(15, 90); } while (Math.abs(k1 - k2) < 40);   // céntimos por kilo (o litro)
+    const [prod, U, sub, rg] = R.pick(T.prods), sz = R.shuffle([250, 500, 750, 1000, 1500, 2000]).slice(0, 2).sort((x, y) => y - x);
+    let k1, k2; const [r0, r1] = rg || [15, 90];   // rg: solo hi (precios del producto y como mucho un 35 % de diferencia)
+    do { k1 = 20 * R.int(r0, r1); k2 = 20 * R.int(r0, r1); } while (Math.abs(k1 - k2) < 40 || (rg && Math.max(k1, k2) > 1.35 * Math.min(k1, k2)));   // céntimos por kilo (o litro)
+    k1 *= K; k2 *= K;   // ru: ×100 (rublos enteros)
     const p1 = k1 * sz[0] / 1000, p2 = k2 * sz[1] / 1000, best = Math.min(k1, k2) / 100;   // precios en céntimos exactos
     const s = x => x >= 1000 ? `${H.dec(x / 1000)} ${U}` : `${x} ${sub}`;
-    return { q: T.pu_q(prod, s(sz[0]), eu(p1 / 100), s(sz[1]), eu(p2 / 100), U), kind: "num", ans: best, tol: 0.001, ansHtml: H.money(best, true) + "/" + U,
+    return { q: T.pu_q(prod, s(sz[0]), eu(p1 / 100), s(sz[1]), eu(p2 / 100), U), kind: "num", ans: best, tol: 0.001, ansHtml: H.money(best, K === 1),
       sol: T.pu_s([[eu(p1 / 100), H.dec(sz[0] / 1000), eu(k1 / 100)], [eu(p2 / 100), H.dec(sz[1] / 1000), eu(k2 / 100)]], U, k1 < k2 ? s(sz[0]) : s(sz[1]), eu(best)) };
   }
   if (v === 1) {   // ¿a qué descuento equivale la oferta?
@@ -924,7 +931,7 @@ const tm = (c, v, first) => first ? kv(c, v) : (c < 0 ? " − " : " + ") + kv(Ma
 const nm = (c, first) => first ? neg(c) : (c < 0 ? " − " : " + ") + Math.abs(c);
 const cdot = (c, val) => c === -1 && val === 0 ? "0" : (c === 1 ? "" : c === -1 ? "−" : `${neg(c)} · `) + pz(val);   // 3 · (−2); −x con x = 0 → «0», no «−0»
 const subLin = (M, N, val) => M === 0 ? neg(N) : cdot(M, val) + (N ? (N < 0 ? ` − ${-N}` : ` + ${N}`) : "");
-const chk = (E, X, T) => T.comp + " " + E.map(([a, b, e]) => `${cdot(a, X[0])} ${b < 0 ? "−" : "+"} ${cdot(Math.abs(b), X[1])} = ${neg(a * X[0] + b * X[1])} ✓`).join("; ") + ".";
+const chk = (E, X, T) => WA.H.end(T.comp + " " + E.map(([a, b, e]) => `${cdot(a, X[0])} ${b < 0 ? "−" : "+"} ${cdot(Math.abs(b), X[1])} = ${neg(a * X[0] + b * X[1])} ✓`).join("; "));
 const solveLin = (A, B, v) => A === 1 ? `${v} = ${neg(B)}` : `${kv(A, v)} = ${neg(B)} → ${v} = ${neg(B)} ${WA.H.div} ${pz(A)} = ${neg(B / A)}`;
 function susSol(E, k, u, X, T) {
   const w = 1 - u, o = 1 - k, s = E[k][u], cw = E[k][w], r = E[k][2], M = -s * cw, N = s * r;
@@ -933,7 +940,7 @@ function susSol(E, k, u, X, T) {
   const sub = (u === 0 ? partU + (cw2 < 0 ? " − " + kv(-cw2, VN[w]) : " + " + partW) : partW + (cu2 < 0 ? " − " + partU.replace(/^−/, "") : " + " + partU)) + ` = ${neg(r2)}`;
   const ex = (u === 0 ? [[cu2 * M, 1], [cu2 * N, 0], [cw2, 1]] : [[cw2, 1], [cu2 * M, 1], [cu2 * N, 0]]).filter(([c]) => c);
   const exp = ex.map(([c, isV], i) => isV ? tm(c, VN[w], i === 0) : nm(c, i === 0)).join("") + ` = ${neg(r2)}`;
-  return `${T.desp(VN[u], k, s)} ${VN[u]} = ${exprU}. ${T.sust(o)} ${sub} → ${exp} → ${solveLin(A, B, VN[w])}. ${T.vuelve} ${VN[u]} = ${subLin(M, N, X[w])} = ${neg(X[u])}. ${chk(E, X, T)}`;
+  return WA.H.join([`${T.desp(VN[u], k, s)} ${VN[u]} = ${exprU}`, `${T.sust(o)} ${sub} → ${exp} → ${solveLin(A, B, VN[w])}`, `${T.vuelve} ${VN[u]} = ${subLin(M, N, X[w])} = ${neg(X[u])}`, chk(E, X, T)]);
 }
 function redSol(E, X, T) {
   const v = Math.abs(E[0][0]) === Math.abs(E[1][0]) ? 0 : 1, w = 1 - v;   // v: la incógnita que se elimina
@@ -944,17 +951,18 @@ function redSol(E, X, T) {
   const same = Math.sign(F1[v]) === Math.sign(F2[v]), sg = same ? -1 : 1, A = F1[w] + sg * F2[w], B = F1[2] + sg * F2[2];
   const pair = (c1, c2, vv) => same ? `(${kv(c1, vv)} − ${c2 < 0 ? `(${kv(c2, vv)})` : kv(c2, vv)})` : `(${kv(c1, vv)} ${c2 < 0 ? "−" : "+"} ${kv(Math.abs(c2), vv)})`;
   const cons = same ? `${neg(F1[2])} − ${pz(F2[2])}` : `${neg(F1[2])} ${F2[2] < 0 ? "−" : "+"} ${Math.abs(F2[2])}`;
-  out.push(`${same ? T.resta : T.suma} ${pair(F1[0], F2[0], "x")} + ${pair(F1[1], F2[1], "y")} = ${cons}, ${T.esdecir} ${solveLin(A, B, VN[w])}.`);
+  out.push(WA.H.end(`${same ? T.resta : T.suma} ${pair(F1[0], F2[0], "x")} + ${pair(F1[1], F2[1], "y")} = ${cons}, ${T.esdecir} ${solveLin(A, B, VN[w])}`));
   const cv = E[0][v], cw0 = E[0][w], rest = E[0][2] - cw0 * X[w];
   const subst = w === 0 ? `${cdot(cw0, X[0])}${tm(cv, "y", false)}` : `${kv(cv, "x")} ${cw0 < 0 ? "−" : "+"} ${cdot(Math.abs(cw0), X[1])}`;
-  out.push(`${T.en1} ${subst} = ${neg(E[0][2])} → ${kv(cv, VN[v])} = ${neg(E[0][2])} ${cw0 * X[w] < 0 ? "+" : "−"} ${Math.abs(cw0 * X[w])} = ${neg(rest)}${cv === 1 ? "" : ` → ${VN[v]} = ${neg(rest)} ${WA.H.div} ${pz(cv)} = ${neg(X[v])}`}.`);
+  out.push(WA.H.end(`${T.en1} ${subst} = ${neg(E[0][2])} → ${kv(cv, VN[v])} = ${neg(E[0][2])} ${cw0 * X[w] < 0 ? "+" : "−"} ${Math.abs(cw0 * X[w])} = ${neg(rest)}${cv === 1 ? "" : ` → ${VN[v]} = ${neg(rest)} ${WA.H.div} ${pz(cv)} = ${neg(X[v])}`}`));
   out.push(chk(E, X, T));
   return out.join(" ");
 }
 function iguSol(E, X, T, ya) {
   const MN = E.map(([a, b, e]) => [-a / b, e / b]);   // y = Mx + N (b = ±1)
   const [[M1, N1], [M2, N2]] = MN, A = M1 - M2, B = N2 - N1;
-  return `${ya ? T.ya : T.desp2} y = ${lin(M1, N1)}; y = ${lin(M2, N2)}. ${T.iguala} ${lin(M1, N1)} = ${lin(M2, N2)} → ${solveLin(A, B, "x")}. ${T.en1y} y = ${subLin(M1, N1, X[0])} = ${neg(X[1])}. ${ya ? `${T.comp} ${MN.map(([M, N]) => `${subLin(M, N, X[0])} = ${neg(X[1])} ✓`).join("; ")}.` : chk(E, X, T)}`;
+  return WA.H.join([`${ya ? T.ya : T.desp2} y = ${lin(M1, N1)}; y = ${lin(M2, N2)}`, `${T.iguala} ${lin(M1, N1)} = ${lin(M2, N2)} → ${solveLin(A, B, "x")}`, `${T.en1y} y = ${[...new Set([subLin(M1, N1, X[0]), neg(X[1])])].join(" = ")}`,
+    ya ? WA.H.end(`${T.comp} ${MN.map(([M, N]) => `${subLin(M, N, X[0])} = ${neg(X[1])} ✓`).join("; ")}`) : chk(E, X, T)]);
 }
 const sisGen = (R, need) => {   // sistema con solución entera y determinante no nulo
   for (let k = 0; k < 400; k++) {
@@ -1144,7 +1152,7 @@ def("m8.afin", (R, S, H) => {
   const f = x => n + m * x, E = `y = ${lin(m, n)}`.replace(/(\d)\.(\d)/g, "$1" + WA.H.ds + "$2");
   if (v === 0) {
     const wrong = [`y = ${lin(n, m)}`, `y = ${lin(-m, n)}`, `y = ${lin(m, -n)}`].map(s => s.replace(/(\d)\.(\d)/g, "$1" + WA.H.ds + "$2")), opts = R.shuffle([E, ...wrong.filter(w => w !== E)]).slice(0, 4);
-    return { q: T.f_q(ctx, H.dec(n), H.dec(Math.abs(m))), kind: "choice", opts, correct: opts.indexOf(E), sol: T.f_s(ctx, H.dec(n), H.dec(m), E) };
+    return { q: T.f_q(ctx, H.dec(n), H.dec(Math.abs(m))) + (T.f0_q ? " " + T.f0_q : ""), kind: "choice", opts, correct: opts.indexOf(E), sol: T.f_s(ctx, H.dec(n), H.dec(m), E) };
   }
   if (v === 1) { const x = R.int(2, 12), y = rd(f(x), 2); if (y < 0) return null; return { q: T.f_q(ctx, H.dec(n), H.dec(Math.abs(m))) + " " + T.y_q(ctx, x), kind: "num", ans: y, tol: 0.001, sol: T.y_s(E, x, H.dec(m), H.dec(n), H.dec(y), ctx) }; }
   const x = R.int(2, 12), y = rd(f(x), 2); if (y < 0) return null;

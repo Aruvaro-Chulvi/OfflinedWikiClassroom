@@ -1,0 +1,212 @@
+# Offlined WikiAula — allgemeine Texte des ZIM auf Deutsch (de-DE).
+# (Die Texte der Oberfläche, die der Motor benutzt, stehen in engine/i18n/de.js)
+# Übersetzt aus content/es/site.yaml: gleiche Schlüssel, gleicher Aufbau. Typografie: „…“, Gedankenstrich –,
+# U+00A0 zwischen Zahl und Einheit und in «z. B.» (traduccion/de/ENCARGO_DE.md, §2).
+
+zim:
+  title: Offlined WikiAula
+  description: Interaktive Kurse von der Grundschule bis zur Oberstufe, offline
+  long_description: |
+    Offlined WikiAula ist ein freies Klassenzimmer: vollständige Kurse für die
+    Grundschule, die Sekundarstufe I und die Oberstufe (Klasse 1 bis 12) mit
+    Lektionen im Stil einer Enzyklopädie und interaktiven Aufgaben, die jedes Mal
+    anders sind. Jede Lektion hat ihre eigene Lernstufe; dazu kommen Kapiteltests,
+    Wiederholungen in wachsenden Abständen, Erfahrungspunkte, Serien und Erfolge.
+    Läuft in jedem Kiwix-Reader; in Offlined wird der Fortschritt für jede Person
+    einzeln gespeichert, und Michael Knowledge, die KI von Offlined, hilft bei den
+    Aufgaben.
+  creator: Offlined
+  publisher: Offlined
+  tags: _category:other;education;mathematics;_pictures:yes;_videos:no;_details:yes;_ftindex:yes
+  source: https://www.offlined.org/
+  license: CC BY-SA 4.0
+
+pages_titles:
+  home: Startseite
+  review: Wiederholung
+  progress: Mein Fortschritt
+  about: Über Offlined WikiAula
+
+# Fächer im ZIM (Ordner von content/de, gleiche Namen wie in content/es). Nur Kurse, die schon übersetzt sind
+# (mit curso.yaml oder curso.<teil>.yaml in content/de), werden gebaut. «fisica-quimica» (Klasse 8–10) erscheint
+# als zwei Fächer: curso.fisica.yaml (Physik) und curso.quimica.yaml (Chemie), wie im Russischen.
+asignaturas_activas: [matematicas, fisica-quimica, fisica, quimica]
+
+# Lektionen, deren Abbildungen die Bildunterschrift OBEN haben, als Titel: Liste von id oder «todas» (alle).
+pies_en_figura: todas
+
+# Schulstufen (Stufe N = Klasse N; das Abitur liegt je nach Land in Klasse 12 oder 13)
+etapas:
+  - nombre: Grundschule
+    desde: 1
+    hasta: 4
+    curso: "Klasse {g}"
+  - nombre: Sekundarstufe I
+    desde: 5
+    hasta: 10
+    curso: "Klasse {g}"
+  - nombre: Oberstufe
+    desde: 11
+    hasta: 12
+    curso: "Klasse {g}"
+
+# Zusatz hinter einem Titel, der in mehreren Kursen vorkommt («Brüche (Klasse 5)»), und auf der Startseite
+etiqueta_grado: "Klasse {g}"
+
+# Überschriften, die allein nichts über eine Abbildung sagen (build.py ergänzt den Titel der Lektion)
+encabezados_genericos: [definition, definitionen, die methode, methode, das verfahren, verfahren, die formel, formel,
+  anwendungen, anwendung, beispiel, beispiele, gelöste beispiele, durchgerechnete beispiele, die idee, idee, die grundidee,
+  grundidee, eigenschaften, vorgehen, so geht es, so geht’s, so wird es gemacht, schritt für schritt, die vier schritte,
+  im alltag, im täglichen leben, wozu braucht man das, "wozu braucht man das?", wozu dient das, "wozu dient das?",
+  wofür ist das gut, "wofür ist das gut?", wiederholung, zusammenfassung, das wichtigste]
+# Anfang eines Kastentitels «::: ejemplo», der nichts sagt («Beispiel: …», «Gelöstes Beispiel: …»), als regulärer Ausdruck
+prefijo_ejemplo: '^(?:(?:Gelöstes|Durchgerechnetes)\s+Beispiel|Beispiel|Beispielaufgabe|Musteraufgabe)(?:\s+\d+)?\s*[:.—–-]?\s*'
+# Feste Fragen, deren Antworten ihre Reihenfolge behalten: Ja/Nein, Richtig/Falsch oder «Keine», «Alle»…
+orden_opciones:
+  si_no: [ja, nein, richtig, falsch, wahr, stimmt, stimmt nicht]
+  primeras: [keine, keiner, keines, keins, alle, alles, beide, beides, die beiden, weder, kommt darauf an, das kommt darauf an,
+    es kommt darauf an, es hängt davon ab, das hängt davon ab, man kann nicht, das kann man nicht, unmöglich, es gibt keine, es gibt keinen, es gibt kein]
+
+# Texte, die nur build.py benutzt
+ui_build:
+  course: Kurs
+  stage: Schulstufe
+  unit: Kapitel
+  lesson: Lektion
+  time: Dauer
+  minutes: "etwa {n} Minuten"
+  needs: Das solltest du schon können
+  mastery: Deine Lernstufe
+  seeAnswer: Antwort ansehen
+  seeSolution: Lösung ansehen
+  figure: Abbildung
+  tryIt: Probier es selbst
+  summary: Das Wichtigste
+  worked: Durchgerechnete Beispielaufgaben
+  seeAlso: Siehe auch
+  inWikipedia: in der Wikipedia
+  contents: Inhalt
+  siteSub: Eine Seite von Offlined WikiAula, dem freien Klassenzimmer
+  subject: Fach
+  kind: Art
+  extension: Vertiefung
+  extNote: "**Lektion zur Vertiefung.** Sie geht über den Grundstoff hinaus: Du kannst sie überspringen, ohne den Faden zu verlieren, oder sie durcharbeiten, wenn du mehr wissen möchtest."
+  grade: Klasse
+  units: Kapitel
+  lessons: Lektionen
+  path: Dein Weg
+  subjectStats: "{u} Kapitel · {l} Lektionen"
+  photo: Foto
+  photos: Fotos
+  commons: Wikimedia Commons
+  # Kurse der Community (build.py --curso=…)
+  communityBar: WikiAula · Community
+  communitySub: Ein Kurs der WikiAula-Community
+  communityAbout: Über diesen Kurs
+  communityAuthor: Autorin oder Autor
+  communityLicense: Lizenz
+  communitySources: Quellen
+  communityBy: "**Kurs der WikiAula-Community**, geschrieben von {autor} und vor der Veröffentlichung geprüft. Hast du einen Fehler gefunden oder etwas, das hier nicht stehen sollte? [Sag uns Bescheid](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/issues/new?template=community-report.yml)."
+  communityShare: "Möchtest du deinen eigenen Kurs veröffentlichen? Wie das geht, steht bei [WikiClassroom](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/blob/main/CONTRIBUTING.md)."
+  photoCredits: Bildnachweise
+  photoCreditsIntro: |
+    Viele Illustrationen sind aus freien Fotos von Wikimedia Commons entstanden, die in
+    Aquarelle umgewandelt wurden. Hier stehen ihre Urheberinnen und Urheber und ihre
+    Lizenzen (gemeinfrei, CC0, CC BY oder CC BY-SA). Illustrationen, die auf einem Foto
+    unter CC BY-SA beruhen, werden unter derselben Lizenz weitergegeben.
+
+portada:
+  lema: Mathematik, Physik und Chemie in deinem Tempo, offline und kostenlos. Von Klasse 1 bis Klasse 12.
+  que_es_titulo: Was ist Offlined WikiAula?
+  que_es: |
+    **Offlined WikiAula** ist ein ganzes Klassenzimmer, das in eine einzige Datei passt und **ohne
+    Internet** funktioniert. Es enthält **Mathematik von Klasse 1 bis 12** sowie **Physik und Chemie
+    von Klasse 8 bis 12**, geschrieben wie Artikel einer Enzyklopädie: mit klaren Erklärungen, Schritt
+    für Schritt gelösten Beispielen, Illustrationen und Links zur Wikipedia, wenn du mehr wissen willst.
+    Nach jeder Lektion gibt es Aufgaben, die **jedes Mal anders sind**. So kannst du üben, ohne
+    Antworten auswendig zu lernen.
+  rasgos:
+    - icono: wifi-off
+      titulo: Offline und kostenlos
+      texto: Alles steckt in der Datei. Du brauchst weder Internet noch ein Konto, es gibt keine Werbung, und du darfst sie kopieren und weitergeben.
+    - icono: book
+      titulo: Von der Grundschule bis zur Oberstufe
+      texto: Hunderte Lektionen in Mathematik, Physik und Chemie, nach Klassen geordnet, mit Zeichnungen, Formeln und Schritt für Schritt gelösten Beispielen.
+    - icono: target
+      titulo: Aufgaben, die sich ändern
+      texto: Jede Übung stellt neue Aufgaben zusammen und zeigt dir bei einem Fehler den Lösungsweg Schritt für Schritt. Am Ende jedes Kapitels wartet ein Test mit Medaille.
+    - icono: lock
+      titulo: Dein Fortschritt gehört dir
+      texto: Deine Stufe, deine Serien und deine Wiederholungen werden nur auf deinem Gerät gespeichert. Niemand sonst sieht sie, und sie werden nirgendwohin geschickt.
+  como_titulo: So lernst du
+  pasos:
+    - titulo: Lies die Lektion
+      texto: Für jede Lektion brauchst du 20 bis 60 Minuten. Sie beginnt mit einer einfachen Idee und führt sie mit Beispielen, Zeichnungen und kleinen Aufgaben weiter, an denen du merkst, ob du alles verstanden hast.
+    - titulo: Übe
+      texto: Acht Aufgaben pro Übung, jedes Mal andere. Wenn etwas nicht stimmt, siehst du, warum, und wie man es löst. Jede richtige Antwort bringt Erfahrungspunkte (XP).
+    - titulo: Steig auf
+      texto: "Jede Lektion hat vier Stufen: Ausprobiert, Vertraut (50 %), Sicher (80 %) und Gemeistert. Zum Meistern musst du es auch an einem anderen Tag schaffen – so bleibt das Gelernte im Kopf."
+    - titulo: Wiederhole und gewinne Medaillen
+      texto: Lektionen, die du schon kannst, tauchen nach ein paar Tagen auf der Seite „Wiederholung“ wieder auf, genau dann, wenn man anfängt, sie zu vergessen. Bestehe den Test jedes Kapitels und gewinne seine Medaille.
+  cursos: Kurse
+  cursos_intro: "Wähle die Schulstufe und dann deine Klasse. Jede Karte ist ein Fach; der Balken zeigt, wie viele Lektionen du schon gemeistert hast."
+  familias_titulo: Für Familien und Lehrkräfte
+  familias: |
+    - **Zu Hause**: Die Jüngsten lesen die Lektionen am besten zusammen mit einem Erwachsenen und machen
+      die kleinen Experimente, die dort vorgeschlagen werden. Ab Klasse 3 oder 4 kommen sie allein voran.
+    - **Im Unterricht**: Jede Lektion eignet sich als Leitfaden für die Stunde und ihre Übung als Hausaufgabe.
+      Die Seite [[Mein Fortschritt]] fasst zusammen, wie weit jedes Kind auf seinem Gerät ist, und dort lässt
+      sich auch eine Kopie speichern.
+    - **Freie Inhalte**: Die Texte stehen unter der Lizenz CC BY-SA 4.0, und die Fotos stammen von
+      Wikimedia Commons, mit Urheberangabe und Lizenz am Bild (siehe [[Über Offlined WikiAula]]). Du darfst
+      sie kopieren, anpassen und weitergeben, wenn du die Quelle nennst.
+
+offlined: >-
+  **Am meisten hast du von Offlined WikiAula in [Offlined](https://www.offlined.org/)**, der App für
+  Wissen ohne Internet: Dort wird dein Fortschritt in deinem Profil gespeichert (jede Person im Haushalt
+  hat ihr eigenes), jede Lektion ist eine Karte in *Mein WikiAlbum*, und Michael Knowledge, die KI von
+  Offlined, erklärt dir die Aufgaben, die dir nicht gelingen, ohne die Lösung zu verraten.
+
+textos:
+  review: |
+    Was man nur einmal übt, vergisst man wieder. Hier tauchen die Lektionen, die du schon geübt
+    hast, in immer größeren Abständen wieder auf: am nächsten Tag, nach drei Tagen, nach einer
+    Woche … Gelingt dir eine Lektion, dauert es bis zur nächsten Wiederholung länger; gelingt sie
+    dir nicht, kommt sie bald wieder.
+  progress: |
+    Deine Erfahrung, deine Serie, deine Kurse und deine Erfolge.
+  about: |
+    **Offlined WikiAula** ist ein freies Bildungsprojekt: Kurse für die Grundschule, die
+    Sekundarstufe I und die Oberstufe, geschrieben zum Lernen ohne Internetverbindung.
+
+    ## Inhalt
+
+    Die Lektionen sind eigenständige Texte und folgen den üblichen Inhalten jeder Klassenstufe in
+    Europa und Amerika (internationale Stufen 1 bis 12). In welcher Klasse ein Thema drankommt,
+    ist je nach Land und Schulart verschieden. Die Aufgaben entstehen erst beim Üben und
+    wiederholen sich deshalb nie ganz genau. Wenn du mehr wissen willst, folge den Links zur
+    Wikipedia in jeder Lektion.
+
+    ## Dein Fortschritt
+
+    In einem Kiwix-Reader wird dein Fortschritt im Browser oder in der App gespeichert, die du
+    benutzt. Wenn du das Gerät wechselst oder die Browserdaten löschst, geht er verloren: Speichere
+    mit den Schaltflächen auf der Seite [[Mein Fortschritt]] eine Kopie, die du später wieder laden
+    kannst. In Offlined wird er in deinem Benutzerprofil gespeichert.
+
+    ## Lizenz
+
+    Die Texte, Aufgaben und Bilder von Offlined WikiAula stehen unter der Lizenz
+    [Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
+    Du darfst sie kopieren, anpassen und weitergeben, auch zu kommerziellen Zwecken, wenn du
+    Offlined WikiAula nennst und deine Änderungen unter derselben Lizenz weitergibst.
+    Offlined WikiAula gehört weder zur Wikimedia Foundation noch zur Wikipedia.
+
+    Die Formeln werden mit [KaTeX](https://katex.org/) dargestellt (MIT-Lizenz,
+    © Khan Academy und Mitwirkende), das mit seiner Lizenz in dieser Datei enthalten ist
+    (`_aula/katex/LICENSE.txt`).
+
+pie: >-
+  Die Texte von Offlined WikiAula stehen unter der Lizenz
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
+  Ein Projekt von [Offlined](https://www.offlined.org/) · [[Über Offlined WikiAula]]

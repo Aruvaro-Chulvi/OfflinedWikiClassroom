@@ -20,4 +20,4 @@ The tools print their messages in Spanish, the project's working language.
 This folder is a copy of the original in the Offlined project; changes to it are made there and copied here,
 so please don't send pull requests that change `kit/` together with a course.
 
-Licence: MIT ([LICENSE](LICENSE)); KaTeX (MIT) and the Patrick Hand fonts (OFL) keep their own.
+Licence: MIT ([LICENSE](LICENSE)); KaTeX (MIT) and the Patrick Hand, Kalam and Pangolin fonts (OFL) keep their own.

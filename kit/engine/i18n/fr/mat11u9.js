@@ -19,14 +19,17 @@ const T = {
   li_dir_s: (a, v) => `La fonction est continue en x = ${a}: il suffit de remplacer. La limite vaut <b>${v}</b>.`,
   li_dir_p: (a, sub, vals, v) => `Les fonctions polynômes sont continues: il suffit de remplacer x par ${a}. ${sub} = ${vals} = <b>${v}</b>.`,
   li_dir_f: (a, den, e, v) => `Le dénominateur vaut ${den} ≠ 0 en x = ${a}: la fonction y est continue et il suffit de remplacer. ${e} = <b>${v}</b>.`,
-  li_inf_m: d => ` (Quand x → −∞, attention au signe: x à la puissance ${d === 1 ? "1" : d} ${d % 2 ? "est négatif" : "est positif"}.)`,
+  li_inf_m: d => d % 2 ? "" : ` (Quand x → −∞, attention au signe: x à la puissance ${d === 1 ? "1" : d} ${d % 2 ? "est négatif" : "est positif"}.)`,
   li_inf_q: l => `Calculer <b>${l}</b>.`,
-  li_inf_s: (k, p, q, r) => `Forme indéterminée ∞/∞: on compare les degrés (${p} au numérateur, ${q} au dénominateur). ` + [
-    `Même degré: la limite est le quotient des coefficients dominants, <b>${r}</b>.`,
-    "Le dénominateur est de plus grand degré: la limite est <b>0</b>.",
-    "Le numérateur est de plus grand degré et les coefficients dominants ont le même signe: <b>+∞</b>.",
-    "Le numérateur est de plus grand degré et les coefficients dominants sont de signes contraires: <b>−∞</b>.",
-  ][k],
+  li_inf_s: (k, p, q, r) => {
+    // con x → −∞ y diferencia de grados impar el signo cambia (se ve en r, el cociente de los coeficientes)
+    const same = !String(r).replace(/<[^>]*>/g, "").trim().startsWith("−"), turn = k >= 2 && same !== (k === 2);
+    return `Forme indéterminée ∞/∞: on compare les degrés (${p} au numérateur, ${q} au dénominateur). ` + [
+      `Même degré: la limite est le quotient des coefficients dominants, <b>${r}</b>.`,
+      "Le dénominateur est de plus grand degré: la limite est <b>0</b>.",
+      `Le numérateur est de plus grand degré et les coefficients dominants ${same ? "ont le même signe" : "sont de signes contraires"}${turn ? "; mais, quand x → −∞, x est négatif et la différence des degrés est impaire, donc le signe change" : ""}: <b>${k === 2 ? "+∞" : "−∞"}</b>.`,
+    ][Math.min(k, 2)];
+  },
   li_cero_q: l => `Calculer <b>${l}</b>.`,
   li_cero_s: (a, n, d, r, v) => `En remplaçant, on obtient la forme indéterminée 0/0. On factorise: ${n} / ${d}. On simplifie par le facteur commun et il reste ${r}; on remplace alors x par ${a}: <b>${v}</b>.`,
   li_rz0_s: (a, a2, v) => `On obtient 0/0. On multiplie le numérateur et le dénominateur par l’expression conjuguée √(x + ${a2}) + ${a}: le numérateur devient (x + ${a2}) − ${a2} = x. Après simplification, 1/(√(x + ${a2}) + ${a}) → 1/(${a} + ${a}) = <b>${v}</b>.`,

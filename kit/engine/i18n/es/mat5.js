@@ -2,6 +2,7 @@
 "use strict";
 (function () {
 const G = window.WA.I18N.es.gen;
+const pl = (...a) => window.WA.MATH.pl(...a);   // 1 persona, 3 personas
 const S = G.m5 = G.m5 || {};
 Object.assign(S, {
   fm_q: e => `Calcula <b>${e}</b> (simplifica si puedes).`,
@@ -77,8 +78,8 @@ Object.assign(S, {
   pp_s: (p, prod, b, e) => `${p} = ${prod}. La base es el número que se repite como factor (<b>${b}</b>) y el exponente, cuántas veces se repite (<b>${e}</b>).`,
   rz_q: r => `Calcula <b>${r}</b>.`,
   rz_patio_q: n => `Un patio cuadrado está cubierto con ${n} baldosas iguales. ¿Cuántas baldosas hay en cada lado?`,
-  rz_s: (n, r) => `Busco un número que, multiplicado por sí mismo, dé ${n}: ${r - 1} × ${r - 1} = ${(r - 1) * (r - 1)}, me quedo corto; ${r} × ${r} = ${n}, ¡justo! La raíz es <b>${r}</b>.`,
-  rz_s10: (n, m, a, r) => `${n} acaba en dos ceros: los quito y pienso en √${m} = ${a}. Pruebo con ${r}: ${r} × ${r} = ${n} ✔. La raíz es <b>${r}</b>.`,
+  rz_s: (n, r, patio) => `Busco un número que, multiplicado por sí mismo, dé ${n}: ${r - 1} × ${r - 1} = ${(r - 1) * (r - 1)}, me quedo corto; ${r} × ${r} = ${n}, ¡justo! La raíz es <b>${r}</b>${patio ? `: hay <b>${r} baldosas</b> en cada lado` : ""}.`,
+  rz_s10: (n, m, a, r, patio) => `${n} acaba en dos ceros: los quito y pienso en √${m} = ${a}. Pruebo con ${r}: ${r} × ${r} = ${n} ✔. La raíz es <b>${r}</b>${patio ? `: hay <b>${r} baldosas</b> en cada lado` : ""}.`,
   rze_q: r => `<b>${r}</b> está entre dos números naturales seguidos. ¿Cuáles?`,
   rze_f: ["Entre", "y"],
   rze_s: (n, a) => `Busco los cuadrados perfectos que rodean al ${n}: ${a} × ${a} = ${a * a} es menor y ${a + 1} × ${a + 1} = ${(a + 1) * (a + 1)} es mayor. Como ${n} está entre ${a * a} y ${(a + 1) * (a + 1)}, la raíz está entre <b>${a}</b> y <b>${a + 1}</b>.`,
@@ -125,7 +126,7 @@ Object.assign(S, {
   dm_q: e => `Calcula: <b>${e}</b>`,
   dm_ctx_q: (k, fr, p) => `Compras ${k} kg de ${fr} a ${p} € el kilo. ¿Cuántos euros pagas?`,
   dm_ctx_s: (k, p, k10, pc, prod, full, c) => `Multiplico ${k} × ${p}. Sin comas: ${k10} × ${pc} = ${prod}. ${k} tiene 1 decimal y ${p}, 2: en total 3. Separo 3 cifras desde la derecha: ${full} → <b>${c} €</b>.`,
-  dm_s: (ia, ib, p, a, ka, b, kb, k, full, trim, lead) => `Multiplico sin comas: ${ia} × ${ib} = ${p}. ${ka ? `${a} tiene ${ka} decimal${ka === 1 ? "" : "es"} y ${b}, ${kb}: en total ${k}` : `${b} tiene ${kb} decimal${kb === 1 ? "" : "es"}`}. Separo ${k} ${k === 1 ? "cifra" : "cifras"} desde la derecha${lead ? " (como faltan cifras, pongo ceros delante)" : ""}: ${full === trim ? `<b>${full}</b>` : `${full} = <b>${trim}</b> (los ceros del final se pueden quitar)`}.`,
+  dm_s: (ia, ib, p, a, ka, b, kb, k, full, trim, lead) => `Multiplico sin comas: ${ia} × ${ib} = ${p}. ${ka ? `${a} tiene ${ka} decimal${ka === 1 ? "" : "es"} y ${b}, ${kb}: en total ${k}` : `${b} tiene ${kb} decimal${kb === 1 ? "" : "es"}`}. Separo ${k} ${k === 1 ? "cifra" : "cifras"} desde la derecha${!lead ? "" : String(p).replace(/\D/g, "").length < k ? " (como faltan cifras, pongo ceros delante)" : " (no quedan cifras para la parte entera: pongo un 0 delante de la coma)"}: ${full === trim ? `<b>${full}</b>` : `${full} = <b>${trim}</b> (los ceros del final se pueden quitar)`}.`,
   dd_ent: (ip, n, q, r) => `${ip} : ${n} = ${q} y ${r <= 1 ? `sobra ${r}` : `sobran ${r}`}${q ? "" : ": el cociente empieza por «0,»"}.`,
   dd_paso: (i, isDig, dig, cur, n, q, r) => `${i === 0 ? (isDig ? `Bajo el ${dig}, la primera cifra decimal, y pongo la coma en el cociente` : "No quedan cifras, pero sobra algo: pongo la coma en el cociente y añado un cero") : isDig ? `Bajo el ${dig}` : "Añado un cero"}: ${cur} : ${n} = ${q} y ${r <= 1 ? `sobra ${r}` : `sobran ${r}`}.`,
   dpr_u: ["cuadernos", "bolígrafos", "entradas", "helados", "botellas de agua"],
@@ -138,7 +139,7 @@ Object.assign(S, {
   pcv_q1: p => `Escribe el <b>${p} %</b> como fracción irreducible.`,
   pcv_s1: (p, g, r) => `${p} % = ${p}/100. Simplifico entre ${g}: <b>${r}</b>.`,
   pcv_q2: x => `Escribe <b>${x}</b> en forma de porcentaje.`,
-  pcv_s2: (x, ten, c) => `${ten ? `${x} = ${x}0: son` : `${x} son`} ${c} centésimas, es decir, el <b>${c} %</b>.`,
+  pcv_s2: (x, ten, c) => `${ten ? `${x} = ${x}0: son` : `${x} ${c === 1 ? "es" : "son"}`} ${pl(c, "centésima", "centésimas")}, es decir, el <b>${c} %</b>.`,
   pcv_q3: f => `¿Qué porcentaje es la fracción <b>${f}</b>?`,
   pcv_falta: [["La batería de tu tableta", "cargada del todo"], ["Un depósito de agua", "lleno"], ["Una descarga", "terminada"], ["Tu álbum de cromos", "completo"]],
   pcv_q4: (c, p, comp) => `${c} está al <b>${p} %</b>. ¿Qué porcentaje le falta para estar ${comp}?`,
@@ -155,7 +156,7 @@ Object.assign(S, {
       : `El 10 % de ${c} es ${c} : 10 = ${t}. El ${p} % es ${p / 10} veces el 10 %: ${p / 10} × ${t} = <b>${r}</b>.`;
     return `${way} (Con la regla: ${p} × ${c} : 100 = ${r}.)`;
   },
-  pcd_obj: ["Un juego", "Una camiseta", "Unas zapatillas", "Un balón", "Una mochila"],
+  pcd_obj: ["Un patinete", "Una chaqueta", "Un par de zapatillas", "Un juego de construcción", "Una mochila"],
   pcd_desc_q: (o, c, p) => `${o} cuesta ${c} € y tiene un ${p} % de descuento. ¿Cuántos euros pagas?`,
   pcd_desc_s: (p, c, d, r) => `Primero, el descuento: ${p === 10 ? `el 10 % es ${c} : 10 = ${d} €` : p === 50 ? `el 50 % es la mitad, ${c} : 2 = ${d} €` : p === 25 ? `el 25 % es la cuarta parte, ${c} : 4 = ${d} €` : `el 10 % es ${c} : 10 = ${c / 10} €, y el ${p} % es ${p / 10} × ${c / 10} = ${d} €`}. Después lo resto: ${c} − ${d} = <b>${r} €</b>.`,
   pcq_q: (a, b) => `¿Qué porcentaje es ${a} de ${b}?`,
@@ -164,12 +165,12 @@ Object.assign(S, {
   pcq_s_amp: (b, k, f, f2, p) => `Escribo la fracción ${f} y busco una equivalente con denominador 100: ${b} × ${k} = 100, así que amplifico por ${k}. ${f} = ${f2}: el <b>${p} %</b>.`,
   pcq_s_simp: (k, f, f2, p) => `Escribo la fracción ${f} y la simplifico entre ${k} para que el denominador sea 100: ${f} = ${f2}: el <b>${p} %</b>.`,
   pro: [
-    { q: (a, A, b) => `${a} kg de naranjas cuestan ${A} €. ¿Cuánto cuestan ${b} kg, en euros?`, b: [1, 10], unit: [0.9, 1.2, 1.5, 1.8, 2, 2.5], eur: true, u1: " € el kilo", u: " €" },
+    { q: (a, A, b) => `${a} kg de naranjas cuestan ${A} €. ¿Cuánto ${b === 1 ? "cuesta" : "cuestan"} ${b} kg, en euros?`, b: [1, 10], unit: [0.9, 1.2, 1.5, 1.8, 2, 2.5], eur: true, u1: " € el kilo", u: " €" },
     { q: (a, A, b) => `${a} cuadernos iguales cuestan ${A} €. ¿Cuánto cuestan ${b} cuadernos, en euros?`, b: [2, 12], unit: [1.2, 1.5, 2, 2.5, 3], eur: true, u1: " € cada cuaderno", u: " €" },
     { q: (a, A, b) => `Para ${a} personas se necesitan ${A} g de arroz. ¿Cuántos gramos hacen falta para ${b} personas?`, b: [2, 12], unit: [60, 70, 75, 80, 90, 100], u1: " g por persona", u: " g" },
     { q: (a, A, b) => `Una impresora imprime ${A} páginas en ${a} minutos. ¿Cuántas páginas imprime en ${b} minutos?`, b: [2, 15], unit: [10, 12, 15, 20], u1: " páginas por minuto", u: " páginas" },
     { q: (a, A, b) => `Un grifo echa ${A} litros de agua en ${a} minutos. ¿Cuántos litros echa en ${b} minutos?`, b: [3, 20], unit: [6, 8, 10, 12, 15], u1: " litros por minuto", u: " litros" },
-    { q: (a, A, b) => `En bici, siempre al mismo ritmo, recorres ${A} km en ${a} horas. ¿Cuántos kilómetros recorres en ${b} horas?`, b: [1, 8], unit: [12, 14, 15, 16], u1: " km cada hora", u: " km" },
+    { q: (a, A, b) => `En bici, siempre al mismo ritmo, recorres ${A} km en ${a} horas. ¿Cuántos kilómetros recorres en ${pl(b, "hora", "horas")}?`, b: [1, 8], unit: [12, 14, 15, 16], u1: " km cada hora", u: " km" },
   ],
   pro_s: (A, a, unit, u1, b, r, u) => `Reduzco a la unidad: primero, cuánto corresponde a 1. ${A} : ${a} = ${unit}${u1}. Después, para ${b}: ${b} × ${unit} = <b>${r}${u}</b>.`,
   e5_q0: (e, cm) => `En un plano a escala 1 : ${e}, una pared mide ${cm} cm. ¿Cuántos metros mide de verdad?`,
@@ -185,8 +186,8 @@ Object.assign(S, {
   me_t_s: (down, v, r) => `1 tonelada (t) = 1000 kg: se ${down ? "multiplica por" : "divide entre"} 1000. ${v} ${down ? "×" : ":"} 1000 = <b>${r} ${down ? "kg" : "t"}</b>.`,
   me_comp: [["kg", "g", 1000], ["m", "cm", 100], ["L", "mL", 1000], ["km", "m", 1000], ["m", "dm", 10]],
   me_comp_q: (a, u1, b, u2, to) => `Pasa <b>${a} ${u1} ${b} ${u2}</b> a <b>${to}</b>.`,
-  me_comp_s1: (a, u1, b, u2, f, x, r) => `Paso cada parte a ${u2}: ${a} ${u1} = ${a} × ${f} = ${x} ${u2}. Le sumo los ${b} ${u2}: ${x} + ${b} = <b>${r} ${u2}</b>.`,
-  me_comp_s2: (a, u1, b, u2, f, x, r) => `Paso los ${b} ${u2} a ${u1}: ${b} : ${f} = ${x} ${u1}. Le sumo los ${a} ${u1}: ${a} + ${x} = <b>${r} ${u1}</b>.`,
+  me_comp_s1: (a, u1, b, u2, f, x, r) => `Paso cada parte a ${u2}: ${a} ${u1} = ${a} × ${f} = ${x} ${u2}. Le sumo ${b === 1 ? "1" : `los ${b}`} ${u2}: ${x} + ${b} = <b>${r} ${u2}</b>.`,
+  me_comp_s2: (a, u1, b, u2, f, x, r) => `Paso ${b === 1 ? "1" : `los ${b}`} ${u2} a ${u1}: ${b} : ${f} = ${x} ${u1}. Le sumo ${a === 1 ? "1" : `los ${a}`} ${u1}: ${a} + ${x} = <b>${r} ${u1}</b>.`,
   me_s: (a, b, k, down, chain, f, v, r) => `De ${a} a ${b} se ${down ? (k === 1 ? "baja" : "bajan") : (k === 1 ? "sube" : "suben")} ${k} ${k === 1 ? "peldaño" : "peldaños"} (${chain}): se ${down ? "multiplica por" : "divide entre"} ${f}. La coma salta ${k} ${k === 1 ? "lugar" : "lugares"} a la ${down ? "derecha" : "izquierda"}: ${v} ${a} = <b>${r} ${b}</b>.`,
   ci_obj: [["Una rueda de bicicleta", 40, 70], ["Una fuente redonda", 100, 300], ["Una mesa redonda", 80, 150], ["Un plato", 18, 30], ["Un aro de gimnasia", 50, 90], ["Una tarta", 16, 32]],
   ci_q: (o, v, isR) => `${o} tiene ${v} cm de ${isR ? "radio" : "diámetro"}. ¿Cuántos centímetros mide su circunferencia (el borde), más o menos? Usa 3,14.`,
@@ -215,7 +216,7 @@ Object.assign(S, {
   se_cada_q: N => `En un gráfico de sectores, <b>${N}</b> personas ocupan el círculo entero. ¿Cuántos grados le tocan a cada persona?`,
   se_cada_s: (N, g) => `El círculo entero tiene 360°: 360° : ${N} = <b>${g}°</b> por persona.`,
   se_inv_q: (N, dep, G) => `En una encuesta a ${N} personas, el sector de ${dep} mide <b>${G}°</b> en el gráfico de sectores. ¿Cuántas personas lo eligieron?`,
-  se_inv_s: (N, g, G, n) => `Cada persona: 360° : ${N} = ${g}°. ¿Cuántas veces cabe ${g}° en ${G}°? ${G} : ${g} = <b>${n}</b> personas.`,
+  se_inv_s: (N, g, G, n) => `Cada persona: 360° : ${N} = ${g}°. ¿Cuántas veces cabe ${g}° en ${G}°? ${G} : ${g} = <b>${n}</b> ${n === 1 ? "persona" : "personas"}.`,
   se_s: (N, n, g, r) => `El círculo entero (360°) son las ${N} personas. Cada persona: 360° : ${N} = ${g}°. ${n === 1 ? "1 persona" : `${n} personas`}: ${n} × ${g}° = <b>${r}°</b>.`,
   pb_q: e => `${e} (Escribe la probabilidad como fracción.)`,
   pb_dado: [
@@ -265,7 +266,7 @@ Object.assign(S, {
     (a, b) => `Una excursión necesita ${a} autobuses con ${b} plazas cada uno. Redondeando los dos números a las decenas, ¿cuántas plazas son, más o menos?`,
     (a, b) => `Una caja trae ${a} paquetes de ${b} cromos. Redondeando los dos números a las decenas, ¿cuántos cromos hay, más o menos?`,
   ],
-  es_mul_s: (a, ra, b, rb, x, y, p, r, ex) => `${a} ≈ ${ra} y ${b} ≈ ${rb}. Multiplico sin los ceros: ${x} × ${y} = ${p}, y detrás pongo los dos ceros que he quitado: <b>${r}</b>. (El resultado exacto es ${ex}.)`,
+  es_mul_s: (a, ra, b, rb, x, y, p, r, ex, ci) => `${a} ≈ ${ra} y ${b} ≈ ${rb}. Multiplico sin los ceros: ${x} × ${y} = ${p}, y detrás pongo los dos ceros que he quitado: <b>${r}</b>${ci < 0 ? "" : " " + ["butacas", "plazas", "cromos"][ci]}. (El resultado exacto es ${ex}.)`,
   es_div_q: (D, d) => `Estima <b>${D} : ${d}</b>: redondea el divisor a las decenas y usa el número más cercano a ${D} que se divida bien entre él.`,
   es_div_s: (d, rd, D, m, e, q, r) => `${d} ≈ ${rd}. Cerca de ${D} está ${m}, que se divide bien entre ${rd}: ${m} : ${rd} = <b>${e}</b>, más o menos. (La división exacta da ${q} y ${so5(r)}.)`,
   ft_nom: { 2: ["medio", "medios"], 3: ["tercio", "tercios"], 4: ["cuarto", "cuartos"], 5: ["quinto", "quintos"], 6: ["sexto", "sextos"], 7: ["séptimo", "séptimos"], 8: ["octavo", "octavos"], 9: ["noveno", "novenos"], 10: ["décimo", "décimos"], 12: ["doceavo", "doceavos"] },
@@ -278,7 +279,7 @@ Object.assign(S, {
   ],
   ft_tot_s: (n, nm, p, u, d, tot, uu) => `${n === 1 ? `Un ${nm[0]} es ${p}${uu}.` : `Si ${n} ${nm[1]} son ${p}${uu}, un ${nm[0]} es ${p} : ${n} = ${u}${uu} (divido entre el numerador).`} El total, ${d} ${nm[1]}: ${u} × ${d} = <b>${tot}${uu}</b> (multiplico por el denominador).`,
   ft_queda: [
-    { q: (f, t) => `En una clase de ${t} alumnos, ${f} van al colegio en bici. ¿Cuántos alumnos NO van en bici?`, u: " alumnos" },
+    { q: (f, t) => `En ${t > 32 ? "un colegio" : "una clase"} de ${t} alumnos, ${f} van al colegio en bici. ¿Cuántos alumnos NO van en bici?`, u: " alumnos" },
     { q: (f, t) => `Un libro tiene ${t} páginas y ya has leído ${f}. ¿Cuántas páginas te quedan por leer?`, u: " páginas" },
     { q: (f, t) => `Tenías ${t} € y te has gastado ${f}. ¿Cuántos euros te quedan?`, u: " €" },
     { q: (f, t) => `Un camino tiene ${t} km y ya has recorrido ${f}. ¿Cuántos kilómetros te faltan?`, u: " km" },
@@ -293,7 +294,7 @@ Object.assign(S, {
   ml_val_o: d => [`${d} ${d === 1 ? "décima" : "décimas"}`, `${d} ${d === 1 ? "centésima" : "centésimas"}`, `${d} ${d === 1 ? "milésima" : "milésimas"}`, `${d} ${d === 1 ? "unidad" : "unidades"}`],
   ml_val_s: (dd, d, i, v) => `Tras la coma: ${dd[0]} ${dd[0] === 1 ? "décima" : "décimas"}, ${dd[1]} ${dd[1] === 1 ? "centésima" : "centésimas"} y ${dd[2]} ${dd[2] === 1 ? "milésima" : "milésimas"}. El ${d} está en las ${["décimas", "centésimas", "milésimas"][i]}: vale <b>${d} ${["décima", "centésima", "milésima"][i]}${d === 1 ? "" : "s"}</b> (${v}).`,
   ml_esc_q: (u, m) => `Escribe con cifras: <b>${u ? `${u} ${u === 1 ? "unidad" : "unidades"} y ` : ""}${m} ${m === 1 ? "milésima" : "milésimas"}</b>.`,
-  ml_esc_s: (m, p, u, v) => `Las milésimas ocupan <b>tres</b> lugares tras la coma: ${m} ${m < 100 ? `tiene menos de tres cifras, así que relleno con ceros delante → ${p}` : `→ ${p}`}. Delante de la coma, ${u}. Número: <b>${v}</b>.`,
+  ml_esc_s: (m, p, u, v) => `Las milésimas ocupan <b>tres</b> lugares tras la coma: ${m} ${m < 100 ? `tiene menos de tres cifras, así que relleno con ceros delante → ${p}` : "tiene justo tres cifras"}. Delante de la coma, ${u}. Número: <b>${v}</b>.`,
   ml_cuantas_q: v => `¿Cuántas milésimas son <b>${v}</b>?`,
   ml_cuantas_s: (v, v3, r) => `1 unidad = 1000 milésimas, 1 décima = 100 y 1 centésima = 10. Escribo ${v} con tres decimales: ${v3}. Sin la coma: <b>${r} milésimas</b>.`,
   ml_cmp_s: (a, b, res, trampa) => `Igualo las cifras decimales con ceros: ${a} y ${b}. Comparo de izquierda a derecha: <b>${res}</b>.${trampa ? " (¡Tener más cifras no lo hace mayor!)" : ""}`,
@@ -345,7 +346,7 @@ Object.assign(S, {
   din_ah_s2: (P, T, F, A, A2, k, w) => `Te faltan ${P} − ${T} = ${F} €. En 2 semanas juntas ${A} + ${A} = ${A2} €. ${F} : ${A2} = ${k}: necesitas ${k} veces 2 semanas, <b>${w} semanas</b>.`,
   din_u_q: (n, pl, P) => `Un paquete de ${n} ${pl} cuesta ${P} €. ¿Cuánto cuesta cada uno, en euros?`,
   tipo: ["agudo", "recto", "obtuso", "llano"],
-  rl_q: h => `¿Qué ángulo forman las agujas del reloj a las <b>${h} en punto</b>? (Cuenta por el camino más corto.)`,
+  rl_q: h => `¿Qué ángulo forman las agujas del reloj a ${h === 1 ? "la" : "las"} <b>${h} en punto</b>? (Cuenta por el camino más corto.)`,
   rl_s: (h, s, g, otro, t) => `La aguja larga está en el 12 y la corta en el ${h}. Por el camino más corto hay ${s} ${s === 1 ? "espacio" : "espacios"} de 30°${otro ? ` (por el otro lado habría ${h}, más de media vuelta)` : ""}: ${s} × 30° = <b>${g}°</b>, un ángulo ${t}.`,
   rl_min_q: m => `¿Cuántos grados gira la aguja de los minutos en <b>${m} minutos</b>?`,
   rl_min_s: (m, g) => `En 60 minutos da una vuelta entera, 360°: cada minuto son 360° : 60 = 6°. En ${m} minutos: ${m} × 6° = <b>${g}°</b>.`,
@@ -388,16 +389,16 @@ Object.assign(S, {
   pl_q: (nm, w) => `¿Cuántas ${w === "vértices" ? "vértices" : w} tiene ${nm}?`.replace("Cuántas vértices", "Cuántos vértices").replace("Cuántas aristas", "Cuántas aristas"),
   pl_s: (n, pir, w, r) => `La base tiene ${n} lados. ${pir
     ? ["Pirámide: caras = lados + 1 (la base)", "Pirámide: aristas = 2 × lados (las de la base y las que suben a la cúspide)", "Pirámide: vértices = lados + 1 (la cúspide)"][w]
-    : ["Prisma: caras = lados + 2 (las dos bases)", "Prisma: aristas = 3 × lados", "Prisma: vértices = 2 × lados"][w]}: ${pir ? [`${n} + 1`, `2 × ${n}`, `${n} + 1`][w] : [`${n} + 2`, `3 × ${n}`, `2 × ${n}`][w]} = <b>${r}</b>.`,
+    : ["Prisma: caras = lados + 2 (las dos bases)", "Prisma: aristas = 3 × lados", "Prisma: vértices = 2 × lados"][w]}: ${pir ? [`${n} + 1`, `2 × ${n}`, `${n} + 1`][w] : [`${n} + 2`, `3 × ${n}`, `2 × ${n}`][w]} = <b>${r}</b> ${["caras", "aristas", "vértices"][w]}.`,
   md_dep: ["fútbol", "baloncesto", "natación", "tenis", "patinaje", "ciclismo"],
   md_mq: l => `En una encuesta sobre el deporte favorito, los votos fueron: ${l}. ¿Cuál es la moda?`,
   md_ms: (x, c) => `La moda es la respuesta que más se repite: <b>${x}</b>, con ${c} votos. (Con datos que no son números no se puede calcular la media ni la mediana: solo la moda.)`,
   md_ctx: [["Goles de un equipo en varios partidos", 0, 6, " goles"], ["Notas de un examen", 2, 10, ""], ["Estaturas de unos amigos, en cm", 126, 152, " cm"], ["Edades de los niños de un campamento", 8, 13, " años"], ["Puntos de una jugadora de baloncesto", 2, 24, " puntos"]],
   md_que: ["¿Cuál es la mediana?", "¿Cuál es la moda?"],
   md_q: (ctx, xs, que) => `${ctx}: ${xs}. ${que}`,
-  md_mod_s: (cuenta, mo, c, u) => `Cuento cuántas veces sale cada dato: ${cuenta}. El que más se repite es el ${mo} (${c} veces): moda <b>${mo}${u}</b>.`,
-  md_imp_s: (ord, n, k, m, u) => `Ordeno de menor a mayor: ${ord}. Hay ${n} datos: el del centro es el ${k}.º. Mediana: <b>${m}${u}</b>.`,
-  md_par_s: (ord, n, k, a, b, s, m, u) => `Ordeno de menor a mayor: ${ord}. Hay ${n} datos: en el centro hay dos, el ${k}.º y el ${k + 1}.º, ${a} y ${b}. Mediana: (${a} + ${b}) : 2 = ${s} : 2 = <b>${m}${u}</b>.`,
+  md_mod_s: (cuenta, mo, c, u) => `Cuento cuántas veces sale cada dato: ${cuenta}. El que más se repite es el ${mo} (${c} veces): moda <b>${mo}${mo === 1 ? u.replace("goles", "gol") : u}</b>.`,
+  md_imp_s: (ord, n, k, m, u) => `Ordeno de menor a mayor: ${ord}. Hay ${n} datos: el del centro es el ${k}.º. Mediana: <b>${m}${String(m) === "1" ? u.replace("goles", "gol") : u}</b>.`,
+  md_par_s: (ord, n, k, a, b, s, m, u) => `Ordeno de menor a mayor: ${ord}. Hay ${n} datos: en el centro hay dos, el ${k}.º y el ${k + 1}.º, ${a} y ${b}. Mediana: (${a} + ${b}) : 2 = ${s} : 2 = <b>${m}${String(m) === "1" ? u.replace("goles", "gol") : u}</b>.`,
 });
 // ── Grado 5 · lecciones nuevas (2026-11-10): patrones y relaciones, algoritmos y pasos, coordenadas en la cuadrícula ──
 const cap5 = s => s[0].toUpperCase() + s.slice(1);

@@ -84,7 +84,7 @@ Object.assign(S, {
   mc_s: [(rpm, w, R, r) => `En rad·s⁻¹: ω = ${rpm} × 2π/60 = ${w} rad·s⁻¹. v = ω R = ${w} × ${R} = <b>${r} m·s⁻¹</b>`,
     (T, w, R, r) => `ω = 2π/T = 2π / ${T} = ${w} rad·s⁻¹; a<sub>n</sub> = ω² R = ${w}² × ${R} = <b>${r} m·s⁻²</b>`,
     (r1, r2, w1, r) => `La courroie ne glisse pas: ω₁R₁ = ω₂R₂ ⇒ ω₂ = ω₁R₁/R₂ = ${w1} × ${r1} / ${r2} = <b>${r} rad·s⁻¹</b> (les cm se simplifient)`,
-    (z1, z2, r) => `Le rayon est proportionnel au nombre de dents: le pignon, et avec lui la roue, fait ${z1} / ${z2} = <b>${r}</b> tours par tour de pédalier`],
+    (z1, z2, r) => `Le rayon est proportionnel au nombre de dents: le pignon, et avec lui la roue, fait ${z1} / ${z2} = <b>${r}</b> ${parseFloat(String(r).replace(",", ".")) < 2 ? "tour" : "tours"} par tour de pédalier`],
   ma_q: [(w0, w, t) => `Une roue passe de ${w0} rad·s⁻¹ à ${w} rad·s⁻¹ en ${t} s. Quelle est son accélération angulaire (rad·s⁻²)?`,
     (w0, t) => `Un ventilateur qui tourne à ${w0} rad·s⁻¹ s’arrête de façon uniforme en ${t} s. Combien de tours fait-il avant de s’arrêter?`,
     (a, t, R) => `Une roue de ${R} m de rayon démarre avec α = ${a} rad·s⁻². Quelle est la vitesse linéaire (m·s⁻¹) d’un point de sa périphérie au bout de ${t} s?`,
@@ -109,11 +109,11 @@ Object.assign(S, {
     (s, mu, c, r) => `Sens positif vers le bas du plan: m g sin α − μ m g cos α = m a ⇒ a = g (sin α − μ cos α) = 9,8 × (${s} − ${mu} × ${c}) = <b>${r} m·s⁻²</b>`,
     (a, r) => `Sur le point de glisser: m g sin α = μ<sub>s</sub> m g cos α ⇒ μ<sub>s</sub> = tan α = tan ${a}° = <b>${r}</b>`,
     (m1, m2, mu, P2, fr, M, r) => `Sens positif: celui du mouvement. Bloc suspendu: ${m2} × 9,8 − T = ${m2}a. Bloc sur la table: T − ${mu} × ${m1} × 9,8 = ${m1}a. En additionnant: ${P2} − ${fr} = ${M}a ⇒ a = <b>${r} m·s⁻²</b>`],
-  ci_q: [(mu, R) => `À quelle vitesse maximale (m·s⁻¹) peut-on prendre un virage plat de ${R} m de rayon si μ = ${mu}? ${GA}`,
+  ci_q: [(mu, R) => `À quelle vitesse maximale (m·s⁻¹) peut-on prendre un virage plat de ${R} m de rayon si μ<sub>s</sub> = ${mu}? ${GA}`,
     (R, a) => `À quelle vitesse (m·s⁻¹) faut-il prendre un virage de ${R} m de rayon relevé de ${a}° pour ne pas dépendre des frottements? ${GA}`,
     (R) => `Quelle vitesse minimale (m·s⁻¹) doit avoir un wagonnet au sommet d’un looping de ${R} m de rayon? ${GA}`,
     (m, L, f) => `Une pierre de ${m} kg, attachée à une corde de ${L} m, tourne à raison de ${f} ${f === 1 ? "tour" : "tours"} par seconde (dans un plan horizontal, sans tenir compte du poids). Quelle est la tension (N) de la corde?`],
-  ci_s: [(mu, R, r) => `La force de frottement latérale est la force dirigée vers le centre: μ m g = m v²/R ⇒ v = √(μ g R) = √(${mu} × 9,8 × ${R}) = <b>${r} m·s⁻¹</b>`,
+  ci_s: [(mu, R, r) => `La force de frottement latérale est la force dirigée vers le centre: μ<sub>s</sub> m g = m v²/R ⇒ v = √(μ<sub>s</sub> g R) = √(${mu} × 9,8 × ${R}) = <b>${r} m·s⁻¹</b>`,
     (R, a, t, r) => `R<sub>N</sub> cos θ = m g et R<sub>N</sub> sin θ = m v²/R; en divisant, tan θ = v²/(g R) ⇒ v = √(g R tan θ) = √(9,8 × ${R} × tan ${a}°) = √(9,8 × ${R} × ${t}) = <b>${r} m·s⁻¹</b>`,
     (R, r) => `Au sommet, à la vitesse minimale, la réaction du support s’annule: m g = m v²/R ⇒ v = √(g R) = √(9,8 × ${R}) = <b>${r} m·s⁻¹</b>`,
     (f, w, m, L, r) => `ω = 2πf = 2π × ${f} = ${w} rad·s⁻¹. La tension est la force dirigée vers le centre: T = m ω² ℓ = ${m} × ${w}² × ${L} = <b>${r} N</b>`],
@@ -184,7 +184,7 @@ Object.assign(S, {
   ba_s: [(m, h, v, ep, ec, r) => `En haut: E<sub>pp</sub> = m g h = ${m} × 9,8 × ${h} = ${ep} J. En bas: E<sub>c</sub> = ½ m v² = ½ × ${m} × ${v}² = ${ec} J. Énergie dissipée: ${ep} − ${ec} = <b>${r} J</b>`,
     (m, v, F, ec, r) => `Théorème de l’énergie cinétique: −F d = 0 − ½ m v² ⇒ d = ½ × ${m} × ${v}² / ${F} = ${ec} / ${F} = <b>${r} m</b>`,
     (L, s, h, m, ep, mu, c, wr, ec, r) => `h = L sin α = ${L} × ${s} = ${h} m; E<sub>pp</sub> = ${m} × 9,8 × ${h} = ${ep} J. $W(\\vec{f})$ = −μ m g cos α × L = −${mu} × ${m} × 9,8 × ${c} × ${L} = −${wr} J. E<sub>c</sub> = ${ep} − ${wr} = ${ec} J ⇒ v = √(2 × ${ec} / ${m}) = <b>${r} m·s⁻¹</b>`,
-    (m, h, u, P, t, c, r) => `Énergie utile: m g h = ${m} × 9,8 × ${h} = ${u} J. Énergie consommée: ${MP} Δt = ${P} × ${t} = ${c} J. η = ${u} / ${c} × 100 = <b>${r} %</b>`],
+    (m, h, u, P, t, c, r) => `Énergie utile: m g h = ${m} × 9,8 × ${h} = ${u} J. Énergie consommée: ${MP} Δt = ${P} × ${t} = ${c} J. η = ${u} / ${c} × 100 % = <b>${r} %</b>`],
   ca_q: [(m1, t1, m2, t2) => `On mélange ${m1} g d’eau à ${t1} °C avec ${m2} g d’eau à ${t2} °C. Quelle est la température d’équilibre (°C)?`,
     (m, t1, mw, t2, te) => `Un morceau de métal de ${m} g à ${t1} °C est plongé dans ${mw} g d’eau à ${t2} °C, et l’équilibre s’établit à ${te} °C. Quelle est la capacité thermique massique du métal (J·kg⁻¹·K⁻¹)? (c<sub>eau</sub> = 4180 J·kg⁻¹·K⁻¹)`,
     (L0, dT) => `Un rail en acier de ${L0} m est chauffé de ${dT} °C. De combien s’allonge-t-il (mm)? (α = 1,2 × 10⁻⁵ K⁻¹)`,
@@ -206,7 +206,7 @@ Object.assign(S, {
     (qf, w) => `Un réfrigérateur extrait ${qf} J de l’intérieur pour ${w} J d’énergie électrique. Quel est son coefficient de performance (COP)?`,
     (cop, w) => `Une pompe à chaleur de COP = ${cop} consomme ${w} J. Quelle énergie thermique (J) fournit-elle à la maison?`],
   mq_s: [(tc, tf, Tc, Tf, r) => `En kelvins: T<sub>ch</sub> = ${tc} + 273 = ${Tc} K; T<sub>fr</sub> = ${tf} + 273 = ${Tf} K. η = 1 − T<sub>fr</sub>/T<sub>ch</sub> = 1 − ${Tf}/${Tc} = <b>${r} %</b>`,
-    (qc, qf, w, r) => `W = Q<sub>ch</sub> − Q<sub>fr</sub> = ${qc} − ${qf} = ${w} J; η = W/Q<sub>ch</sub> = ${w} / ${qc} × 100 = <b>${r} %</b>`,
+    (qc, qf, w, r) => `W = Q<sub>ch</sub> − Q<sub>fr</sub> = ${qc} − ${qf} = ${w} J; η = W/Q<sub>ch</sub> = ${w} / ${qc} × 100 % = <b>${r} %</b>`,
     (qf, w, r) => `COP = Q<sub>fr</sub>/W = ${qf} / ${w} = <b>${r}</b>`,
     (cop, w, r) => `Q<sub>ch</sub> = COP × W = ${cop} × ${w} = <b>${r} J</b>`],
 });
@@ -225,7 +225,7 @@ Object.assign(S, {
   dondePi: red => ({ 0: " (à droite du centre)", 0.5: " (en haut)", 1: " (à gauche)", 1.5: " (en bas)" })[red] || "",
   tray: ["Une droite", "Une parabole", "Un cercle"],
   gr_f: ["Déplacement (m)", "Distance parcourue (m)"],
-  gr_q4: (v0, t) => `On lance une balle vers le haut à ${v0} m·s⁻¹ (g = 10 m·s⁻²). À l’aide du graphique v(t), calculer son déplacement et la distance qu’elle parcourt (m) pendant les ${t} premières secondes.`,
+  gr_q4: (v0, t) => `On lance une balle vers le haut à ${v0} m·s⁻¹ (g = 10 m·s⁻²). À l’aide du graphique v(t), calculer son déplacement et la distance qu’elle parcourt (m) entre t = 0 s et t = ${t} s.`,
   gr_s4: (v0, ts, t, up, tb, vt, dn, dx, dist) => `Le graphique v(t) est une droite qui part de ${v0} m·s⁻¹ avec un coefficient directeur −10 et coupe l’axe en t = ${v0}/10 = ${ts} s (le point le plus haut). Montée: triangle ½ × ${ts} × ${v0} = ${up} m, au-dessus de l’axe. Descente: en ${tb} s, elle atteint −${vt} m·s⁻¹; triangle ½ × ${tb} × ${vt} = ${dn} m, sous l’axe. Déplacement = ${up} − ${dn} = <b>${dx} m</b>; distance = ${up} + ${dn} = <b>${dist} m</b>`,
   gr_q5: (x0, v0, a, t) => `Un mobile se trouve en x₀ = ${x0} m ${v0 ? `avec v₀ = ${v0} m·s⁻¹` : "au repos"} et accélère à ${a} m·s⁻² pendant ${t} s. À l’aide des aires sous les graphiques a(t) et v(t), déterminer sa position finale (m).`,
   gr_s5: (x0, v0, a, t, dv, v, dx, r) => `Aire sous a(t): ${a} × ${t} = ${dv} m·s⁻¹, donc à la fin v = ${v0} + ${dv} = ${v} m·s⁻¹. Aire sous v(t) (${v0 ? "trapèze" : "triangle"}): (${v0} + ${v}) / 2 × ${t} = ${dx} m. x = x₀ + Δx = ${x0} + ${dx} = <b>${r} m</b>`,
@@ -239,7 +239,7 @@ S.ve_s.push(
   (a, a2, d0, t, vy, tg, r) => `x = ${k1(a)}t: ${UNIF}, v<sub>x</sub> = ${a} m·s⁻¹. y = ${mrua(d0, a2)}: ${UACC}, v<sub>y</sub> = ${a2}t = ${a2} × ${t} = ${vy} m·s⁻¹. tan α = v<sub>y</sub>/v<sub>x</sub> = ${vy} / ${a} = ${tg} ⇒ α = arctan ${tg} = <b>${r}°</b>`,
   (kind, a, b, ds, R) => kind === 2 ? `x² + y² = ${R}² cos² t + ${R}² sin² t = ${R}² (cos² t + sin² t) = ${R * R}: c’est un <b>cercle</b> de rayon ${R} m centré sur l’origine`
     : kind === 0 ? `De x = ${k1(a)}t, on tire t = ${tx(a)}; en remplaçant, y = ${b === 1 ? "" : `${b} × `}${tx(a)}${dsx(ds)}: y est une fonction affine de x, c’est une <b>droite</b>`
-    : `De x = ${k1(a)}t, on tire t = ${tx(a)}; en remplaçant, y = ${a === 1 ? `${k1(b)}x²${dsx(ds)}` : `${b} × (x/${a})²${dsx(ds)} = ${fr2(b, a * a)}x²${dsx(ds)}`}: x apparaît au carré, c’est une <b>parabole</b>`);
+    : `De x = ${k1(a)}t, on tire t = ${tx(a)}; en remplaçant, y = ${a === 1 ? `${k1(b)}x²${dsx(ds)}` : `${b === 1 ? "" : `${b} × `}(x/${a})²${dsx(ds)} = ${fr2(b, a * a)}x²${dsx(ds)}`}: x apparaît au carré, c’est une <b>parabole</b>`);
 S.it_q.push(
   (v, R, at) => `Une voiture aborde un virage de ${R} m de rayon à ${v} m·s⁻¹ tout en freinant avec une décélération de ${at} m·s⁻². Quelle est la norme de son accélération (m·s⁻²)?`,
   (v, R, at, frena) => `Une voiture aborde un virage de ${R} m de rayon à ${v} m·s⁻¹ tout en ${frena ? "freinant" : "accélérant"} à raison de ${at} m·s⁻². Quel angle (°) son accélération fait-elle avec la tangente à la trajectoire?`);

@@ -6,6 +6,7 @@ const WA = window.WA;
 const def = WA.def;
 const { rnz } = WA.MATH;
 const rd = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
+const rdA = x => Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-9) / 100 + 0;   // el 5 se redondea alejándose del 0: −2,125 → −2,13
 const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
 const PHI = { 0.25: 0.5987, 0.5: 0.6915, 0.75: 0.7734, 1: 0.8413, 1.25: 0.8944, 1.5: 0.9332, 1.75: 0.9599, 2: 0.9772, 2.5: 0.9938, 3: 0.9987 };
 
@@ -28,12 +29,12 @@ def("m11.es.cov", (R, S, H) => {
     ys = xs.map(x => b * x + R.int(-2, 2) + 10);
   } while (new Set(ys).size < 2);
   const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
-  const mxy = xs.reduce((s, x, i) => s + x * ys[i], 0) / n, cov = rd(mxy - mx * my, 2);
+  const mxy = xs.reduce((s, x, i) => s + x * ys[i], 0) / n, cov = rdA(mxy - mx * my);
   const ng = v => (v < 0 ? "−" : "") + Math.abs(v);   // signo menos tipográfico en las listas
   const ex = v => Number.isInteger(rd(v, 6)) || Number.isInteger(rd(v * 10, 6)) || Number.isInteger(rd(v * 100, 6));   // ¿cabe en dos decimales?
   const sub = `${H.dec(rd(mxy, 2))} − ${H.dec(rd(mx, 2))} · ${my < 0 ? `(${H.dec(rd(my, 2))})` : H.dec(rd(my, 2))}`;
   return { q: S.m11.es_cov_q(xs.map(ng).join(", "), ys.map(ng).join(", ")), kind: "num", ans: cov, tol: 0.011,
-    sol: S.m11.es_cov_s(H.dec(rd(mx, 2)), H.dec(rd(my, 2)), H.dec(rd(mxy, 2)), H.dec(cov), Math.sign(cov), sub, ex(mx) && ex(my) && ex(mxy),
+    sol: S.m11.es_cov_s(H.dec(rd(mx, 2)), H.dec(rd(my, 2)), H.dec(rd(mxy, 2)), H.ap(mxy - mx * my, 2), Math.sign(cov), sub, ex(mx) && ex(my) && ex(mxy),
       ex(mx) && ex(my) && ex(mxy) && Math.abs(mxy - mx * my - cov) < 1e-9) };   // último: la covarianza sale exacta («=», no «≈»)
 });
 
@@ -71,14 +72,14 @@ def("m11.es.varianza", (R, S, H) => {
     const v = rd(m2 - mu * mu, 4), sd = rd(Math.sqrt(v), 2);
     return { q: T.q(xs.join(" | "), ps.map(p => H.dec(p)).join(" | ")), kind: "fields",
       fields: [{ label: "μ", kind: "num", ans: mu, tol: 0.006 }, { label: "σ²", kind: "num", ans: rd(v, 2), tol: 0.006 }, { label: "σ", kind: "num", ans: sd, tol: 0.011 }],
-      sol: T.s(xs.map((x, i) => `${x} · ${H.dec(ps[i])}`).join(" + "), H.dec(mu), xs.map((x, i) => `${x}² · ${H.dec(ps[i])}`).join(" + "), H.dec(m2), H.dec(v), H.dec(sd), rd(v, 2) === v ? "" : H.dec(rd(v, 2))) };
+      sol: T.s(xs.map((x, i) => `${x} · ${H.dec(ps[i])}`).join(" + "), H.dec(mu), xs.map((x, i) => `${x}² · ${H.dec(ps[i])}`).join(" + "), H.dec(m2), H.dec(v), H.ap(Math.sqrt(v), 2), rd(v, 2) === v ? "" : H.ap(v, 2), H.eq(Math.sqrt(v), 2)) };
   }
-  const [ev, k] = R.pick(T.ev), c = R.int(1, 5), P = fr(k, 6);
+  const [ev, k] = R.pick(T.ev), KM = T.km || 1, c = R.int(1, 5) * KM, P = fr(k, 6);   // KM: escala del dinero del idioma (S.m11.VA.km; ru: 10 → rublos), 1 por omisión
   if (R.r() < 0.35) {   // premio para que sea justo
     const g = 6 * c / k;
     return { q: T.jq2(c, ev), kind: "num", ans: g, tol: 0.001, sol: T.js2(P, c, g) };
   }
-  const g = R.r() < 0.25 ? 6 * c / k : R.r() < 0.6 ? R.int(1, 2 * k + 2) * 6 / k : R.int(5, 20), gp = g * k / 6, ex = Number.isInteger(rd(gp * 100, 6));
+  const g = R.r() < 0.25 ? 6 * c / k : R.r() < 0.6 ? R.int(1, 2 * k + 2) * 6 / k * KM : R.int(5, 20) * KM, gp = g * k / 6, ex = Number.isInteger(rd(gp * 100, 6));
   const m = rd(gp - c, 2);
   return { q: T.jq(c, g, ev), kind: "num", ans: m, tol: 0.006, sol: T.js(g, P, c, H.dec(rd(gp, 2)), H.dec(m), Math.sign(m), ex) };
 });
@@ -88,10 +89,10 @@ def("m11.es.correl2", (R, S, H) => {
   const T = S.m11.CR2, fuerza = r => Math.abs(r) >= 0.7 ? 0 : Math.abs(r) >= 0.3 ? 1 : 2;
   if (R.r() < 0.5) {
     const sx = R.pick([1.5, 2, 2.5, 3, 4, 5]), sy = R.pick([1.5, 2, 2.5, 3, 4, 5, 6]), r0 = R.pick([0.95, 0.9, 0.85, 0.8, 0.6, 0.5, 0.4, 0.2, 0.15]) * (R.r() < 0.6 ? 1 : -1);
-    const sxy = rd(r0 * sx * sy, 2), r = rd(sxy / (sx * sy), 2), r2 = rd((sxy / (sx * sy)) ** 2, 2);
+    const sxy = rd(r0 * sx * sy, 2), r = rdA(sxy / (sx * sy)), r2 = rd((sxy / (sx * sy)) ** 2, 2);
     return { q: T.q0(H.dec(sxy), H.dec(sx), H.dec(sy)), kind: "fields",
       fields: [{ label: "r", kind: "num", ans: r, tol: 0.011 }, { label: T.r2 || "R²", kind: "num", ans: r2, tol: 0.011 }],
-      sol: T.s0(H.dec(sxy), H.dec(sx), H.dec(sy), H.dec(rd(sx * sy, 4)), H.dec(r), T.f[fuerza(r)], r > 0, H.dec(r2), Math.round(r2 * 100),
+      sol: T.s0(H.dec(sxy), H.dec(sx), H.dec(sy), H.dec(rd(sx * sy, 4)), H.ap(sxy / (sx * sy), 2), T.f[fuerza(r)], r > 0, H.ap((sxy / (sx * sy)) ** 2, 2), Math.round(r2 * 100),
         Math.abs(sxy / (sx * sy) - r) < 1e-9, Math.abs((sxy / (sx * sy)) ** 2 - r2) < 1e-9) };   // r y r² exactos: «=», no «≈»
   }
   let xs, ys;
@@ -104,8 +105,8 @@ def("m11.es.correl2", (R, S, H) => {
   const mx = mean(xs), my = mean(ys), vx = mean(xs.map(x => x * x)) - mx * mx, vy = mean(ys.map(y => y * y)) - my * my;
   const mxy = mean(xs.map((x, i) => x * ys[i])), cxy = mxy - mx * my, r = cxy / Math.sqrt(vx * vy);
   const d = v => H.dec(rd(v, 4)), pd = v => v < 0 ? `(${d(v)})` : d(v), ng = v => H.dec(v);
-  return { q: T.q1(xs.join(", "), ys.map(ng).join(", ")), kind: "num", ans: rd(r, 2), tol: 0.011,
-    sol: T.s1(d(mx), d(my), d(mean(xs.map(x => x * x))), d(vx), d(mean(ys.map(y => y * y))), d(vy), d(mxy), d(cxy), pd(mx), pd(my), H.dec(rd(r, 2)), T.f[fuerza(r)], r > 0) };
+  return { q: T.q1(xs.join(", "), ys.map(ng).join(", ")), kind: "num", ans: rdA(r), tol: 0.011,
+    sol: T.s1(d(mx), d(my), d(mean(xs.map(x => x * x))), d(vx), d(mean(ys.map(y => y * y))), d(vy), d(mxy), d(cxy), pd(mx), pd(my), H.ap(r, 2), T.f[fuerza(r)], r > 0, H.eq(r, 2)) };
 });
 
 // Muestreo y estimación puntual: solo Mates 11
@@ -134,20 +135,20 @@ def("m11.es.binom", (R, S, H) => {
     const k = Math.min(n, Math.max(0, Math.round(n * p) + R.int(-2, 2))), pr = C(n, k) * p ** k * q ** (n - k);
     if (pr < 0.002) return null;
     return { q: S.m11.es_bi_q(n, H.dec(p), k), kind: "num", ans: rd(pr, 4), tol: 0.0006,
-      sol: S.m11.es_bi_s(n, k, C(n, k), H.dec(p), H.dec(q), n - k, f4(pr)) };
+      sol: S.m11.es_bi_s(n, k, C(n, k), H.dec(p), H.dec(q), n - k, f4(pr), H.eq(pr, 4)) };
   }
   if (v < 0.6) {   // al menos uno (con p ≤ 0,5, para que no salga 1,0000)
     const pp = Math.min(p, q), qq = rd(1 - pp, 2), pr = 1 - qq ** n;
-    return { q: S.m11.es_bi1_q(n, H.dec(pp)), kind: "num", ans: rd(pr, 4), tol: 0.0006, sol: S.m11.es_bi1_s(H.dec(qq), n, f4(pr)) };
+    return { q: S.m11.es_bi1_q(n, H.dec(pp)), kind: "num", ans: rd(pr, 4), tol: 0.0006, sol: S.m11.es_bi1_s(H.dec(qq), n, f4(pr), H.eq(pr, 4)) };
   }
   if (v < 0.8) {   // como mucho uno / al menos dos
     const pp = Math.min(p, q, 0.4), qq = rd(1 - pp, 2), p0 = qq ** n, p1 = n * pp * qq ** (n - 1), le = p0 + p1, ge = R.r() < 0.5;
     return { q: S.m11.es_bi2_q(n, H.dec(pp), ge), kind: "num", ans: rd(ge ? 1 - le : le, 4), tol: 0.0006,
-      sol: S.m11.es_bi2_s(n, H.dec(pp), H.dec(qq), n - 1, f4(p0), f4(p1), f4(le), ge, f4(1 - le)) };
+      sol: S.m11.es_bi2_s(n, H.dec(pp), H.dec(qq), n - 1, f4(p0), f4(p1), f4(le), ge, f4(1 - le), H.eq(p0, 4) === "=" && H.eq(p1, 4) === "=" ? "=" : "≈") };
   }
   const mu = rd(n * p, 2), sd = rd(Math.sqrt(n * p * q), 2);
   return { q: S.m11.es_bims_q(n, H.dec(p)), kind: "fields", fields: [{ label: "μ", kind: "num", ans: mu, tol: 0.006 }, { label: "σ", kind: "num", ans: sd, tol: 0.011 }],
-    sol: S.m11.es_bims_s(n, H.dec(p), H.dec(q), H.dec(mu), H.dec(rd(n * p * q, 4)), H.dec(sd)) };
+    sol: S.m11.es_bims_s(n, H.dec(p), H.dec(q), H.dec(mu), H.dec(rd(n * p * q, 4)), H.ap(Math.sqrt(n * p * q), 2), H.eq(Math.sqrt(n * p * q), 2)) };
 });
 
 def("m11.es.normal", (R, S, H) => {

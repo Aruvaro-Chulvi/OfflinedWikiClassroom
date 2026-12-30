@@ -52,7 +52,7 @@ Object.assign(S, {
     (what, V, p, sol) => `${cap(what)} holds ${V} mL and is ${p}% ${sol} by volume. How many milliliters of ${sol} does it contain?`,
     (s, w) => `At 20 °C, at most 36 g of salt dissolves in 100 g of water. You add ${s} g of salt to ${w} g of water at 20 °C and stir. How many grams of salt stay undissolved?`],
   co_s: [(m, V, L, r) => `Convert the volume to liters: ${V} mL = ${L} L. c = m / V = ${m} / ${L} = <b>${r} g/L</b>`,
-    (ms, md, tot, r) => `Mass of the solution = solute + solvent = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100 = <b>${r}%</b>`,
+    (ms, md, tot, r) => `Mass of the solution = solute + solvent = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100% = <b>${r}%</b>`,
     (c, V, L, r) => `Convert the volume to liters: ${V} mL = ${L} L. Solve for the mass: m = c · V = ${c} · ${L} = <b>${r} g</b>`,
     (p, sol, V, r) => `${p}% by volume means ${p} mL of ${sol} in every 100 mL. V = ${V} · ${p} / 100 = <b>${r} mL</b>`,
     (w, mx, s, r) => w == 100 ? `At most 36 g of salt fits in 100 g of water. Undissolved: ${s} − 36 = <b>${r} g</b>: the solution is saturated.`
@@ -156,7 +156,7 @@ Object.assign(S, {
     (k, cal, r) => `${k} kcal = ${k} · 1,000 = ${cal} cal. ${cal} · 4.18 = <b>${r} J</b>`,
     (W, kW, h, E) => `Convert the power to kilowatts: ${W} W = ${kW} kW. E = P · t = ${kW} · ${h} = <b>${E} kWh</b>`,
     (W, kW, h, hh, E, c4, c, ex) => `${W} W = ${kW} kW. Time: ${h} · 30 = ${hh} h. E = P · t = ${kW} · ${hh} = ${E} kWh. Cost: ${E} · ${M(S.ju_kwh)} = ${ex ? "" : "$" + c4 + " ≈ "}<b>${M(c)}</b>`,
-    (Eu, Ein, r, rest) => `Efficiency = useful E / input E · 100 = ${Eu} / ${Ein} · 100 = <b>${r}%</b>. The rest, ${rest} J, turns mostly into heat.`],
+    (Eu, Ein, r, rest) => `Efficiency = useful E / input E · 100% = ${Eu} / ${Ein} · 100% = <b>${r}%</b>. The rest, ${rest} J, turns mostly into heat.`],
   ju_kwh: 0.15,   // price of 1 kWh in ju_q[3]/ju_s[3], in dollars (a realistic U.S. residential rate; same number as the Spanish 0.15 €)
   ju_comida: [["a yogurt", [80, 100, 120]], ["an apple", [50, 60, 70, 80]], ["a banana", [90, 100, 110]], ["a glass of milk", [120, 130, 150]], ["a granola bar", [90, 120, 150]], ["a sandwich", [250, 300, 350, 400]]],
   // [appliance, power ratings in W, reasonable hours of use]
@@ -321,7 +321,7 @@ Object.assign(S, {
   elemento: {
     q: x => `${cap(x)}: what type of element is it?`,
     cats: ["Metal", "Nonmetal", "Noble gas"],
-    why: ["It is on the left or in the middle of the periodic table: it is shiny and a good conductor of heat and electricity.", "It is in the upper right of the periodic table: it is not shiny and is a poor conductor of heat and electricity.", "It is in the last column of the periodic table: it almost never combines with other elements."],
+    why: ["It is on the left or in the middle of the periodic table: it is shiny and a good conductor of heat and electricity.", "It is in the upper right of the periodic table: it is usually not shiny and is usually a poor conductor of heat and electricity.", "It is in the last column of the periodic table: it almost never combines with other elements."],
     items: [["sodium (Na)", 0], ["iron (Fe)", 0], ["calcium (Ca)", 0], ["aluminum (Al)", 0], ["copper (Cu)", 0], ["oxygen (O)", 1], ["chlorine (Cl)", 1], ["sulfur (S)", 1], ["carbon (C)", 1], ["nitrogen (N)", 1],
       ["helium (He)", 2], ["neon (Ne)", 2], ["argon (Ar)", 2]],
     find: null,
@@ -454,7 +454,7 @@ S.MQ = {
   polea_s: (Rr, movil) => movil ? `The movable pulley rises with the load, which hangs from two sections of rope; each one holds half: F<sub>e</sub> = ${Rr} / 2 = <b>${Rr / 2} N</b>.` : `A fixed pulley doesn't reduce the force: F<sub>e</sub> = F<sub>L</sub> = <b>${Rr} N</b>. It only changes the direction (it is easier to pull down).`,
   cuerda_q: (Rr, movil, h) => `You lift ${aN(Rr)} ${Rr} N bucket ${h} m with a ${movil ? "movable" : "fixed"} pulley. How many meters of rope do you have to pull in?`,
   cuerda_s: (movil, h) => movil ? `With the movable pulley you need half the force, but you have to pull in twice as much rope: 2 · ${h} = <b>${2 * h} m</b>. What you gain in force, you lose in distance.` : `With the fixed pulley, the rope you pull in is how far the bucket rises: <b>${h} m</b>.`,
-  cargas: ["a barrel", "a toolbox", "a washing machine", "a bag of cement"],
+  cargas: ["a barrel", "a toolbox", "a wardrobe", "a bag of cement"],
   plano_q: (w, Rr, h, L) => `You need to move ${w} that weighs ${Rr} N up to a height of ${h} m along ${aN(L)} ${L} m ramp. Without friction, what force, in newtons, is needed?`,
   plano_s: (Rr, h, L, r, ex) => `F = F<sub>L</sub> · h / L = ${Rr} · ${h} / ${L} ${ex ? "=" : "≈"} <b>${r} N</b>. You push with less force, but over a longer distance.`,
   rampa_q: (Rr, h, F) => `To lift ${aN(Rr)} ${Rr} N load to a height of ${h} m, you can only push with ${F} N. Without friction, how long, in meters, must the ramp be?`,

@@ -16,14 +16,17 @@ Object.assign(S, {
   li_dir_s: (a, v) => `The function is continuous at x = ${a}, so just substitute. The limit is <b>${v}</b>.`,
   li_dir_p: (a, sub, vals, v) => `Polynomials are continuous, so just substitute x = ${a}. ${sub} = ${vals} = <b>${v}</b>.`,
   li_dir_f: (a, den, e, v) => `The denominator equals ${den} ≠ 0 at x = ${a}: the function is continuous there, so just substitute. ${e} = <b>${v}</b>.`,
-  li_inf_m: d => ` (As x → −∞, watch the sign: ${d === 1 ? "x" : `x<sup>${d}</sup>`} is ${d % 2 ? "negative" : "positive"}.)`,
+  li_inf_m: d => d % 2 ? "" : ` (As x → −∞, watch the sign: ${d === 1 ? "x" : `x<sup>${d}</sup>`} is ${d % 2 ? "negative" : "positive"}.)`,
   li_inf_q: l => `Find <b>${l}</b>.`,
-  li_inf_s: (k, p, q, r) => `Indeterminate form ∞/∞: compare the degrees (degree ${p} in the numerator, degree ${q} in the denominator). ` + [
-    `Same degree: the limit is the ratio of the leading coefficients, <b>${r}</b>.`,
-    "The denominator has the higher degree: the limit is <b>0</b>.",
-    "The numerator has the higher degree and the leading coefficients have the same sign: <b>+∞</b>.",
-    "The numerator has the higher degree and the leading coefficients have opposite signs: <b>−∞</b>.",
-  ][k],
+  li_inf_s: (k, p, q, r) => {
+    // con x → −∞ y diferencia de grados impar el signo cambia (se ve en r, el cociente de los coeficientes)
+    const same = !String(r).replace(/<[^>]*>/g, "").trim().startsWith("−"), turn = k >= 2 && same !== (k === 2);
+    return `Indeterminate form ∞/∞: compare the degrees (degree ${p} in the numerator, degree ${q} in the denominator). ` + [
+      `Same degree: the limit is the ratio of the leading coefficients, <b>${r}</b>.`,
+      "The denominator has the higher degree: the limit is <b>0</b>.",
+      `The numerator has the higher degree and the leading coefficients have ${same ? "the same sign" : "opposite signs"}${turn ? "; but as x → −∞, x is negative and the difference of the degrees is odd, so the sign changes" : ""}: <b>${k === 2 ? "+∞" : "−∞"}</b>.`,
+    ][Math.min(k, 2)];
+  },
   li_cero_q: l => `Find <b>${l}</b>.`,
   li_cero_s: (a, n, d, r, v) => `Substituting gives 0/0. Factor: ${n} / ${d}. Divide out the common factor to get ${r}; now substitute x = ${a}: <b>${v}</b>.`,
   li_rz0_s: (a, a2, v) => `Substituting gives 0/0. Multiply the numerator and the denominator by the conjugate √(x + ${a2}) + ${a}: the numerator becomes (x + ${a2}) − ${a2} = x. Simplifying, 1/(√(x + ${a2}) + ${a}) → 1/(${a} + ${a}) = <b>${v}</b>.`,

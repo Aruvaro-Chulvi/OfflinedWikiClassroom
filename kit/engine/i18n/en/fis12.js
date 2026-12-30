@@ -10,6 +10,7 @@ const aN = x => { const t = String(x).replace(/[^\d.]/g, ""), ip = t.split(".")[
   return /^8/.test(t) || lead === "11" || lead === "18" ? "an" : "a"; };
 const AN = x => cap(aN(x));
 const aW = w => /^[aeio]/i.test(w) ? "an" : "a";   // before a word (a gold nucleus, an aluminum nucleus)
+const rr = r => /[.,]\d{3}$/.test(r) ? "≈" : "=";   // a distance rounded to three decimals: "≈"
 const G11 = "6.67 × 10<sup>−11</sup>", K9 = "9 × 10<sup>9</sup>", MU0 = "4π × 10<sup>−7</sup>", QE = "1.6 × 10<sup>−19</sup>";
 const ORD = ["", "first", "second", "third", "fourth"];
 const halfLives = n => `${n} half-li${n > 1 ? "ves" : "fe"}`;
@@ -24,13 +25,13 @@ Object.assign(S, {
     (m1, m2, s, d, s1, r) => `At a distance x from the first mass, the two fields have the same magnitude and G cancels: ${nn(m1)}/x² = ${nn(m2)}/(d − x)². Take the square root (everything is positive): (d − x)/x = √(${nn(m2)}/${nn(m1)}) = ${s}, so d − x = ${s}·x and x = d/(1 + ${s}) = ${d}/${s1} = <b>${r} m</b>. It is closer to the smaller mass.`],
   eg_q: [(n, M, R) => `Find the escape speed (km/s) from ${n} (M = ${M} kg; R = ${R} m).`,
     (n, M, R) => `Find the gravitational potential (MJ/kg) at the surface of ${n} (M = ${M} kg; R = ${R} m). Include the sign.`],
-  eg_s: [(M, R, vms, v) => `v<sub>esc</sub> = √(2GM/R) = √(2 · ${G11} · ${M} / ${R}) ≈ ${vms} m/s = <b>${v} km/s</b>`,
-    (M, R, V, r) => `V = −GM/R = −${G11} · ${M} / ${R} = ${V} J/kg = <b>${r} MJ/kg</b> (negative: it is zero at infinity)`],
+  eg_s: [(M, R, vms, v) => `v<sub>esc</sub> = √(2GM/R) = √(2 · ${G11} · ${M} / (${R})) ≈ ${vms} m/s = <b>${v} km/s</b>`,
+    (M, R, V, r) => `V = −GM/R = −${G11} · ${M} / (${R}) = ${V} J/kg = <b>${r} MJ/kg</b> (negative: it is zero at infinity)`],
   sa_q: [(h) => `How fast (km/s) does a satellite move in a circular orbit ${h} km above Earth's surface? (GM = 3.98 × 10<sup>14</sup> m³/s²; R = 6,370 km)`,
     (h) => `What is the period (min) of a satellite in a circular orbit at an altitude of ${h} km? (GM = 3.98 × 10<sup>14</sup> m³/s²; R = 6,370 km)`,
     (rp, vp, ra) => `A comet passes ${rp} AU from the Sun at ${vp} km/s. How fast (km/s) is it moving at aphelion, ${ra} AU from the Sun?`],
-  sa_s: [(h, r, vms, v) => `r = R + h = 6,370 km + ${h} km = ${r} m (measured to Earth's <b>center</b>, in meters). v = √(GM/r) = √(3.98 × 10<sup>14</sup> / ${r}) ≈ ${vms} m/s ≈ <b>${v} km/s</b>`,
-    (h, r, ts, t) => `r = R + h = 6,370 km + ${h} km = ${r} m. T = 2π√(r³/GM) = 2π√((${r})³ / 3.98 × 10<sup>14</sup>) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
+  sa_s: [(h, r, vms, v) => `r = R + h = 6,370 km + ${h} km = ${r} m (measured to Earth's <b>center</b>, in meters). v = √(GM/r) = √(3.98 × 10<sup>14</sup> / (${r})) ≈ ${vms} m/s ≈ <b>${v} km/s</b>`,
+    (h, r, ts, t) => `r = R + h = 6,370 km + ${h} km = ${r} m. T = 2π√(r³/GM) = 2π√((${r})³ / (3.98 × 10<sup>14</sup>)) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
     (rp, vp, ra, r) => `At perihelion and aphelion the velocity is perpendicular to the radius, and angular momentum is conserved: r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub> ⇒ v<sub>a</sub> = r<sub>p</sub>v<sub>p</sub>/r<sub>a</sub> = ${rp} · ${vp} / ${ra} = <b>${r} km/s</b> (the AU cancel).`],
   hu_q: [(d, h) => `With H₀ = ${h} (km/s)/Mpc, how fast (km/s) is a galaxy ${d} Mpc away receding?`, (v) => `With H₀ = 70 (km/s)/Mpc, how far away (Mpc) is a galaxy that is receding at ${v} km/s?`],
   hu_s: [(h, d, r) => `v = H₀·d = ${h} · ${d} = <b>${r} km/s</b>`, (v, r) => `d = v/H₀ = ${v} / 70 ≈ <b>${r} Mpc</b>`],
@@ -39,7 +40,7 @@ Object.assign(S, {
   hu_fv: "v (km/s)", hu_fd: "d (Mpc)",
   hu_zs: (l, l0, z, v, d) => `z = (λ<sub>obs</sub> − λ<sub>emit</sub>)/λ<sub>emit</sub> = (${l} − ${l0}) / ${l0} = <b>${z}</b>. v = z·c = ${z} · 300,000 = <b>${v} km/s</b>. d = v/H₀ = ${v} / 70 = <b>${d} Mpc</b>.`,
   hu_eq: h => `If H₀ = ${h} (km/s)/Mpc, what approximate age (in billions of years) does 1/H₀ give? (1 Mpc = 3.09 × 10<sup>19</sup> km; 1 year = 3.16 × 10<sup>7</sup> s)`,
-  hu_es: (h, s, y) => `The km cancel: 1/H₀ = 3.09 × 10<sup>19</sup> km / ${h} km/s ≈ ${s} s. Divide by the number of seconds in a year: ${s} / 3.16 × 10<sup>7</sup> ≈ <b>${y}</b> billion years.`,
+  hu_es: (h, s, y) => `The km cancel: 1/H₀ = 3.09 × 10<sup>19</sup> km / ${h} km/s ≈ ${s} s. Divide by the number of seconds in a year: ${s} / (3.16 × 10<sup>7</sup>) ≈ <b>${y}</b> billion years.`,
   ce_q: [(q, r) => `What electric field (kN/C) does ${aN(q)} ${q} μC charge produce ${r} m away? (k = 9 × 10⁹)`,
     (q1, q2, r) => `Two charges of ${q1} μC and ${q2} μC are ${r} m apart. With what force (N) do they repel each other? (k = 9 × 10⁹)`,
     (q, d) => `A +${q} μC charge and a −${q} μC charge are ${d} m apart. What is the electric field (kN/C) at the midpoint?`,
@@ -49,19 +50,19 @@ Object.assign(S, {
     (q1, q2, r, F) => `F = kq₁q₂/r² = ${K9} · ${q1} × 10<sup>−6</sup> · ${q2} × 10<sup>−6</sup> / ${r}² ≈ <b>${F} N</b>`,
     (q, r, e1, e) => `Each charge is ${r} m away: E₁ = E₂ = ${K9} · ${q} × 10<sup>−6</sup> / ${r}² = ${e1} kN/C. Both fields point toward the negative charge, so they add: <b>${e} kN/C</b>`,
     (q1, q2, s, d, s1, r) => `Both charges are positive, so between them their fields point in opposite directions. At a distance x from the first charge: ${q1}/x² = ${q2}/(d − x)². Take the square root: (d − x)/x = √(${q2}/${q1}) = ${s}, so x = d/(1 + ${s}) = ${d}/${s1} = <b>${r} m</b>, closer to the smaller charge.`,
-    (th, m, t, q, e) => `In equilibrium, T·cos ${th}° = mg and T·sin ${th}° = qE. Dividing: tan ${th}° = qE/mg ⇒ E = mg·tan ${th}°/q = ${m} × 10<sup>−3</sup> · 9.8 · ${t} / ${q} × 10<sup>−6</sup> ≈ <b>${e} N/C</b>`],
+    (th, m, t, q, e) => `In equilibrium, T·cos ${th}° = mg and T·sin ${th}° = qE. Dividing: tan ${th}° = qE/(mg) ⇒ E = mg·tan ${th}°/q = ${m} × 10<sup>−3</sup> · 9.8 · ${t} / (${q} × 10<sup>−6</sup>) ≈ <b>${e} N/C</b>`],
   po_q: [(q, r) => `What electric potential (kV) does ${aN(q)} ${q} μC charge produce ${r} m away? (k = 9 × 10⁹)`,
     (V) => `An electron starts from rest and is accelerated through ${V} V. What speed does it reach (in 10⁶ m/s)? (e = 1.6 × 10<sup>−19</sup> C; m = 9.1 × 10<sup>−31</sup> kg)`,
     (V, d) => `Two plates ${d} cm apart have a potential difference of ${V} V. What is the electric field (V/m) between them?`,
     (Q, q, r1, r2) => `How much work (mJ) does the field of ${aN(Q)} ${Q} μC charge do when ${aN(q)} ${q} μC charge is moved from ${r1} m to ${r2} m away from it?`],
   po_s: [(q, r, v) => `V = kQ/r = ${K9} · ${q} × 10<sup>−6</sup> / ${r} = <b>${v} kV</b>`,
-    (V, r) => `½mv² = eΔV ⇒ v = √(2eΔV/m) = √(2 · ${QE} · ${V} / 9.1 × 10<sup>−31</sup>) ≈ <b>${r} × 10⁶ m/s</b>`,
+    (V, r) => `½mv² = eΔV ⇒ v = √(2eΔV/m) = √(2 · ${QE} · ${V} / (9.1 × 10<sup>−31</sup>)) ≈ <b>${r} × 10⁶ m/s</b>`,
     (V, d, r, aprox) => `E = ΔV/d = ${V} V / ${d} m ${aprox ? "≈" : "="} <b>${r} V/m</b>`,
     (Q, r1, r2, va, vb, q, dv, r) => `V<sub>A</sub> = ${K9} · ${Q} × 10<sup>−6</sup> / ${r1} = ${va} kV; V<sub>B</sub> = ${K9} · ${Q} × 10<sup>−6</sup> / ${r2} = ${vb} kV. W = q(V<sub>A</sub> − V<sub>B</sub>) = ${q} × 10<sup>−6</sup> C · ${dv} × 10³ V = <b>${r} mJ</b> (positive: left to itself, the repelled charge would move away on its own).`],
   ga_q: [(q) => `What electric flux (in 10⁵ N·m²/C) passes through a closed surface that encloses ${q} μC? (ε₀ = 8.85 × 10<sup>−12</sup>)`,
     (R, q, r) => `A conducting sphere with a radius of ${R} cm carries ${q} nC. What is the electric field (N/C) ${r} cm from its center?`,
     (l, r) => `A very long wire carries a charge of ${l} nC per meter. What field (N/C) does it produce ${r} cm away? (ε₀ = 8.85 × 10<sup>−12</sup>)`],
-  ga_s: [(q, F, r) => `Gauss's law: Φ = Q/ε₀ = ${q} × 10<sup>−6</sup> / 8.85 × 10<sup>−12</sup> ≈ ${F} N·m²/C = <b>${r} × 10⁵ N·m²/C</b>, whatever the shape of the surface.`,
+  ga_s: [(q, F, r) => `Gauss's law: Φ = Q/ε₀ = ${q} × 10<sup>−6</sup> / (8.85 × 10<sup>−12</sup>) ≈ ${/10<sup>5</.test(F) ? "" : `${F} N·m²/C = `}<b>${r} × 10⁵ N·m²/C</b>, whatever the shape of the surface.`,
     (inside, q, r, e) => inside ? `Inside a conductor in electrostatic equilibrium the field is <b>0</b>: the charge sits on the surface.` : `Outside, the sphere acts like a point charge at its center: E = kQ/r² = ${K9} · ${q} × 10<sup>−9</sup> / ${r}² ≈ <b>${e} N/C</b>`,
     (l, r, e) => `With a coaxial cylinder as the Gaussian surface: E = λ/(2πε₀r) = ${l} × 10<sup>−9</sup> / (2π · 8.85 × 10<sup>−12</sup> · ${r}) ≈ <b>${e} N/C</b>, perpendicular to the wire.`],
   lo_p: ["A proton", "An electron"],
@@ -109,15 +110,15 @@ Object.assign(S, {
   on_q: (eq, what) => `A wave is described by ${eq} (SI units). What is ${what}?`,
   on_w: ["its wavelength (m)", "its frequency (Hz)", "its wave speed (m/s)", "the maximum particle speed (m/s) of a point on the wave"],
   on_s: [(o) => `Comparing with y = A·sin(ωt ∓ kx): k = ${o.k} rad/m ⇒ λ = 2π/k = <b>${o.l} m</b>`,
-    (o) => `Comparing with y = A·sin(ωt ∓ kx): ω = ${o.w} rad/s ⇒ f = ω/2π = <b>${o.f} Hz</b>`,
-    (o) => `ω = ${o.w} rad/s ⇒ f = ω/2π = ${o.f} Hz; k = ${o.k} rad/m ⇒ λ = 2π/k = ${o.l} m. v = λf = ${o.l} · ${o.f} = <b>${o.v} m/s</b> (the same as ω/k).`,
+    (o) => `Comparing with y = A·sin(ωt ∓ kx): ω = ${o.w} rad/s ⇒ f = ω/(2π) = <b>${o.f} Hz</b>`,
+    (o) => `ω = ${o.w} rad/s ⇒ f = ω/(2π) = ${o.f} Hz; k = ${o.k} rad/m ⇒ λ = 2π/k = ${o.l} m. v = λf = ${o.l} · ${o.f} = <b>${o.v} m/s</b> (the same as ω/k).`,
     (o) => `Each point oscillates with particle velocity v<sub>y</sub> = Aω·cos(ωt ∓ kx), which is greatest when the cosine equals 1: v<sub>y,max</sub> = Aω = ${o.A} · ${o.w} ≈ <b>${o.r} m/s</b>. This is not the wave speed (v = λf = ${o.v} m/s).`],
   fe_q: [(x1, x2, l) => `Two coherent sources emit in phase with λ = ${l} m. At a point ${x1} m from one source and ${x2} m from the other, what kind of interference occurs?`,
     (L, v, n) => `Waves travel at ${v} m/s on ${aN(L)} ${L} m string fixed at both ends. What is the frequency (Hz) of the ${ORD[n]} harmonic?`,
     (l) => `What is the distance (m) between two adjacent nodes of a standing wave with λ = ${l} m?`],
   fe_o: ["Constructive", "Destructive"],
   fe_s: [(d, l, k, n) => `Path difference: Δx = ${d} m = ${n}·λ (λ = ${l} m). ${k === 0 ? "It is a whole number of wavelengths: the waves arrive in phase, so the interference is <b>constructive</b>." : "It is an odd number of half wavelengths, (2n + 1)·λ/2: the waves arrive out of phase, so the interference is <b>destructive</b>."}`,
-    (n, v, L, r) => `f<sub>n</sub> = n·v/2L = ${n} · ${v} / (2 · ${L}) = <b>${r} Hz</b>`,
+    (n, v, L, r) => `f<sub>n</sub> = n·v/(2L) = ${n} · ${v} / (2 · ${L}) = <b>${r} Hz</b>`,
     (l, r) => `Adjacent nodes are half a wavelength apart: λ/2 = ${l}/2 = <b>${r} m</b>`],
   so_q: [(e) => `What is the sound intensity level (dB) of a sound with an intensity of 10<sup>−${e}</sup> W/m²? (I₀ = 10<sup>−12</sup> W/m²)`,
     (b, r1, r2) => `A loudspeaker produces ${b} dB at ${r1} m. What level (dB) is measured at ${r2} m?`,
@@ -146,11 +147,11 @@ Object.assign(S, {
   le_s: [(f, s, r, real) => `1/s' = 1/f' + 1/s = 1/(${f}) + 1/(${s}) ⇒ s' = <b>${r} cm</b>. ${real ? "s' > 0: the image forms on the other side of the lens, so it is real." : "s' < 0: the image is on the same side as the object, so it is virtual."}`,
     (f, s, sp, r, real, inv, mayor) => `1/s' = 1/(${f}) + 1/(${s}) ⇒ s' = ${sp} cm; m = s'/s = ${sp}/(${s}) = <b>${r}</b>: ${image(real, inv, mayor)}`, (f, fm, r) => `f' = ${f} cm = ${fm} m; P = 1/f' = 1/${fm} = <b>${r} D</b>`],
   re_q: [(b) => `What is the Lorentz factor γ for a speed of ${b}c?`,
-    (b, t) => `A spaceship travels at ${b}c. If ${t} s pass on a clock aboard the ship, how many seconds pass for an observer on Earth?`,
+    (b, t) => `A spaceship travels at ${b}c. If ${t} s ${String(t) === "1" ? "passes" : "pass"} on a clock aboard the ship, how many seconds pass for an observer on Earth?`,
     (b, L) => `A spaceship ${L} m long passes by at ${b}c. What length (m) does an observer on Earth measure?`,
     (m) => `What is the rest energy (in 10¹³ J) of a mass of ${m} g? (c = 3 × 10⁸ m/s)`],
   re_s: [(b, b2, r) => `γ = 1/√(1 − v²/c²) = 1/√(1 − ${b}²) = 1/√(1 − ${b2}) ≈ <b>${r}</b>`,
-    (g, t, r) => `The ${t} s on the ship are proper time (the clock is at rest on the ship). γ = ${g}; Δt = γΔt₀ = ${g} · ${t} ≈ <b>${r} s</b>`,
+    (g, t, r) => `The ${t} s on the ship ${String(t) === "1" ? "is" : "are"} proper time (the clock is at rest on the ship). γ = ${g}; Δt = γΔt₀ = ${g} · ${t} ≈ <b>${r} s</b>`,
     (g, L, r) => `${L} m is the proper length (the length of the ship at rest). γ = ${g}; L = L₀/γ = ${L} / ${g} ≈ <b>${r} m</b>`,
     (m, r) => `E₀ = mc² = ${m} kg · (3 × 10<sup>8</sup>)² = <b>${r} × 10¹³ J</b>`],
   cu_q: [(l) => `What is the energy (eV) of ${aN(l)} ${l} nm photon? (hc = 1,240 eV·nm)`,
@@ -160,7 +161,7 @@ Object.assign(S, {
     (P, l) => `${AN(l)} ${l} nm laser pointer has a power of ${P} mW. How many photons does it emit per second (in 10<sup>15</sup> photons/s)? (h = 6.63 × 10<sup>−34</sup> J·s; c = 3 × 10<sup>8</sup> m/s)`],
   cu_s: [(l, r) => `E = hc/λ = 1,240 / ${l} ≈ <b>${r} eV</b>`, (l, e, W, r) => `E<sub>photon</sub> = 1,240 / ${l} = ${e} eV; K<sub>max</sub> = E − φ = ${e} − ${W} = <b>${r} eV</b>`, (W, r) => `At the threshold, hc/λ₀ = φ: λ₀ = 1,240 / ${W} ≈ <b>${r} nm</b>`,
     (e, W, r) => `E<sub>photon</sub> = 1,240/λ = ${e} eV; K<sub>max</sub> = E − φ = ${e} − ${W} = ${r} eV. Since eV<sub>stop</sub> = K<sub>max</sub>, the number in volts is the same: V<sub>stop</sub> = <b>${r} V</b>`,
-    (l, e, P, r) => `E<sub>photon</sub> = hc/λ = 6.63 × 10<sup>−34</sup> · 3 × 10<sup>8</sup> / ${l} × 10<sup>−7</sup> ≈ ${e} × 10<sup>−19</sup> J. N = P/E = ${P} × 10<sup>−3</sup> / ${e} × 10<sup>−19</sup> ≈ <b>${r} × 10<sup>15</sup> photons/s</b>`],
+    (l, e, P, r) => `E<sub>photon</sub> = hc/λ = 6.63 × 10<sup>−34</sup> · 3 × 10<sup>8</sup> / (${l} × 10<sup>−7</sup>) ≈ ${e} × 10<sup>−19</sup> J. N = P/E = ${P} × 10<sup>−3</sup> / (${e} × 10<sup>−19</sup>) ≈ <b>${r} × 10<sup>15</sup> photons/s</b>`],
   en_q: [(dm) => `A nucleus has a mass defect of ${dm} u. What is its binding energy (MeV)? (1 u ≡ 931.5 MeV/c²)`,
     (dm, A) => `A nucleus with A = ${A} has a mass defect of ${dm} u. What is its binding energy per nucleon (MeV)? (1 u ≡ 931.5 MeV/c²)`],
   en_s: [(dm, r) => `E<sub>b</sub> = Δm · 931.5 = ${dm} · 931.5 ≈ <b>${r} MeV</b>`, (dm, e, A, r) => `E<sub>b</sub> = ${dm} · 931.5 = ${e} MeV; E<sub>b</sub>/A = ${e} / ${A} ≈ <b>${r} MeV/nucleon</b>`],
@@ -213,7 +214,7 @@ S.PA = {
 S.DM = {
   q: (m1, m2, a, px, py) => `${AN(m1)} ${m1} kg mass is at A(0, 0) m and ${aN(m2)} ${m2} kg mass is at B(${a}, 0) m. Find the components of the gravitational field at P(${px}, ${py}) m, in 10<sup>−9</sup> N/kg. (G = 6.67 × 10<sup>−11</sup>)`,
   fx: "g_x (10⁻⁹ N/kg)", fy: "g_y (10⁻⁹ N/kg)",
-  paso: (i, m, r, g, dx, dy, ux, uy) => `Mass ${i}: r<sub>${i}</sub> = ${r} m; g<sub>${i}</sub> = Gm/r² = ${G11} · ${m} / ${r}² = ${g} × 10<sup>−9</sup> N/kg, pointing from P toward the mass: vector (${dx}, ${dy}), unit vector (${ux}, ${uy}).`,
+  paso: (i, m, r, g, dx, dy, ux, uy) => `Mass ${i}: r<sub>${i}</sub> ${rr(r)} ${r} m; g<sub>${i}</sub> = Gm/r² = ${G11} · ${m} / ${r}² = ${g} × 10<sup>−9</sup> N/kg, pointing from P toward the mass: vector (${dx}, ${dy}), unit vector (${ux}, ${uy}).`,
   suma: (gx, gy, ex, ey) => `Adding components (magnitude times unit vector): g<sub>x</sub> ${ex} <b>${gx}</b> and g<sub>y</sub> ${ey} <b>${gy}</b> (in 10<sup>−9</sup> N/kg).`,
 };
 
@@ -221,27 +222,27 @@ S.DM = {
 S.TG = {
   q: (m1, m2, a, P, Q, m) => `${AN(m1)} ${m1} kg mass is at A(0, 0) m and ${aN(m2)} ${m2} kg mass is at B(${a}, 0) m. Find the gravitational potential at P(${P[0]}, ${P[1]}) m and at Q(${Q[0]}, ${Q[1]}) m (in 10<sup>−8</sup> J/kg, with its sign) and the work (in 10<sup>−8</sup> J) done by the field when ${aN(m)} ${m} kg mass is moved from P to Q. (G = 6.67 × 10<sup>−11</sup>)`,
   fp: "V_P (10⁻⁸ J/kg)", fq: "V_Q (10⁻⁸ J/kg)", fw: "W (10⁻⁸ J)",
-  s: (m1, m2, p1, p2, q1, q2, vp, vq, m, w, e) => `Potential is a scalar, so add the potentials of the two masses: V = −Gm₁/r₁ − Gm₂/r₂. At P (r₁ = ${p1} m, r₂ = ${p2} m): V<sub>P</sub> = −${G11} · (${nn(m1)}/${p1} + ${nn(m2)}/${p2}) ${e[0]} <b>${vp}</b> × 10<sup>−8</sup> J/kg. At Q (r₁ = ${q1} m, r₂ = ${q2} m): V<sub>Q</sub> ${e[1]} <b>${vq}</b> × 10<sup>−8</sup> J/kg. Work done by the field: W = −m(V<sub>Q</sub> − V<sub>P</sub>) = ${m} · (${vp} − (${vq})) ${e[2]} <b>${w}</b> × 10<sup>−8</sup> J (if it is positive, the mass moves toward lower potential on its own).`,
+  s: (m1, m2, p1, p2, q1, q2, vp, vq, m, w, e) => `Potential is a scalar, so add the potentials of the two masses: V = −Gm₁/r₁ − Gm₂/r₂. At P (r₁ ${rr(p1)} ${p1} m, r₂ ${rr(p2)} ${p2} m): V<sub>P</sub> = −${G11} · (${nn(m1)}/${p1} + ${nn(m2)}/${p2}) ${e[0]} <b>${vp}</b> × 10<sup>−8</sup> J/kg. At Q (r₁ ${rr(q1)} ${q1} m, r₂ ${rr(q2)} ${q2} m): V<sub>Q</sub> = −${G11} · (${nn(m1)}/${q1} + ${nn(m2)}/${q2}) ${e[1]} <b>${vq}</b> × 10<sup>−8</sup> J/kg. Work done by the field: W = −m(V<sub>Q</sub> − V<sub>P</sub>) ${e[0] + e[1] === "==" ? "=" : "≈"} ${m} · (${vp} − (${vq})) ${e[2]} <b>${w}</b> × 10<sup>−8</sup> J${/[1-9]/.test(w) ? /^−/.test(w) ? " (negative: moving the mass toward higher potential takes work from outside)" : " (positive: the mass moves toward lower potential on its own)" : ""}.`,
 };
 
 // fis12.orbita (multi-step orbit problem)
 S.OR = {
   q0: (m, h) => `${AN(m)} ${m} kg satellite is in a circular orbit at an altitude of ${h} km. Find its speed (km/s), its period (min), and its mechanical energy (in 10<sup>9</sup> J). (GM = 3.98 × 10<sup>14</sup> m³/s²; R = 6,370 km)`,
   fv: "v (km/s)", ft: "T (min)", fe: "E (10⁹ J)",
-  s0: (h, r, v, av, t, at, m, e, ae) => `r = R + h = 6,370 + ${h} km = ${r} m. v = √(GM/r) ≈ ${v} m/s = <b>${av} km/s</b>. T = 2πr/v ≈ ${t} s = <b>${at} min</b>. E = −GMm/2r = −3.98 × 10<sup>14</sup> · ${m} / (2 · ${r}) ≈ ${e} J = <b>${ae} × 10⁹ J</b> (negative: the satellite is bound).`,
+  s0: (h, r, v, av, t, at, m, e, ae) => `r = R + h = 6,370 + ${h} km = ${r} m. v = √(GM/r) ≈ ${v} m/s = <b>${av} km/s</b>. T = 2πr/v ≈ ${t} s = <b>${at} min</b>. E = −GMm/(2r) = −3.98 × 10<sup>14</sup> · ${m} / (2 · ${r}) ≈ ${e} J = <b>${ae} × 10⁹ J</b> (negative: the satellite is bound).`,
   q1: (m, h1, h2) => `${AN(m)} ${m} kg satellite moves from a circular orbit at an altitude of ${h1} km to another one at ${h2} km. Find its mechanical energy in each orbit and the energy that must be supplied (in 10<sup>9</sup> J). (GM = 3.98 × 10<sup>14</sup> m³/s²; R = 6,370 km)`,
   fe1: "E initial (10⁹ J)", fe2: "E final (10⁹ J)", fde: "ΔE (10⁹ J)",
-  s1: (m, r1, r2, e1, e2, d) => `Radii (to Earth's center, in m): r₁ = ${r1}, r₂ = ${r2}. E = −GMm/2r: E₁ ≈ <b>${e1} × 10⁹ J</b>, E₂ ≈ <b>${e2} × 10⁹ J</b>. Energy supplied: ΔE = E₂ − E₁ = ${e2} − (${e1}) ≈ <b>${d} × 10⁹ J</b>. It is positive: moving to a higher orbit takes energy, even though the satellite ends up moving more slowly.`,
+  s1: (m, r1, r2, e1, e2, d) => `Radii (to Earth's center, in m): r₁ = ${r1}, r₂ = ${r2}. E = −GMm/(2r): E₁ ≈ <b>${e1} × 10⁹ J</b>, E₂ ≈ <b>${e2} × 10⁹ J</b>. Energy supplied: ΔE = E₂ − E₁ = ${e2} − (${e1}) ≈ <b>${d} × 10⁹ J</b>. It is positive: moving to a higher orbit takes energy, even though the satellite ends up moving more slowly.`,
   q2: (m, h) => `${AN(m)} ${m} kg satellite is launched from the ground into a circular orbit at an altitude of ${h} km. What minimum energy (in 10<sup>9</sup> J) must it be given (ignoring Earth's rotation)? Once in orbit, what speed (km/s) would it need to escape? (GM = 3.98 × 10<sup>14</sup> m³/s²; R = 6,370 km)`,
   fsu: "ΔE (10⁹ J)", fve: "v_esc (km/s)",
-  s2: (m, r, d, vo, ve) => `On the ground there is only potential energy, −GMm/R; in orbit (r = ${r} m), the mechanical energy is −GMm/2r. ΔE = GMm(1/R − 1/2r) = 3.98 × 10<sup>14</sup> · ${m} · (1/6.37 × 10<sup>6</sup> − 1/(2 · ${r})) ≈ <b>${d} × 10⁹ J</b>. In orbit, v<sub>orb</sub> = √(GM/r) ≈ ${vo} km/s, and to escape, E must be raised to zero: v<sub>esc</sub> = √2·v<sub>orb</sub> ≈ <b>${ve} km/s</b>.`,
+  s2: (m, r, d, vo, ve) => `On the ground there is only potential energy, −GMm/R; in orbit (r = ${r} m), the mechanical energy is −GMm/(2r). ΔE = GMm(1/R − 1/(2r)) = 3.98 × 10<sup>14</sup> · ${m} · (1/(6.37 × 10<sup>6</sup>) − 1/(2 · ${r})) ≈ <b>${d} × 10⁹ J</b>. In orbit, v<sub>orb</sub> = √(GM/r) ≈ ${vo} km/s, and to escape, E must be raised to zero: v<sub>esc</sub> = √2·v<sub>orb</sub> ≈ <b>${ve} km/s</b>.`,
 };
 
 // fis12.doscargas (field of two charges at a point off the line joining them)
 S.DC = {
   q: (q1, q2, a, px, py) => `A ${q1} μC charge is at the origin and a ${q2} μC charge is at (${a}, 0) m. Find the components of the electric field at P(${px}, ${py}) m, in kN/C. (k = 9 × 10<sup>9</sup> N·m²/C²)`,
   fx: "E_x (kN/C)", fy: "E_y (kN/C)",
-  paso: (i, q, r, e, posi, ux, uy, eq) => `Charge ${i} (${q} μC): r<sub>${i}</sub> = ${r} m; E<sub>${i}</sub> = k|q|/r² = ${K9} · ${q.replace(/^[+−]/, "")} × 10<sup>−6</sup> / ${r}² ${eq} ${e} kN/C, ${posi ? "pointing away from the charge (it is positive)" : "pointing toward the charge (it is negative)"}: unit vector (${ux}, ${uy}).`,
+  paso: (i, q, r, e, posi, ux, uy, eq) => `Charge ${i} (${q} μC): r<sub>${i}</sub> ${rr(r)} ${r} m; E<sub>${i}</sub> = k|q|/r² = ${K9} · ${q.replace(/^[+−]/, "")} × 10<sup>−6</sup> / ${r}² ${eq} ${e} kN/C, ${posi ? "pointing away from the charge (it is positive)" : "pointing toward the charge (it is negative)"}: unit vector (${ux}, ${uy}).`,
   suma: (ex, ey, sx, sy) => `Adding components: E<sub>x</sub> ${sx} <b>${ex} kN/C</b> and E<sub>y</sub> ${sy} <b>${ey} kN/C</b>.`,
 };
 
@@ -257,7 +258,7 @@ S.EE = {
   q2: (q, L) => `Three charges of ${q[0]} μC, ${q[1]} μC, and ${q[2]} μC sit at the vertices of an equilateral triangle with ${L} cm sides. What is the potential energy of the system (J)? (k = 9 × 10<sup>9</sup>)`,
   s2: (q, sum, L, e, eq) => `Add the energies of the three pairs: U = k(q₁q₂ + q₁q₃ + q₂q₃)/L = ${K9} · [${q[0]}·${q[1]} + ${q[0]}·${q[2]} + ${q[1]}·${q[2]}] × 10<sup>−12</sup> / ${L} = ${K9} · ${sum} × 10<sup>−12</sup> / ${L} ${eq} <b>${e} J</b>`,
   q3: (ra, Q, rb) => `A proton starts from rest ${ra} cm from a fixed +${Q} nC charge and moves away from it. What is its speed (in 10<sup>5</sup> m/s) when it is ${rb} cm away? (k = 9 × 10<sup>9</sup>; e = 1.6 × 10<sup>−19</sup> C; m<sub>p</sub> = 1.67 × 10<sup>−27</sup> kg)`,
-  s3: (Q, ra, va, rb, vb, dv, r) => `V<sub>A</sub> = kQ/r<sub>A</sub> = ${K9} · ${Q} × 10<sup>−9</sup> / ${ra} × 10<sup>−2</sup> = ${va} V; V<sub>B</sub> = ${K9} · ${Q} × 10<sup>−9</sup> / ${rb} × 10<sup>−2</sup> = ${vb} V. The field does work W = e(V<sub>A</sub> − V<sub>B</sub>) = e · ${dv} V, which becomes kinetic energy: v = √(2e·${dv} / m<sub>p</sub>) ≈ <b>${r} × 10⁵ m/s</b>`,
+  s3: (Q, ra, va, rb, vb, dv, r) => `V<sub>A</sub> = kQ/r<sub>A</sub> = ${K9} · ${Q} × 10<sup>−9</sup> / (${ra} × 10<sup>−2</sup>) = ${va} V; V<sub>B</sub> = ${K9} · ${Q} × 10<sup>−9</sup> / (${rb} × 10<sup>−2</sup>) = ${vb} V. The field does work W = e(V<sub>A</sub> − V<sub>B</sub>) = e · ${dv} V, which becomes kinetic energy: v = √(2e·${dv} / m<sub>p</sub>) ≈ <b>${r} × 10⁵ m/s</b>`,
 };
 
 // fis12.lorentz: direction of the force and of the circular motion
@@ -277,8 +278,8 @@ S.LO = {
 S.DH = {
   q: (d, I1, I2, sale2, p1, p2, lugar, pos, v) => `Two long parallel wires, perpendicular to the page, are ${d} cm apart: wire 1, on the left, carries ${I1} A out of the page (⊙), and wire 2, on the right, carries ${I2} A ${sale2 ? "out of the page (⊙)" : "into the page (⊗)"}. Point P lies on the line joining them, ${p1} cm from wire 1 and ${p2} cm from wire 2 (${["between the two wires", "to the left of wire 1", "to the right of wire 2"][lugar]}). With x to the right and y up: a) what is B<sub>y</sub> at P (μT, with its sign)? b) ${pos ? "A proton" : "An electron"} passes through P at ${v} × 10<sup>5</sup> m/s parallel to the wires, moving out of the page. What force F<sub>x</sub> acts on it (in 10<sup>−18</sup> N, with its sign)? (μ₀ = 4π × 10<sup>−7</sup>)`,
   fb: "B_y (μT)", ff: "F_x (10⁻¹⁸ N)",
-  paso: (i, I, r, b, der, sale, arriba, eq) => `Wire ${i}: B = μ₀I/2πr = 2 × 10<sup>−7</sup> · ${I} / ${r} ${eq} ${b} μT. Its current ${sale ? "comes out of the page: your fingers curl counterclockwise" : "goes into the page: your fingers curl clockwise"}, and P is to its ${der ? "right" : "left"}, so its field points ${arriba ? "up (+)" : "down (−)"}.`,
-  suma: (by, pos, v, fx, e) => `a) B<sub>y</sub> ${e[0]} <b>${by} μT</b>. b) v = v·k and B = B<sub>y</sub>·j: v × B = v·B<sub>y</sub>·(k × j) = −v·B<sub>y</sub>·i, so F<sub>x</sub> = −q·v·B<sub>y</sub> = −(${pos ? "+" : "−"}1.6 × 10<sup>−19</sup>) · ${v} × 10<sup>5</sup> · (${by} × 10<sup>−6</sup>) ${e[1]} <b>${fx} × 10<sup>−18</sup> N</b>: ${fx.startsWith("−") ? "to the left" : "to the right"}.`,
+  paso: (i, I, r, b, der, sale, arriba, eq) => `Wire ${i}: B = μ₀I/(2πr) = 2 × 10<sup>−7</sup> · ${I} / ${r} ${eq} ${b} μT. Its current ${sale ? "comes out of the page: your fingers curl counterclockwise" : "goes into the page: your fingers curl clockwise"}, and P is to its ${der ? "right" : "left"}, so its field points ${arriba ? "up (+)" : "down (−)"}.`,
+  suma: (by, pos, v, fx, e) => `a) B<sub>y</sub> ${e[0]} <b>${by} μT</b>. b) v = v·k and B = B<sub>y</sub>·j: v × B = v·B<sub>y</sub>·(k × j) = −v·B<sub>y</sub>·i, so F<sub>x</sub> = −q·v·B<sub>y</sub> = −(${pos ? "+" : "−"}1.6 × 10<sup>−19</sup>) · ${v} × 10<sup>5</sup> · (${by} × 10<sup>−6</sup>) ${e[1]} <b>${fx} × 10<sup>−18</sup> N</b>: ${!/[1-9]/.test(fx) ? "there is no force" : fx.startsWith("−") ? "to the left" : "to the right"}.`,
 };
 
 // fis12.faraday: direction, changing field, sinusoidal field and rotating coil
@@ -312,10 +313,10 @@ S.TR = {
   inst_s: (e0, t, ph, s, r) => `ε = ε₀·sin ωt, with ε₀ = NBAω ≈ ${e0} V and ω = 120π rad/s. At t = ${t} ms: ωt = 120π · ${t} × 10<sup>−3</sup> ≈ ${ph} rad (calculator in radian mode!), sin ωt ≈ ${s}; ε ≈ ${e0} · ${s} ≈ <b>${r} V</b>`,
   ef_q: (N, S, B) => `A coil with ${N} turns and an area of ${S} m² rotates at 60 Hz in a ${B} T magnetic field. What is the rms value (V) of the emf?`,
   ef_s: (N, B, S, e0, r) => `ε₀ = NBAω = ${N} · ${B} · ${S} · 120π ≈ ${e0} V; ε<sub>rms</sub> = ε₀/√2 = ${e0} / 1.414 ≈ <b>${r} V</b>`,
-  lin_v: [10, 20, 69, 138, 230, 500],   // US transmission-line voltages (kV)
+  lin_v: [10, 20, 69, 138, 230, 500], lin_pmax: { 10: 1, 20: 4 },   // US transmission-line voltages (kV)
   lin_q: (P, V, R) => `A transmission line with a resistance of ${R} Ω carries ${P} MW at ${V} kV. Find the current (A) and the power lost in the line (kW).`,
   fi: "I (A)", fp: "P_loss (kW)",
-  lin_s: (P, V, I, R, pp, pc) => `I = P/V = ${P} × 10<sup>6</sup> / ${V} × 10<sup>3</sup> = <b>${I} A</b>. P<sub>loss</sub> = I²R = ${I}² · ${R} = <b>${pp} kW</b>, ${pc}% of the power transmitted. A higher voltage means a lower current and much smaller losses.`,
+  lin_s: (P, V, I, R, pp, pc) => `I = P/V = ${P} × 10<sup>6</sup> / (${V} × 10<sup>3</sup>) = <b>${I} A</b>. P<sub>loss</sub> = I²R = ${I}² · ${R} = <b>${pp} kW</b>, ${pc}% of the power transmitted. A higher voltage means a lower current and much smaller losses.`,
 };
 
 // fis12.mas: amplitude and initial phase from x₀ and v₀
@@ -343,8 +344,8 @@ S.ON = {
 // fis12.fenomenos: pipes
 S.FE = {
   tubo_q: (cerrado, L, sig) => `${AN(L)} ${L} m pipe, ${cerrado ? "closed at one end" : "open at both ends"}, is filled with air (v = 340 m/s). What is ${sig ? "the frequency (Hz) of the next possible harmonic above the fundamental" : "its fundamental frequency (Hz)"}?`,
-  tubo_s: (cerrado, n, L, r) => cerrado ? `Closed at one end: a node at the closed end and an antinode at the open end; only odd harmonics, f = (2n − 1)·v/4L. ${n === 1 ? "Fundamental" : "The next possible one is the third harmonic"}: f = ${n} · 340 / (4 · ${L}) ≈ <b>${r} Hz</b>` :
-    `Open at both ends: antinodes at both ends, and the same formula as for a string: f<sub>n</sub> = n·v/2L. ${n === 1 ? "Fundamental" : "Second harmonic"}: f = ${n} · 340 / (2 · ${L}) ≈ <b>${r} Hz</b>`,
+  tubo_s: (cerrado, n, L, r) => cerrado ? `Closed at one end: a node at the closed end and an antinode at the open end; only odd harmonics, f = (2n − 1)·v/(4L). ${n === 1 ? "Fundamental" : "The next possible one is the third harmonic"}: f = ${n} · 340 / (4 · ${L}) ≈ <b>${r} Hz</b>` :
+    `Open at both ends: antinodes at both ends, and the same formula as for a string: f<sub>n</sub> = n·v/(2L). ${n === 1 ? "Fundamental" : "Second harmonic"}: f = ${n} · 340 / (2 · ${L}) ≈ <b>${r} Hz</b>`,
 };
 
 // fis12.snell: two media, wavelength in the medium and slab
@@ -376,10 +377,10 @@ S.RE = {
 
 // fis12.frenado (h and φ from two measurements)
 S.FR = {
-  metales: [["sodium", 2.3], ["potassium", 2.3], ["cesium", 2.1], ["lithium", 2.9], ["calcium", 2.9], ["zinc", 4.3], ["copper", 4.7]],
+  metales: [["sodium or potassium", 2.3], ["sodium or potassium", 2.3], ["cesium", 2.1], ["lithium or calcium", 2.9], ["lithium or calcium", 2.9], ["zinc", 4.3], ["copper", 4.7]],
   q: (f1, V1, f2, V2) => `When a metal is illuminated with light of frequency ${f1} × 10<sup>15</sup> Hz, the stopping potential is ${V1} V; with light of ${f2} × 10<sup>15</sup> Hz, it is ${V2} V. Find h (in 10<sup>−34</sup> J·s), the work function (eV), and the threshold frequency (in 10<sup>15</sup> Hz). (e = 1.6 × 10<sup>−19</sup> C)`,
   fh: "h (10⁻³⁴ J·s)", fw: "φ (eV)", ff: "f₀ (10¹⁵ Hz)",
-  s: (V2, V1, f2, f1, s, h, hf, W, f0, met, e) => `eV<sub>stop</sub> = hf − φ, so V<sub>stop</sub> = (h/e)·f − φ/e: a straight line with slope h/e. Slope = (${V2} − ${V1}) / ((${f2} − ${f1}) × 10<sup>15</sup>) ${e[0]} ${s} × 10<sup>−15</sup> V·s, and h = e · slope = 1.6 × 10<sup>−19</sup> · ${s} × 10<sup>−15</sup> ${e[1]} <b>${h} × 10<sup>−34</sup> J·s</b>. Using the first measurement, in eV: hf = ${s} × 10<sup>−15</sup> · ${f1} × 10<sup>15</sup> ${e[2]} ${hf} eV and φ = hf − eV<sub>stop</sub> = ${hf} − ${V1} ${e[3]} <b>${W} eV</b> (the metal is ${met}). f₀ = φ/h ${e[4]} <b>${f0} × 10<sup>15</sup> Hz</b>.`,
+  s: (V2, V1, f2, f1, s, h, hf, W, f0, met, e) => `eV<sub>stop</sub> = hf − φ, so V<sub>stop</sub> = (h/e)·f − φ/e: a straight line with slope h/e. Slope = (${V2} − ${V1}) / ((${f2} − ${f1}) × 10<sup>15</sup>) ${e[0]} ${s} × 10<sup>−15</sup> V·s, and h = e · slope ${e[0]} 1.6 × 10<sup>−19</sup> · ${s} × 10<sup>−15</sup> ${e[1]} <b>${h} × 10<sup>−34</sup> J·s</b>. Using the first measurement, in eV: hf ${e[0]} ${s} × 10<sup>−15</sup> · ${f1} × 10<sup>15</sup> ${e[2]} ${hf} eV and φ = hf − eV<sub>stop</sub> ${e[0] + e[2] === "==" ? "=" : "≈"} ${hf} − ${V1} ${e[3]} <b>${W} eV</b> (the metal is ${met}). f₀ = φ/h ${e[4]} <b>${f0} × 10<sup>15</sup> Hz</b>.`,
 };
 
 // fis12.enlace: mass defect from the masses (nuclear masses)
@@ -452,11 +453,11 @@ S.OE = {
   luz_q: l => `What is the frequency of light with a wavelength of ${l} nm? Give the result in units of 10<sup>14</sup> Hz.`,
   luz_s: (l, f) => `f = c / λ = 3 × 10<sup>8</sup> / (${l} × 10<sup>−9</sup>) ≈ <b>${f} × 10<sup>14</sup> Hz</b>.`,
   b_q: E => `The electric field of an electromagnetic wave in a vacuum has an amplitude of ${E} V/m. What is the amplitude of the magnetic field? Give the result in units of 10<sup>−8</sup> T.`,
-  b_s: (E, b, n) => `In an electromagnetic wave, E = c·B: B₀ = E₀ / c = ${E} / 3 × 10<sup>8</sup> ≈ <b>${b} × 10<sup>−8</sup> T</b>${n ? ` = ${n} T` : ""}. It is tiny: antennas mainly detect the electric field.`,
+  b_s: (E, b, n) => `In an electromagnetic wave, E = c·B: B₀ = E₀ / c = ${E} / (3 × 10<sup>8</sup>) ≈ <b>${b} × 10<sup>−8</sup> T</b>${n ? ` = ${n} T` : ""}. It is tiny: antennas mainly detect the electric field.`,
   // [trip, distance (mantissa, exponent), in minutes]
   viajes: [["from the Sun to Earth", 1.5, 11, true], ["from the Moon to Earth", 3.84, 8, false], ["from Jupiter to Earth when they are closest", 6.3, 11, true], ["from a GPS satellite to Earth", 2.02, 7, false]],
   t_q: (w, d, min) => `How long does light take to travel ${w} (a distance of ${d} m)? Give the result in ${min ? "minutes, to one decimal place" : "seconds"}.`,
-  t_s: (d, t, min, r) => `t = d / c = ${d} / 3 × 10<sup>8</sup> ≈ ${t} s${min ? ` = <b>${r} min</b>` : `: <b>${r} s</b>`}.`,
+  t_s: (d, t, min, r) => `t = d / c = ${d} / (3 × 10<sup>8</sup>) ≈ ${t} s${min ? ` = <b>${r} min</b>` : `: <b>${r} s</b>`}.`,
   int_q: (P, r) => `A light bulb emits ${P} W of light equally in all directions. What intensity (in W/m²) reaches a point ${r} m away?`,
   int_s: (P, r, I) => `The power spreads out over a sphere with a radius of ${r} m: I = P / (4πr²) = ${P} / (4π · ${r * r}) ≈ <b>${I} W/m²</b>. It decreases with the square of the distance.`,
   // [radiation, sample wavelengths, range, subject, name in the sentence]
@@ -480,7 +481,7 @@ S.DB = {
   ep_q: "An electron and a proton move at the same speed. How many times longer is the de Broglie wavelength of the electron? (m<sub>p</sub> = 1.67 × 10<sup>−27</sup> kg; m<sub>e</sub> = 9.1 × 10<sup>−31</sup> kg)",
   ep_s: r => `λ = h / (m·v): at the same speed, λ is inversely proportional to the mass. λ<sub>e</sub> / λ<sub>p</sub> = m<sub>p</sub> / m<sub>e</sub> ≈ <b>${r}</b>.`,
   dxe_q: dx => `The position of an electron is known with an uncertainty of ${dx} m. What is the minimum uncertainty in its velocity? Give the result in units of 10<sup>5</sup> m/s. (h = 6.63 × 10<sup>−34</sup> J·s; m = 9.1 × 10<sup>−31</sup> kg)`,
-  dxe_s: (dx, r) => `From Δx·Δp ≥ h/4π: Δv ≥ h / (4π·m·Δx) = 6.63 × 10<sup>−34</sup> / (4π · 9.1 × 10<sup>−31</sup> · ${dx}) ≈ <b>${r} × 10<sup>5</sup> m/s</b>. That is why we talk about orbitals in an atom, not orbits.`,
+  dxe_s: (dx, r) => `From Δx·Δp ≥ h/(4π): Δv ≥ h / (4π·m·Δx) = 6.63 × 10<sup>−34</sup> / (4π · 9.1 × 10<sup>−31</sup> · ${dx}) ≈ <b>${r} × 10<sup>5</sup> m/s</b>. That is why we talk about orbitals in an atom, not orbits.`,
   dxp_q: "A proton is confined in a nucleus, with Δx ≈ 10<sup>−14</sup> m. What is the minimum uncertainty in its velocity? Give the result in units of 10<sup>6</sup> m/s. (h = 6.63 × 10<sup>−34</sup> J·s; m<sub>p</sub> = 1.67 × 10<sup>−27</sup> kg)",
   dxp_s: r => `Δv ≥ h / (4π·m·Δx) = 6.63 × 10<sup>−34</sup> / (4π · 1.67 × 10<sup>−27</sup> · 10<sup>−14</sup>) ≈ <b>${r} × 10<sup>6</sup> m/s</b>: nucleons move very fast inside the nucleus.`,
   dE_q: t => `An atom stays in an excited state for about ${t} s. What is the minimum uncertainty in the energy of that state? Give the result in units of 10<sup>−8</sup> eV. (h = 6.63 × 10<sup>−34</sup> J·s; 1 eV = 1.6 × 10<sup>−19</sup> J)`,
@@ -506,7 +507,7 @@ S.RN = {
   q_q: r => `How much energy (in MeV) does the reaction ${r} release? (1 u ≡ 931.5 MeV/c²)`,
   q_s: (mr, mp, dm, Q) => `Reactants: ${mr} u; products: ${mp} u. Δm = ${dm} u, and Q = Δm · 931.5 ≈ <b>${Q} MeV</b>. The products have slightly less mass because they are more tightly bound.`,
   fps_q: P => `A reactor produces ${P} MW of thermal power. If each fission releases about 200 MeV, how many fissions occur each second? Give the result in units of 10<sup>19</sup>. (1 MeV = 1.6 × 10<sup>−13</sup> J)`,
-  fps_s: (P, n) => `Each fission: 200 · 1.6 × 10<sup>−13</sup> = 3.2 × 10<sup>−11</sup> J. Fissions per second = ${P} × 10<sup>6</sup> / 3.2 × 10<sup>−11</sup> ≈ <b>${n} × 10<sup>19</sup></b>.`,
+  fps_s: (P, n) => `Each fission: 200 · 1.6 × 10<sup>−13</sup> = 3.2 × 10<sup>−11</sup> J. Fissions per second = ${P} × 10<sup>6</sup> / (3.2 × 10<sup>−11</sup>) ≈ <b>${n} × 10<sup>19</sup></b>.`,
   // [reaction, A, Z, particle]
   trans: [["<sup>14</sup><sub>7</sub>N + <sup>4</sup><sub>2</sub>He → <sup>17</sup><sub>8</sub>O + <sup>A</sup><sub>Z</sub>X", 1, 1, "a proton (Rutherford's reaction, 1919)"],
     ["<sup>9</sup><sub>4</sub>Be + <sup>4</sup><sub>2</sub>He → <sup>12</sup><sub>6</sub>C + <sup>A</sup><sub>Z</sub>X", 1, 0, "a neutron (this is how Chadwick discovered it in 1932)"],

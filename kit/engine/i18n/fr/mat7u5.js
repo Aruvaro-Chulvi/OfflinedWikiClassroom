@@ -68,7 +68,7 @@ const T = {
     { q: (t, n) => `Un ruban de ${t} m est coupé en ${n} morceaux égaux. Combien mesure chaque morceau, en mètres ?`, k: "div",
       s: (t, n, r) => `Je divise, ${t} : ${n} = <b>${r}</b> m.` },
   ],
-  dc_units: ["cahiers", "stylos", "tickets de cinéma", "glaces"],
+  dc_units: ["cahiers", "stylos", "cartes postales", "glaces"],
 };
 // ── Mise en forme (comme i18n/fr/mat6.js), seulement sur les clés de ce fichier ──
 const g4 = s => s.replace(/(?<![\d\/]|\d[.,]|overline">)\d{4,}(?!\d|,\d|\/|<\/sup>)/g, n => window.WA.H.n(+n));

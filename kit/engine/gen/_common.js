@@ -167,9 +167,13 @@ const SVG = {
     });
     return svg(w, 76, b);
   },
-  // Monedas y billetes (céntimos) de la moneda del idioma (L.money.code, ver MOTOR.md): euros o dólares
-  money(cents) {
+  // Monedas y billetes (céntimos) de la moneda del idioma (L.money.code, ver MOTOR.md): euros, dólares, rublos o rupias
+  // rótulo de los céntimos en la moneda: «c» (es, fr), el del idioma (de: «ct») o money.coin (it: «c», con «centesimi» en el texto)
+  coinCt: () => ((WA.H && WA.H.moneyCfg && (WA.H.moneyCfg.coin || WA.H.moneyCfg.cent)) || "c").trim(),
+  money(cents, opts) {
+    if (WA.H && WA.H.moneyCfg && WA.H.moneyCfg.code === "INR") return moneyINR(cents, opts);
     if (WA.H && WA.H.moneyCfg && WA.H.moneyCfg.code === "USD") return moneyUSD(cents);
+    if (WA.H && WA.H.moneyCfg && WA.H.moneyCfg.code === "RUB") return moneyRUB(cents);
     const kinds = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
     let b = "", x = 8, rest = cents;
     for (const k of kinds) {
@@ -182,7 +186,7 @@ const SVG = {
           b += `<circle cx="${x + r}" cy="30" r="${r}" fill="${out}" stroke="${C.dark}"/><circle cx="${x + r}" cy="30" r="${r * 0.66}" fill="${inn}" stroke="#8a8f96" stroke-width=".8"/>` + txt(x + r, 35, `${k / 100}€`, 12, C.dark, "middle", "bold");
           x += 2 * r + 6;
         }
-        else { const r = k >= 10 ? 18 : 15, fill = k >= 10 ? "#f0c75e" : "#d39a63"; b += `<circle cx="${x + r}" cy="30" r="${r}" fill="${fill}" stroke="${C.dark}"/>` + txt(x + r, 35, `${k}c`, 11, C.dark, "middle", "bold"); x += 2 * r + 6; }
+        else { const r = k >= 10 ? 18 : 15, fill = k >= 10 ? "#f0c75e" : "#d39a63"; b += `<circle cx="${x + r}" cy="30" r="${r}" fill="${fill}" stroke="${C.dark}"/>` + txt(x + r, 35, `${k}${SVG.coinCt()}`, 11, C.dark, "middle", "bold"); x += 2 * r + 6; }
       }
     }
     return svg(x + 4, 60, b);
@@ -295,6 +299,69 @@ function moneyUSD(cents) {
   }
   return svg(x + 4, 60, b);
 }
+// Rublos (kopeks, Banco de Rusia): billetes de 50 a 5000 ₽ con su color (50 azul grisáceo, 100 marrón, 200 verde,
+// 500 lila, 1000 turquesa, 2000 azul, 5000 naranja) y monedas de 1, 5, 10 y 50 коп. y de 1, 2, 5 y 10 ₽ con su
+// tamaño relativo real (diámetros de 15,5 a 25 mm) y su color: 10 y 50 коп. y 10 ₽ amarillas, las demás plateadas.
+// No hay monedas de 2 ni 20 коп. ni billete de 20 ₽: 20 коп. salen como dos de 10 коп.; 20 ₽, como dos de 10 ₽.
+// Se dibujan todas las piezas: si una no cabe en 600 px, pasa a una fila nueva (antes se cortaba sin avisar).
+function moneyRUB(cents) {
+  const kinds = [500000, 200000, 100000, 50000, 20000, 10000, 5000, 1000, 500, 200, 100, 50, 10, 5, 1];
+  const BILL = { 5000: "#b9cfe3", 10000: "#e2c9a0", 20000: "#b9dcb0", 50000: "#d4c2e6", 100000: "#a9d8d2", 200000: "#a9c4ec", 500000: "#f3b39a" };
+  const R0 = { 1: 13.2, 5: 15.7, 10: 14.9, 50: 16.6, 100: 17.4, 200: 19.6, 500: 21.3, 1000: 18.7 }, YELLOW = { 10: 1, 50: 1, 1000: 1 };
+  let b = "", x = 8, y = 0, w = 0, rest = cents;
+  for (const k of kinds) {
+    while (rest >= k) {
+      rest -= k;
+      const r = R0[k], pw = k >= 5000 ? 74 : 2 * r;
+      if (x > 8 && x + pw > 600) { w = Math.max(w, x); x = 8; y += 60; }   // fila nueva
+      if (k >= 5000) {
+        b += `<rect x="${x}" y="${10 + y}" width="74" height="40" rx="3" fill="${BILL[k]}" stroke="${C.dark}"/><rect x="${x + 3}" y="${13 + y}" width="68" height="34" rx="2" fill="none" stroke="#7d848c" stroke-width=".8"/>` + txt(x + 37, 36 + y, `${k / 100} ₽`, 15, C.dark, "middle", "bold");
+        x += 80;
+      } else {
+        const fill = YELLOW[k] ? "#e9c44c" : "#d5d9df";
+        const cx = +(x + r).toFixed(1);
+        b += `<circle cx="${cx}" cy="${30 + y}" r="${r}" fill="${fill}" stroke="${C.dark}"/><circle cx="${cx}" cy="${30 + y}" r="${(r - 2.5).toFixed(1)}" fill="none" stroke="#8a8f96" stroke-width=".6"/>`;
+        b += k >= 100 ? txt(cx, 35 + y, `${k / 100} ₽`, 12, C.dark, "middle", "bold") : txt(cx, 30 + y, k, 11, C.dark, "middle", "bold") + txt(cx, 39 + y, "коп.", 7.5, C.dark, "middle");
+        x = +(x + 2 * r + 6).toFixed(1);
+      }
+    }
+  }
+  return svg(Math.max(w, x) + 4, 60 + y, b);
+}
+// Rupias indias (paise): billetes de 10 a 500 ₹ con su color (10 marrón, 20 amarillo verdoso, 50 azul claro, 100 lavanda,
+// 200 amarillo anaranjado, 500 gris) y monedas de 1, 2, 5, 10 y 20 ₹ con su tamaño relativo real (20, 23, 25, 27 y
+// 27 mm) y su color: 1 y 2 ₹ plateadas, 5 ₹ dorada, 10 ₹ corona dorada y centro plateado, 20 ₹ de doce lados, corona
+// plateada y centro dorado. Dibujo propio: solo el valor, sin retrato ni emblema.
+// 10 y 20 ₹ existen como moneda y como billete: salen como billete; con opts.coins, como moneda.
+// 50 paise: la única moneda de menos de 1 ₹ con curso legal (apenas circula). Otro importe con paise no se puede
+// dibujar: da error, para que se vea en samples.js --test. Lo que no cabe en 600 px pasa a otra fila.
+function moneyINR(cents, opts) {
+  if (cents % 50) throw new Error(`SVG.money: ${cents} paise no se pueden pagar (la moneda menor es la de 50 paise)`);
+  const coins = !!(opts && opts.coins), kinds = [500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
+  const BILL = { 10: "#d3a98a", 20: "#d9dc8c", 50: "#9fd3e6", 100: "#cdbfe3", 200: "#f7cf6b", 500: "#c3c6bd" };
+  const R0 = { 0.5: 15.2, 1: 16, 2: 18.4, 5: 20, 10: 21.6, 20: 21.6 }, silver = "#d5d9df", gold = "#e9c44c";
+  let b = "", x = 8, y = 0, w = 0, rest = cents / 100;
+  for (const k of kinds) {
+    const bill = k >= 50 || (k >= 10 && !coins);
+    while (rest >= k) {
+      rest -= k;
+      const r = R0[k], pw = bill ? 74 : 2 * r;
+      if (x > 8 && x + pw > 600) { w = Math.max(w, x); x = 8; y += 60; }   // fila nueva
+      if (bill) {
+        b += `<rect x="${x}" y="${10 + y}" width="74" height="40" rx="3" fill="${BILL[k]}" stroke="${C.dark}"/><rect x="${x + 3}" y="${13 + y}" width="68" height="34" rx="2" fill="none" stroke="#7d848c" stroke-width=".8"/>` + txt(x + 37, 36 + y, `₹${k}`, 15, C.dark, "middle", "bold");
+        x += 80;
+      } else {
+        const cx = +(x + r).toFixed(1), cy = 30 + y, out = k === 5 || k === 10 ? gold : silver;
+        const edge = k === 20 ? `<polygon points="${Array.from({ length: 12 }, (_, i) => { const a = (i + 0.5) * Math.PI / 6; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(" ")}" fill="${out}" stroke="${C.dark}"/>`
+          : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${out}" stroke="${C.dark}"/>`;
+        b += edge + (k >= 10 ? `<circle cx="${cx}" cy="${cy}" r="${(r * 0.7).toFixed(1)}" fill="${k === 10 ? silver : gold}" stroke="#8a8f96" stroke-width=".8"/>`
+          : `<circle cx="${cx}" cy="${cy}" r="${(r - 2.5).toFixed(1)}" fill="none" stroke="#8a8f96" stroke-width=".6"/>`) + txt(cx, cy + (k < 1 ? 4 : 5), k < 1 ? "50 पै." : `₹${k}`, k < 1 ? 9 : 12, C.dark, "middle", "bold");
+        x = +(x + 2 * r + 6).toFixed(1);
+      }
+    }
+  }
+  return svg(Math.max(w, x) + 4, 60 + y, b);
+}
 function star(x, y, r) {
   let d = "";
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; d += (i ? "L" : "M") + (x + rr * Math.cos(a)).toFixed(1) + "," + (y + rr * Math.sin(a)).toFixed(1); }
@@ -309,7 +376,7 @@ WA.SVG = SVG;
 // categoría, o null] }.
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 // b.sol (opcional; fr: « : » con espacio fino) escribe la solución con las mismas piezas
-const bankSol = (b, it) => b.sol ? b.sol(cap(it[0]), b.cats[it[1]], it[2] || (b.why ? b.why[it[1]] : "")) : `${cap(it[0])}: <b>${b.cats[it[1]]}</b>. ${it[2] || (b.why ? b.why[it[1]] : "")}`;
+const bankSol = (b, it) => b.sol ? b.sol(cap(it[0]), b.cats[it[1]], it[2] || (b.why ? b.why[it[1]] : "")) : `${WA.H.end(`${cap(it[0])}: <b>${b.cats[it[1]]}</b>`)} ${it[2] || (b.why ? b.why[it[1]] : "")}`;
 WA.BANK = {
   // ¿A qué categoría pertenece esta cosa?
   classify(b, R) {

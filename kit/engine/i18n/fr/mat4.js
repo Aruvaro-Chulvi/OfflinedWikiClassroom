@@ -119,7 +119,7 @@ Object.assign(S, {
   objs: [["élèves"], ["livres"], ["euros"], ["kilomètres"]],
   fn_q: (n, d, N) => `Calcule <b>${n === 1 ? "" : "les "}${n}/${d} de ${N}</b>.`,
   fn2_q: (N, obj, n, d) => `Combien ${de4(obj)} font ${n === 1 ? "" : "les "}${n}/${d} de ${N} ${obj} ?`,
-  fn_s: (N, d, p, n, r) => `${N} : ${d} = ${p} ; ${p} × ${n} = <b>${r}</b>.`,
+  fn_s: (N, d, p, n, r) => n === 1 ? `${N} : ${d} = <b>${r}</b>.` : `${N} : ${d} = ${p} ; ${p} × ${n} = <b>${r}</b>.`,
   // nombre mixte → « partie entière + fraction » (1 + 2/5), comme en France
   mx_q: (n, d) => `Écris <b>${n}/${d}</b> sous la forme d’un nombre entier + une fraction plus petite que 1 (de dénominateur ${d}).`,
   mx_f: ["Partie entière", "Numérateur"],
@@ -222,11 +222,11 @@ Object.assign(S, {
   moda_q: d => `Voici les couleurs préférées des élèves d’une classe : ${d}. Quelle couleur a été choisie le plus souvent ?`,
   moda_s: (c, f) => `C’est celle qui a le plus grand effectif : <b>${c}</b> (${f} fois).`,
   // [contexte, valeur minimale, valeur maximale] (selon la grandeur ; notes sur 10 à l’école élémentaire)
-  media_ctx: [["Les notes d’un élève à plusieurs contrôles (sur 10) sont", 3, 10], ["Les buts marqués par une équipe de football en plusieurs matchs sont", 0, 6],
-    ["Les nombres de livres lus cette année par quelques amis sont", 1, 15], ["Les températures maximales (°C) de quelques jours de printemps sont", 12, 28],
-    ["Les points marqués par une équipe de basket en plusieurs matchs sont", 50, 95], ["Les âges de quelques cousins sont", 2, 14]],
+  media_ctx: [["Les notes d’un élève à plusieurs contrôles (sur 10) sont", 3, 10, ["points", "point"]], ["Les buts marqués par une équipe de football en plusieurs matchs sont", 0, 6, ["buts", "but"]],
+    ["Les nombres de livres lus cette année par quelques amis sont", 1, 15, ["livres", "livre"]], ["Les températures maximales (°C) de quelques jours de printemps sont", 12, 28, ["°C"]],
+    ["Les points marqués par une équipe de basket en plusieurs matchs sont", 50, 95, ["points"]], ["Les âges de quelques cousins sont", 2, 14, ["ans"]]],
   media_q: (c, d) => `${c} : ${d}. Quelle est la moyenne ?`,
-  media_s: (sum, t, n, m) => `On additionne toutes les données et on divise par leur nombre : (${sum}) : ${n} = ${t} : ${n} = <b>${m}</b>.`,
+  media_s: (sum, t, n, m, u) => `On additionne toutes les données et on divise par leur nombre : (${sum}) : ${n} = ${t} : ${n} = <b>${m}</b> ${m === 1 && u[1] || u[0]}.`,
   dado: [["un nombre pair", 3], ["un 6", 1], ["un nombre plus grand que 4", 2], ["un nombre plus petit que 3", 2], ["un multiple de 3", 2], ["un nombre impair", 3], ["un nombre plus grand que 2", 4], ["un nombre différent de 1", 5]],
   pd_q: d => `On lance un dé. Quelle est la probabilité d’obtenir ${d} ? (Écris-la sous forme de fraction.)`,
   pb_q: (r, a, v) => `Dans un sac, il y a ${r === 1 ? "1 boule rouge" : `${r} boules rouges`}${v ? ", " : " et "}${a === 1 ? "1 bleue" : `${a} bleues`}${v ? ` et ${v === 1 ? "1 verte" : `${v} vertes`}` : ""}. On en tire une sans regarder. Quelle est la probabilité qu’elle soit rouge ?`,
@@ -505,7 +505,7 @@ S.FC = {
   q: (l, r) => `Complète avec >, &lt; ou = : <b>${l} ☐ ${r}</b>`,
   eq_s: (a, b, c, d, k, s1, L, Rr, s) => `De ${b} à ${d}, on multiplie par ${k} : ${a}/${b} = ${a * k}/${d}. Maintenant, les parts ont la même taille : ${a * k} ${s1} ${c}. Donc <b>${L} ${s} ${Rr}</b>.`,
   uni_s: (n, d, rel, L, Rr, s) => `${rel === 1 ? `Dans ${n}/${d}, le numérateur est plus petit que le dénominateur : on n’arrive pas à une unité entière (il ${d - n === 1 ? "manque 1 part" : `manque ${d - n} parts`}).` : rel === 2 ? `Dans ${n}/${d}, le numérateur et le dénominateur sont égaux : c’est exactement une unité.` : `Dans ${n}/${d}, le numérateur est plus grand que le dénominateur : il faut des parts d’une autre unité.`} Donc <b>${L} ${s} ${Rr}</b>.`,
-  medio: h => `${h} parts et demie`, trozos: h => `${h} parts`,
+  medio: h => `${nw(h, "part", "parts")} et demie`, trozos: h => `${h} parts`,
   mit1_s: (n, d, h, s1, L, Rr, s) => `La moitié de ${d}, c’est ${h} : 1/2 = ${h}/${d}. Comme ${n} ${s1} ${h}, <b>${L} ${s} ${Rr}</b>.`,
   mit2_s: (x, d1, h1, y, d2, h2, L, Rr, s) => `Je compare chacune avec la moitié. La moitié de ${d1} parts, c’est ${h1} : ${x === 1 ? "1 n’y arrive pas" : `${x} n’y arrivent pas`}, donc ${x}/${d1} est moins de la moitié. La moitié de ${d2} parts, c’est ${h2} : ${y} la dépassent, donc ${y}/${d2} est plus de la moitié. C’est pourquoi <b>${L} ${s} ${Rr}</b>.`,
 };

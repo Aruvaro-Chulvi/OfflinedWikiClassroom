@@ -77,11 +77,9 @@ def("nat.letras", (R, S, H, L) => {
   else if (kind === 1) n = R.int(1, 99) * 1e6 + R.int(0, 999) * 1000 + R.int(0, 999);
   else n = R.int(10, 999) * 1000 + R.int(0, 9) * 10;
   // Clase a clase (millones | millares | unidades), con los grupos de abajo siempre de tres cifras
-  const g = [Math.floor(n / 1e6), Math.floor(n / 1000) % 1000, n % 1000];
-  const top = g.findIndex(x => x > 0);
-  const groups = [];
-  for (let i = top; i < 3; i++)
-    groups.push({ cls: i, w: g[i] ? L.words(g[i] * [1e6, 1000, 1][i]) : null, g: i === top ? String(g[i]) : String(g[i]).padStart(3, "0") });
+  // (H.classes; hi: करोड़ | लाख | हज़ार | इकाई). cls: 0 millones, 1 millares, 2 unidades; e: el exponente (hi: 7, 5, 3, 0)
+  const cl = H.classes(n);
+  const groups = cl.map((c, i) => ({ cls: 3 - cl.length + i, w: c.v ? L.words(c.v * 10 ** c.e) : null, g: c.s, e: c.e }));
   return { q: S.letras_q(L.words(n)), kind: "int", ans: n, sol: S.letras_s(groups, H.n(n)) };
 });
 

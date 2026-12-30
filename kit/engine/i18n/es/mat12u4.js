@@ -109,7 +109,7 @@ Object.assign(S, {
   pm_pc_qr: ` Halla el punto R de r más próximo a s (el pie de la perpendicular común en r).`,
   pm_pc_qs: ` Halla el punto S de s más próximo a r (el pie de la perpendicular común en s).`,
   pm_pc_qd: ` Calcula la distancia entre ellas hallando la perpendicular común (con dos decimales).`,
-  pm_pc_s: (r, s, AB, e1, e2, l, m, R0, S0, RS) => `Puntos genéricos: R de r (${r}) y S de s (${s}). RS = S − R = AB + μv − λu, con AB = ${AB}. RS tiene que ser perpendicular a los dos directores: RS · u = 0 y RS · v = 0, que, desarrollando, dan ${e1} y ${e2}. Resolviendo: λ = ${l} y μ = ${m}, así que R = <b>${R0}</b> y S = <b>${S0}</b>. La perpendicular común es la recta RS, con director RS = ${RS}.`,
+  pm_pc_s: (r, s, AB, e1, e2, l, m, R0, S0, RS) => `Sean A y u el punto (λ = 0) y el director de r, y B y v, los de s (μ = 0). Puntos genéricos: R de r (${r}) y S de s (${s}). RS = S − R = AB + μv − λu, con AB = ${AB}. RS tiene que ser perpendicular a los dos directores: RS · u = 0 y RS · v = 0, que, desarrollando, dan ${e1} y ${e2}. Resolviendo: λ = ${l} y μ = ${m}, así que R = <b>${R0}</b> y S = <b>${S0}</b>. La perpendicular común es la recta RS, con director RS = ${RS}.`,
   pm_pc_d: (a, eq, r) => ` La distancia es |RS| = ${a} ${eq} <b>${r}</b>.`,
   pm_tet_q: (A, B, C, D) => `Calcula el volumen del tetraedro de vértices A${A}, B${B}, C${C} y D${D} (con dos decimales si no es exacto).`,
   pm_tet_s: (m, r, exact) => `V = (1/6)·|[AB, AC, AD]| = ${m}/6 ${exact ? "=" : "≈"} <b>${dec(r)}</b> u³.`,

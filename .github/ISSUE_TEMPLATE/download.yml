@@ -7,7 +7,7 @@ body:
     id: file
     attributes:
       label: "Language or file / Idioma o archivo"
-      placeholder: "Español · wikiaula_es_all_2026-10.zim"
+      placeholder: "Español · wikiaula_es_all_2027-01.zim"
     validations:
       required: true
   - type: dropdown

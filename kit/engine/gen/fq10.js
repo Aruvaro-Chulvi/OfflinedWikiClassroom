@@ -121,13 +121,14 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
   return it;
 }
-const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
+// S.fq10.post (opcional): retoque final del ejercicio entero en un idioma, como S.fq8.post (hi: miles y espacios). Sin él, nada cambia.
+const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); const it = fin(fn(R, S, HS(H), L), H); return it && S.fq10 && S.fq10.post ? S.fq10.post(it) : it; });
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const sub = f => f.replace(/(\d+)/g, "<sub>$1</sub>");
 const rad = a => a * Math.PI / 180;
@@ -361,7 +362,7 @@ def("fq10.mol", (R, S, H) => {
   const fields = [{ label: T.mo_f[0], kind: "num", ans: a, tol: a * 0.01 }, { label: T.mo_f[1], ans: e }];
   const steps = T.mo_sci(H.dec(n), H.dec(p), H.dec(a), e);
   if (k === 2) return { q: T.mo_q[2](H.dec(n), sub(f)), kind: "fields", fields, sol: steps };
-  return { q: T.mo_q[3](H.dec(m), sub(f), H.dec(M)), kind: "fields", fields, sol: T.mo_s[0](H.dec(m), H.dec(M), H.dec(rd(m / M, 3))).replace(/<\/?b>/g, "") + ". " + steps };
+  return { q: T.mo_q[3](H.dec(m), sub(f), H.dec(M)), kind: "fields", fields, sol: H.join([T.mo_s[0](H.dec(m), H.dec(M), H.dec(rd(m / M, 3))).replace(/<\/?b>/g, ""), steps]) };
 });
 const SOLU = [["NaCl", 58.5], ["NaOH", 40], ["C6H12O6", 180], ["KCl", 74.5], ["HCl", 36.5]];
 def("fq10.molaridad", (R, S, H) => {
@@ -685,6 +686,7 @@ def("fq10.onda", (R, S, H) => {
   if (k === 1) { const f = R.pick([88, 90, 100, 105, 150, 300, 600]), r = rd(300 / f, 3); return num(T.on_q[1](f), r, T.on_s[1](f, H.dec(r)), Math.max(0.002, r * 0.01)); }
   if (k === 2) { const t = R.int(1, 10); return num(T.on_q[2](t), 340 * t, T.on_s[2](t, H.n(340 * t))); }
   if (k === 3) { const Tp = R.pick([0.5, 0.25, 0.2, 0.1, 0.01, 2, 4]), r = rd(1 / Tp, 3); return num(T.on_q[3](H.dec(Tp)), r, T.on_s[3](H.dec(Tp), H.dec(r))); }
-  const l = R.pick([2, 5, 10, 20]), f = R.pick([0.1, 0.2, 0.25, 0.5]), r = rd(l * f); return num(T.on_q[4](l, H.dec(f)), r, T.on_s[4](l, H.dec(f), H.dec(r)));
+  const l = R.pick([2, 5, 10, 20]), f = R.pick({ 2: [0.8, 0.9], 5: [0.5, 0.6], 10: [0.4], 20: [0.25, 0.3] }[l]), r = rd(l * f);   // olas en agua profunda: v ≈ 1,25·√λ
+  return num(T.on_q[4](l, H.dec(f)), r, T.on_s[4](l, H.dec(f), H.dec(r)));
 });
 })();

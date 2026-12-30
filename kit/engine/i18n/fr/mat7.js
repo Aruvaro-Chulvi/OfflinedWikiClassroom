@@ -118,8 +118,8 @@ const T = {
     heur_apret_q: (n, ctx) => ctx ? `Dans un championnat de ${n} équipes, chaque équipe joue une seule fois contre chacune des autres. Combien de matchs sont joués en tout ?`
       : `À une réunion, il y a ${n} personnes et chacune serre une seule fois la main de chacune des autres. Combien de poignées de main y a-t-il ?`,
     heur_apret_s: (n, ctx, terms, r) => { const nv = (k, f) => `${k} ${f ? "nouvelle" : "nouveau"}${k > 1 ? "s" : ""}`;
-      return ctx ? `J’étudie des cas plus simples et je cherche une règle. La première équipe joue contre les ${n - 1} autres ; la deuxième, contre ${nv(n - 2, true)} (elle a déjà joué contre la première) ; la troisième, contre ${nv(n - 3, true)}… et l’avant-dernière, contre 1.<br>Total : ${terms} = <b>${r}</b> matchs.`
-      : `J’étudie des cas plus simples et je cherche une règle. La première personne serre la main des ${n - 1} autres ; la deuxième, celle de ${nv(n - 2, true)} (elle a déjà salué la première) ; la troisième, celle de ${nv(n - 3, true)}… et l’avant-dernière, celle d’une seule.<br>Total : ${terms} = <b>${r}</b> poignées de main.`; },
+      return ctx ? `J’étudie des cas plus simples et je cherche une règle. La première équipe joue contre les ${n - 1} autres ; la deuxième, contre ${nv(n - 2, true)} (elle a déjà joué contre la première) ; la troisième, ${n === 4 ? "qui est l’avant-dernière, seulement contre la dernière" : `contre ${nv(n - 3, true)}… et l’avant-dernière, contre 1`}.<br>Total : ${terms} = <b>${r}</b> matchs.`
+      : `J’étudie des cas plus simples et je cherche une règle. La première personne serre la main des ${n - 1} autres ; la deuxième, celle de ${nv(n - 2, true)} (elle a déjà salué la première) ; la troisième, ${n === 4 ? "qui est l’avant-dernière, seulement celle de la dernière" : `celle de ${nv(n - 3, true)}… et l’avant-dernière, celle d’une seule`}.<br>Total : ${terms} = <b>${r}</b> poignées de main.`; },
     heur_animal: ["Un escargot", "Une grenouille", "Un lézard"],
     heur_pozo_q: (who, h, up, down) => { const il = /^Une /.test(who) ? "elle" : "il";
       return `${who} est au fond d’un puits de ${h} m. Chaque jour, ${il} monte de ${up} m et, chaque nuit, ${il} glisse de ${down} m. Quel jour sort-${il} du puits ?`; },
@@ -151,7 +151,7 @@ const T = {
     critmulti_q: n => `Par lesquels de ces nombres <b>${n}</b> est-il divisible ?`,
     critmulti_s: (n, list) => list ? `${n} est divisible par <b>${etOu(list.split(", "), "et")}</b>.` : `${n} n’est divisible par aucun de ces nombres.`,
     critcifra_q: (shown, d) => `Quels chiffres peut-on écrire dans la case vide de <b>${shown}</b> pour que le nombre soit divisible par <b>${d}</b> ? Écris-les tous.`,
-    critcifra_s: (d, sumTxt, s, sums, ok) => `Somme des chiffres connus : ${sumTxt} = ${s}. Pour que la somme soit un multiple de ${d} (${etOu(sums, "ou")}), il faut ajouter ${etOu(ok, "ou")}. Les chiffres qui conviennent : <b>${ok.join(" ; ")}</b>.`,
+    critcifra_s: (d, sumTxt, s, sums, ok) => `Somme des chiffres connus : ${sumTxt} = ${s}. Pour que la somme soit un multiple de ${d} (${etOu(sums, "ou")}), il faut ajouter ${etOu(ok, "ou")}. ${ok.length === 1 ? "Le chiffre qui convient" : "Les chiffres qui conviennent"} : <b>${ok.join(" ; ")}</b>.`,
     critcifra_s11: (odd, even, holeOdd, so, se, x, A, B) => `En partant de la droite, chiffres de rang impair : ${odd.concat(holeOdd ? ["□"] : []).join(" + ")} ; chiffres de rang pair : ${even.concat(holeOdd ? [] : ["□"]).join(" + ")}. ` +
       `Sans la case vide, leurs sommes sont ${so} et ${se}. La différence doit être 0 ou un multiple de 11 : avec □ = ${x}, les sommes sont ${A} et ${B} et la différence est ${Math.abs(A - B)}. Le chiffre qui convient : <b>${x}</b>.`,
     critcifra_none: "aucun",

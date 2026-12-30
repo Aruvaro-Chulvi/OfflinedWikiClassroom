@@ -4,6 +4,7 @@
 const G = window.WA.I18N.es.gen;
 const S = G.fis12 = G.fis12 || {};
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const rr = r => /[.,]\d{3}$/.test(r) ? "≈" : "=";   // distancia redondeada a tres decimales: «≈»
 const G11 = "6,67·10<sup>−11</sup>", K9 = "9·10<sup>9</sup>", MU0 = "4π·10<sup>−7</sup>", QE = "1,6·10<sup>−19</sup>";
 Object.assign(S, {
   pl_n: ["la Tierra", "Marte", "la Luna", "Júpiter", "Venus"],
@@ -15,13 +16,13 @@ Object.assign(S, {
     (m1, m2, s, d, s1, r) => `A una distancia x de la primera, los dos campos valen lo mismo y G se simplifica: ${m1}/x² = ${m2}/(d − x)². Sacamos la raíz (todo es positivo): (d − x)/x = √(${m2}/${m1}) = ${s}, así que d − x = ${s}·x y x = d/(1 + ${s}) = ${d}/${s1} = <b>${r} m</b>. Más cerca de la masa pequeña.`],
   eg_q: [(n, M, R) => `Calcula la velocidad de escape (km/s) de ${n} (M = ${M} kg; R = ${R} m).`,
     (n, M, R) => `Calcula el potencial gravitatorio (MJ/kg) en la superficie de ${n} (M = ${M} kg; R = ${R} m). Escribe el signo.`],
-  eg_s: [(M, R, vms, v) => `v<sub>e</sub> = √(2GM/R) = √(2 · ${G11} · ${M} / ${R}) ≈ ${vms} m/s = <b>${v} km/s</b>`,
-    (M, R, V, r) => `V = −GM/R = −${G11} · ${M} / ${R} = ${V} J/kg = <b>${r} MJ/kg</b> (negativo: cero en el infinito)`],
+  eg_s: [(M, R, vms, v) => `v<sub>e</sub> = √(2GM/R) = √(2 · ${G11} · ${M} / (${R})) ≈ ${vms} m/s = <b>${v} km/s</b>`,
+    (M, R, V, r) => `V = −GM/R = −${G11} · ${M} / (${R}) = ${V} J/kg = <b>${r} MJ/kg</b> (negativo: cero en el infinito)`],
   sa_q: [(h) => `¿A qué velocidad (km/s) gira un satélite en órbita circular a ${h} km de altura sobre la Tierra? (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
     (h) => `¿Cuál es el periodo (min) de un satélite en órbita circular a ${h} km de altura? (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
     (rp, vp, ra) => `Un cometa pasa a ${rp} UA del Sol a ${vp} km/s. ¿A qué velocidad (km/s) pasa por su afelio, a ${ra} UA?`],
-  sa_s: [(h, r, vms, v) => `r = R + h = 6370 km + ${h} km = ${r} m (al <b>centro</b> de la Tierra y en metros). v = √(GM/r) = √(3,98·10<sup>14</sup> / ${r}) ≈ ${vms} m/s ≈ <b>${v} km/s</b>`,
-    (h, r, ts, t) => `r = R + h = 6370 km + ${h} km = ${r} m. T = 2π√(r³/GM) = 2π√((${r})³ / 3,98·10<sup>14</sup>) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
+  sa_s: [(h, r, vms, v) => `r = R + h = 6370 km + ${h} km = ${r} m (al <b>centro</b> de la Tierra y en metros). v = √(GM/r) = √(3,98·10<sup>14</sup> / (${r})) ≈ ${vms} m/s ≈ <b>${v} km/s</b>`,
+    (h, r, ts, t) => `r = R + h = 6370 km + ${h} km = ${r} m. T = 2π√(r³/GM) = 2π√((${r})³ / (3,98·10<sup>14</sup>)) ≈ ${ts} s; ${ts} / 60 ≈ <b>${t} min</b>`,
     (rp, vp, ra, r) => `En el perihelio y el afelio la velocidad es perpendicular al radio y se conserva el momento angular: r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub> ⇒ v<sub>a</sub> = r<sub>p</sub>v<sub>p</sub>/r<sub>a</sub> = ${rp} · ${vp} / ${ra} = <b>${r} km/s</b> (las UA se simplifican).`],
   hu_q: [(d, h) => `Con H₀ = ${h} (km/s)/Mpc, ¿a qué velocidad (km/s) se aleja una galaxia situada a ${d} Mpc?`, (v) => `Con H₀ = 70 (km/s)/Mpc, ¿a qué distancia (Mpc) está una galaxia que se aleja a ${v} km/s?`],
   hu_s: [(h, d, r) => `v = H₀·d = ${h} · ${d} = <b>${r} km/s</b>`, (v, r) => `d = v/H₀ = ${v} / 70 ≈ <b>${r} Mpc</b>`],
@@ -30,7 +31,7 @@ Object.assign(S, {
   hu_fv: "v (km/s)", hu_fd: "d (Mpc)",
   hu_zs: (l, l0, z, v, d) => `z = (λ<sub>obs</sub> − λ<sub>emit</sub>)/λ<sub>emit</sub> = (${l} − ${l0}) / ${l0} = <b>${z}</b>. v = z·c = ${z} · 300 000 = <b>${v} km/s</b>. d = v/H₀ = ${v} / 70 = <b>${d} Mpc</b>.`,
   hu_eq: h => `Si H₀ = ${h} (km/s)/Mpc, ¿qué edad aproximada (en miles de millones de años) da 1/H₀? (1 Mpc = 3,09·10<sup>19</sup> km; 1 año = 3,16·10<sup>7</sup> s)`,
-  hu_es: (h, s, y) => `Los km se simplifican: 1/H₀ = 3,09·10<sup>19</sup> km / ${h} km/s ≈ ${s} s. Entre los segundos de un año: ${s} / 3,16·10<sup>7</sup> ≈ <b>${y}</b> miles de millones de años.`,
+  hu_es: (h, s, y) => `Los km se simplifican: 1/H₀ = 3,09·10<sup>19</sup> km / ${h} km/s ≈ ${s} s. Entre los segundos de un año: ${s} / (3,16·10<sup>7</sup>) ≈ <b>${y}</b> miles de millones de años.`,
   ce_q: [(q, r) => `¿Qué campo eléctrico (kN/C) crea una carga de ${q} μC a ${r} m? (K = 9·10⁹)`,
     (q1, q2, r) => `¿Con qué fuerza (N) se repelen dos cargas de ${q1} μC y ${q2} μC separadas ${r} m? (K = 9·10⁹)`,
     (q, d) => `Una carga de +${q} μC y otra de −${q} μC están separadas ${d} m. ¿Cuánto vale el campo (kN/C) en el punto medio?`,
@@ -40,19 +41,19 @@ Object.assign(S, {
     (q1, q2, r, F) => `F = Kq₁q₂/r² = ${K9} · ${q1}·10<sup>−6</sup> · ${q2}·10<sup>−6</sup> / ${r}² ≈ <b>${F} N</b>`,
     (q, r, e1, e) => `Cada carga está a ${r} m: E₁ = E₂ = ${K9} · ${q}·10<sup>−6</sup> / ${r}² = ${e1} kN/C. Los dos campos apuntan hacia la carga negativa y se suman: <b>${e} kN/C</b>`,
     (q1, q2, s, d, s1, r) => `Las dos cargas son positivas: entre ellas sus campos tienen sentidos opuestos. A una distancia x de la primera: ${q1}/x² = ${q2}/(d − x)². Sacamos la raíz: (d − x)/x = √(${q2}/${q1}) = ${s}, así que x = d/(1 + ${s}) = ${d}/${s1} = <b>${r} m</b>, más cerca de la carga pequeña.`,
-    (th, m, t, q, e) => `En equilibrio, T·cos ${th}° = mg y T·sen ${th}° = qE. Dividiendo: tg ${th}° = qE/mg ⇒ E = mg·tg ${th}°/q = ${m}·10<sup>−3</sup> · 9,8 · ${t} / ${q}·10<sup>−6</sup> ≈ <b>${e} N/C</b>`],
+    (th, m, t, q, e) => `En equilibrio, T·cos ${th}° = mg y T·sen ${th}° = qE. Dividiendo: tg ${th}° = qE/(mg) ⇒ E = mg·tg ${th}°/q = ${m}·10<sup>−3</sup> · 9,8 · ${t} / (${q}·10<sup>−6</sup>) ≈ <b>${e} N/C</b>`],
   po_q: [(q, r) => `¿Qué potencial (kV) crea una carga de ${q} μC a ${r} m? (K = 9·10⁹)`,
     (V) => `Un electrón parte del reposo y se acelera con ${V} V. ¿Qué velocidad alcanza (en 10⁶ m/s)? (e = 1,6·10<sup>−19</sup> C; m = 9,1·10<sup>−31</sup> kg)`,
     (V, d) => `Dos placas separadas ${d} cm tienen ${V} V de diferencia de potencial. ¿Cuánto vale el campo (V/m)?`,
     (Q, q, r1, r2) => `¿Qué trabajo (mJ) hace el campo de una carga de ${Q} μC al llevar una carga de ${q} μC desde ${r1} m hasta ${r2} m?`],
   po_s: [(q, r, v) => `V = KQ/r = ${K9} · ${q}·10<sup>−6</sup> / ${r} = <b>${v} kV</b>`,
-    (V, r) => `½mv² = eΔV ⇒ v = √(2eΔV/m) = √(2 · ${QE} · ${V} / 9,1·10<sup>−31</sup>) ≈ <b>${r}·10⁶ m/s</b>`,
+    (V, r) => `½mv² = eΔV ⇒ v = √(2eΔV/m) = √(2 · ${QE} · ${V} / (9,1·10<sup>−31</sup>)) ≈ <b>${r}·10⁶ m/s</b>`,
     (V, d, r, aprox) => `E = ΔV/d = ${V} V / ${d} m ${aprox ? "≈" : "="} <b>${r} V/m</b>`,
     (Q, r1, r2, va, vb, q, dv, r) => `V<sub>A</sub> = ${K9} · ${Q}·10<sup>−6</sup> / ${r1} = ${va} kV; V<sub>B</sub> = ${K9} · ${Q}·10<sup>−6</sup> / ${r2} = ${vb} kV. W = q(V<sub>A</sub> − V<sub>B</sub>) = ${q}·10<sup>−6</sup> C · ${dv}·10³ V = <b>${r} mJ</b> (positivo: la carga se aleja sola).`],
   ga_q: [(q) => `¿Qué flujo eléctrico (en 10⁵ N·m²/C) atraviesa una superficie cerrada que encierra ${q} μC? (ε₀ = 8,85·10<sup>−12</sup>)`,
     (R, q, r) => `Una esfera conductora de ${R} cm de radio tiene ${q} nC. ¿Cuánto vale el campo (N/C) a ${r} cm del centro?`,
     (l, r) => `Un hilo muy largo tiene una carga de ${l} nC por metro. ¿Qué campo (N/C) crea a ${r} cm de él? (ε₀ = 8,85·10<sup>−12</sup>)`],
-  ga_s: [(q, F, r) => `Teorema de Gauss: Φ = Q/ε₀ = ${q}·10<sup>−6</sup> / 8,85·10<sup>−12</sup> ≈ ${F} N·m²/C = <b>${r}·10⁵ N·m²/C</b>, sea cual sea la forma de la superficie.`,
+  ga_s: [(q, F, r) => `Teorema de Gauss: Φ = Q/ε₀ = ${q}·10<sup>−6</sup> / (8,85·10<sup>−12</sup>) ≈ ${/10<sup>5</.test(F) ? "" : `${F} N·m²/C = `}<b>${r}·10⁵ N·m²/C</b>, sea cual sea la forma de la superficie.`,
     (inside, q, r, e) => inside ? `Dentro de un conductor en equilibrio el campo es <b>0</b>: la carga está en la superficie.` : `Fuera, la esfera actúa como una carga puntual en su centro: E = KQ/r² = ${K9} · ${q}·10<sup>−9</sup> / ${r}² ≈ <b>${e} N/C</b>`,
     (l, r, e) => `Con un cilindro coaxial (Gauss): E = λ/(2πε₀r) = ${l}·10<sup>−9</sup> / (2π · 8,85·10<sup>−12</sup> · ${r}) ≈ <b>${e} N/C</b>, perpendicular al hilo.`],
   lo_p: ["protón", "electrón"],
@@ -100,15 +101,15 @@ Object.assign(S, {
   on_q: (eq, what) => `Una onda sigue ${eq} (SI). ¿Cuánto vale ${what}?`,
   on_w: ["su longitud de onda (m)", "su frecuencia (Hz)", "su velocidad de propagación (m/s)", "la velocidad máxima de vibración de un punto (m/s)"],
   on_s: [(o) => `Comparando con y = A·sen(ωt ∓ kx): k = ${o.k} rad/m ⇒ λ = 2π/k = <b>${o.l} m</b>`,
-    (o) => `Comparando con y = A·sen(ωt ∓ kx): ω = ${o.w} rad/s ⇒ f = ω/2π = <b>${o.f} Hz</b>`,
-    (o) => `ω = ${o.w} rad/s ⇒ f = ω/2π = ${o.f} Hz; k = ${o.k} rad/m ⇒ λ = 2π/k = ${o.l} m. v = λf = ${o.l} · ${o.f} = <b>${o.v} m/s</b> (es lo mismo que ω/k).`,
+    (o) => `Comparando con y = A·sen(ωt ∓ kx): ω = ${o.w} rad/s ⇒ f = ω/(2π) = <b>${o.f} Hz</b>`,
+    (o) => `ω = ${o.w} rad/s ⇒ f = ω/(2π) = ${o.f} Hz; k = ${o.k} rad/m ⇒ λ = 2π/k = ${o.l} m. v = λf = ${o.l} · ${o.f} = <b>${o.v} m/s</b> (es lo mismo que ω/k).`,
     (o) => `Cada punto vibra con v<sub>y</sub> = Aω·cos(ωt ∓ kx), que es máxima cuando el coseno vale 1: v<sub>y,máx</sub> = Aω = ${o.A} · ${o.w} ≈ <b>${o.r} m/s</b>. No es la velocidad de propagación de la onda (v = λf = ${o.v} m/s).`],
   fe_q: [(x1, x2, l) => `Dos focos coherentes emiten en fase con λ = ${l} m. En un punto a ${x1} m de uno y ${x2} m del otro, ¿qué interferencia hay?`,
     (L, v, n) => `Una cuerda de ${L} m, fija por los extremos, transmite ondas a ${v} m/s. ¿Cuál es la frecuencia (Hz) del armónico ${n}?`,
     (l) => `¿Qué distancia (m) hay entre dos nodos consecutivos de una onda estacionaria de λ = ${l} m?`],
   fe_o: ["Constructiva", "Destructiva"],
   fe_s: [(d, l, k, n) => `Diferencia de caminos: Δx = ${d} m = ${n}·λ (λ = ${l} m). ${k === 0 ? "Es un número entero de longitudes de onda: llegan en fase, interferencia <b>constructiva</b>." : "Es un número impar de medias longitudes de onda, (2n + 1)·λ/2: llegan en oposición, interferencia <b>destructiva</b>."}`,
-    (n, v, L, r) => `f<sub>n</sub> = n·v/2L = ${n} · ${v} / (2 · ${L}) = <b>${r} Hz</b>`,
+    (n, v, L, r) => `f<sub>n</sub> = n·v/(2L) = ${n} · ${v} / (2 · ${L}) = <b>${r} Hz</b>`,
     (l, r) => `Entre dos nodos hay media longitud de onda: λ/2 = ${l}/2 = <b>${r} m</b>`],
   so_q: [(e) => `¿Qué nivel (dB) tiene un sonido de 10<sup>−${e}</sup> W/m²? (I₀ = 10<sup>−12</sup> W/m²)`,
     (b, r1, r2) => `Un altavoz da ${b} dB a ${r1} m. ¿Cuántos dB se miden a ${r2} m?`,
@@ -137,11 +138,11 @@ Object.assign(S, {
   le_s: [(f, s, r, real) => `1/s' = 1/f' + 1/s = 1/(${f}) + 1/(${s}) ⇒ s' = <b>${r} cm</b>. ${real ? "s' > 0: la imagen se forma al otro lado de la lente, es real." : "s' < 0: la imagen está del mismo lado que el objeto, es virtual."}`,
     (f, s, sp, r, real, inv, mayor) => `1/s' = 1/(${f}) + 1/(${s}) ⇒ s' = ${sp} cm; A = s'/s = ${sp}/(${s}) = <b>${r}</b>: imagen ${real ? "real" : "virtual"}, ${inv ? "invertida" : "derecha"} ${mayor > 0 ? "y mayor que" : mayor < 0 ? "y menor que" : "y del mismo tamaño que"} el objeto.`, (f, fm, r) => `f' = ${f} cm = ${fm} m; P = 1/f' = 1/${fm} = <b>${r} D</b>`],
   re_q: [(b) => `¿Cuánto vale el factor de Lorentz γ para una velocidad de ${b}c?`,
-    (b, t) => `Un reloj viaja a ${b}c. Si en la nave pasan ${t} s, ¿cuántos segundos pasan para un observador en tierra?`,
+    (b, t) => `Un reloj viaja a ${b}c. Si en la nave ${String(t) === "1" ? "pasa" : "pasan"} ${t} s, ¿cuántos segundos pasan para un observador en tierra?`,
     (b, L) => `Una nave de ${L} m pasa a ${b}c. ¿Qué longitud (m) mide un observador en tierra?`,
     (m) => `¿Qué energía en reposo (en 10¹³ J) tiene una masa de ${m} g? (c = 3·10⁸ m/s)`],
   re_s: [(b, b2, r) => `γ = 1/√(1 − v²/c²) = 1/√(1 − ${b}²) = 1/√(1 − ${b2}) ≈ <b>${r}</b>`,
-    (g, t, r) => `Los ${t} s de la nave son tiempo propio (el reloj está quieto en ella). γ = ${g}; Δt = γΔt₀ = ${g} · ${t} ≈ <b>${r} s</b>`,
+    (g, t, r) => `${String(t) === "1" ? "El segundo de la nave es" : `Los ${t} s de la nave son`} tiempo propio (el reloj está quieto en ella). γ = ${g}; Δt = γΔt₀ = ${g} · ${t} ≈ <b>${r} s</b>`,
     (g, L, r) => `${L} m es la longitud propia (la de la nave en reposo). γ = ${g}; L = L₀/γ = ${L} / ${g} ≈ <b>${r} m</b>`,
     (m, r) => `E₀ = mc² = ${m} kg · (3·10<sup>8</sup>)² = <b>${r}·10¹³ J</b>`],
   cu_q: [(l) => `¿Qué energía (eV) tiene un fotón de ${l} nm? (hc = 1240 eV·nm)`,
@@ -151,11 +152,11 @@ Object.assign(S, {
     (P, l) => `Un puntero láser de ${l} nm tiene una potencia de ${P} mW. ¿Cuántos fotones emite por segundo (en 10<sup>15</sup> fotones/s)? (h = 6,63·10<sup>−34</sup> J·s; c = 3·10<sup>8</sup> m/s)`],
   cu_s: [(l, r) => `E = hc/λ = 1240 / ${l} ≈ <b>${r} eV</b>`, (l, e, W, r) => `E<sub>fotón</sub> = 1240 / ${l} = ${e} eV; E<sub>c,máx</sub> = E − W₀ = ${e} − ${W} = <b>${r} eV</b>`, (W, r) => `En el umbral, hc/λ₀ = W₀: λ₀ = 1240 / ${W} ≈ <b>${r} nm</b>`,
     (e, W, r) => `E<sub>fotón</sub> = 1240/λ = ${e} eV; E<sub>c,máx</sub> = E − W₀ = ${e} − ${W} = ${r} eV. Como eV<sub>f</sub> = E<sub>c,máx</sub>, en voltios sale el mismo número: V<sub>f</sub> = <b>${r} V</b>`,
-    (l, e, P, r) => `E<sub>fotón</sub> = hc/λ = 6,63·10<sup>−34</sup> · 3·10<sup>8</sup> / ${l}·10<sup>−7</sup> ≈ ${e}·10<sup>−19</sup> J. N = P/E = ${P}·10<sup>−3</sup> / ${e}·10<sup>−19</sup> ≈ <b>${r}·10<sup>15</sup> fotones/s</b>`],
+    (l, e, P, r) => `E<sub>fotón</sub> = hc/λ = 6,63·10<sup>−34</sup> · 3·10<sup>8</sup> / (${l}·10<sup>−7</sup>) ≈ ${e}·10<sup>−19</sup> J. N = P/E = ${P}·10<sup>−3</sup> / (${e}·10<sup>−19</sup>) ≈ <b>${r}·10<sup>15</sup> fotones/s</b>`],
   en_q: [(dm) => `Un núcleo tiene un defecto de masa de ${dm} u. ¿Cuál es su energía de enlace (MeV)? (1 u ≡ 931,5 MeV)`,
     (dm, A) => `Un núcleo de A = ${A} tiene un defecto de masa de ${dm} u. ¿Cuál es su energía de enlace por nucleón (MeV)? (1 u ≡ 931,5 MeV)`],
   en_s: [(dm, r) => `E<sub>e</sub> = Δm · 931,5 = ${dm} · 931,5 ≈ <b>${r} MeV</b>`, (dm, e, A, r) => `E<sub>e</sub> = ${dm} · 931,5 = ${e} MeV; E<sub>e</sub>/A = ${e} / ${A} ≈ <b>${r} MeV/nucleón</b>`],
-  de_q: [(n) => `¿Qué porcentaje de una muestra radiactiva queda al cabo de ${n} periodos de semidesintegración?`,
+  de_q: [(n) => `¿Qué porcentaje de una muestra radiactiva queda al cabo de ${n} ${n === 1 ? "periodo" : "periodos"} de semidesintegración?`,
     (T, p) => `Un isótopo tiene T½ = ${T} años. ¿Cuántos años tardará en quedar el ${p} % de la muestra?`,
     (A, T, t) => `Una muestra tiene ${A} Bq. Si T½ = ${T} días, ¿qué actividad (Bq) tendrá a los ${t} días?`,
     (iso, tipo) => `${iso} emite una partícula ${tipo}. Escribe el número másico A y el atómico Z del núcleo resultante.`],
@@ -204,7 +205,7 @@ S.PA = {
 S.DM = {
   q: (m1, m2, a, px, py) => `Una masa de ${m1} kg está en A(0, 0) m y otra de ${m2} kg en B(${a}, 0) m. Calcula las componentes del campo gravitatorio en P(${px}, ${py}) m, en 10<sup>−9</sup> N/kg. (G = 6,67·10<sup>−11</sup>)`,
   fx: "g_x (10⁻⁹ N/kg)", fy: "g_y (10⁻⁹ N/kg)",
-  paso: (i, m, r, g, dx, dy, ux, uy) => `Masa ${i}: r<sub>${i}</sub> = ${r} m; g<sub>${i}</sub> = Gm/r² = ${G11} · ${m} / ${r}² = ${g}·10<sup>−9</sup> N/kg, de P hacia la masa: vector (${dx}, ${dy}), unitario (${ux}; ${uy}).`,
+  paso: (i, m, r, g, dx, dy, ux, uy) => `Masa ${i}: r<sub>${i}</sub> ${rr(r)} ${r} m; g<sub>${i}</sub> = Gm/r² = ${G11} · ${m} / ${r}² = ${g}·10<sup>−9</sup> N/kg, de P hacia la masa: vector (${dx}, ${dy}), unitario (${ux}; ${uy}).`,
   suma: (gx, gy, ex, ey) => `Sumando componentes (módulo por unitario): g<sub>x</sub> ${ex} <b>${gx}</b> y g<sub>y</sub> ${ey} <b>${gy}</b> (en 10<sup>−9</sup> N/kg).`,
 };
 
@@ -212,27 +213,27 @@ S.DM = {
 S.TG = {
   q: (m1, m2, a, P, Q, m) => `Una masa de ${m1} kg está en A(0, 0) m y otra de ${m2} kg en B(${a}, 0) m. Calcula el potencial gravitatorio en P(${P[0]}, ${P[1]}) m y en Q(${Q[0]}, ${Q[1]}) m (en 10<sup>−8</sup> J/kg, con signo) y el trabajo (en 10<sup>−8</sup> J) que hace el campo al llevar una masa de ${m} kg de P a Q. (G = 6,67·10<sup>−11</sup>)`,
   fp: "V_P (10⁻⁸ J/kg)", fq: "V_Q (10⁻⁸ J/kg)", fw: "W (10⁻⁸ J)",
-  s: (m1, m2, p1, p2, q1, q2, vp, vq, m, w, e) => `El potencial es un escalar: se suman los de las dos masas, V = −Gm₁/r₁ − Gm₂/r₂. En P (r₁ = ${p1} m, r₂ = ${p2} m): V<sub>P</sub> = −${G11} · (${m1}/${p1} + ${m2}/${p2}) ${e[0]} <b>${vp}</b>·10<sup>−8</sup> J/kg. En Q (r₁ = ${q1} m, r₂ = ${q2} m): V<sub>Q</sub> ${e[1]} <b>${vq}</b>·10<sup>−8</sup> J/kg. Trabajo del campo: W = −m(V<sub>Q</sub> − V<sub>P</sub>) = ${m} · (${vp} − (${vq})) ${e[2]} <b>${w}</b>·10<sup>−8</sup> J (si es positivo, la masa va sola hacia potenciales menores).`,
+  s: (m1, m2, p1, p2, q1, q2, vp, vq, m, w, e) => `El potencial es un escalar: se suman los de las dos masas, V = −Gm₁/r₁ − Gm₂/r₂. En P (r₁ ${rr(p1)} ${p1} m, r₂ ${rr(p2)} ${p2} m): V<sub>P</sub> = −${G11} · (${m1}/${p1} + ${m2}/${p2}) ${e[0]} <b>${vp}</b>·10<sup>−8</sup> J/kg. En Q (r₁ ${rr(q1)} ${q1} m, r₂ ${rr(q2)} ${q2} m): V<sub>Q</sub> = −${G11} · (${m1}/${q1} + ${m2}/${q2}) ${e[1]} <b>${vq}</b>·10<sup>−8</sup> J/kg. Trabajo del campo: W = −m(V<sub>Q</sub> − V<sub>P</sub>) ${e[0] + e[1] === "==" ? "=" : "≈"} ${m} · (${vp} − (${vq})) ${e[2]} <b>${w}</b>·10<sup>−8</sup> J${/[1-9]/.test(w) ? /^−/.test(w) ? " (negativo: para llevar la masa hacia potenciales mayores hay que hacer trabajo desde fuera)" : " (positivo: la masa va sola hacia potenciales menores)" : ""}.`,
 };
 
 // fis12.orbita (problema encadenado de órbitas)
 S.OR = {
   q0: (m, h) => `Un satélite de ${m} kg gira en órbita circular a ${h} km de altura. Calcula su velocidad (km/s), su periodo (min) y su energía mecánica (en 10<sup>9</sup> J). (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
   fv: "v (km/s)", ft: "T (min)", fe: "Eₘ (10⁹ J)",
-  s0: (h, r, v, av, t, at, m, e, ae) => `r = R + h = 6370 + ${h} km = ${r} m. v = √(GM/r) ≈ ${v} m/s = <b>${av} km/s</b>. T = 2πr/v ≈ ${t} s = <b>${at} min</b>. E<sub>m</sub> = −GMm/2r = −3,98·10<sup>14</sup> · ${m} / (2 · ${r}) ≈ ${e} J = <b>${ae}·10⁹ J</b> (negativa: está ligado).`,
+  s0: (h, r, v, av, t, at, m, e, ae) => `r = R + h = 6370 + ${h} km = ${r} m. v = √(GM/r) ≈ ${v} m/s = <b>${av} km/s</b>. T = 2πr/v ≈ ${t} s = <b>${at} min</b>. E<sub>m</sub> = −GMm/(2r) = −3,98·10<sup>14</sup> · ${m} / (2 · ${r}) ≈ ${e} J = <b>${ae}·10⁹ J</b> (negativa: está ligado).`,
   q1: (m, h1, h2) => `Un satélite de ${m} kg pasa de una órbita circular a ${h1} km de altura a otra a ${h2} km. Calcula su energía mecánica en cada órbita y la energía que hay que aportarle (en 10<sup>9</sup> J). (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
   fe1: "Eₘ inicial (10⁹ J)", fe2: "Eₘ final (10⁹ J)", fde: "ΔE (10⁹ J)",
-  s1: (m, r1, r2, e1, e2, d) => `Radios (al centro, en m): r₁ = ${r1}, r₂ = ${r2}. E<sub>m</sub> = −GMm/2r: E₁ ≈ <b>${e1}·10⁹ J</b>, E₂ ≈ <b>${e2}·10⁹ J</b>. Energía aportada: ΔE = E₂ − E₁ = ${e2} − (${e1}) ≈ <b>${d}·10⁹ J</b>. Es positiva: subir de órbita cuesta energía, aunque el satélite acabe yendo más despacio.`,
+  s1: (m, r1, r2, e1, e2, d) => `Radios (al centro, en m): r₁ = ${r1}, r₂ = ${r2}. E<sub>m</sub> = −GMm/(2r): E₁ ≈ <b>${e1}·10⁹ J</b>, E₂ ≈ <b>${e2}·10⁹ J</b>. Energía aportada: ΔE = E₂ − E₁ = ${e2} − (${e1}) ≈ <b>${d}·10⁹ J</b>. Es positiva: subir de órbita cuesta energía, aunque el satélite acabe yendo más despacio.`,
   q2: (m, h) => `Se lanza desde el suelo un satélite de ${m} kg hasta una órbita circular a ${h} km de altura. ¿Qué energía mínima (en 10<sup>9</sup> J) hay que darle (sin contar el giro de la Tierra)? Una vez en órbita, ¿con qué velocidad (km/s) tendría que salir para escapar? (GM = 3,98·10<sup>14</sup> m³/s²; R = 6370 km)`,
   fsu: "ΔE (10⁹ J)", fve: "vₑ (km/s)",
-  s2: (m, r, d, vo, ve) => `En el suelo solo hay energía potencial, −GMm/R; en la órbita (r = ${r} m), la mecánica, −GMm/2r. ΔE = GMm(1/R − 1/2r) = 3,98·10<sup>14</sup> · ${m} · (1/6,37·10<sup>6</sup> − 1/(2 · ${r})) ≈ <b>${d}·10⁹ J</b>. En la órbita v<sub>o</sub> = √(GM/r) ≈ ${vo} km/s, y para escapar hay que llevar E<sub>m</sub> a cero: v<sub>e</sub> = √2·v<sub>o</sub> ≈ <b>${ve} km/s</b>.`,
+  s2: (m, r, d, vo, ve) => `En el suelo solo hay energía potencial, −GMm/R; en la órbita (r = ${r} m), la mecánica, −GMm/(2r). ΔE = GMm(1/R − 1/(2r)) = 3,98·10<sup>14</sup> · ${m} · (1/(6,37·10<sup>6</sup>) − 1/(2 · ${r})) ≈ <b>${d}·10⁹ J</b>. En la órbita v<sub>o</sub> = √(GM/r) ≈ ${vo} km/s, y para escapar hay que llevar E<sub>m</sub> a cero: v<sub>e</sub> = √2·v<sub>o</sub> ≈ <b>${ve} km/s</b>.`,
 };
 
 // fis12.doscargas (campo de dos cargas en un punto fuera de la recta que las une)
 S.DC = {
   q: (q1, q2, a, px, py) => `Una carga de ${q1} μC está en el origen y otra de ${q2} μC en (${a}; 0) m. Calcula las componentes del campo eléctrico en P(${px}; ${py}) m, en kN/C. (K = 9·10<sup>9</sup> N·m²/C²)`,
   fx: "E_x (kN/C)", fy: "E_y (kN/C)",
-  paso: (i, q, r, e, posi, ux, uy, eq) => `Carga ${i} (${q} μC): r<sub>${i}</sub> = ${r} m; E<sub>${i}</sub> = K|q|/r² = ${K9} · ${q.replace(/^[+−]/, "")}·10<sup>−6</sup> / ${r}² ${eq} ${e} kN/C, ${posi ? "alejándose de la carga (es positiva)" : "hacia la carga (es negativa)"}: unitario (${ux}; ${uy}).`,
+  paso: (i, q, r, e, posi, ux, uy, eq) => `Carga ${i} (${q} μC): r<sub>${i}</sub> ${rr(r)} ${r} m; E<sub>${i}</sub> = K|q|/r² = ${K9} · ${q.replace(/^[+−]/, "")}·10<sup>−6</sup> / ${r}² ${eq} ${e} kN/C, ${posi ? "alejándose de la carga (es positiva)" : "hacia la carga (es negativa)"}: unitario (${ux}; ${uy}).`,
   suma: (ex, ey, sx, sy) => `Sumando componentes: E<sub>x</sub> ${sx} <b>${ex} kN/C</b> y E<sub>y</sub> ${sy} <b>${ey} kN/C</b>.`,
 };
 
@@ -248,7 +249,7 @@ S.EE = {
   q2: (q, L) => `Tres cargas de ${q[0]} μC, ${q[1]} μC y ${q[2]} μC están en los vértices de un triángulo equilátero de ${L} cm de lado. ¿Cuál es la energía potencial del sistema (J)? (K = 9·10<sup>9</sup>)`,
   s2: (q, sum, L, e, eq) => `Se suman las energías de las tres parejas: E<sub>p</sub> = K(q₁q₂ + q₁q₃ + q₂q₃)/L = ${K9} · [${q[0]}·${q[1]} + ${q[0]}·${q[2]} + ${q[1]}·${q[2]}]·10<sup>−12</sup> / ${L} = ${K9} · ${sum}·10<sup>−12</sup> / ${L} ${eq} <b>${e} J</b>`,
   q3: (ra, Q, rb) => `Un protón parte del reposo a ${ra} cm de una carga fija de +${Q} nC y se aleja. ¿Qué velocidad (en 10<sup>5</sup> m/s) tiene a ${rb} cm? (K = 9·10<sup>9</sup>; e = 1,6·10<sup>−19</sup> C; m<sub>p</sub> = 1,67·10<sup>−27</sup> kg)`,
-  s3: (Q, ra, va, rb, vb, dv, r) => `V<sub>A</sub> = KQ/r<sub>A</sub> = ${K9} · ${Q}·10<sup>−9</sup> / ${ra}·10<sup>−2</sup> = ${va} V; V<sub>B</sub> = ${K9} · ${Q}·10<sup>−9</sup> / ${rb}·10<sup>−2</sup> = ${vb} V. El campo hace W = e(V<sub>A</sub> − V<sub>B</sub>) = e · ${dv} V, que se convierte en energía cinética: v = √(2e·${dv} / m<sub>p</sub>) ≈ <b>${r}·10⁵ m/s</b>`,
+  s3: (Q, ra, va, rb, vb, dv, r) => `V<sub>A</sub> = KQ/r<sub>A</sub> = ${K9} · ${Q}·10<sup>−9</sup> / (${ra}·10<sup>−2</sup>) = ${va} V; V<sub>B</sub> = ${K9} · ${Q}·10<sup>−9</sup> / (${rb}·10<sup>−2</sup>) = ${vb} V. El campo hace W = e(V<sub>A</sub> − V<sub>B</sub>) = e · ${dv} V, que se convierte en energía cinética: v = √(2e·${dv} / m<sub>p</sub>) ≈ <b>${r}·10⁵ m/s</b>`,
 };
 
 // fis12.lorentz: sentido de la fuerza y del giro
@@ -268,8 +269,8 @@ S.LO = {
 S.DH = {
   q: (d, I1, I2, sale2, p1, p2, lugar, pos, v) => `Dos hilos largos y paralelos, perpendiculares al papel, están separados ${d} cm: el 1, a la izquierda, lleva ${I1} A saliendo del papel (⊙), y el 2, a la derecha, ${I2} A ${sale2 ? "saliendo del papel (⊙)" : "entrando en el papel (⊗)"}. El punto P está en la recta que los une, a ${p1} cm del hilo 1 y a ${p2} cm del 2 (${["entre los dos", "a la izquierda del hilo 1", "a la derecha del hilo 2"][lugar]}). Con x hacia la derecha e y hacia arriba: a) ¿cuánto vale B<sub>y</sub> en P (μT, con signo)? b) ${pos ? "Un protón" : "Un electrón"} pasa por P a ${v}·10<sup>5</sup> m/s paralelo a los hilos, saliendo del papel. ¿Qué fuerza F<sub>x</sub> sufre (en 10<sup>−18</sup> N, con signo)? (μ₀ = 4π·10<sup>−7</sup>)`,
   fb: "B_y (μT)", ff: "F_x (10⁻¹⁸ N)",
-  paso: (i, I, r, b, der, sale, arriba, eq) => `Hilo ${i}: B = μ₀I/2πr = 2·10<sup>−7</sup> · ${I} / ${r} ${eq} ${b} μT. Su corriente ${sale ? "sale: los dedos giran en sentido antihorario" : "entra: los dedos giran en sentido horario"} y P está a su ${der ? "derecha" : "izquierda"}, así que su campo apunta hacia ${arriba ? "arriba (+)" : "abajo (−)"}.`,
-  suma: (by, pos, v, fx, e) => `a) B<sub>y</sub> ${e[0]} <b>${by} μT</b>. b) v = v·k y B = B<sub>y</sub>·j: v × B = v·B<sub>y</sub>·(k × j) = −v·B<sub>y</sub>·i, así que F<sub>x</sub> = −q·v·B<sub>y</sub> = −(${pos ? "+" : "−"}1,6·10<sup>−19</sup>) · ${v}·10<sup>5</sup> · (${by}·10<sup>−6</sup>) ${e[1]} <b>${fx}·10<sup>−18</sup> N</b> : ${fx.startsWith("−") ? "hacia la izquierda" : "hacia la derecha"}.`,
+  paso: (i, I, r, b, der, sale, arriba, eq) => `Hilo ${i}: B = μ₀I/(2πr) = 2·10<sup>−7</sup> · ${I} / ${r} ${eq} ${b} μT. Su corriente ${sale ? "sale: los dedos giran en sentido antihorario" : "entra: los dedos giran en sentido horario"} y P está a su ${der ? "derecha" : "izquierda"}, así que su campo apunta hacia ${arriba ? "arriba (+)" : "abajo (−)"}.`,
+  suma: (by, pos, v, fx, e) => `a) B<sub>y</sub> ${e[0]} <b>${by} μT</b>. b) v = v·k y B = B<sub>y</sub>·j: v × B = v·B<sub>y</sub>·(k × j) = −v·B<sub>y</sub>·i, así que F<sub>x</sub> = −q·v·B<sub>y</sub> = −(${pos ? "+" : "−"}1,6·10<sup>−19</sup>) · ${v}·10<sup>5</sup> · (${by}·10<sup>−6</sup>) ${e[1]} <b>${fx}·10<sup>−18</sup> N</b> : ${!/[1-9]/.test(fx) ? "no hay fuerza" : fx.startsWith("−") ? "hacia la izquierda" : "hacia la derecha"}.`,
 };
 
 // fis12.faraday: sentido, campo variable, campo sinusoidal y espira que gira
@@ -303,10 +304,10 @@ S.TR = {
   inst_s: (e0, t, ph, s, r) => `ε = ε₀·sen ωt, con ε₀ = NBSω ≈ ${e0} V y ω = 100π rad/s. En t = ${t} ms: ωt = 100π · ${t}·10<sup>−3</sup> ≈ ${ph} rad (¡calculadora en radianes!), sen ωt ≈ ${s}; ε ≈ ${e0} · ${s} ≈ <b>${r} V</b>`,
   ef_q: (N, S, B) => `Una bobina de ${N} espiras y ${S} m² gira a 50 Hz en un campo de ${B} T. ¿Cuál es el valor eficaz (V) de la fem?`,
   ef_s: (N, B, S, e0, r) => `ε₀ = NBSω = ${N} · ${B} · ${S} · 100π ≈ ${e0} V; ε<sub>ef</sub> = ε₀/√2 = ${e0} / 1,414 ≈ <b>${r} V</b>`,
-  lin_v: [10, 20, 66, 132, 220, 400],   // tensiones de las líneas (kV)
+  lin_v: [10, 20, 66, 132, 220, 400], lin_pmax: { 10: 1, 20: 4 },   // tensiones de las líneas (kV)
   lin_q: (P, V, R) => `Una línea de ${R} Ω transporta ${P} MW a ${V} kV. Calcula la intensidad (A) y la potencia que se pierde en los cables (kW).`,
   fi: "I (A)", fp: "P pérdidas (kW)",
-  lin_s: (P, V, I, R, pp, pc) => `I = P/V = ${P}·10<sup>6</sup> / ${V}·10<sup>3</sup> = <b>${I} A</b>. P<sub>pérd</sub> = I²R = ${I}² · ${R} = <b>${pp} kW</b>, un ${pc} % de la potencia transportada. A más tensión, menos intensidad y muchas menos pérdidas.`,
+  lin_s: (P, V, I, R, pp, pc) => `I = P/V = ${P}·10<sup>6</sup> / (${V}·10<sup>3</sup>) = <b>${I} A</b>. P<sub>pérd</sub> = I²R = ${I}² · ${R} = <b>${pp} kW</b>, un ${pc} % de la potencia transportada. A más tensión, menos intensidad y muchas menos pérdidas.`,
 };
 
 // fis12.mas: amplitud y fase inicial a partir de x₀ y v₀
@@ -334,8 +335,8 @@ S.ON = {
 // fis12.fenomenos: tubos sonoros
 S.FE = {
   tubo_q: (cerrado, L, sig) => `Un tubo de ${L} m, ${cerrado ? "cerrado por un extremo" : "abierto por los dos extremos"}, está lleno de aire (v = 340 m/s). ¿Cuál es ${sig ? "la frecuencia (Hz) del primer armónico posible por encima de la fundamental" : "su frecuencia fundamental (Hz)"}?`,
-  tubo_s: (cerrado, n, L, r) => cerrado ? `Cerrado por un extremo: nodo en el cerrado y vientre en el abierto; solo armónicos impares, f = (2n − 1)·v/4L. ${n === 1 ? "Fundamental" : "El siguiente posible es el tercero"}: f = ${n} · 340 / (4 · ${L}) ≈ <b>${r} Hz</b>` :
-    `Abierto por los dos extremos: vientres en los dos, como la cuerda: f<sub>n</sub> = n·v/2L. ${n === 1 ? "Fundamental" : "Segundo armónico"}: f = ${n} · 340 / (2 · ${L}) ≈ <b>${r} Hz</b>`,
+  tubo_s: (cerrado, n, L, r) => cerrado ? `Cerrado por un extremo: nodo en el cerrado y vientre en el abierto; solo armónicos impares, f = (2n − 1)·v/(4L). ${n === 1 ? "Fundamental" : "El siguiente posible es el tercero"}: f = ${n} · 340 / (4 · ${L}) ≈ <b>${r} Hz</b>` :
+    `Abierto por los dos extremos: vientres en los dos, como la cuerda: f<sub>n</sub> = n·v/(2L). ${n === 1 ? "Fundamental" : "Segundo armónico"}: f = ${n} · 340 / (2 · ${L}) ≈ <b>${r} Hz</b>`,
 };
 
 // fis12.snell: dos medios, longitud de onda en el medio y lámina
@@ -367,10 +368,10 @@ S.RE = {
 
 // fis12.frenado (h y W₀ a partir de dos medidas)
 S.FR = {
-  metales: [["el sodio", 2.3], ["el potasio", 2.3], ["el cesio", 2.1], ["el litio", 2.9], ["el calcio", 2.9], ["el cinc", 4.3], ["el cobre", 4.7]],
+  metales: [["el sodio o el potasio", 2.3], ["el sodio o el potasio", 2.3], ["el cesio", 2.1], ["el litio o el calcio", 2.9], ["el litio o el calcio", 2.9], ["el cinc", 4.3], ["el cobre", 4.7]],
   q: (f1, V1, f2, V2) => `Al iluminar un metal con luz de ${f1}·10<sup>15</sup> Hz, el potencial de frenado es ${V1} V; con ${f2}·10<sup>15</sup> Hz, ${V2} V. Calcula h (en 10<sup>−34</sup> J·s), el trabajo de extracción (eV) y la frecuencia umbral (en 10<sup>15</sup> Hz). (e = 1,6·10<sup>−19</sup> C)`,
   fh: "h (10⁻³⁴ J·s)", fw: "W₀ (eV)", ff: "f₀ (10¹⁵ Hz)",
-  s: (V2, V1, f2, f1, s, h, hf, W, f0, met, e) => `eV<sub>f</sub> = hf − W₀, así que V<sub>f</sub> = (h/e)·f − W₀/e: una recta de pendiente h/e. Pendiente = (${V2} − ${V1}) / ((${f2} − ${f1})·10<sup>15</sup>) ${e[0]} ${s}·10<sup>−15</sup> V·s, y h = e · pendiente = 1,6·10<sup>−19</sup> · ${s}·10<sup>−15</sup> ${e[1]} <b>${h}·10<sup>−34</sup> J·s</b>. Con la primera medida, en eV: hf = ${s}·10<sup>−15</sup> · ${f1}·10<sup>15</sup> ${e[2]} ${hf} eV y W₀ = hf − eV<sub>f</sub> = ${hf} − ${V1} ${e[3]} <b>${W} eV</b> (es ${met}). f₀ = W₀/h ${e[4]} <b>${f0}·10<sup>15</sup> Hz</b>.`,
+  s: (V2, V1, f2, f1, s, h, hf, W, f0, met, e) => `eV<sub>f</sub> = hf − W₀, así que V<sub>f</sub> = (h/e)·f − W₀/e: una recta de pendiente h/e. Pendiente = (${V2} − ${V1}) / ((${f2} − ${f1})·10<sup>15</sup>) ${e[0]} ${s}·10<sup>−15</sup> V·s, y h = e · pendiente ${e[0]} 1,6·10<sup>−19</sup> · ${s}·10<sup>−15</sup> ${e[1]} <b>${h}·10<sup>−34</sup> J·s</b>. Con la primera medida, en eV: hf ${e[0]} ${s}·10<sup>−15</sup> · ${f1}·10<sup>15</sup> ${e[2]} ${hf} eV y W₀ = hf − eV<sub>f</sub> ${e[0] + e[2] === "==" ? "=" : "≈"} ${hf} − ${V1} ${e[3]} <b>${W} eV</b> (es ${met}). f₀ = W₀/h ${e[4]} <b>${f0}·10<sup>15</sup> Hz</b>.`,
 };
 
 // fis12.enlace: defecto de masa a partir de las masas (masas nucleares)
@@ -387,7 +388,7 @@ const e10 = (m, e) => `${m}·10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 
 // fis12.laplace
 S.LP = {
-  f_q: (L, I, B, a) => `¿Qué fuerza (en N) actúa sobre ${L} cm de hilo por el que circulan ${I} A, ${a === 90 ? "perpendicular a" : `formando ${a}° con`} un campo magnético de ${B} T?`,
+  f_q: (L, I, B, a) => `¿Qué fuerza (en N) actúa sobre ${L} cm de hilo por el que ${String(I) === "1" ? "circula" : "circulan"} ${I} A, ${a === 90 ? "perpendicular a" : `formando ${a}° con`} un campo magnético de ${B} T?`,
   f_s: (I, L, B, a, r) => `Ley de Laplace: F = I·L·B·sen α = ${I} · ${L} · ${B} · sen ${a}° = <b>${r} N</b>.${a === 90 ? "" : " Si el hilo fuera paralelo al campo, la fuerza sería cero."}`,
   i_q: (L, B, F) => `¿Qué intensidad (en A) debe circular por un hilo de ${L} cm, perpendicular a un campo de ${B} T, para que la fuerza sobre él sea de ${F} N?`,
   i_s: (F, L, B, r) => `De F = I·L·B (sen 90° = 1): I = F / (L·B) = ${F} / (${L} · ${B}) = <b>${r} A</b>.`,
@@ -444,11 +445,11 @@ S.OE = {
   luz_q: l => `¿Qué frecuencia tiene la luz de ${l} nm? Da el resultado en unidades de 10<sup>14</sup> Hz.`,
   luz_s: (l, f) => `f = c / λ = 3·10<sup>8</sup> / (${l}·10<sup>−9</sup>) ≈ <b>${f}·10<sup>14</sup> Hz</b>.`,
   b_q: E => `El campo eléctrico de una onda electromagnética en el vacío tiene una amplitud de ${E} V/m. ¿Qué amplitud tiene el campo magnético? Da el resultado en unidades de 10<sup>−8</sup> T.`,
-  b_s: (E, b, n) => `En una onda electromagnética, E = c·B: B₀ = E₀ / c = ${E} / 3·10<sup>8</sup> ≈ <b>${b}·10<sup>−8</sup> T</b>${n ? ` = ${n} T` : ""}. Es diminuto: las antenas detectan sobre todo el campo eléctrico.`,
+  b_s: (E, b, n) => `En una onda electromagnética, E = c·B: B₀ = E₀ / c = ${E} / (3·10<sup>8</sup>) ≈ <b>${b}·10<sup>−8</sup> T</b>${n ? ` = ${n} T` : ""}. Es diminuto: las antenas detectan sobre todo el campo eléctrico.`,
   // [trayecto, distancia (mantisa, exponente), en minutos]
   viajes: [["del Sol a la Tierra", 1.5, 11, true], ["de la Luna a la Tierra", 3.84, 8, false], ["de Júpiter a la Tierra, cuando están más cerca", 6.3, 11, true], ["de un satélite GPS a la Tierra", 2.02, 7, false]],
   t_q: (w, d, min) => `¿Cuánto tarda la luz en llegar ${w} (distancia ${d} m)? Da el resultado en ${min ? "minutos, con una cifra decimal" : "segundos"}.`,
-  t_s: (d, t, min, r) => `t = d / c = ${d} / 3·10<sup>8</sup> ≈ ${t} s${min ? ` = <b>${r} min</b>` : `: <b>${r} s</b>`}.`,
+  t_s: (d, t, min, r) => `t = d / c = ${d} / (3·10<sup>8</sup>) ≈ ${t} s${min ? ` = <b>${r} min</b>` : `: <b>${r} s</b>`}.`,
   int_q: (P, r) => `Una bombilla emite ${P} W de luz por igual en todas las direcciones. ¿Qué intensidad (en W/m²) llega a ${r} m de ella?`,
   int_s: (P, r, I) => `La potencia se reparte sobre una esfera de radio ${r} m: I = P / (4πr²) = ${P} / (4π · ${r * r}) ≈ <b>${I} W/m²</b>. Disminuye con el cuadrado de la distancia.`,
   // [radiación, longitudes de onda de ejemplo, intervalo, sujeto, nombre en la frase]
@@ -472,7 +473,7 @@ S.DB = {
   ep_q: "Un electrón y un protón se mueven a la misma velocidad. ¿Cuántas veces mayor es la longitud de onda de De Broglie del electrón? (m<sub>p</sub> = 1,67·10<sup>−27</sup> kg; m<sub>e</sub> = 9,1·10<sup>−31</sup> kg)",
   ep_s: r => `λ = h / (m·v): a igual velocidad, λ es inversamente proporcional a la masa. λ<sub>e</sub> / λ<sub>p</sub> = m<sub>p</sub> / m<sub>e</sub> ≈ <b>${r}</b>.`,
   dxe_q: dx => `La posición de un electrón se conoce con una incertidumbre de ${dx} m. ¿Qué incertidumbre mínima tiene su velocidad? Da el resultado en unidades de 10<sup>5</sup> m/s. (h = 6,63·10<sup>−34</sup> J·s; m = 9,1·10<sup>−31</sup> kg)`,
-  dxe_s: (dx, r) => `De Δx·Δp ≥ h/4π: Δv ≥ h / (4π·m·Δx) = 6,63·10<sup>−34</sup> / (4π · 9,1·10<sup>−31</sup> · ${dx}) ≈ <b>${r}·10<sup>5</sup> m/s</b>. Por eso en el átomo se habla de orbitales, no de órbitas.`,
+  dxe_s: (dx, r) => `De Δx·Δp ≥ h/(4π): Δv ≥ h / (4π·m·Δx) = 6,63·10<sup>−34</sup> / (4π · 9,1·10<sup>−31</sup> · ${dx}) ≈ <b>${r}·10<sup>5</sup> m/s</b>. Por eso en el átomo se habla de orbitales, no de órbitas.`,
   dxp_q: "Un protón está confinado en un núcleo, con Δx ≈ 10<sup>−14</sup> m. ¿Qué incertidumbre mínima tiene su velocidad? Da el resultado en unidades de 10<sup>6</sup> m/s. (h = 6,63·10<sup>−34</sup> J·s; m<sub>p</sub> = 1,67·10<sup>−27</sup> kg)",
   dxp_s: r => `Δv ≥ h / (4π·m·Δx) = 6,63·10<sup>−34</sup> / (4π · 1,67·10<sup>−27</sup> · 10<sup>−14</sup>) ≈ <b>${r}·10<sup>6</sup> m/s</b>: los nucleones se mueven muy deprisa dentro del núcleo.`,
   dE_q: t => `Un átomo permanece en un estado excitado unos ${t} s. ¿Cuál es la indeterminación mínima de la energía de ese estado? Da el resultado en unidades de 10<sup>−8</sup> eV. (h = 6,63·10<sup>−34</sup> J·s; 1 eV = 1,6·10<sup>−19</sup> J)`,
@@ -498,7 +499,7 @@ S.RN = {
   q_q: r => `¿Qué energía (en MeV) libera la reacción ${r}? (1 u ≡ 931,5 MeV)`,
   q_s: (mr, mp, dm, Q) => `Reactivos: ${mr} u; productos: ${mp} u. Δm = ${dm} u, y Q = Δm · 931,5 ≈ <b>${Q} MeV</b>. Los productos pesan algo menos porque están más ligados.`,
   fps_q: P => `Un reactor produce ${P} MW térmicos. Si cada fisión libera unos 200 MeV, ¿cuántas fisiones se producen cada segundo? Da el resultado en unidades de 10<sup>19</sup>. (1 MeV = 1,6·10<sup>−13</sup> J)`,
-  fps_s: (P, n) => `Cada fisión: 200 · 1,6·10<sup>−13</sup> = 3,2·10<sup>−11</sup> J. Fisiones por segundo = ${P}·10<sup>6</sup> / 3,2·10<sup>−11</sup> ≈ <b>${n}·10<sup>19</sup></b>.`,
+  fps_s: (P, n) => `Cada fisión: 200 · 1,6·10<sup>−13</sup> = 3,2·10<sup>−11</sup> J. Fisiones por segundo = ${P}·10<sup>6</sup> / (3,2·10<sup>−11</sup>) ≈ <b>${n}·10<sup>19</sup></b>.`,
   // [reacción, A, Z, partícula]
   trans: [["<sup>14</sup><sub>7</sub>N + <sup>4</sup><sub>2</sub>He → <sup>17</sup><sub>8</sub>O + <sup>A</sup><sub>Z</sub>X", 1, 1, "un protón (la reacción de Rutherford, 1919)"],
     ["<sup>9</sup><sub>4</sub>Be + <sup>4</sup><sub>2</sub>He → <sup>12</sup><sub>6</sub>C + <sup>A</sup><sub>Z</sub>X", 1, 0, "un neutrón (así lo descubrió Chadwick en 1932)"],

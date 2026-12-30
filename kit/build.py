@@ -3,11 +3,12 @@
 Uso (con el entorno de compilación, ver README.md):
     wikiaula/.venv/Scripts/python wikiaula/build.py es            # ZIM + carpeta de vista previa
     wikiaula/.venv/Scripts/python wikiaula/build.py es --no-zim   # solo la carpeta (más rápido)
-    … --only=grado-5,grado-6     solo esos cursos (carpetas); los demás no se leen
+    … --only=grado-5,grado-6     solo esos cursos (carpetas); los demás no se leen. También con asignatura: matematicas/grado-8
     … --out=dist/wikiaula-g5     otra carpeta de salida (para trabajar varios a la vez)
     … --wikis=CARPETA            dónde buscar wikipedia_<lang>_*.zim (por defecto,
                                  Offlined Data/Wikis/content del proyecto)
     … --content=CARPETA          otra carpeta de contenido (con <lang>/site.yaml), p. ej. para pruebas
+    … --mes=AAAA-MM              el mes del nombre del ZIM (por defecto, el de hoy)
     … --instalar                copia el ZIM a Offlined Data/Wikis/wikiaula (lo que
                                  abre Offlined), quita las versiones viejas del mismo
                                  idioma y, si el Kiwix de WikiAula lo tiene abierto, lo
@@ -35,6 +36,14 @@ artículo de Wikipedia. Todas las rutas son planas (sin carpetas), como en
 Wikipedia: "Portada", "Potencias_de_números_naturales"…
 
 Formato de las lecciones: ver content/README.md.
+
+Varios cursos en una carpeta: si en lugar de curso.yaml hay curso.<parte>.yaml (p. ej. en
+content/ru/fisica-quimica/grado-8: curso.fisica.yaml y curso.quimica.yaml), cada archivo es un
+curso propio (id, asignatura, titulo, orden, presentacion y sus unidades) que comparte la carpeta,
+las lecciones (mismos id y archivos) e img/ (una sola vez en el ZIM, en _img/<grupo>/). Clave
+obligatoria «grupo»: el id del curso español de la carpeta (fq8). [[Título]] busca primero en el
+propio curso y después en las otras partes de la carpeta. En una traducción, una parte que aún no
+tiene ninguna lección no se incluye. Ver auditoria/wikiaula/traduccion/MOTOR.md.
 """
 from __future__ import annotations
 
@@ -59,6 +68,7 @@ from mathtex import Math, to_tex, KATEX_DIR
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / "engine"
 CONTENT = ROOT / "content"
+MONTH = ""   # --mes: el mes del nombre del ZIM; vacío = el de hoy
 DIST = ROOT.parent / "dist" / "wikiaula"
 
 ISO3 = {"es": "spa", "en": "eng", "fr": "fra", "pt": "por", "it": "ita", "de": "deu", "zh": "zho", "hi": "hin", "ar": "ara", "ru": "rus"}
@@ -109,8 +119,18 @@ def svg_size(p: Path) -> tuple[int, int]:
     return 300, 200
 
 
+# Letras devanagari con nukta precompuestas (U+0958–095F: क़ ज़ ड़ ढ़ फ़…): Unicode NFC las escribe en dos códigos;
+# así un título y su enlace [[…]] coinciden aunque uno se haya tecleado de la otra forma
+NUKTA_RE = re.compile("[\u0958-\u095f]")
+
+
+def read_src(p: Path) -> str:
+    """Texto de un archivo del contenido, con las letras con nukta (hi) normalizadas."""
+    return NUKTA_RE.sub(lambda m: unicodedata.normalize("NFC", m.group(0)), p.read_text(encoding="utf-8"))
+
+
 def read_md(p: Path) -> tuple[dict, str]:
-    s = p.read_text(encoding="utf-8")
+    s = read_src(p)
     if s.startswith("---"):
         end = s.find("\n---", 3)
         if end < 0:
@@ -180,11 +200,13 @@ class Renderer:
         self.titles = titles          # título → [(curso o None, ruta)]
         self.images = images          # {"": comunes, id del curso: …}: nombre → (ruta en el ZIM, ancho, alto, archivo)
         self.course = None            # curso de la página que se está generando
+        self.siblings: dict = {}      # id del curso → ids de las otras partes de su carpeta (curso.<parte>.yaml)
         self.missing: list[str] = []
         self.wp_used: set[str] = set()
         self.wp_lang = site["lang"]
         self.wiki = WikiIndex(site["lang"], WIKIS)
         self.math = Math()            # fórmulas: se convierten con KaTeX al final
+        self.math.indian = site.get("lang") == "hi"     # 1,00,000 → 1{,}00{,}000
         self.credits: dict = {}       # ruta de la imagen → créditos de las fotos de Commons
         # Pie ARRIBA de la figura, como título en un recuadro (se lee antes de mirar el dibujo):
         # lecciones de site.yaml → pies_en_figura (lista de ids, o «todas»)
@@ -208,11 +230,17 @@ class Renderer:
             t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", t)
             return t.replace("**", "").replace("*", "").strip()
 
+        def baja(t):
+            """Minúscula inicial tras los dos puntos. En alemán, solo los artículos: los sustantivos y los nombres van con mayúscula."""
+            if self.site["lang"] == "de" and not re.match(r"(?:Der|Die|Das|Ein|Eine)\s[^?]*$", t):
+                return t
+            return t[0].lower() + t[1:]
+
         heads = [(h.start(), clean(h.group(1))) for h in re.finditer(r"^##\s+(.+?)\s*$", s, flags=re.M)]
         ex_rx = self.site.get("prefijo_ejemplo") or EXAMPLE_PREFIX
         exs = [(e.start(), clean(re.sub(ex_rx, "", e.group(1), flags=re.I)))
                for e in re.finditer(r"^:::\s*ejemplo\s+(.+?)\s*$", s, flags=re.M)]
-        figs = [f.start() for f in re.finditer(r"\{\{([^{}]+)\}\}", s)
+        figs = [f.start() for f in plantilla_rx(self.site["lang"]).finditer(s)
                 if f.group(1).split("|")[0].strip().lower() == "figura"]
         title = self.lesson_title
         sec = {}
@@ -225,7 +253,7 @@ class Renderer:
             if not t:
                 c = title
             elif t.lower() in self.generic_heads and title:
-                c = f"{title.split(':')[0]}: {t[0].lower()}{t[1:]}"
+                c = f"{title.split(':')[0]}: {baja(t)}"
             else:
                 c = t
             same = [q for q in figs if sec[q] == sec[p]]
@@ -237,7 +265,7 @@ class Renderer:
                 ex = (next((e for ep, e in exs if p < ep < min(nxt, end) and e), None)
                       or next((e for ep, e in reversed(exs) if prv < ep < p and e), None))
                 if ex:
-                    c = f"{t}: {ex[0].lower() + ex[1:] if ex[1:2].islower() else ex}"
+                    c = f"{t}: {baja(ex) if ex[1:2].islower() else ex}"
             out[p] = c
         return out
 
@@ -303,6 +331,10 @@ class Renderer:
         mine = [p for cid, p in c if cid == self.course]
         if mine:
             return mine[0]
+        # después, el de otra parte de la misma carpeta (Физика ↔ Химия de un mismo fisica-quimica/grado-N)
+        sib = [p for cid, p in c if cid in self.siblings.get(self.course, ())]
+        if len(set(sib)) == 1:
+            return sib[0]
         if len({p for _, p in c}) == 1:
             return c[0][1]
         if c:
@@ -314,7 +346,7 @@ class Renderer:
         # Fórmulas en LaTeX: $$…$$ (en bloque, sola en su línea) y $…$ (en línea)
         s = re.sub(r"\$\$(.+?)\$\$", lambda m: "\n\n" + self.math.mark(m.group(1), True) + "\n\n", s, flags=re.S)
         # (no es fórmula un «$» de dinero: «$40, so $\frac25$…» — número seguido de una palabra)
-        s = re.sub(r"(?<![\\\w])\$(?!\d[\d.,{}]*[,;:.]?\s+[^\W\d_]{2,})([^$\n]+?)\$(?!\w)", lambda m: self.math.mark(m.group(1)), s)
+        s = re.sub(r"(?<!\\)(?<![^\W\u0900-\u097f])\$(?!\d[\d.,{}]*[,;:.]?\s+[^\W\d_]{2,})([^$\n]+?)\$(?![^\W\u0900-\u097f])", lambda m: self.math.mark(m.group(1)), s)
 
         # Figuras numeradas (con el pie arriba): «Figura N. Concepto», donde el concepto es el título
         # de la sección (## …) en la que está la figura, o el «concepto=…» que se le dé a la figura
@@ -338,6 +370,11 @@ class Renderer:
             if name == "figura" and len(parts) >= 2:
                 concept = next((x.split("=", 1)[1].strip() for x in parts[3:] if x.startswith("concepto=")), None)
                 parts = [x for x in parts if not x.startswith("concepto=")]
+                if len(parts) > 3:
+                    # las barras del texto son del pie, no lo cortan: «P(D | G)», «y = |x|», y en alemán «A(1 | 1)»
+                    opt = lambda x: x.strip() in ("derecha", "right") or x.strip().startswith("concepto=")
+                    raw = m.group(1).split("|")[2:]
+                    parts = parts[:2] + ["|".join(x for x in raw if not opt(x)).strip()] + [x.strip() for x in raw if x.strip() in ("derecha", "right")]
                 img = self.img(parts[1])
                 if not img:
                     self.missing.append(f"imagen {parts[1]} ({ctx})")
@@ -373,7 +410,7 @@ class Renderer:
             self.missing.append(f"plantilla desconocida {{{{{m.group(1)}}}}} ({ctx})")
             return m.group(0)
 
-        s = re.sub(r"\{\{([^{}]+)\}\}", tpl, s)
+        s = plantilla_rx(self.site["lang"]).sub(tpl, s)
 
         def link(m):
             target, _, label = m.group(1).partition("|")
@@ -417,7 +454,7 @@ class Renderer:
         # ::: intenta — ejercicio dentro de la lectura: la línea «???» separa el
         #     enunciado de la solución, que queda plegada.
         # ::: resumen — «Lo importante» al final de la lección (título por defecto).
-        # En «intenta», varios ejercicios van en líneas «a) …», «b) …» (enunciado y
+        # En «intenta», varios ejercicios van en líneas «a) …», «b) …» (en ruso pueden ser «а) …», «б) …»; enunciado y
         # solución con las mismas letras): cada uno en su renglón, con la letra
         # destacada. Una línea que no empieza por letra sigue al apartado anterior;
         # una línea en blanco, «???» o «:::» lo cierran.
@@ -432,7 +469,7 @@ class Renderer:
 
         for line in s.split("\n"):
             in_try = bool(stack) and stack[-1][0] == "intenta"
-            mi = re.match(r"^([a-h])\)\s+(.*)$", line) if in_try else None
+            mi = re.match(r"^([a-hа-з])\)\s+(.*)$", line) if in_try else None   # también а) б) в)… (ru)
             if mi:
                 close_item()
                 out.append(f'\n<div class="wa-item" markdown="1">\n<span class="wa-item-l">{mi.group(1)})</span> {mi.group(2)}')
@@ -529,6 +566,16 @@ def toc_html(toc, title: str) -> str:
         out.append("</li>")
     out.append("</ul></div>")
     return "".join(out)
+
+
+# Un pie con llaves («E = {1, 2, 3}») no casaba con la plantilla y la página enseñaba «{{figura|…» en vez de la figura
+# (mat7 y mat8, u12). Admite un nivel de llaves dentro. Activado en es, en, fr y ru el 2026-12-22
+# (errores_originales.md); al empezar otro idioma, añadirlo aquí.
+PIE_CON_LLAVES = {"hi", "es", "en", "fr", "ru", "de", "it"}
+
+
+def plantilla_rx(lang):
+    return re.compile(r"\{\{((?:[^{}]|\{[^{}]*\})+)\}\}" if lang in PIE_CON_LLAVES else r"\{\{([^{}]+)\}\}")
 
 
 def text_before_wide_figures(body: str, R) -> str:
@@ -633,7 +680,7 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
     if not (cdir / "site.yaml").is_file():
         die(f"no hay contenido en {cdir}" + (" (los cursos de la comunidad pueden estar en: "
             + ", ".join(sorted(p.parent.name for p in CONTENT.glob("*/site.yaml"))) + ")" if community else ""))
-    site = yaml.safe_load((cdir / "site.yaml").read_text(encoding="utf-8"))
+    site = yaml.safe_load(read_src(cdir / "site.yaml"))
     site["lang"] = lang
     if community:
         import community as _com
@@ -659,7 +706,7 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
         site["pages_titles"] = dict(site["pages_titles"], about=site["ui_build"]["communityAbout"])
         site["ui_build"]["siteSub"] = site["ui_build"]["communitySub"]
     site["pages"] = {k: path_of(v) for k, v in site["pages_titles"].items()}
-    year_month = _dt.date.today().strftime("%Y-%m")
+    year_month = MONTH or _dt.date.today().strftime("%Y-%m")
 
     credits: dict[str, list] = {}   # ruta de la imagen en el ZIM → [{titulo, autor, licencia, pagina}]
 
@@ -692,22 +739,45 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
     courses = []
     # Asignaturas activas (carpetas de content/<lang>): las demás no entran en el ZIM, pero se conservan
     active = set(site.get("asignaturas_activas") or [])
-    for cy in ([community / "curso.yaml"] if community else sorted(cdir.rglob("curso.yaml"))):
-        if not community and only and cy.parent.name not in only:
+    # Una carpeta de curso tiene curso.yaml (un curso) o varios curso.<parte>.yaml (un curso por archivo, que
+    # comparten la carpeta, las lecciones y img/: p. ej. en ruso Физика y Химия salen de fisica-quimica/grado-N).
+    # Cada parte lleva «grupo» (el id del curso español de la carpeta: prefijo común de sus imágenes en el ZIM).
+    split = sorted(cdir.rglob("curso.*.yaml")) if not community else []
+    for cy in split:
+        if (cy.parent / "curso.yaml").exists():
+            die(f"{cy.parent}: hay curso.yaml y {cy.name} a la vez (o un curso o varias partes)")
+    for cy in ([community / "curso.yaml"] if community else sorted(cdir.rglob("curso.yaml")) + split):
+        if not community and only and not {cy.parent.name, f"{cy.parent.parent.name}/{cy.parent.name}"} & set(only):
             continue
         if not community and active and cy.relative_to(cdir).parts[0] not in active:
             continue
-        c = yaml.safe_load(cy.read_text(encoding="utf-8"))
+        c = yaml.safe_load(read_src(cy))
         c["_dir"] = cy.parent
+        if cy.name != "curso.yaml":
+            if not c.get("grupo"):
+                die(f"{cy}: falta «grupo» (el id del curso español de la carpeta, p. ej. fq8)")
+            if lang != "es" and not any((cy.parent / u["carpeta"] / f"{s}.md").exists()
+                                        for u in c.get("unidades") or [] if u.get("carpeta") for s in u.get("lecciones") or []):
+                print(f"AVISO: {cy.relative_to(cdir)} no tiene aún ninguna lección traducida: el curso no se incluye")
+                continue
         courses.append(c)
     courses.sort(key=lambda c: (c["grado"], c.get("orden", 50), c["asignatura"]))
     if len({c["id"] for c in courses}) != len(courses):
         die("dos cursos con el mismo id")
+    for c in courses:
+        if c.get("grupo"):
+            if any(x.get("grupo") != c["grupo"] for x in courses if x["_dir"] == c["_dir"]):
+                die(f"{c['_dir']}: las partes de la carpeta deben tener el mismo «grupo»")
+            if any(x["id"] == c["grupo"] or (x.get("grupo") == c["grupo"] and x["_dir"] != c["_dir"]) for x in courses):
+                die(f"«grupo: {c['grupo']}» ({c['id']}) ya es el id de otro curso o de otra carpeta")
 
     # Imágenes: comunes (content/common/img, content/<lang>/img) y de cada curso (cualquier img/ de su carpeta)
     images = {"": scan_images([CONTENT / "common" / "img", cdir / "img"], "_img/")}
+    by_dir: dict = {}   # las partes de una carpeta comparten sus imágenes (una sola vez en el ZIM, en _img/<grupo>/)
     for c in courses:
-        images[c["id"]] = scan_images(sorted(c["_dir"].rglob("img")), f"_img/{c['id']}/")
+        if c["_dir"] not in by_dir:
+            by_dir[c["_dir"]] = scan_images(sorted(c["_dir"].rglob("img")), f"_img/{c.get('grupo') or c['id']}/")
+        images[c["id"]] = by_dir[c["_dir"]]
 
     stage = site["etapas"]
 
@@ -800,21 +870,28 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
         site["pages"]["home"] = courses[0]["path"]
         site["zim"] = dict(site["zim"], title=site["ui_build"]["communityBar"])
     R = Renderer(site, titles, images)
+    R.siblings = {c["id"]: {x["id"] for x in courses if x["_dir"] == c["_dir"] and x is not c} for c in courses if c.get("grupo")}
     R.credits = credits
     R.missing.extend(early_warn)
 
     ko = dict(KEEP_ORDER, **(site.get("orden_opciones") or {}))
-    ORDERED = re.compile(r"^(" + "|".join(re.escape(x) for x in ko["primeras"]) + r")\b", re.I)
+    ORDERED = re.compile(r"^(" + "|".join(re.escape(x) for x in ko["primeras"])
+                         + r")(?:(?<![\u0900-\u097f])\b|(?<=[\u0900-\u097f])(?![\u0900-\u097f]))", re.I)   # (hi: \b falla tras una mātrā)
 
     def keep_order(opts):
         yes_no = {x.lower() for x in ko["si_no"]}
         return (len(opts) == 2 and {o.strip().lower() for o in opts} <= yes_no) or any(ORDERED.match(o.strip()) for o in opts)
 
     # Ejercicios fijos del YAML → formato del motor
+    def opcion(o, ctx):
+        # Una opción que es solo «>» se tomaba por una cita de Markdown y el botón salía en blanco (mat1 a mat4). Mismo
+        # criterio que PIE_CON_LLAVES.
+        return "&gt;" if site["lang"] in PIE_CON_LLAVES and str(o).strip() == ">" else R.md_inline(o, ctx)
+
     def fixed_item(q, ctx):
         it = {"q": R.md_inline(q["pregunta"], ctx), "sol": R.md_inline(q.get("explicacion", ""), ctx) if q.get("explicacion") else ""}
         if "opciones" in q:
-            it.update(kind="choice", opts=[R.md_inline(o, ctx) for o in q["opciones"]], correct=int(q.get("correcta", 0)))
+            it.update(kind="choice", opts=[opcion(o, ctx) for o in q["opciones"]], correct=int(q.get("correcta", 0)))
             # «barajar: false» solo se respeta si el orden importa (Sí/No, o una opción tipo «Ninguna»/«Todas»):
             # en el resto la buena solía quedar la primera y se delataba.
             if q.get("barajar") is False and keep_order([str(o) for o in q["opciones"]]):
@@ -832,6 +909,8 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
                 it.update(kind="frac", ans=[int(n_), int(d_)])
             else:
                 it.update(kind="text", ans=[str(x) for x in (a if isinstance(a, list) else [a])])
+            if q.get("respuesta_mostrada"):   # cómo se escribe la solución («₹75.50» en vez de 75.5); no cambia la corrección
+                it["ansHtml"] = R.md_inline(str(q["respuesta_mostrada"]), ctx)
             if q.get("ayuda"):
                 it["hint"] = str(q["ayuda"])
         else:
@@ -1022,7 +1101,7 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
                         + f'<h2 id="{test_id}">{esc(ui["unitTest"])}</h2>'
                         + f'<div class="wa-practice" data-mode="unit" data-unit="{esc(u["id"])}"></div><p class="wa-nojs">{esc(ui["noJs"])}</p>' + nav)
             else:
-                body = ib + intro + f'<p class="wa-muted">{esc(ui["soon"])}.</p>' + nav
+                body = ib + intro + f'<p class="wa-muted">{esc(ui["soon"])}{site.get("fin_de_frase", ".")}</p>' + nav
             ut = ui["unitN"].replace("{n}", str(u["n"])) + " · " + u["titulo"]
             pages[u["path"]] = (u["search"], page(site, title=ut, body=body, meta_id=u["id"], js=cjs,
                 sub=esc(site["ui_build"]["siteSub"]) + " · " + f'<a href="{href(c["path"])}">{esc(c["titulo"])}</a>',
@@ -1116,11 +1195,15 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
     cred_html = ""
     if credits:
         ub = site["ui_build"]
-        rows = []
+        rows, seen_imgs = [], set()
         for c in courses:
+            if id(images[c["id"]]) in seen_imgs:   # otra parte de la misma carpeta: ya está
+                continue
+            seen_imgs.add(id(images[c["id"]]))
+            ct = " · ".join(x["titulo"] for x in courses if images[x["id"]] is images[c["id"]])
             mine = sorted((name, p_[0]) for name, p_ in images[c["id"]].items() if p_[0] in credits)
             if mine:
-                rows.append(f'<h3>{esc(c["titulo"])}</h3><ul class="wa-credits">' + "".join(
+                rows.append(f'<h3>{esc(ct)}</h3><ul class="wa-credits">' + "".join(
                     f'<li><code>{esc(name)}</code> — ' + "; ".join(
                         f'«{esc(x["titulo"])}», {esc(x["autor"])}, {esc(x["licencia"])} (<a class="external" rel="noopener" href="{esc(x["pagina"])}">{esc(ub["commons"])}</a>)'
                         for x in credits[path]) + "</li>" for name, path in mine) + "</ul>")
@@ -1204,6 +1287,12 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
     asset("_aula/fonts/PatrickHandSC-Regular.ttf", (fonts / "PatrickHandSC-Regular.ttf").read_bytes(), "font/ttf")
     asset("_aula/fonts/PatrickHand-Regular.ttf", (fonts / "PatrickHand-Regular.ttf").read_bytes(), "font/ttf")
     asset("_aula/fonts/OFL.txt", (fonts / "OFL.txt").read_bytes(), "text/plain")
+    if lang == "hi" and (fonts / "Kalam-Regular.ttf").is_file():   # Kalam (SIL OFL 1.1): los pies de figura en devanagari
+        asset("_aula/fonts/Kalam-Regular.ttf", (fonts / "Kalam-Regular.ttf").read_bytes(), "font/ttf")
+        asset("_aula/fonts/OFL-Kalam.txt", (fonts / "OFL-Kalam.txt").read_bytes(), "text/plain")
+    if lang == "hi" and (fonts / "Pangolin-Regular.ttf").is_file():   # Pangolin (SIL OFL 1.1): las cifras de esos pies
+        asset("_aula/fonts/Pangolin-Regular.ttf", (fonts / "Pangolin-Regular.ttf").read_bytes(), "font/ttf")
+        asset("_aula/fonts/OFL-Pangolin.txt", (fonts / "OFL-Pangolin.txt").read_bytes(), "text/plain")
     # KaTeX (MIT): fórmulas en las páginas y en los ejercicios
     asset("_aula/katex/katex.min.js", (KATEX_DIR / "katex.min.js").read_bytes(), "application/javascript")
     asset("_aula/katex/katex.min.css", (KATEX_DIR / "katex.min.css").read_bytes(), "text/css")
@@ -1215,7 +1304,7 @@ def build(lang: str, make_zim: bool = True, only: tuple = (), install: bool = Fa
     for _, h_, *_r in pages.values():
         used_imgs |= set(re.findall(r'_img/[^"\'\s)<>]+', h_))
     skipped = 0
-    for group in images.values():
+    for group in {id(g_): g_ for g_ in images.values()}.values():   # (las partes de una carpeta comparten grupo)
         for name, (p, _, _, f) in group.items():
             if p not in used_imgs:   # portadas y dibujos que ya no se muestran: no van al ZIM
                 skipped += 1
@@ -1391,12 +1480,12 @@ if __name__ == "__main__":
     except Exception:
         pass
     _flags = {"--no-zim", "--instalar"}
-    _keys = {"out", "wikis", "content", "only", "curso"}
+    _keys = {"out", "wikis", "content", "only", "curso", "mes"}
     _bad = [a for a in sys.argv[1:] if a.startswith("-") and a not in _flags
             and not (a.startswith("--") and "=" in a and a[2:].split("=", 1)[0] in _keys)]
     if _bad:
         print(f"Opción desconocida: {' '.join(_bad)}\n"
-              "Uso: build.py [lang] [--no-zim] [--instalar] [--only=grado-N,…] [--out=dir] [--wikis=dir] [--content=dir] [--curso=dir]")
+              "Uso: build.py [lang] [--no-zim] [--instalar] [--only=grado-N,…] [--out=dir] [--wikis=dir] [--content=dir] [--curso=dir] [--mes=AAAA-MM]")
         sys.exit(2)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
@@ -1409,6 +1498,10 @@ if __name__ == "__main__":
         DIST = Path(opts["out"]).resolve()
     elif _com:
         DIST = ROOT.parent / "dist" / "wikiaula-community" / _com.name
+    if opts.get("mes"):
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", opts["mes"]):
+            die("--mes va como AAAA-MM, por ejemplo 2027-01")
+        MONTH = opts["mes"]
     if opts.get("wikis"):
         WIKIS = Path(opts["wikis"]).resolve()
     if opts.get("content"):   # otra carpeta de contenido (con <lang>/site.yaml): pruebas fuera de content/

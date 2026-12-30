@@ -52,7 +52,7 @@ Object.assign(S, {
     (t, p, e) => `Un grupo tiene ${t} € para una excursión. Las entradas de ${p} personas cuestan ${e} € cada una. ¿Cuánto dinero les sobra?`],
   cb_s: [
     (n, p, m, q, a, b, t) => `Libros: ${n} × ${p} = ${a} €. Cuadernos: ${m} × ${q} = ${b} €. Total: ${a} + ${b} = <b>${t} €</b>.`,
-    (c, per, t, v, r) => `Botellas: ${c} × ${per} = ${t}. Quedan ${t} − ${v} = <b>${r}</b>.`,
+    (c, per, t, v, r) => `Botellas: ${c} × ${per} = ${t}. ${r === 1 ? "Queda" : "Quedan"} ${t} − ${v} = <b>${r}</b>.`,
     (d, w, s, r) => `Una semana: ${d} × 7 = ${w} minutos. En ${s} semanas: ${w} × ${s} = <b>${r} minutos</b>.`,
     (p, e, g, t, r) => `Gastan ${p} × ${e} = ${g} €. Sobran ${t} − ${g} = <b>${r} €</b>.`],
   div_q: (D, d) => `Haz la división <b>${D} : ${d}</b>.`,
@@ -94,7 +94,7 @@ Object.assign(S, {
   objs: [["alumnos"], ["libros"], ["euros"], ["kilómetros"]],
   fn_q: (n, d, N) => `Calcula <b>${n}/${d} de ${N}</b>.`,
   fn2_q: (N, obj, n, d) => `¿Cuántos ${obj} son ${n}/${d} de ${N} ${obj}?`,
-  fn_s: (N, d, p, n, r) => `${N} : ${d} = ${p}; ${p} × ${n} = <b>${r}</b>.`,
+  fn_s: (N, d, p, n, r) => n === 1 ? `${N} : ${d} = <b>${r}</b>.` : `${N} : ${d} = ${p}; ${p} × ${n} = <b>${r}</b>.`,
   mx_q: (n, d) => `Escribe <b>${n}/${d}</b> como número mixto (entero y fracción con denominador ${d}).`,
   mx_f: ["Entero", "Numerador"],
   mx_s: (n, d, e, r) => `${divr(n, d, e, r)}: el cociente son los enteros y el resto, el numerador. Así que ${n}/${d} = <b>${e} y ${r}/${d}</b>.`,
@@ -181,11 +181,11 @@ Object.assign(S, {
   moda_q: d => `Estos son los colores favoritos de una clase: ${d}. ¿Qué color es el más elegido?`,
   moda_s: (c, f) => `El que tiene la frecuencia más alta: <b>${c}</b> (${f} veces).`,
   // [contexto, valor mínimo, valor máximo] (rangos según la magnitud)
-  media_ctx: [["Las notas de un alumno en varios exámenes (sobre 10) son", 3, 10], ["Los goles que ha marcado un equipo de fútbol en varios partidos son", 0, 6],
-    ["Los libros que han leído este curso varios amigos son", 1, 15], ["Las temperaturas máximas (°C) de varios días de primavera son", 12, 28],
-    ["Los puntos de un equipo de baloncesto en varios partidos son", 50, 95], ["Las edades de unos primos son", 2, 14]],
+  media_ctx: [["Las notas de un alumno en varios exámenes (sobre 10) son", 3, 10, ["puntos", "punto"]], ["Los goles que ha marcado un equipo de fútbol en varios partidos son", 0, 6, ["goles", "gol"]],
+    ["Los libros que han leído este curso varios amigos son", 1, 15, ["libros", "libro"]], ["Las temperaturas máximas (°C) de varios días de primavera son", 12, 28, ["°C"]],
+    ["Los puntos de un equipo de baloncesto en varios partidos son", 50, 95, ["puntos"]], ["Las edades de unos primos son", 2, 14, ["años"]]],
   media_q: (c, d) => `${c}: ${d}. ¿Cuál es la media?`,
-  media_s: (sum, t, n, m) => `Sumamos todos los datos y dividimos entre cuántos hay: (${sum}) : ${n} = ${t} : ${n} = <b>${m}</b>.`,
+  media_s: (sum, t, n, m, u) => `Sumamos todos los datos y dividimos entre cuántos hay: (${sum}) : ${n} = ${t} : ${n} = <b>${m}</b> ${m === 1 && u[1] || u[0]}.`,
   dado: [["un número par", 3], ["un 6", 1], ["un número mayor que 4", 2], ["un número menor que 3", 2], ["un múltiplo de 3", 2], ["un número impar", 3], ["un número mayor que 2", 4], ["un número distinto de 1", 5]],
   pd_q: d => `Lanzamos un dado. ¿Qué probabilidad hay de sacar ${d}? (Escríbela como fracción.)`,
   pb_q: (r, a, v) => `En una bolsa hay ${r === 1 ? "1 bola roja" : `${r} bolas rojas`}${v ? ", " : " y "}${a === 1 ? "1 azul" : `${a} azules`}${v ? ` y ${v === 1 ? "1 verde" : `${v} verdes`}` : ""}. Sacamos una sin mirar. ¿Qué probabilidad hay de que sea roja?`,
@@ -475,9 +475,9 @@ S.FC = {
   q: (l, r) => `Elige el signo: <b>${l} ☐ ${r}</b>`,
   eq_s: (a, b, c, d, k, s1, L, Rr, s) => `De ${b} a ${d} se multiplica por ${k}: ${a}/${b} = ${a * k}/${d}. Ahora los trozos son iguales: ${a * k} ${s1} ${c}. Así que <b>${L} ${s} ${Rr}</b>.`,
   uni_s: (n, d, rel, L, Rr, s) => `${rel === 1 ? `En ${n}/${d} el numerador es menor que el denominador: no llega a completar la unidad (le ${d - n === 1 ? "falta 1 trozo" : `faltan ${d - n} trozos`}).` : rel === 2 ? `En ${n}/${d} el numerador y el denominador son iguales: es justo una unidad.` : `En ${n}/${d} el numerador es mayor que el denominador: hacen falta trozos de otra unidad.`} Así que <b>${L} ${s} ${Rr}</b>.`,
-  medio: h => `${h} trozos y medio`, trozos: h => `${h} trozos`,
+  medio: h => `${pl4(h, "trozo", "trozos")} y medio`, trozos: h => `${h} trozos`,
   mit1_s: (n, d, h, s1, L, Rr, s) => `La mitad de ${d} es ${h}: 1/2 = ${h}/${d}. Como ${n} ${s1} ${h}, <b>${L} ${s} ${Rr}</b>.`,
-  mit2_s: (x, d1, h1, y, d2, h2, L, Rr, s) => `Comparo cada una con la mitad. La mitad de ${d1} trozos son ${h1}: ${x === 1 ? "1 no llega" : `${x} no llegan`}, ${x}/${d1} es menos de la mitad. La mitad de ${d2} son ${h2}: ${y} la pasan, ${y}/${d2} es más de la mitad. Por eso <b>${L} ${s} ${Rr}</b>.`,
+  mit2_s: (x, d1, h1, y, d2, h2, L, Rr, s) => `Comparo cada una con la mitad. La mitad de ${d1} trozos ${/^1 /.test(h1) ? "es" : "son"} ${h1}: ${x === 1 ? "1 no llega" : `${x} no llegan`}, ${x}/${d1} es menos de la mitad. La mitad de ${d2} ${/^1 /.test(h2) ? "es" : "son"} ${h2}: ${y} la pasan, ${y}/${d2} es más de la mitad. Por eso <b>${L} ${s} ${Rr}</b>.`,
 };
 // m4.equivfr
 S.EQ = {
@@ -514,7 +514,7 @@ S.FN = {
 // m4.decleer
 S.DL = {
   dw_s: (e, c, d, u, x) => `Las ${e === 1 ? "unidades (1)" : `unidades (${e})`} van delante de la coma. ${c === 1 ? "1 centésima es" : `${c} centésimas son`} ${d === 1 ? "1 décima" : `${d} décimas`} y ${u === 1 ? "1 centésima" : `${u} centésimas`}: detrás de la coma, primero las décimas (${d}) y luego las centésimas (${u}). <b>${x}</b>.`,
-  igual_s: (a, b, t) => `${a} y ${b} tienen la misma parte entera y ${t} décimas; las ${t} décimas son ${t}0 centésimas. Un cero al final de la parte decimal no cambia el número: <b>${a} = ${b}</b>.`,
+  igual_s: (a, b, t) => `${a} y ${b} tienen la misma parte entera y ${t === 1 ? "1 décima; 1 décima son" : `${t} décimas; las ${t} décimas son`} ${t}0 centésimas. Un cero al final de la parte decimal no cambia el número: <b>${a} = ${b}</b>.`,
   ent_s: (a, b, ea, eb, s) => `Comparo primero la parte entera: ${ea} ${s} ${eb}. Ya está, no hace falta mirar más (aunque uno tenga más cifras): <b>${a} ${s} ${b}</b>.`,
   dec_s: (e, da, db, a, b, s) => `La parte entera es igual (${e}). Comparo las décimas: ${da[0]} y ${db[0]}.${da[0] !== db[0] ? "" : ` Son iguales: comparo las centésimas, ${da[1]} y ${db[1]}.`} Así que <b>${a} ${s} ${b}</b>. (Si te ayuda, escribe los dos con dos decimales.)`,
 };

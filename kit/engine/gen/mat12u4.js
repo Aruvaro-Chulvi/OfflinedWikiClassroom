@@ -4,7 +4,7 @@
 (function () {
 const WA = window.WA;
 // notación del idioma (S.m12.nota, opcional; fr: (x ; y ; z)), fijada al empezar cada generador
-let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m12 && S.m12.nota) || null; return fn(R, S, ...more); });
+let NT = null; const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m12 && S.m12.nota) || null; let it = fn(R, S, ...more); for (let k = 0; k < 40 && !it && (NT && NT.sin_deg || id === "m12.ve.mixto"); k++) it = fn(R, S, ...more); return it; });   // sin_deg (de): repite el sorteo en vez de devolver null
 const { rnz, gcd } = WA.MATH;
 const rd = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
 const v3 = (R, lo = -5, hi = 5) => [R.int(lo, hi), R.int(lo, hi), R.int(lo, hi)];
@@ -76,7 +76,7 @@ def("m12.ve.escalar", (R, S) => {
     const u = v3(R, -4, 4), v = niceVec(R), d = dot(u, v), m = norm(v), r = rd(d / m, 2);
     if (!d) return null;
     return { q: S.m12.ve_pr_q(vt(u), vt(v)), kind: "num", ans: r, tol: 0.011,
-      sol: S.m12.ve_pr_s(`${dotTxt(u, v)} = ${neg(d)}`, `√(${v.map(x => x * x).join(" + ")}) = ${m}`, `${neg(d)}/${m}`, Number.isInteger(d / m), dec(r)) };
+      sol: S.m12.ve_pr_s(`${dotTxt(u, v)} = ${neg(d)}`, `√(${v.map(x => x * x).join(" + ")}) = ${m}`, `${neg(d)}/${m}`, WA.H.eq(d / m, 2) === "=", WA.H.ap(d / m, 2)) };
   }
   if (R.r() < 0.45) { const u = v3(R), v = v3(R); return { q: S.m12.ve_esc_q(vt(u), vt(v)), kind: "int", ans: dot(u, v), sol: S.m12.ve_esc_s(`${dotTxt(u, v)} = ${sumTxt(u.map((x, i) => x * v[i]))}`, dot(u, v)) }; }
   if (R.r() < 0.5) {   // valor de a para que sean perpendiculares
@@ -97,17 +97,20 @@ def("m12.ve.vectorial", (R, S) => {
   if (x < 0.5) return { q: S.m12.ve_vec_q(vt(u), vt(v)), kind: "fields", fields: ["x", "y", "z"].map((l, i) => ({ label: l, ans: w[i] })),
     sol: S.m12.ve_vec_s(steps, vt(w), `${dotTxt(u, w)} = 0`, `${dotTxt(v, w)} = 0`) };
   const a = dot(w, w);
-  if (x < 0.75) return { q: S.m12.ve_par_q(vt(u), vt(v)), kind: "num", ans: rd(Math.sqrt(a), 2), tol: 0.011, sol: steps + " " + S.m12.ve_par_s(vt(w), sq(a), rd(Math.sqrt(a), 2), Number.isInteger(Math.sqrt(a))) };
+  if (x < 0.75) return { q: S.m12.ve_par_q(vt(u), vt(v)), kind: "num", ans: rd(Math.sqrt(a), 2), tol: 0.011, unit: S.m12.uni2, sol: steps + " " + S.m12.ve_par_s(vt(w), sq(a), rd(Math.sqrt(a), 2), Number.isInteger(Math.sqrt(a))) };
   // área del triángulo ABC: AB = u y AC = v
   const A = v3(R, -3, 3), B = add(A, u), C = add(A, v), r = rd(Math.sqrt(a) / 2, 2);
   return { q: S.m12.pm_tri_q(vt(A), vt(B), vt(C)), kind: "num", ans: r, tol: 0.011,
-    sol: S.m12.ve_tri_s(vt(u), vt(v), steps, vt(w), sq(a), Number.isInteger(Math.sqrt(a)) ? "=" : "≈", dec(r)) };   // |AB × AC| entero: ½·9 = 4,5 exacto
+    unit: S.m12.uni2, sol: S.m12.ve_tri_s(vt(u), vt(v), steps, vt(w), sq(a), Number.isInteger(Math.sqrt(a)) ? "=" : "≈", dec(r)) };   // |AB × AC| entero: ½·9 = 4,5 exacto
 });
 def("m12.ve.mixto", (R, S) => {
   const u = v3(R, -3, 3), v = v3(R, -3, 3);
+  // sin vectores nulos ni repetidos (dos puntos iguales entre los cuatro)
+  const same = (a, b) => isZero(sub(a, b)), deg = w => ([u, v, w].some(isZero) || same(u, v) || same(u, w) || same(v, w));
   if (R.r() < 0.35) {   // coplanarios
     // un mismo escalar para todo el vector (antes se sorteaba uno por coordenada y casi nunca salían coplanarios)
     const cop = R.r() < 0.5, ka = R.int(-2, 2), kb = R.int(1, 2), w = cop ? add(u.map(x => ka * x), v.map(x => kb * x)) : v3(R, -3, 3);
+    if (deg(w)) return null;
     const m = dot(cross(u, v), w), [pl, mi] = sarrus(u, v, w);
     const body = S.m12.ve_cop_s(m, vtexM([u, v, w]), sumTxt(pl), neg(pl.reduce((a, b) => a + b)), sumTxt(mi), neg(mi.reduce((a, b) => a + b)));
     const p = R.int(0, 2);
@@ -128,17 +131,17 @@ def("m12.ve.mixto", (R, S) => {
   if (t === 2) {   // volumen del tetraedro ABCD: (1/6)·|[AB, AC, AD]|
     const A = v3(R, -3, 3), r = rd(Math.abs(m) / 6, 2);
     return { q: S.m12.pm_tet_q(vt(A), vt(add(A, u)), vt(add(A, v)), vt(add(A, w))), kind: "num", ans: r, tol: 0.006,
-      sol: S.m12.ve_tet_s(vt(u), vt(v), vt(w), vtexM([u, v, w]), sumTxt(pl), neg(P), sumTxt(mi), neg(M), `${neg(P)} − ${pn(M)} = ${neg(m)}`, Math.abs(m), Math.abs(m) % 3 === 0 ? "=" : "≈", dec(r)) };
+      unit: S.m12.uni3, sol: S.m12.ve_tet_s(vt(u), vt(v), vt(w), vtexM([u, v, w]), sumTxt(pl), neg(P), sumTxt(mi), neg(M), `${neg(P)} − ${pn(M)} = ${neg(m)}`, Math.abs(m), Math.abs(m) % 3 === 0 ? "=" : "≈", dec(r)) };
   }
   // [u, v, w] = u · (v × w): el determinante con u, v y w por filas (la definición de la lección)
   return { q: (vol ? S.m12.ve_vol_q : S.m12.ve_mix_q)(vt(u), vt(v), vt(w)), kind: "int", ans: vol ? Math.abs(m) : m,
-    sol: S.m12.ve_mix_s(m, vol, vtexM([u, v, w]), sumTxt(pl), neg(P), sumTxt(mi), neg(M), `${neg(P)} − ${pn(M)}`) };
+    unit: vol ? S.m12.uni3 : undefined, sol: S.m12.ve_mix_s(m, vol, vtexM([u, v, w]), sumTxt(pl), neg(P), sumTxt(mi), neg(M), `${neg(P)} − ${pn(M)}`) };
 });
 
 // ═════ Unidad 5 · Rectas y planos ═════
 def("m12.rp.recta", (R, S) => {
   const P = v3(R), d = nz3(R), k = R.int(0, 2);
-  if (k === 0) { const kq = R.int(1, 3), Q = add(P, d.map(x => x * kq)), dd = sub(Q, P), g = Math.abs(dd.reduce((a, b) => gcd(a, b), 0)) || 1; return { q: S.m12.rp_dos_q(vt(P), vt(Q)), kind: "choice", ...opts4(R, vt(dd.map(x => x / g)), [vt(add(P, Q)), vt(P), vt(dd.map(x => x / g + 1))]), sol: S.m12.rp_dos_s(vt(dd), vt(dd.map(x => x / g)), g, vt(dd.map(x => -2 * x / g))) }; }
+  if (k === 0) { const kq = R.int(1, 3), Q = add(P, d.map(x => x * kq)), dd = sub(Q, P), g = Math.abs(dd.reduce((a, b) => gcd(a, b), 0)) || 1; return { q: S.m12.rp_dos_q(vt(P), vt(Q)), kind: "choice", ...opts4(R, vt(dd.map(x => x / g)), [add(P, Q), P, dd.map(x => x / g + 1)].filter(a => isZero(a) || !parallel(a, dd)).map(vt)), sol: S.m12.rp_dos_s(vt(dd), vt(dd.map(x => x / g)), g, vt(dd.map(x => -2 * x / g))) }; }
   const t = R.int(-3, 3), on = R.r() < 0.5, Q = add(P, d.map(x => x * t)), L = ["x", "y", "z"];
   if (on) return { q: S.m12.rp_pert_q(eqParam(P, d), vt(Q)), kind: "choice", opts: S.m12.yesno, correct: 0, shuffle: false, sol: S.m12.rp_pert_s(true, t) };
   // Se desplaza el punto en una coordenada que no lo deje en la recta: una en la que el director es 0 (esa coordenada
@@ -228,7 +231,7 @@ def("m12.pm.distancia", (R, S) => {
     let P, c; do { P = v3(R, -4, 4); c = cross(sub(P, A), d); } while (isZero(c));
     const a = dot(c, c), m = norm(d), r = rd(Math.sqrt(a) / m, 2);
     return { q: S.m12.pm_pr_q(vt(P), eqParam(A, d)), kind: "num", ans: r, tol: 0.011,
-      sol: S.m12.pm_pr_s(vt(A), vt(d), vt(sub(P, A)), vt(c), sq(a), m, Number.isInteger(Math.sqrt(a) / m), dec(r)) };
+      sol: S.m12.pm_pr_s(vt(A), vt(d), vt(sub(P, A)), vt(c), sq(a), m, WA.H.eq(Math.sqrt(a) / m, 2) === "=", WA.H.ap(Math.sqrt(a) / m, 2)) };
   }
   if (k === 4) {   // entre dos rectas que se cruzan: |[AB, u, v]| / |u × v|
     const A = v3(R, -3, 3); let u, v, B, w, m;
@@ -236,7 +239,7 @@ def("m12.pm.distancia", (R, S) => {
     do { B = v3(R, -3, 3); m = dot(sub(B, A), w); } while (!m);
     const AB = sub(B, A), [pl, mi] = sarrus(AB, u, v), a = dot(w, w), r = rd(Math.abs(m) / Math.sqrt(a), 2);
     return { q: S.m12.pm_cruz_q(eqParam(A, u), eqParam(B, v, "μ")), kind: "num", ans: r, tol: 0.011,
-      sol: S.m12.pm_cruz_s(vt(A), vt(u), vt(B), vt(v), vt(AB), vtexM([AB, u, v]), sumTxt(pl), sumTxt(mi), neg(m), vt(w), sq(a), Math.abs(m), Number.isInteger(Math.sqrt(a)) && Number.isInteger(Math.abs(m) / Math.sqrt(a)), dec(r)) };
+      sol: S.m12.pm_cruz_s(vt(A), vt(u), vt(B), vt(v), vt(AB), vtexM([AB, u, v]), sumTxt(pl), sumTxt(mi), neg(m), vt(w), sq(a), Math.abs(m), WA.H.eq(Math.abs(m) / Math.sqrt(a), 2) === "=", WA.H.ap(Math.abs(m) / Math.sqrt(a), 2)) };
   }
   const n = niceVec(R), P = v3(R), m = norm(n);
   if (k === 1) { const val = R.int(-4, 4) * m, d = val - dot(n, P); return { q: S.m12.pm_pl_q(vt(P), plane(n, d)), kind: "num", ans: Math.abs(val) / m, sol: S.m12.pm_pl_s(subsTxt(n, P, d), Math.abs(val), n.map(c => c * c).join(" + "), m, Math.abs(val) / m) }; }
@@ -269,12 +272,12 @@ def("m12.pm.areavol", (R, S) => {
   let u, v, w; do { u = v3(R, -3, 3); v = v3(R, -3, 3); } while (isZero(cross(u, v)));
   const B = add(A, u), C = add(A, v);
   if (R.r() < 0.5) { const c = cross(u, v), a = dot(c, c), r = rd(Math.sqrt(a) / 2, 2);
-    return { q: S.m12.pm_tri_q(vt(A), vt(B), vt(C)), kind: "num", ans: r, tol: 0.011, sol: S.m12.pm_tri_s(vt(u), vt(v), crossTxt(u, v), sq(a), Number.isInteger(Math.sqrt(a)) ? "=" : "≈", dec(r)) }; }
+    return { q: S.m12.pm_tri_q(vt(A), vt(B), vt(C)), kind: "num", ans: r, tol: 0.011, unit: S.m12.uni2, sol: S.m12.pm_tri_s(vt(u), vt(v), crossTxt(u, v), sq(a), Number.isInteger(Math.sqrt(a)) ? "=" : "≈", dec(r)) }; }
   let m; do { w = v3(R, -3, 3); m = dot(cross(u, v), w); } while (!m);
   const [pl, mi] = sarrus(u, v, w), Pp = pl.reduce((a, b) => a + b), Mm = mi.reduce((a, b) => a + b), r = rd(Math.abs(m) / 6, 2);
   // con dos decimales: 1/6 → 0,17 (la tolerancia acepta también 0,1667)
   return { q: S.m12.pm_tet_q(vt(A), vt(B), vt(C), vt(add(A, w))), kind: "num", ans: r, tol: 0.006,
-    sol: S.m12.ve_tet_s(vt(u), vt(v), vt(w), vtexM([u, v, w]), sumTxt(pl), neg(Pp), sumTxt(mi), neg(Mm), `${neg(Pp)} − ${pn(Mm)} = ${neg(m)}`, Math.abs(m), Math.abs(m) % 3 === 0 ? "=" : "≈", dec(r)) };
+    unit: S.m12.uni3, sol: S.m12.ve_tet_s(vt(u), vt(v), vt(w), vtexM([u, v, w]), sumTxt(pl), neg(Pp), sumTxt(mi), neg(Mm), `${neg(Pp)} − ${pn(Mm)} = ${neg(m)}`, Math.abs(m), Math.abs(m) % 3 === 0 ? "=" : "≈", dec(r)) };
 });
 // Proyección y simétrico de un punto: sobre un plano, sobre una recta y respecto de un punto
 def("m12.pm.proyeccion", (R, S) => {

@@ -45,7 +45,7 @@ Object.assign(S, {
   ma_pot_lin: (k, An) => `En cada potencia el ${k} se suma una vez más (A² lleva 2·${k[0] === "−" ? `(${k})` : k}, A³ lleva 3·${k[0] === "−" ? `(${k})` : k}): el patrón es $A^{n} = ${An}$ (y pasa de n a n + 1 al multiplicar por A).`,
   ma_pot_dos: n => `A² = 2A, así que A³ = 2A·A = 2A² = 4A, y cada potencia dobla la anterior: Aⁿ = 2ⁿ⁻¹·A. Con n = ${n}, todos los elementos valen 2<sup>${n - 1}</sup> = ${2 ** (n - 1)}.`,
   ma_pot_inv: (n, odd) => `Como A² = I, las potencias se repiten de 2 en 2: las pares valen I y las impares, A. ${n} es ${odd ? `impar: A<sup>${n}</sup> = (A²)<sup>${(n - 1) / 2}</sup>·A = I·A = A` : `par: A<sup>${n}</sup> = (A²)<sup>${n / 2}</sup> = I`}.`,
-  ma_pot_giro: (n, q, r) => `Como A⁴ = I, las potencias se repiten de 4 en 4. ${n} = 4·${q}${r ? ` + ${r}` : ""}, así que A<sup>${n}</sup> = (A⁴)<sup>${q}</sup>${r ? `·A<sup>${r}</sup> = I·A<sup>${r}</sup> = A<sup>${r}</sup>` : " = I"}.`,
+  ma_pot_giro: (n, q, r) => `Como A⁴ = I, las potencias se repiten de 4 en 4. ${n} = 4·${q}${r ? ` + ${r}` : ""}, así que A<sup>${n}</sup> = (A⁴)<sup>${q}</sup>${r ? `·A${r > 1 ? `<sup>${r}</sup>` : ""} = I·A${r > 1 ? `<sup>${r}</sup>` : ""} = A${r > 1 ? `<sup>${r}</sup>` : ""}` : " = I"}.`,
   ma_pot_diag: (a, b, n) => `En una matriz diagonal, cada potencia eleva los elementos de la diagonal: Aⁿ = (${a}ⁿ 0; 0 ${b}ⁿ), y basta elevar cada número a ${n}.`,
   ma_rp_q: A => `¿Para qué valor de a tiene rango 2 la matriz ${A}? (Para los demás valores tiene rango 3.)`,
   ma_rp2_q: (A, v) => `¿Qué rango tiene la matriz ${A} para a = ${v}?`,
@@ -74,7 +74,7 @@ Object.assign(S, {
   de_pl_q: (base, what, noLet) => `Sabiendo que ${base}, calcula ${noLet ? `${what}, donde A es la matriz de ese determinante` : what}.`,
   de_pl_s: [
     (k, c, r) => `Se han intercambiado la segunda y la tercera fila: el determinante cambia de signo, <b>${neg(r)}</b>.`,
-    (k, c, r, m) => `A la segunda fila se le ha sumado ${m} veces la primera (propiedad 6): el determinante no cambia, <b>${neg(r)}</b>. (Por la propiedad 5 se separa en el original más uno con dos filas proporcionales, que vale 0.)`,
+    (k, c, r, m) => `A la segunda fila se le ha sumado ${m} ${m === 1 ? "vez" : "veces"} la primera (propiedad 6): el determinante no cambia, <b>${neg(r)}</b>. (Por la propiedad 5 se separa en el original más uno con dos filas proporcionales, que vale 0.)`,
     (k, c, r) => `Se ha sacado el factor ${c} de la primera fila y el factor −1 de la tercera (propiedad 4): ${c}·(−1)·${p(k)} = <b>${neg(r)}</b>.`,
     (k, c, r) => `Es el determinante de la traspuesta (las filas pasan a ser columnas): vale lo mismo, <b>${neg(r)}</b>.`,
     (k, c, r) => `Multiplicar A por −${c} multiplica por −${c} cada una de sus 3 filas: |−${c}A| = (−${c})³·|A| = −${c ** 3}·${p(k)} = <b>${neg(r)}</b>.`],

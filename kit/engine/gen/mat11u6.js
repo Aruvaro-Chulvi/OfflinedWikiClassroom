@@ -123,13 +123,13 @@ def("m11.ga.distpr", (R, S, H) => {
     const num = A * P[0] + B * P[1] + C2, d = rd(Math.abs(num) / n, 2), pd = v => v < 0 ? `(${neg(v)})` : v;
     const sub = `|${A ? `${neg(A)} · ${pd(P[0])}` : ""}${B ? `${A ? (B < 0 ? " − " : " + ") + Math.abs(B) : neg(B)} · ${pd(P[1])}` : ""}${C2 ? ` ${C2 < 0 ? "−" : "+"} ${Math.abs(C2)}` : ""}| / ${n} = ${Math.abs(num)}/${n}`;
     return { q: S.m11.ga_dpar_q(general(A, B, C), general(A, B, C2)), kind: "num", ans: d, tol: 0.006,
-      sol: S.m11.ga_dpar_s(pt(...P), sub, Math.abs(Math.abs(num) / n - d) < 1e-9 ? H.dec(d) : f2(d), `|${neg(C)} − ${pd(C2)}| / ${n}`) };
+      sol: S.m11.ga_dpar_s(pt(...P), sub, Math.abs(Math.abs(num) / n - d) < 1e-9 ? H.dec(d) : f2(d), `|${neg(C)} − ${pd(C2)}| / ${n}`, H.eq(num / n, 2)) };
   }
   const P = [R.int(-5, 5), R.int(-5, 5)], A = rnz(R, -5, 5), B = rnz(R, -5, 5), C = R.int(-9, 9);
   const num = A * P[0] + B * P[1] + C, d = rd(Math.abs(num) / Math.hypot(A, B), 2);
   const pd = v => v < 0 ? `(${neg(v)})` : v, s2 = A * A + B * B;
   const sub = `|${neg(A)} · ${pd(P[0])} ${B < 0 ? "−" : "+"} ${Math.abs(B)} · ${pd(P[1])}${C ? ` ${C < 0 ? "−" : "+"} ${Math.abs(C)}` : ""}| / √(${pd(A)}² + ${pd(B)}²) = ${Math.abs(num)}/√${s2}${rt(s2) ? "" : ` = ${Math.abs(num)}/${Math.sqrt(s2)}`}`;
-  const ex = Number.isInteger(Math.abs(num) / Math.hypot(A, B) * 100) && !rt(s2) || !num;
+  const ex = H.eq(num / Math.hypot(A, B), 2) === "=";
   return { q: S.m11.ga_dpr_q(pt(...P), general(A, B, C)), kind: "num", ans: d, tol: 0.006, sol: S.m11.ga_dpr_s(sub, ex ? H.dec(d) : f2(d), ex) };
 });
 def("m11.ga.angulo", (R, S, H) => {
@@ -180,7 +180,8 @@ def("m11.ga.formas", (R, S, H) => {
     const alts = [general(...genNorm(v[0], v[1], -(v[0] * P[0] + v[1] * P[1]))), general(...genNorm(v[1], -v[0], -(v[0] * P[1] - v[1] * P[0]))), general(...genNorm(v[1], -v[0], v[0] * P[0] - v[1] * P[1])), general(...genNorm(v[1], v[0], -(v[1] * P[0] + v[0] * P[1])))];
     const c0 = choiceOf(R, ok, alts);
     const pd = x => x < 0 ? `(${neg(x)})` : x;
-    const how = v[0] ? T.s0c(`(x ${P[0] < 0 ? "+" : "−"} ${Math.abs(P[0])})/${pd(v[0])} = (y ${P[1] < 0 ? "+" : "−"} ${Math.abs(P[1])})/${pd(v[1])}`.replace(/\(x − 0\)/, "x").replace(/\(y − 0\)/, "y"), `${neg(v[1])}(x ${P[0] < 0 ? "+" : "−"} ${Math.abs(P[0])}) = ${neg(v[0])}(y ${P[1] < 0 ? "+" : "−"} ${Math.abs(P[1])})`.replace(/\(x − 0\)/, "x").replace(/\(y − 0\)/, "y")) : T.s0v(neg(P[0]));
+    const mul = (c, w, p) => { const s = p ? `${w} ${p < 0 ? "+" : "−"} ${Math.abs(p)}` : w; return c === 1 ? s : (c === -1 ? "−" : neg(c)) + (p ? `(${s})` : s); };   // 1(y − 3) → y − 3
+    const how = v[0] ? T.s0c(`(x ${P[0] < 0 ? "+" : "−"} ${Math.abs(P[0])})/${pd(v[0])} = (y ${P[1] < 0 ? "+" : "−"} ${Math.abs(P[1])})/${pd(v[1])}`.replace(/\(x − 0\)/, "x").replace(/\(y − 0\)/, "y"), `${mul(v[1], "x", P[0])} = ${mul(v[0], "y", P[1])}`) : T.s0v(neg(P[0]));
     return c0 && Object.assign({ q: T.q0(pt(...P), pt(...v)), sol: `${how} ${T.s0e(ok)}` }, c0);
   }
   if (k === 1) {   // ¿pertenece Q a la recta en paramétricas?
@@ -193,7 +194,7 @@ def("m11.ga.formas", (R, S, H) => {
   }
   if (k === 2) {   // recta vertical por dos puntos con la misma x
     const a = rnz(R, -6, 6); let y1, y2; do { y1 = R.int(-5, 5); y2 = R.int(-5, 5); } while (y1 === y2);
-    const ok = `x = ${neg(a)}`, c2 = choiceOf(R, ok, [`y = ${neg(a)}`, `y = ${neg(a)}x`, T.nope, `x = ${neg(y1)}`]);
+    const ok = `x = ${neg(a)}`, c2 = choiceOf(R, ok, [`y = ${neg(a)}`, `y = ${Math.abs(a) === 1 ? neg(a).replace("1", "") : neg(a)}x`, T.nope, `x = ${neg(y1)}`]);
     return c2 && Object.assign({ q: T.q2(pt(a, y1), pt(a, y2)), sol: T.s2(neg(a), ok) }, c2);
   }
   // paramétricas por dos puntos: punto A y vector AB

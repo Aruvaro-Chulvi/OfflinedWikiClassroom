@@ -21,10 +21,17 @@ the app that brings Wikipedia, maps and AI to your computer without internet. Ea
 
 | Language | File | Courses | Lessons | Size | Status |
 |---|---|---:|---:|---:|---|
-| English (US) | [`wikiaula_en_all_2026-12.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2026-12/wikiaula_en_all_2026-12.zim) | 19 | 722 | 13.4 MB | ✅ Available |
-| Español | [`wikiaula_es_all_2026-12.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2026-12/wikiaula_es_all_2026-12.zim) | 19 | 722 | 13.6 MB | ✅ Available |
-| Français (France) | [`wikiaula_fr_all_2026-12.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2026-12/wikiaula_fr_all_2026-12.zim) | 19 | 722 | 14.4 MB | ✅ Available |
-| Português, Italiano, Deutsch, 中文, हिन्दी, العربية, Русский | — | — | — | — | 🛠️ Coming soon |
+| English (US) | [`wikiaula_en_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_en_all_2027-01.zim) | 19 | 722 | 13.4 MB | ✅ Available |
+| Español | [`wikiaula_es_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_es_all_2027-01.zim) | 19 | 722 | 13.6 MB | ✅ Available |
+| Français (France) | [`wikiaula_fr_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_fr_all_2027-01.zim) | 19 | 722 | 14.4 MB | ✅ Available |
+| Deutsch | [`wikiaula_de_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_de_all_2027-01.zim) | 22 | 722 | 14.6 MB | ✅ Available |
+| हिन्दी | [`wikiaula_hi_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_hi_all_2027-01.zim) | 19 | 722 | 9.8 MB | ✅ Available |
+| Italiano | [`wikiaula_it_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_it_all_2027-01.zim) | 22 | 722 | 13.6 MB | ✅ Available |
+| Русский | [`wikiaula_ru_all_2027-01.zim`](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom/releases/download/2027-01/wikiaula_ru_all_2027-01.zim) | 22 | 722 | 41.4 MB | ✅ Available |
+| Português, 中文, العربية | — | — | — | — | 🛠️ Coming soon |
+
+All languages have the same 722 lessons, adapted to each country's school system. The translations were made and
+checked with AI, not by native-speaking teachers: if something reads oddly, please [tell us](../../issues/new/choose).
 
 One download per language, with all its subjects and grades. All files are in [Releases](../../releases);
 [`manifest.json`](manifest.json) lists them with their size and MD5.
@@ -70,7 +77,7 @@ report, please. For a community course, use *Problem with a community course*.
 
 © 2026 Álvaro C. Chulvi. Content under [CC BY-SA 4.0](LICENSE): you may use, share and adapt it, also
 commercially, crediting the author and sharing your changes under the same license. See
-[NOTICE.md](NOTICE.md) for the third-party parts (KaTeX and the Patrick Hand fonts).
+[NOTICE.md](NOTICE.md) for the third-party parts (KaTeX and the Patrick Hand, Kalam and Pangolin fonts).
 
 ## Part of the Offlined ecosystem
 

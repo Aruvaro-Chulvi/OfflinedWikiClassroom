@@ -47,7 +47,8 @@ def("m7.an.paralelas", (R, S, H) => {
     return SV.txt(p[0] + r * Math.cos(m), p[1] - r * Math.sin(m) + 5, txt, 15, col, "middle", "bold");
   };
   b += lab(g, `${val}°`, C.green) + lab(a, "?", C.red);
-  b += `<text x="395" y="${y1 - 6}" font-size="12" fill="${C.dark}" text-anchor="end" font-family="sans-serif">r</text><text x="395" y="${y2 - 6}" font-size="12" fill="${C.dark}" text-anchor="end" font-family="sans-serif">s</text>`;
+  const [l1, l2] = S.m7.an_par_l || ["r", "s"];   // nombres de las paralelas en el dibujo (de: g y h)
+  b += `<text x="395" y="${y1 - 6}" font-size="12" fill="${C.dark}" text-anchor="end" font-family="sans-serif">${l1}</text><text x="395" y="${y2 - 6}" font-size="12" fill="${C.dark}" text-anchor="end" font-family="sans-serif">${l2}</text>`;
   const pic = SV.svg(420, 200, b);
   // Pareja: mismo cruce (opuestos o adyacentes) o distinto cruce (correspondientes, alternos internos, alternos externos o
   // uno agudo y otro obtuso). Sectores: 0 arriba-dcha, 1 arriba-izda, 2 abajo-izda, 3 abajo-dcha (+4 en el cruce de abajo).
@@ -89,7 +90,9 @@ def("m7.an.sxresta", (R, S, H) => {
   let [ad, am, as] = toDMS(a);
   const [bd, bm, bs] = toDMS(b);
   const prep = [];
-  if (sec && as < bs) { as += 60; am -= 1; prep.push(S.m7.an_sx_borrow("″", `${bs}″`, `${as - 60}″`, "1′ = 60″", dms(ad, am, as))); }
+  if (sec && as < bs && !am && S.m7.an_sx_borrow0) {   // tampoco hay minutos: 1° = 60′ y, de ahí, 1′ = 60″
+    const a0 = as; as += 60; am = 59; ad -= 1; prep.push(S.m7.an_sx_borrow0(`${bs}″`, `${a0}″`, dms(ad, am, as)));
+  } else if (sec && as < bs) { as += 60; am -= 1; prep.push(S.m7.an_sx_borrow("″", `${bs}″`, `${as - 60}″`, "1′ = 60″", dms(ad, am, as))); }
   if (am < bm) { am += 60; ad -= 1; prep.push(S.m7.an_sx_borrow("′", `${bm}′`, `${am - 60}′`, "1° = 60′", sec ? dms(ad, am, as) : dm(ad, am))); }
   return { q: S.m7.an_sx_q(`${dmsS(a, sec)} − ${dmsS(b, sec)}`), kind: "fields", fields: fieldsS(S, t, sec),
     sol: S.m7.an_sx_res_s(prep, `${sec ? dms(ad, am, as) : dm(ad, am)} − ${dmsS(b, sec)}`, dmsS(t, sec)) };
@@ -102,7 +105,7 @@ def("m7.an.sxmult", (R, S, H) => {
     steps.push(S.m7.an_sx_div_m(r1, M, mt, n, m, sec ? r2 : -1));
     if (sec) steps.push(S.m7.an_sx_div_s(r2, Sg, st, n, st / n));
     return { q: S.m7.an_sx_q(`(${dmsS(t, sec)}) ${WA.H.div} ${n}`), kind: "fields", fields: fieldsS(S, q, sec),
-      sol: steps.join("<br>") + `<br>${S.m7.an_sx_res}: <b>${dmsS(q, sec)}</b>.` };
+      sol: steps.join("<br>") + WA.H.end(`<br>${S.m7.an_sx_res}: <b>${dmsS(q, sec)}</b>`) };
   }
   const sec = R.r() < 0.67, a = randDMS(R, 40, sec), n = R.int(2, 6), t = a * n;
   const [d, m, s] = toDMS(a);

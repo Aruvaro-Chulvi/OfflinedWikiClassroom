@@ -142,7 +142,8 @@ figure.wa-fig .wa-sheet:not(.paper) > img { padding: 0 6px 6px; }
               var(--sky-body) center bottom / 100% auto no-repeat, var(--sky);
 }
 .wa-fig-cap {
-  position: relative; isolation: isolate; display: table; margin: 0 auto; max-width: 100%;
+  /* fit-content y no display: table: dentro de una tabla, el navegador quita el espacio entre dos .nc seguidos («mL HCl» → «mLHCl») */
+  position: relative; isolation: isolate; width: fit-content; margin: 0 auto; max-width: 100%;
   padding: .32em .95em .38em; font-family: "Patrick Hand SC", "Comic Sans MS", cursive;
   font-size: clamp(17px, 3.3cqw, 26px); line-height: 1.22; letter-spacing: .035em;
   text-transform: uppercase; color: #2f2b26; text-align: center; text-wrap: balance;
@@ -357,6 +358,8 @@ details.wa-static .wa-st-a summary { cursor: pointer; color: var(--link); font-s
 .wa-list li a { display: flex; align-items: center; gap: 10px; padding: 7px 4px; color: var(--fg); }
 .wa-list li a:hover { background: var(--bg2); text-decoration: none; }
 .wa-list .wa-lt { flex: 1 1 auto; }
+/* alemán: en el móvil, un título largo («Wahrscheinlichkeit») y «Nicht begonnen» no caben juntos; la barrita repite lo que dice el estado */
+@media (max-width: 480px) { html[lang="de"] .wa-list .wa-meter { display: none; } }
 .wa-list.plain li { border: 0; padding: 2px 0; }
 
 /* Mi progreso */
@@ -451,3 +454,54 @@ ol.wa-steps p { margin: .4em 0 0; font-size: .92em; color: var(--fg2); }
 .katex { font-size: 1.08em; }
 .wa-math { margin: .6em 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
 .wa-tex { white-space: nowrap; }
+/* Lo que no cabe a lo ancho: se difumina el lado por el que sigue y se ve siempre una barra fina (wikiaula.js, watchWide) */
+.wa-more-r { -webkit-mask-image: linear-gradient(to left, transparent, #000 2.6em); mask-image: linear-gradient(to left, transparent, #000 2.6em); }
+.wa-more-l { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.6em); mask-image: linear-gradient(to right, transparent, #000 2.6em); }
+.wa-more-r.wa-more-l { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.6em, #000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(to right, transparent, #000 2.6em, #000 calc(100% - 2.6em), transparent); }
+.wa-wide::-webkit-scrollbar { height: 5px; }
+.wa-wide::-webkit-scrollbar-track { background: var(--bg3); border-radius: 3px; }
+.wa-wide::-webkit-scrollbar-thumb { background: var(--fg3); border-radius: 3px; }
+@media print { .wa-more-r, .wa-more-l { -webkit-mask-image: none; mask-image: none; } }
+/* No se ha podido cargar el archivo de ejercicios */
+.wa-noload { margin-top: .9em; padding: .7em .9em; border: 1px solid var(--warn); border-radius: 4px; background: var(--warn-bg); }
+.wa-noload p { margin: 0 0 .6em; }
+
+/* Hindi (html lang="hi"): letra devanagari del sistema (Windows: Nirmala UI; Android y Linux: Noto Sans
+   Devanagari; Apple: Kohinoor Devanagari), más altura de línea (las mātrās van por encima y por debajo de la
+   letra) y ni mayúsculas ni espacio entre letras: letter-spacing parte la línea superior que las une. */
+html[lang="hi"] {
+  --sans: "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--sans);
+}
+html[lang="hi"] body { line-height: 1.75; }
+html[lang="hi"] :is(.firstHeading, .mw-parser-output h2, .wa-hero h1) { line-height: 1.5; }
+html[lang="hi"] :is(.wa-lc-b, .wa-btn) { line-height: 1.5; }
+html[lang="hi"] .wa-fr { line-height: 1.35; }
+html[lang="hi"] :is(table.infobox, .wa-ai-body, .mw-parser-output pre, .wa-q pre, figcaption.wa-fig-num) { line-height: 1.65; }
+html[lang="hi"] :is(.wa-fig-cap, .wa-fig-cap .nc, .wa-fig-num b, .wa-sol-t, .wa-u-n, .wa-lc-k, .wa-lc-k .wa-dot, .wa-ext) { text-transform: none; letter-spacing: normal; }
+/* Pie de las láminas: Kalam, la letra de los rótulos hindis (build.py la incluye solo en el ZIM hi) */
+@font-face { font-family: "Kalam"; src: url("fonts/Kalam-Regular.ttf") format("truetype"); font-display: swap; }
+/* Las cifras, con Pangolin: el 4 abierto de Kalam se lee «५» (5) y su 1, «।» */
+@font-face { font-family: "Cifras hi"; src: url("fonts/Pangolin-Regular.ttf") format("truetype"); font-display: swap; unicode-range: U+0030-0039; }
+html[lang="hi"] .wa-fig-cap { font-family: "Cifras hi", "Kalam", var(--sans); line-height: 1.45; font-size: clamp(16px, 3cqw, 24px); }
+/* Palabras en hindi dentro de una fórmula (\text{किमी/घंटा}): la misma letra que el texto */
+/* las matras de arriba y de abajo salen de la caja de KaTeX: sin este aire, overflow-y las recorta */
+html[lang="hi"] .mw-parser-output .katex-display { padding: .55em 0 .4em; }
+html[lang="hi"] .katex .brahmic_fallback { font-family: "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; }
+
+/* Alemán (html lang="de"): palabras compuestas largas («Wahrscheinlichkeitsverteilung»). Se parten con guion donde el sitio
+   es estrecho (títulos, tarjetas, ficha, tablas, pies, botones; en el móvil, todo el texto) y, si el navegador no trae el
+   diccionario alemán, por donde haga falta (overflow-wrap) antes que salirse. Nunca en fórmulas ni en código. */
+html[lang="de"] :is(.firstHeading, .mw-parser-output :is(h2, h3, h4, td, th, figcaption), table.infobox, .wa-hero h1, .wa-lc, .wa-sc, .wa-card, .wa-u-t, .wa-feat, .wa-tile, .wa-ach, .wa-step-n + *, .wa-btn, .wa-opt, .wa-q, .wa-fields, .wa-box-t, .wa-fig-cap, .wa-toast, .wa-stagetab, .navbox) {
+  -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: break-word;
+}
+/* en cajas flexibles y tablas, el ancho mínimo no puede ser el de la palabra más larga */
+html[lang="de"] :is(.wa-lc-b, .wa-sc-b, .wa-opt, .wa-u-t, .wa-list .wa-lt) { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 720px) {
+  html[lang="de"] .mw-parser-output { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: break-word; }
+}
+html[lang="de"] :is(.katex, .wa-tex, .wa-math, code, pre, kbd, .nc, .wa-badge) { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }
+
+/* Italiano: los números en letra van en una sola palabra («quattrocentoquarantanovemilaottocentotrentasei») y en el móvil se salían de la tarjeta. */
+html[lang="it"] :is(.wa-q, .wa-opt, .wa-fb, .wa-static) { overflow-wrap: anywhere; min-width: 0; }
+html[lang="it"] :is(.katex, .wa-tex, .wa-math, code, pre, kbd, .nc, .wa-badge) { overflow-wrap: normal; }

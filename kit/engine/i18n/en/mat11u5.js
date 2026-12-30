@@ -27,7 +27,7 @@ Object.assign(S, {
   ve_hint: "Example: k = −3/2 → write −3/2",
   ve_pf: ["x-coordinate", "y-coordinate"],
   ve_un_q: v => `Find the unit vector in the same direction as <b>v = ${v}</b> (round to the nearest hundredth).`,
-  ve_un_s: (a, b, h, fr, r) => `Divide the vector by its magnitude: |v| = √(${a}² + ${b}²) = ${h}, so v/|v| = ${fr} = <b>${r}</b> (its magnitude is 1).`,
+  ve_un_s: (a, b, h, fr, r, e) => `Divide the vector by its magnitude: |v| = √(${a}² + ${b}²) = ${h}, so v/|v| = ${fr} ${e} <b>${r}</b> (its magnitude is 1).`,
   ve_tri_q: (A, B, two) => `Divide the segment with endpoints A${A} and B${B} into three equal parts. Which division point is closer to <b>${two ? "B" : "A"}</b>?`,
   ve_tri_s: (v, fr, part, sum) => `AB = ${v}. You get the division points by adding one third and two thirds of AB to A; the one you want is A + ${fr} · AB, with ${fr} · AB = ${part}: ${sum}.`,
   ve_angt_q: (A, B, C) => `Find the angle at vertex A of the triangle with vertices A${A}, B${B}, and C${C}, in degrees (round to the nearest hundredth).`,
@@ -36,7 +36,7 @@ Object.assign(S, {
   ve_al_opts: ["Yes", "No"],
   ve_al_s: (u, w, det, ok) => `They are collinear if AB = ${u} and AC = ${w} are parallel, that is, if u₁v₂ − u₂v₁ = 0: ${det}. ${ok ? "They <b>are</b> collinear." : "It isn't 0: they are <b>not</b> collinear."}`,
   ve_pv_q: (u, v) => `Find the vector projection of <b>u = ${u}</b> onto <b>v = ${v}</b> (round to the nearest hundredth).`,
-  ve_pv_s: (dot, m2, v, r) => `The vector projection is (u · v / |v|²) · v. Here u · v = ${dot} and |v|² = ${m2}: (${dot}/${m2}) · ${v} = <b>${r}</b>.`,
+  ve_pv_s: (dot, m2, v, r, e) => `The vector projection is (u · v / |v|²) · v. Here u · v = ${dot} and |v|² = ${m2}: (${dot}/${m2}) · ${v} ${e} <b>${r}</b>.`,
   vb_t: {
     ctx: ["A ball is launched at {r} m/s", "A force of {r} N pulls on an object", "A boat is sailing at {r} km/h"],
     q0: (ctx, r, th) => `${ctx.replace("{r}", r)} in a direction that makes an angle of ${th}° with the positive x-axis. Find the components of the vector (round to the nearest hundredth).`,

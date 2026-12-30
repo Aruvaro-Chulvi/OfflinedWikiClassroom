@@ -16,13 +16,13 @@ Object.assign(S, {
   li_dir_s: (a, v) => `La función es continua en x = ${a}: basta con sustituir. El límite vale <b>${v}</b>.`,
   li_dir_p: (a, sub, vals, v) => `Los polinomios son continuos: basta con sustituir x = ${a}. ${sub} = ${vals} = <b>${v}</b>.`,
   li_dir_f: (a, den, e, v) => `El denominador vale ${den} ≠ 0 en x = ${a}: la función es continua allí y basta con sustituir. ${e} = <b>${v}</b>.`,
-  li_inf_m: d => ` (Con x → −∞, ojo con el signo: x elevado a ${d === 1 ? "1" : d} ${d % 2 ? "es negativo" : "es positivo"}.)`,
+  li_inf_m: d => d % 2 ? "" : ` (Con x → −∞, ojo con el signo: x elevado a ${d === 1 ? "1" : d} ${d % 2 ? "es negativo" : "es positivo"}.)`,
   li_inf_q: l => `Calcula <b>${l}</b>.`,
-  li_inf_s: (k, p, q, r) => `Indeterminación ∞/∞: se comparan los grados (${p} arriba, ${q} abajo). ` + [
+  li_inf_s: (k, p, q, r, same = !String(r).replace(/<[^>]*>/g, "").trim().startsWith("−"), turn = k >= 2 && same !== (k === 2)) => `Indeterminación ∞/∞: se comparan los grados (${p} arriba, ${q} abajo). ` + [
     `Mismo grado: el límite es el cociente de los coeficientes principales, <b>${r}</b>.`,
     "El denominador tiene mayor grado: el límite es <b>0</b>.",
-    "El numerador tiene mayor grado y los coeficientes principales tienen el mismo signo: <b>+∞</b>.",
-    "El numerador tiene mayor grado y los coeficientes principales tienen signos opuestos: <b>−∞</b>.",
+    `El numerador tiene mayor grado y los coeficientes principales tienen ${same ? "el mismo signo" : "signos opuestos"}${turn ? "; pero, con x → −∞, x es negativo y la diferencia de grados es impar, así que el signo cambia" : ""}: <b>+∞</b>.`,
+    `El numerador tiene mayor grado y los coeficientes principales tienen ${same ? "el mismo signo" : "signos opuestos"}${turn ? "; pero, con x → −∞, x es negativo y la diferencia de grados es impar, así que el signo cambia" : ""}: <b>−∞</b>.`,
   ][k],
   li_cero_q: l => `Calcula <b>${l}</b>.`,
   li_cero_s: (a, n, d, r, v) => `Sustituyendo sale 0/0. Factorizamos: ${n} / ${d}. Simplificamos el factor común y queda ${r}; ahora sustituimos x = ${a}: <b>${v}</b>.`,

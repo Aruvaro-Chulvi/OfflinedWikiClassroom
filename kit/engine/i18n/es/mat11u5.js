@@ -27,7 +27,7 @@ Object.assign(S, {
   ve_hint: "Ejemplo: k = −3/2 → escribe −3/2",
   ve_pf: ["Abscisa (x)", "Ordenada (y)"],
   ve_un_q: v => `Calcula el vector unitario con la dirección y el sentido de <b>v = ${v}</b> (redondea a las centésimas).`,
-  ve_un_s: (a, b, h, fr, r) => `Se divide el vector entre su módulo: |v| = √(${a}² + ${b}²) = ${h}, así que v/|v| = ${fr} = <b>${r}</b> (su módulo es 1).`,
+  ve_un_s: (a, b, h, fr, r, e) => `Se divide el vector entre su módulo: |v| = √(${a}² + ${b}²) = ${h}, así que v/|v| = ${fr} ${e} <b>${r}</b> (su módulo es 1).`,
   ve_tri_q: (A, B, two) => `Divide el segmento de extremos A${A} y B${B} en tres partes iguales. ¿Cuál es el punto de división más cercano a <b>${two ? "B" : "A"}</b>?`,
   ve_tri_s: (v, fr, part, sum) => `AB = ${v}. Los puntos de división se obtienen sumando a A un tercio y dos tercios de AB; el que buscamos es A + ${fr} · AB, con ${fr} · AB = ${part}: ${sum}.`,
   ve_angt_q: (A, B, C) => `Calcula el ángulo en el vértice A del triángulo de vértices A${A}, B${B} y C${C}, en grados (redondea a las centésimas).`,
@@ -36,7 +36,7 @@ Object.assign(S, {
   ve_al_opts: ["Sí", "No"],
   ve_al_s: (u, w, det, ok) => `Están alineados si AB = ${u} y AC = ${w} son paralelos, es decir, si u₁v₂ − u₂v₁ = 0: ${det}. ${ok ? "<b>Sí</b> están alineados." : "No es 0: <b>no</b> están alineados."}`,
   ve_pv_q: (u, v) => `Calcula el vector proyección de <b>u = ${u}</b> sobre <b>v = ${v}</b> (redondea a las centésimas).`,
-  ve_pv_s: (dot, m2, v, r) => `El vector proyección es (u · v / |v|²) · v. Aquí u · v = ${dot} y |v|² = ${m2}: (${dot}/${m2}) · ${v} = <b>${r}</b>.`,
+  ve_pv_s: (dot, m2, v, r, e) => `El vector proyección es (u · v / |v|²) · v. Aquí u · v = ${dot} y |v|² = ${m2}: (${dot}/${m2}) · ${v} ${e} <b>${r}</b>.`,
   vb_t: {
     ctx: ["Un balón sale lanzado a {r} m/s", "Una fuerza de {r} N tira de un objeto", "Un barco navega a {r} km/h"],
     q0: (ctx, r, th) => `${ctx.replace("{r}", r)} en una dirección que forma ${th}° con el semieje X positivo. Calcula las componentes del vector (redondea a las centésimas).`,

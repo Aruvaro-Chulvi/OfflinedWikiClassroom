@@ -34,8 +34,9 @@ function letras(lo, hi) {
     const n = R.int(lo, hi);
     if (R.r() < 0.5) return { q: S.m1.letras_q(L.words(n)), kind: "int", ans: n, sol: S.m1.letras_s(L.words(n), n) };
     const set = new Set([n]);
+    if (S.m1.letras_mal) S.m1.letras_mal(n).forEach(x => set.add(x));   // S.m1.letras_mal (de): el error típico del idioma (34 y 43: «vierunddreißig»)
     while (set.size < 4) set.add(Math.max(lo, Math.min(hi, n + R.pick([-10, -2, -1, 1, 2, 10, 3]))) );
-    const nums = [...set], opts = R.shuffle(nums.map(x => L.words(x)));
+    const nums = [...set], opts = R.shuffle(nums.map(x => typeof x === "string" ? x : L.words(x)));
     return { q: S.m1.letras2_q(n), kind: "choice", opts, correct: opts.indexOf(L.words(n)), sol: S.m1.letras2_s(L.words(n), n) };
   };
 }
@@ -109,7 +110,7 @@ function probs(hi, noCarry) {
       if (ok) break;
     }
     const ans = k < 3 ? a + b : a - b;
-    return { q: S.m1.prob_q[k](N, M, a, b, obj, fem), kind: "int", ans, sol: S.m1.prob_s[k](a, b, ans, pasos(S, a, b, k < 3, top > 20)) };
+    return { q: S.m1.prob_q[k](N, M, a, b, obj, fem), kind: "int", ans, sol: S.m1.prob_s[k](a, b, ans, pasos(S, a, b, k < 3, top > 20), obj, N, M) };   // obj, N, M: para los idiomas que los repiten en la solución (de)
   };
 }
 // Los pasos de la cuenta, con el método de cada unidad: hasta 10, nada; hasta 20, completar o bajar al 10
@@ -345,15 +346,17 @@ def("m1.reloj", (R, S) => {
   if (R.r() < 0.5) return { q: S.m1.reloj_q + "<br>" + SVG.clock(h, 0), kind: "int", ans: h, sol: S.m1.reloj_s(h) };
   // y media: la buena, la del número que viene (el error típico), en punto y «las 6 y media» (quien lee la larga)
   const n = h % 12 + 1, p = (h + 10) % 12 + 1, M = S.m1.ymedia;
-  const { opts, correct } = choose(R, M(h), [M(n), S.m1.enpunto(h), M(6), M(p)]);
+  // S.m1.reloj_alts (de): otros distractores (el error típico alemán: «halb 5» por las 5:30)
+  const { opts, correct } = choose(R, M(h), S.m1.reloj_alts ? S.m1.reloj_alts(h, n, p) : [M(n), S.m1.enpunto(h), M(6), M(p)]);
   return { q: S.m1.reloj2_q + "<br>" + SVG.clock(h, 30), kind: "choice", opts, correct, sol: S.m1.reloj2_s(h, n) };
 });
 def("m1.dias", (R, S) => {
   const months = R.r() < 0.4, L = months ? S.m1.meses : S.m1.dias, n = L.length, i = R.int(0, n - 1), after = R.r() < 0.6;
   const ans = L[(i + (after ? 1 : n - 1)) % n];
   const set = new Set([ans]); while (set.size < 4) set.add(R.pick(L.filter(x => x !== L[i])));
-  const opts = R.shuffle([...set]);
-  return { q: (after ? S.m1.despues_q : S.m1.antesde_q)(L[i], months), kind: "choice", opts, correct: opts.indexOf(ans), shuffle: false, sol: S.m1.dias_s(L[i], ans, after, months) };
+  // S.m1.dias_o (opcional): forma de las opciones (ru: con mayúscula, como en m1.ayerhoy); sin él, como siempre
+  const C = S.m1.dias_o || (x => x), opts = R.shuffle([...set]).map(C);
+  return { q: (after ? S.m1.despues_q : S.m1.antesde_q)(L[i], months), kind: "choice", opts, correct: opts.indexOf(C(ans)), shuffle: false, sol: S.m1.dias_s(L[i], ans, after, months) };
 });
 // Monedero hecho a mano (no siempre con las menos piezas: a veces varias monedas de 1 € o de 2 €, el caso del error
 // frecuente de contar monedas en vez de sumar lo que valen), de mayor a menor; cada pieza es un SVG.money suelto
@@ -363,7 +366,8 @@ def("m1.dinero", (R, S) => {
   // céntimos, la mitad de las veces el monedero lleva monedas de EE. UU. (25¢, 10¢, 5¢ y 1¢, hasta 30¢), con el
   // mismo error frecuente: tres monedas de 10¢ no son 3¢, sino 30¢ (textos S.m1.dineroc_q, dineroc_s, llegac_*)
   const usd = WA.H.moneyCfg.code === "USD", c = usd && R.r() < 0.5;
-  const P = c ? [25, 10, 10, 5, 5, 1, 1, 1, 1] : usd ? [20, 10, 10, 5, 5, 1, 1, 1, 1, 1, 1] : [20, 10, 10, 5, 5, 2, 2, 2, 1, 1, 1], top = c ? 30 : 20;
+  // S.m1.din_p (opcional): las piezas de la moneda del idioma si no son las del euro (ru: sin la de 20, que no existe en rublos)
+  const P = c ? [25, 10, 10, 5, 5, 1, 1, 1, 1] : usd ? [20, 10, 10, 5, 5, 1, 1, 1, 1, 1, 1] : S.m1.din_p || [20, 10, 10, 5, 5, 2, 2, 2, 1, 1, 1], top = c ? 30 : 20;
   do { parts = Array.from({ length: R.int(2, 5) }, () => R.pick(P)); e = parts.reduce((s, v) => s + v, 0); } while (e > top || e < 3);
   parts.sort((x, y) => y - x);
   const pic = "<br>" + parts.map(v => SVG.money(c ? v : v * 100)).join(" ");
@@ -460,7 +464,7 @@ def("m1.ordinal", (R, S, H, L) => {
   }
   if (k === 2) {   // escribir «octavo»
     const n = R.int(1, 10), c1 = n < 10 ? n + 1 : 9, c2 = n < 10 ? n * 10 : 100, c3 = n === 1 ? 3 : n === 10 ? 1 : n - 1;
-    const { opts, correct } = choose(R, WA.H.ord(n), [WA.H.ord(c1), WA.H.ord(c2), WA.H.ord(c3)]);
+    const { opts, correct } = choose(R, WA.H.ord(n), [WA.H.ord(c1), T.otra_esc ? T.otra_esc(n) : WA.H.ord(c2), WA.H.ord(c3)]);
     return { q: T.esc_q(O[n - 1]), kind: "choice", opts, correct, sol: T.esc_s(O[n - 1], n) };
   }
   if (k === 3) {   // el que va antes o después
@@ -525,7 +529,8 @@ def("m1.lineas", (R, S) => {
     return { q: T.corral_q[v] + "<br>" + pic, kind: "int", ans, sol: T.corral_s[v](a, o, ans) };
   }
   if (k === 3) {   // ¿qué letra o número es una línea cerrada?
-    const good = R.pick(["O", "0"]), opts = R.shuffle([good, ...R.shuffle(["C", "U", "L", "S", "J", "V", "Z", "M", "1", "2", "3", "7", "5"]).slice(0, 3)]);
+    // T.let_c / T.let_a (opcionales): las letras del alfabeto del idioma (ru: «О» cirílica y С, Г, Л…), mismas longitudes
+    const good = R.pick(T.let_c || ["O", "0"]), opts = R.shuffle([good, ...R.shuffle(T.let_a || ["C", "U", "L", "S", "J", "V", "Z", "M", "1", "2", "3", "7", "5"]).slice(0, 3)]);
     return { q: T.let_q, kind: "choice", opts: opts.map(s => `<span style="font:bold 1.6em sans-serif">${s}</span>`), correct: opts.indexOf(good), sol: T.let_s(good) };
   }
   const [what, g, ans, own] = R.pick(T.bank);   // cosas de la vida diaria
@@ -542,7 +547,8 @@ def("m1.ayerhoy", (R, S) => {
   }
   if (k === 4) {
     if (R.r() < 0.5) {   // partes del día
-      const [p, after, r] = R.pick([[0, true, 1], [1, true, 2], [1, false, 0], [2, false, 1]]);
+      // S.m1.AH.partes_p (opcional): las parejas [parte, ¿después?, respuesta] si el día no tiene tres partes (hi: सुबह, दोपहर, शाम, रात)
+      const [p, after, r] = R.pick(T.partes_p || [[0, true, 1], [1, true, 2], [1, false, 0], [2, false, 1]]);
       return { q: T.parte_q(T.partes[p], after), kind: "choice", opts: T.partes_o, correct: r, shuffle: false, sol: T.parte_s(T.partes[p], T.partes[r], after) };
     }
     const [what, r] = R.pick(T.act);
@@ -751,7 +757,7 @@ function pile(n, R) {   // grupo de 10 de referencia (a la izquierda) y un mont�
 def("m1.estimar", (R, S) => {
   const T = S.m1.ES, k = R.int(0, 4), [o, fem] = R.pick(T.objs), N1 = R.pick(T.nombres);
   if (k === 0) {   // el montón, comparado con un grupo de 10
-    const t = R.int(2, 6) * 10, n = t + R.int(-3, 3);
+    const t = R.int(2, 6) * 10, n = t + (R.int(-3, 3) || 1);
     const far = R.shuffle([5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].filter(x => Math.abs(x - t) >= 30)).slice(0, 2);
     const { opts, correct } = choose(R, T.unos(t), far.map(T.unos));
     const seq = Array.from({ length: t / 10 }, (_, i) => (i + 1) * 10).join(", ");
@@ -765,7 +771,7 @@ def("m1.estimar", (R, S) => {
     const g = R.int(2, 9), s = R.int(1, 9);
     return { q: T.grup_q(o, fem, g, s), kind: "int", ans: 10 * g + s, sol: T.grup_s(g, s, 10 * g + s) };
   }
-  const N2 = R.pick(T.nombres.filter(x => x !== N1)), n = R.int(21, 79);
+  const N2 = R.pick(T.nombres.filter(x => x !== N1)), n0 = R.int(21, 79), n = n0 % 10 ? n0 : n0 + 1;   // nunca una decena justa: la estimación no puede ser el número exacto
   if (k === 3) {   // ¿quién se ha acercado más?
     const good = Math.round(n / 10) * 10; let bad; do bad = R.int(1, 9) * 10; while (Math.abs(bad - n) < 15);
     const first = R.r() < 0.5, [e1, e2] = first ? [good, bad] : [bad, good];
@@ -773,7 +779,7 @@ def("m1.estimar", (R, S) => {
   }
   const ok = R.r() < 0.5;   // ¿ha estimado bien?
   let e = R.int(2, 8) * 10, m;
-  if (ok) m = e + R.int(-3, 3);
+  if (ok) m = e + (R.int(-3, 3) || 1);
   else if (R.r() < 0.25) { e = 1000; m = n; }
   else do m = R.int(11, 99); while (Math.abs(m - e) < 30);   // «lejos» tiene que verse sin dudas
   return { q: T.bien_q(o, fem, N1, e, m), kind: "choice", opts: T.bien_o, correct: ok ? 0 : 1, shuffle: false, sol: T.bien_s(e, m, ok) };

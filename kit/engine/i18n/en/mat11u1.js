@@ -72,7 +72,7 @@ Object.assign(S, {
   },
   ix_t: {
     q0: e => `Write as a single radical: <b>${e}</b>`,
-    s0: (n1, n2, L, r1, r2, res) => `The indices are different: rewrite both radicals with a common index, the LCM of ${n1} and ${n2}, which is ${L}. Multiply the index and the exponent by the same number: ${r1} and ${r2}. With the same index, multiply the radicands: ${res}.`,
+    s0: (n1, n2, L, r1, r2, res) => `The indices are different: rewrite both radicals with a common index, the LCM of ${n1} and ${n2}, which is ${L}. Multiply the index and the exponent by the same number: ${[r1, r2].filter(r => { const [u, v] = r.split(" = "); return u !== v; }).join(" and ")}. With the same index, multiply the radicands: ${res}.`,
     q1: e => `Simplify the index of the radical <b>${e}</b>.`,
     s1: (rad, x, pw, e, e2, r) => `Write it as a power: ${x} = ${pw}, so ${rad} = ${pw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/, "")}<sup>${e}</sup>. Simplify the fraction in the exponent: ${e} = ${e2}. Back to a radical: <b>${r}</b>.`,
     q2: (p, e) => `Write as a power of ${p} and give the exponent: <b>${e}</b>`,

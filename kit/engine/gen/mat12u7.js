@@ -6,7 +6,8 @@
 const WA = window.WA;
 // notación del idioma (S.m12.nota, opcional; fr: «×» en lugar de \cdot, intervalos ]a ; b[), fijada al empezar cada generador
 let NT = null, CD = "\\cdot";
-const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m12 && S.m12.nota) || null; CD = (NT && NT.cdot) || "\\cdot"; return fn(R, S, ...more); });
+const def = (id, fn) => WA.def(id, (R, S, ...more) => { NT = (S && S.m12 && S.m12.nota) || null; CD = (NT && NT.cdot) || "\\cdot"; let it = fn(R, S, ...more); for (let k = 0; k < 40 && !it && ((NT && NT.sin_deg) || /^m12\.(?:lc\.asintota|pr\.binomial)$/.test(id)); k++) it = fn(R, S, ...more); return it; });   // repite el sorteo en vez de devolver null
+const SL = S => (S && S.m12 && S.m12.slope_l) || "m";   // letra de la pendiente (y = mx + n; ru: k, como y = kx + b)
 const TX = s => NT && NT.tex ? NT.tex(s) : s;   // fórmula escrita fuera de los textos (fr: d romana, \mathrm{d}x)
 const { rnz, F, polyText } = WA.MATH;
 const rd = (x, k = 2) => Math.round(x * 10 ** k) / 10 ** k;
@@ -25,6 +26,7 @@ function ptex(cs, v = "x") {
   return s || "0";
 }
 const ftex = f => f[1] === 1 ? String(f[0]) : `${f[0] < 0 ? "-" : ""}\\frac{${Math.abs(f[0])}}{${f[1]}}`;
+const ptx = cs => { const s = ptex(cs); return /.[+-]/.test(s) ? `(${s})` : s; };   // polinomio como factor: (x + 2), pero x sin paréntesis
 const fnum = f => `(${f[0]})/(${f[1]})`;
 const fco = f => f[1] === 1 && Math.abs(f[0]) === 1 ? (f[0] < 0 ? "-" : "") : ftex(f);   // coeficiente delante de una función   // fracción para el campo ans de "expr"
 
@@ -82,7 +84,7 @@ def("m12.lc.limite", (R, S) => {
     const idx = (left > 0 ? 0 : 2) + (right > 0 ? 0 : 1);   // 0: +∞ y +∞ · 1: +∞ y −∞ · 2: −∞ y +∞ · 3: −∞ y −∞
     const den = sq ? (a ? `(${ptex([1, -a])})^{2}` : "x^{2}") : ptex([1, -a]);
     return { q: S.m12.lc_lat_q($(`f(x) = \\frac{${ptex([1, c])}}{${den}}`), neg(a)), kind: "choice", opts: O, correct: idx, shuffle: false,
-      sol: S.m12.lc_lat_s(a ? `x ${a < 0 ? "+" : "−"} ${Math.abs(a)}` : "x", neg(a), neg(k), sq) + O[idx] + "." };
+      sol: S.m12.lc_lat_s(a ? `x ${a < 0 ? "+" : "−"} ${Math.abs(a)}` : "x", neg(a), neg(k), sq) + WA.H.end(O[idx]) };
   }
   if (t === 2) {   // √(k²x² + b)/(cx + d) cuando x → ±∞
     const k = R.int(1, 4), b = R.int(1, 9), c = rnz(R, -4, 4), d = R.int(-5, 5), minus = R.r() < 0.6, v = F.make(minus ? -k : k, c);
@@ -110,6 +112,7 @@ def("m12.lc.asintota", (R, S) => {
   const t = R.int(0, 2);
   if (t === 0) {   // (a eˣ + b)/(eˣ + c): y = a en +∞; y = b/c en −∞
     const c = R.int(1, 4), a = rnz(R, -5, 5), b = c * R.int(-3, 3);
+    if (b === a * c) return null;   // (a eˣ + ac)/(eˣ + c) es constante
     const num = `${a === 1 ? "" : a === -1 ? "-" : a}e^{x}${b ? ` ${b < 0 ? "-" : "+"} ${Math.abs(b)}` : ""}`;
     return { q: S.m12.lc_as_eq($(`f(x) = \\frac{${num}}{e^{x} + ${c}}`)), kind: "fields", fields: [{ label: "y (x → +∞)", ans: a }, { label: "y (x → −∞)", ans: b / c }],
       sol: S.m12.lc_as_es(neg(a), neg(b), c, neg(b / c)) };
@@ -117,12 +120,12 @@ def("m12.lc.asintota", (R, S) => {
   if (t === 1) {   // (x² + px + q)/(x − d): y = x + (p + d)
     let p, q, d; do { p = R.int(-4, 4); q = R.int(-6, 6); d = rnz(R, -3, 3); } while (d * d + p * d + q === 0);
     const n = p + d, rest = d * d + p * d + q;
-    return { q: S.m12.lc_as_oq($(`f(x) = \\frac{${ptex([1, p, q])}}{${ptex([1, -d])}}`)), kind: "fields", fields: [{ label: "m", ans: 1 }, { label: S.m12.ord_l, ans: n }],
-      sol: S.m12.lc_as_os($(`m = \\lim \\frac{f(x)}{x} = \\lim \\frac{${ptex([1, p, q])}}{${ptex([1, -d, 0])}} = 1`), $(`${S.m12.ord_l} = \\lim (f(x) - x) = \\lim \\frac{${ptex([n, q])}}{${ptex([1, -d])}} = ${n}`), $(`y = ${ptex([1, n])}`), $(`${ptex([1, p, q])} = (${ptex([1, -d])})(${ptex([1, n])}) ${rest < 0 ? "-" : "+"} ${Math.abs(rest)}`), $(ptex([1, -d]))) };
+    return { q: S.m12.lc_as_oq($(`f(x) = \\frac{${ptex([1, p, q])}}{${ptex([1, -d])}}`)), kind: "fields", fields: [{ label: SL(S), ans: 1 }, { label: S.m12.ord_l, ans: n }],
+      sol: S.m12.lc_as_os($(`${SL(S)} = \\lim \\frac{f(x)}{x} = \\lim \\frac{${ptex([1, p, q])}}{${ptex([1, -d, 0])}} = 1`), $(`${S.m12.ord_l} = \\lim (f(x) - x) = \\lim \\frac{${ptex([n, q])}}{${ptex([1, -d])}} = ${n}`), $(`y = ${ptex([1, n])}`), $(`${ptex([1, p, q])} = ${n ? `(${ptex([1, -d])})(${ptex([1, n])})` : `x(${ptex([1, -d])})`} ${rest < 0 ? "-" : "+"} ${Math.abs(rest)}`), $(ptex([1, -d]))) };
   }
   // √(x² + bx) cuando x → +∞ (y = x + b/2) o x → −∞ (y = −x − b/2), con b par
   const b = 2 * rnz(R, -3, 3), minus = R.r() < 0.6, m = minus ? -1 : 1, n = minus ? -b / 2 : b / 2;
-  return { q: S.m12.lc_as_rq($(`f(x) = \\sqrt{x^{2} ${b < 0 ? "-" : "+"} ${Math.abs(b)}x}`), minus ? "−∞" : "+∞"), kind: "fields", fields: [{ label: "m", ans: m }, { label: S.m12.ord_l, ans: n }],
+  return { q: S.m12.lc_as_rq($(`f(x) = \\sqrt{x^{2} ${b < 0 ? "-" : "+"} ${Math.abs(b)}x}`), minus ? "−∞" : "+∞"), kind: "fields", fields: [{ label: SL(S), ans: m }, { label: S.m12.ord_l, ans: n }],
     sol: S.m12.lc_as_rs(minus, b < 0 ? `− ${Math.abs(b)}x` : `+ ${b}x`, neg(b), m, neg(n)) };
 });
 def("m12.lc.continua", (R, S) => {
@@ -137,7 +140,7 @@ def("m12.lc.continua", (R, S) => {
   // p y q distintos de 0: con q = 0 la condición en q (b·0 = 0) no fija b (infinitas soluciones), y con p = 0, a = 0 siempre
   let p, q; do { p = R.int(-2, 1); q = p + R.int(1, 2); } while (p === 0 || q === 0);
   const b = rnz(R, -3, 3), K = b * q * q, a = b * p * p - p;
-  const f = `f(x) = \\begin{cases} x + a & x < ${p} \\\\ b\\,x^{2} & ${p} \\le x < ${q} \\\\ ${K} & x \\ge ${q} \\end{cases}`;
+  const f = `f(x) = \\begin{cases} x + a & x \\lt ${p} \\\\ b\\,x^{2} & ${p} \\le x \\lt ${q} \\\\ ${K} & x \\ge ${q} \\end{cases}`;
   const kb = (k) => k === 1 ? "b" : `${k}b`;
   return { q: S.m12.lc_ct_q($(f)), kind: "fields", fields: [{ label: "a", ans: a }, { label: "b", ans: b }],
     sol: S.m12.lc_ct_s(neg(q), pn(q), kb(q * q), q * q === 1, neg(K), neg(b), neg(p), pn(p), pn(b), p * p, neg(b * p * p), neg(a)) };
@@ -181,7 +184,7 @@ def("m12.dv.valormedio", (R, S) => {
     const s = 2 * k + h, sx = s === 0 ? "" : ` ${s > 0 ? "-" : "+"} ${Math.abs(s) === 1 ? "" : Math.abs(s)}x`;
     const [f, I, ok] = [[`|${xk}|`, [k - h, k + h], 1], [`\\frac{1}{(${xk})^{2}}`, [k - h, k + h], 0], [`x^{2}`, [Math.abs(k), Math.abs(k) + h], 2], [`x^{2}${sx}`, [k, k + h], 3]][v];
     return { q: S.m12.dv_hip_q($(`f(x) = ${f}`), neg(I[0]), neg(I[1])), kind: "choice", opts: O, correct: ok, shuffle: false,
-      sol: S.m12.dv_hip_s[v](neg(k), neg(I[0]), neg(I[1]), neg(I[0] ** 2), neg(I[1] ** 2), neg(-k * k - h * k), $(`f'(x) = 2x${sx.replace("x", "")}`)) };
+      sol: S.m12.dv_hip_s[v](neg(k), neg(I[0]), neg(I[1]), neg(I[0] ** 2), neg(I[1] ** 2), neg(-k * k - h * k), $(`f'(x) = 2x${s ? ` ${s > 0 ? "-" : "+"} ${Math.abs(s)}` : ""}`)) };
   }
   if (u < 0.42) {   // ¿cuántas soluciones? x³ − 3m²x + q: Bolzano + Rolle
     const m = R.int(1, 2), M = 2 * m ** 3; let q; do q = R.int(-M - 6, M + 6); while (Math.abs(q) === M || q === 0);
@@ -204,7 +207,7 @@ def("m12.dv.valormedio", (R, S) => {
   if (t < 0.8) {   // cúbica x³ + px en [0, b]: 3c² + p = b² + p → c = b/√3
     const p = R.int(-3, 3), b = R.int(1, 4), c = rd(b / Math.sqrt(3), 2), cs = [1, 0, p, 0];
     return { q: S.m12.dv_tvm_q($(`f(x) = ${ptex(cs)}`), "0", String(b)) + S.m12.dv_dec, kind: "num", ans: c, tol: 0.011,
-      sol: S.m12.dv_tvm_s("0", String(b), `(${neg(ev(cs, b))} − 0)/(${b} − 0)`, neg(b * b + p), $(`f'(x) = ${ptex([3, 0, p])}`), $(`3c^{2}${p ? (p < 0 ? " - " : " + ") + Math.abs(p) : ""} = ${b * b + p} \\;\\Rightarrow\\; c^{2} = \\frac{${b * b}}{3}`), dc(c), S.m12.dv_tvm_cub(b, dc(c))) };
+      sol: S.m12.dv_tvm_s("0", String(b), `(${neg(ev(cs, b))} − 0)/(${b} − 0)`, neg(b * b + p), $(`f'(x) = ${ptex([3, 0, p])}`), $(`3c^{2}${p ? (p < 0 ? " - " : " + ") + Math.abs(p) : ""} = ${b * b + p} \\;\\Rightarrow\\; c^{2} = \\frac{${b * b}}{3}`), dc(c), S.m12.dv_tvm_cub(b, dc(c)), "≈") };
   }
   // √x en [m², n²]: (n − m)/(n² − m²) = 1/(n + m) = 1/(2√c) → c = ((n + m)/2)²
   const m0 = R.int(0, 3), n0 = m0 + R.int(1, 3), c = ((m0 + n0) / 2) ** 2;
@@ -283,7 +286,7 @@ def("m12.dv.estudio", (R, S) => {
     let d, s, c; do { d = R.int(-3, 3); s = R.int(1, 4); c = s * s - d * d; } while (c === 0 || d * d + c === 0);
     const f = `f(x) = \\frac{${ptex([1, 0, c])}}{${ptex([1, -d])}}`;
     return { q: S.m12.dv_es2_q($(f)), kind: "fields", fields: [{ label: S.m12.dv_es2_f[0], ans: d - s }, { label: S.m12.dv_es2_f[1], ans: d + s }],
-      sol: S.m12.dv_es2_s(neg(d), $(`f'(x) = \\frac{2x(${ptex([1, -d])}) - (${ptex([1, 0, c])})}{(${ptex([1, -d])})^{2}} = \\frac{${ptex([1, -2 * d, -c])}}{(${ptex([1, -d])})^{2}}`), neg(d - s), neg(d + s), $(`y = ${ptex([1, d])}`)) };
+      sol: S.m12.dv_es2_s(neg(d), $(`f'(x) = \\frac{2x${d ? ptx([1, -d]) : CD + " x"} - (${ptex([1, 0, c])})}{${ptx([1, -d])}^{2}} = \\frac{${ptex([1, -2 * d, -c])}}{${ptx([1, -d])}^{2}}`), neg(d - s), neg(d + s), $(`y = ${ptex([1, d])}`)) };
   }
   if (t === 2) {   // f = x³ + ax² + bx + c con inflexión en x = p y extremo en (q, r)
     let p, q; do { p = R.int(-2, 2); q = R.int(-3, 3); } while (p === q);
@@ -295,15 +298,15 @@ def("m12.dv.estudio", (R, S) => {
   // recta tangente y = mx + n en un punto
   const v = R.int(0, 2);
   if (v === 0) { const k = R.pick([1, 2, 3, 4, -1, -3, -4]), m = 2 + k, n = 1 - m;
-    return { q: S.m12.dv_tg_q($(`f(x) = x^{2} ${k < 0 ? "-" : "+"} ${Math.abs(k) === 1 ? "" : Math.abs(k)}\\ln x`), 1), kind: "fields", fields: [{ label: "m", ans: m }, { label: S.m12.ord_l, ans: n }],
-      sol: S.m12.dv_tg_s(1, "1", $(`f'(x) = 2x ${k < 0 ? "-" : "+"} \\frac{${Math.abs(k)}}{x}`), neg(m), $(`y - 1 = ${m === 1 ? "" : m === -1 ? "-" : m}(x - 1)`), $(`y = ${ptex([m, n])}`)) }; }
+    return { q: S.m12.dv_tg_q($(`f(x) = x^{2} ${k < 0 ? "-" : "+"} ${Math.abs(k) === 1 ? "" : Math.abs(k)}\\ln x`), 1), kind: "fields", fields: [{ label: SL(S), ans: m }, { label: S.m12.ord_l, ans: n }],
+      sol: S.m12.dv_tg_s(1, "1", $(`f'(x) = 2x ${k < 0 ? "-" : "+"} \\frac{${Math.abs(k)}}{x}`), neg(m), $(`y - 1 = ${m === 1 ? "x - 1" : `${m === -1 ? "-" : m}(x - 1)`}`), $(`y = ${ptex([m, n])}`)) }; }
   if (v === 1) { const a = R.int(-3, 3), m = a + 1, n = a;
-    return { q: S.m12.dv_tg_q($(`f(x) = (${ptex([1, a])})\\,e^{x}`), 0), kind: "fields", fields: [{ label: "m", ans: m }, { label: S.m12.ord_l, ans: n }],
-      sol: S.m12.dv_tg_s(0, neg(a), $(`f'(x) = e^{x} + (${ptex([1, a])})\\,e^{x} = (${ptex([1, a + 1])})\\,e^{x}`), neg(m), $(`y - ${a < 0 ? `(${a})` : a} = ${m === 0 ? "0" : m === 1 ? "x" : m === -1 ? "-x" : `${m}x`}`), $(`y = ${ptex([m, n])}`)) }; }
+    return { q: S.m12.dv_tg_q($(`f(x) = ${ptx([1, a])}\\,e^{x}`), 0), kind: "fields", fields: [{ label: SL(S), ans: m }, { label: S.m12.ord_l, ans: n }],
+      sol: S.m12.dv_tg_s(0, neg(a), $(`f'(x) = e^{x} + ${ptx([1, a])}\\,e^{x} = ${ptx([1, a + 1])}\\,e^{x}`), neg(m), $(`y - ${a < 0 ? `(${a})` : a} = ${m === 0 ? "0" : m === 1 ? "x" : m === -1 ? "-x" : `${m}x`}`), $(`y = ${ptex([m, n])}`)) }; }
   let a; do a = R.int(-3, 3); while (a === -1);
   const m = -1 - a, f2 = 2 + a, n = f2 - 2 * m;
-  return { q: S.m12.dv_tg_q($(`f(x) = \\frac{${ptex([1, a])}}{x - 1}`), 2), kind: "fields", fields: [{ label: "m", ans: m }, { label: S.m12.ord_l, ans: n }],
-    sol: S.m12.dv_tg_s(2, neg(f2), $(`f'(x) = \\frac{(x - 1) - (${ptex([1, a])})}{(x - 1)^{2}} = \\frac{${-1 - a}}{(x - 1)^{2}}`), neg(m), $(`y - ${f2 < 0 ? `(${f2})` : f2} = ${m === 1 ? "" : m === -1 ? "-" : m}(x - 2)`), $(`y = ${ptex([m, n])}`)) };
+  return { q: S.m12.dv_tg_q($(`f(x) = \\frac{${ptex([1, a])}}{x - 1}`), 2), kind: "fields", fields: [{ label: SL(S), ans: m }, { label: S.m12.ord_l, ans: n }],
+    sol: S.m12.dv_tg_s(2, neg(f2), $(`f'(x) = \\frac{(x - 1) - ${ptx([1, a])}}{(x - 1)^{2}} = \\frac{${-1 - a}}{(x - 1)^{2}}`), neg(m), $(`y - ${f2 < 0 ? `(${f2})` : f2} = ${m === 1 ? "x - 2" : `${m === -1 ? "-" : m}(x - 2)`}`), $(`y = ${ptex([m, n])}`)) };
 });
 // Optimización de 2.º: punto más cercano, rectángulo inscrito y tubería (coste con una raíz y extremos del intervalo)
 def("m12.dv.optim", (R, S) => {
@@ -351,7 +354,7 @@ const CAMBIO = [
   R => { const a = R.pick([2, 3, 4]); return { f: `x\\,e^{${a === -1 ? "-" : a}x^{2}}`, F: `e^(${a}*x^2)/${2 * a}`, Ft: `\\frac{e^{${a === -1 ? "-" : a}x^{2}}}{${2 * a}}`,
     s: S => S.m12.in_cv_s($(`u = ${a === -1 ? "-" : a}x^{2}`), $(`du = ${2 * a}x\\,dx`), $(`x\\,dx = \\frac{du}{${2 * a}}`), $(`\\int e^{u}\\,\\frac{du}{${2 * a}} = \\frac{e^{u}}{${2 * a}}`)) }; },
   R => { const n = R.int(1, 3); return { f: n === 1 ? "\\frac{\\ln x}{x}" : `\\frac{(\\ln x)^{${n}}}{x}`, F: `ln(x)^${n + 1}/${n + 1}`, Ft: `\\frac{(\\ln x)^{${n + 1}}}{${n + 1}}`,
-    s: S => S.m12.in_cv_s($("u = \\ln x"), $("du = \\frac{dx}{x}"), $("\\frac{dx}{x} = du"), $(`\\int u^{${n}}\\,du = \\frac{u^{${n + 1}}}{${n + 1}}`)) }; },
+    s: S => S.m12.in_cv_s($("u = \\ln x"), $("du = \\frac{dx}{x}"), $("\\frac{dx}{x} = du"), $(`\\int u${n === 1 ? "" : `^{${n}}`}\\,du = \\frac{u^{${n + 1}}}{${n + 1}}`)) }; },
   R => { const n = R.int(2, 4), cosw = R.r() < 0.5;
     return cosw ? { f: `\\cos^{${n}}x\\,\\operatorname{sen} x`, F: `-cos(x)^${n + 1}/${n + 1}`, Ft: `-\\frac{\\cos^{${n + 1}}x}{${n + 1}}`,
       s: S => S.m12.in_cv_s($("u = \\cos x"), $("du = -\\operatorname{sen} x\\,dx"), $("\\operatorname{sen} x\\,dx = -du"), $(`-\\int u^{${n}}\\,du = -\\frac{u^{${n + 1}}}{${n + 1}}`)) }
@@ -366,11 +369,11 @@ const PARTES = [
   R => { const a = R.int(1, 4), A = cx(a);
     return { f: `x\\,e^{${A}}`, F: `e^(${a}*x)*(x/${a}-1/${a * a})`, Ft: a === 1 ? "e^{x}(x - 1)" : `e^{${A}}\\left(\\frac{x}{${a}} - \\frac{1}{${a * a}}\\right)`,
       s: S => S.m12.in_pp_s($("u = x"), $("du = dx"), $(`dv = e^{${A}}dx`), $(`v = ${a === 1 ? "" : `\\frac{1}{${a}}`}e^{${A}}`), $(`${a === 1 ? "" : `\\frac{1}{${a}}`}x\\,e^{${A}} - \\int ${a === 1 ? "" : `\\frac{1}{${a}}`}e^{${A}}dx`)) }; },
-  R => { const a = R.int(1, 3), A = cx(a), co = R.r() < 0.5;
+  R => { const a = R.int(1, 3), A = cx(a), Ap = a === 1 ? " x" : `(${A})`, co = R.r() < 0.5;
     return co ? { f: `x\\cos ${a === 1 ? "x" : `(${A})`}`, F: `x*sin(${a}*x)/${a}+cos(${a}*x)/${a * a}`, Ft: a === 1 ? "x\\operatorname{sen} x + \\cos x" : `\\frac{x\\operatorname{sen}(${A})}{${a}} + \\frac{\\cos(${A})}{${a * a}}`,
-      s: S => S.m12.in_pp_s($("u = x"), $("du = dx"), $(`dv = \\cos(${A})\\,dx`), $(`v = ${a === 1 ? "" : `\\frac{1}{${a}}`}\\operatorname{sen}(${A})`), $(`${a === 1 ? "" : `\\frac{1}{${a}}`}x\\operatorname{sen}(${A}) - \\int ${a === 1 ? "" : `\\frac{1}{${a}}`}\\operatorname{sen}(${A})\\,dx`)) }
+      s: S => S.m12.in_pp_s($("u = x"), $("du = dx"), $(`dv = \\cos${Ap}\\,dx`), $(`v = ${a === 1 ? "" : `\\frac{1}{${a}}`}\\operatorname{sen}${Ap}`), $(`${a === 1 ? "" : `\\frac{1}{${a}}`}x\\operatorname{sen}${Ap} - \\int ${a === 1 ? "" : `\\frac{1}{${a}}`}\\operatorname{sen}${Ap}\\,dx`)) }
       : { f: `x\\operatorname{sen} ${a === 1 ? "x" : `(${A})`}`, F: `-x*cos(${a}*x)/${a}+sin(${a}*x)/${a * a}`, Ft: a === 1 ? "-x\\cos x + \\operatorname{sen} x" : `-\\frac{x\\cos(${A})}{${a}} + \\frac{\\operatorname{sen}(${A})}{${a * a}}`,
-      s: S => S.m12.in_pp_s($("u = x"), $("du = dx"), $(`dv = \\operatorname{sen}(${A})\\,dx`), $(`v = -${a === 1 ? "" : `\\frac{1}{${a}}`}\\cos(${A})`), $(`-${a === 1 ? "" : `\\frac{1}{${a}}`}x\\cos(${A}) + \\int ${a === 1 ? "" : `\\frac{1}{${a}}`}\\cos(${A})\\,dx`)) }; },
+      s: S => S.m12.in_pp_s($("u = x"), $("du = dx"), $(`dv = \\operatorname{sen}${Ap}\\,dx`), $(`v = -${a === 1 ? "" : `\\frac{1}{${a}}`}\\cos${Ap}`), $(`-${a === 1 ? "" : `\\frac{1}{${a}}`}x\\cos${Ap} + \\int ${a === 1 ? "" : `\\frac{1}{${a}}`}\\cos${Ap}\\,dx`)) }; },
   R => { const n = R.int(0, 2), m = n + 1, xn = n === 0 ? "" : n === 1 ? "x" : `x^{${n}}`, xm = m === 1 ? "x" : `x^{${m}}`;
     return { f: n === 0 ? "\\ln x" : `${xn}\\ln x`, F: `x^${m}*ln(x)/${m}-x^${m}/${m * m}`, Ft: n === 0 ? "x\\ln x - x" : `\\frac{${xm}\\ln x}{${m}} - \\frac{${xm}}{${m * m}}`,
       s: S => S.m12.in_pp_s($("u = \\ln x"), $("du = \\frac{dx}{x}"), $(`dv = ${xn || ""}${n ? "\\," : ""}dx`), $(`v = ${m === 1 ? "x" : `\\frac{${xm}}{${m}}`}`), $(`${m === 1 ? "x" : `\\frac{${xm}}{${m}}`}\\ln x - \\int ${m === 1 ? "x" : `\\frac{${xm}}{${m}}`}${CD}\\frac{1}{x}\\,dx`)) }; },
@@ -396,7 +399,7 @@ const RACIO = [
   R => { const a = rnz(R, -4, 4); return { f: `\\frac{x}{${xm(a)}}`, F: `x+${a}*ln(abs(x-(${a})))`, Ft: `x ${a < 0 ? "-" : "+"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}\\ln|${xm(a)}|`, s: S => S.m12.in_ra_div($(`\\frac{x}{${xm(a)}} = 1 + \\frac{${a}}{${xm(a)}}`)) }; },
   R => { const a = rnz(R, -3, 3); let c; do c = R.int(-4, 4); while (a + c === 0); const k = a + c;   // (x + c)/(x − a)² = 1/(x − a) + (a + c)/(x − a)²
     return { f: `\\frac{${ptex([1, c])}}{(${xm(a)})^{2}}`, F: `ln(abs(x-(${a})))-(${k})/(x-(${a}))`, Ft: `\\ln|${xm(a)}| ${k < 0 ? "+" : "-"} \\frac{${Math.abs(k)}}{${xm(a)}}`,
-      s: S => S.m12.in_ra_dob($(`\\frac{${ptex([1, c])}}{(${xm(a)})^{2}} = \\frac{A}{${xm(a)}} + \\frac{B}{(${xm(a)})^{2}}`), $(`${ptex([1, c])} = A(${xm(a)}) + B`), neg(k), $(`\\int \\frac{${k}}{(${xm(a)})^{2}}dx = -\\frac{${k}}{${xm(a)}}`)) }; },
+      s: S => S.m12.in_ra_dob($(`\\frac{${ptex([1, c])}}{(${xm(a)})^{2}} = \\frac{A}{${xm(a)}} + \\frac{B}{(${xm(a)})^{2}}`), $(`${ptex([1, c])} = A(${xm(a)}) + B`), neg(k), $(`\\int \\frac{${k}}{(${xm(a)})^{2}}dx = ${k < 0 ? "" : "-"}\\frac{${Math.abs(k)}}{${xm(a)}}`)) }; },
   R => { const k = R.int(1, 3); return { f: `\\frac{1}{x^{2} + ${k * k}}`, F: `arctan(x/${k})/${k}`, Ft: k === 1 ? "\\operatorname{arctg} x" : `\\frac{1}{${k}}\\operatorname{arctg}\\frac{x}{${k}}`,
     s: S => S.m12.in_ra_atg(k, k * k) }; },
 ];
@@ -404,7 +407,7 @@ function integral(list) {
   return (R, S) => {
     const t = R.pick(list)(R);
     return { q: S.m12.in_q($(`\\int ${t.f}\\,dx`)), kind: "expr", ans: t.F, ansHtml: $(`${t.Ft} + C`), upToConst: true, hint: S.m12.in_hint,
-      sol: t.s(S) + ` ${TX($(`\\int ${t.f}\\,dx = ${t.Ft} + C`))}.` };
+      sol: t.s(S) + WA.H.end(` ${TX($(`\\int ${t.f}\\,dx = ${t.Ft} + C`))}`) };
   };
 }
 def("m12.in.inmediata", integral(INM));
@@ -436,7 +439,7 @@ def("m12.id.barrow", (R, S) => {
     const c = R.int(-2, 3), a = c - R.int(1, 3), b = c + R.int(1, 4), v = F.make((c - a) ** 2 + (b - c) ** 2, 2);
     const xc = c ? `x ${c < 0 ? "+" : "-"} ${Math.abs(c)}` : "x";
     return { q: S.m12.id_br_q($(`\\int_{${a}}^{${b}} |${xc}|\\,dx`)), kind: "frac", ans: v,
-      sol: S.m12.id_abs_s(neg(c), $(`\\int_{${a}}^{${c}} (${c ? `${c} - x` : "-x"})\\,dx + \\int_{${c}}^{${b}} (${xc})\\,dx`), $(ft(F.make((c - a) ** 2, 2))), $(ft(F.make((b - c) ** 2, 2))), $(ft(v))) };
+      sol: S.m12.id_abs_s(neg(c), $(`\\int_{${a}}^{${c}} (${c ? `${c} - x` : "-x"})\\,dx + \\int_{${c}}^{${b}} ${c ? `(${xc})` : "x"}\\,dx`), $(ft(F.make((c - a) ** 2, 2))), $(ft(F.make((b - c) ** 2, 2))), $(ft(v))) };
   }
   if (t < 0.45) {   // funciones de la unidad 9
     const v = R.int(0, 4);
@@ -475,8 +478,8 @@ def("m12.id.fundamental", (R, S) => {
       sol: S.m12.id_fu_s($(`F'(x) = ${g.replace(/t/g, "x")}`), H === "1" ? "" : $(H.replace(/t/g, "x")), neg(a), neg(b)) };
   }
   const c = R.int(-4, 4), x0 = rnz(R, -2, 2), v = (x0 * x0 + c) * 2 * x0;
-  return { q: S.m12.id_fc_q($(`G(x) = \\int_{0}^{x^{2}} (${ptex([1, c], "t")})\\,dt`), neg(x0)), kind: "int", ans: v,
-    sol: S.m12.id_fc_s($(`A(u) = \\int_{0}^{u} (${ptex([1, c], "t")})\\,dt`), $(`A'(u) = ${ptex([1, c], "u")}`), $(`G'(x) = A'(x^{2})${CD} 2x = (${ptex([1, 0, c])})${CD} 2x`), neg(x0), `(${x0 * x0}${c ? ` ${c < 0 ? "−" : "+"} ${Math.abs(c)}` : ""})·2·${pn(x0)}`, neg(v)) };
+  return { q: S.m12.id_fc_q($(`G(x) = \\int_{0}^{x^{2}} ${c ? `(${ptex([1, c], "t")})` : "t"}\\,dt`), neg(x0)), kind: "int", ans: v,
+    sol: S.m12.id_fc_s($(`A(u) = \\int_{0}^{u} ${c ? `(${ptex([1, c], "t")})` : "t"}\\,dt`), $(`A'(u) = ${ptex([1, c], "u")}`), $(`G'(x) = A'(x^{2})${CD} 2x = ${ptx([1, 0, c])}${CD} 2x`), neg(x0), `${c ? `(${x0 * x0} ${c < 0 ? "−" : "+"} ${Math.abs(c)})` : x0 * x0}·2·${pn(x0)}`, neg(v)) };
 });
 def("m12.id.area", (R, S) => {
   let r1, r2; do { r1 = R.int(-3, 2); r2 = r1 + R.int(1, 4); } while (false);
@@ -484,28 +487,28 @@ def("m12.id.area", (R, S) => {
   if (t < 0.25) {   // parábola y = c(x − r1)(x − r2) y el eje X, con la primitiva
     const c = rnz(R, -2, 2), cs = [c, -c * (r1 + r2), c * r1 * r2], P = anti(cs), I = F.sub(evalF(P, r2), evalF(P, r1)), A = F.make(Math.abs(I[0]), I[1]);
     return { q: S.m12.id_ar_q($(`y = ${ptex(cs)}`)), kind: "frac", ans: A,
-      sol: S.m12.id_ar_s(neg(r1), neg(r2), $(`\\int_{${r1}}^{${r2}} (${ptex(cs)})\\,dx = \\Big[${ptexF(P)}\\Big]_{${r1}}^{${r2}} = ${ft(evalF(P, r2))} - ${fpar(evalF(P, r1))} = ${ft(I)}`), c < 0, $(ft(A))) };
+      unit: S.m12.uni2, sol: S.m12.id_ar_s(neg(r1), neg(r2), $(`\\int_{${r1}}^{${r2}} (${ptex(cs)})\\,dx = \\Big[${ptexF(P)}\\Big]_{${r1}}^{${r2}} = ${ft(evalF(P, r2))} - ${fpar(evalF(P, r1))} = ${ft(I)}`), c < 0, $(ft(A))) };
   }
   if (t < 0.45) {   // y = x² y la recta que la corta en r1 y r2
     const m = r1 + r2, n = -r1 * r2, P = anti([-1, m, n]), A = F.sub(evalF(P, r2), evalF(P, r1));
     return { q: S.m12.id_ar2_q($("y = x^{2}"), $(`y = ${ptex([m, n])}`)), kind: "frac", ans: A,
-      sol: S.m12.id_ar2_s(neg(r1), neg(r2), $(`\\int_{${r1}}^{${r2}} (${ptex([-1, m, n])})\\,dx = \\Big[${ptexF(P)}\\Big]_{${r1}}^{${r2}}`), $(ft(A))) };
+      unit: S.m12.uni2, sol: S.m12.id_ar2_s(neg(r1), neg(r2), $(`\\int_{${r1}}^{${r2}} (${ptex([-1, m, n])})\\,dx = \\Big[${ptexF(P)}\\Big]_{${r1}}^{${r2}}`), $(ft(A))) };
   }
   if (t < 0.6) {   // dos recintos: y = x³ − k²x y el eje X
     const k = R.int(1, 3), half = F.make(k ** 4, 4), A = F.make(k ** 4, 2);
-    return { q: S.m12.id_ar_q($(`y = x^{3} - ${k * k === 1 ? "" : k * k}x`)), kind: "frac", ans: A, sol: S.m12.id_cub_s(k, k * k, $(`\\frac{x^{4}}{4} - \\frac{${k * k === 1 ? "" : k * k}x^{2}}{2}`), $(ft(half)), $(ft(A)), $(`-${ft(half)}`)) };   // último: −h con el signo dentro de la fórmula
+    return { q: S.m12.id_ar_q($(`y = x^{3} - ${k * k === 1 ? "" : k * k}x`)), kind: "frac", ans: A, unit: S.m12.uni2, sol: S.m12.id_cub_s(k, k * k, $(`\\frac{x^{4}}{4} - \\frac{${k * k === 1 ? "" : k * k}x^{2}}{2}`), $(ft(half)), $(ft(A)), $(`-${ft(half)}`)) };   // último: −h con el signo dentro de la fórmula
   }
   if (t < 0.7) {   // y = sen x en [0, bπ]: b recintos de área 2
     const b = R.int(1, 3);
-    return { q: S.m12.id_sen_q($("y = \\operatorname{sen} x"), b === 1 ? "π" : `${b}π`), kind: "int", ans: 2 * b, sol: S.m12.id_sen_s(b) };
+    return { q: S.m12.id_sen_q($("y = \\operatorname{sen} x"), b === 1 ? "π" : `${b}π`), kind: "int", ans: 2 * b, unit: S.m12.uni2, sol: S.m12.id_sen_s(b) };
   }
   if (t < 0.8) {   // y = k·ln x, el eje X y x = e^m
     const k = R.int(1, 3), m = R.int(1, 2), r = rd(k * (Math.exp(m) * (m - 1) + 1), 2);
-    return { q: S.m12.id_ln_q($(`y = ${k === 1 ? "" : k}\\ln x`), $(m === 1 ? "x = e" : `x = e^{${m}}`)) + S.m12.id_dec, kind: "num", ans: r, tol: 0.011, sol: S.m12.id_ln_s(k, m, dc2b(r)) };
+    return { q: S.m12.id_ln_q($(`y = ${k === 1 ? "" : k}\\ln x`), $(m === 1 ? "x = e" : `x = e^{${m}}`)) + S.m12.id_dec, kind: "num", ans: r, tol: 0.011, unit: S.m12.uni2, sol: S.m12.id_ln_s(k, m, dc2b(r)) };
   }
   if (t < 0.9) {   // y = x², su tangente en x = p y el eje X: área p³/12
     const p = R.int(1, 3), A = F.make(p ** 3, 12);
-    return { q: S.m12.id_tg_q(p), kind: "frac", ans: A, sol: S.m12.id_tg_s(p, $(`y = ${ptex([2 * p, -p * p])}`), $(ft(F.make(p, 2))), $(ft(F.make(p ** 3, 3))), $(ft(F.make(p ** 3, 4))), $(ft(A))) };
+    return { q: S.m12.id_tg_q(p), kind: "frac", ans: A, unit: S.m12.uni2, sol: S.m12.id_tg_s(p, $(`y = ${ptex([2 * p, -p * p])}`), $(ft(F.make(p, 2))), $(ft(F.make(p ** 3, 3))), $(ft(F.make(p ** 3, 4))), $(ft(A))) };
   }
   // parámetro: el área entre y = x² e y = ax vale a³/6
   const a = R.int(1, 6), A = F.make(a ** 3, 6);
@@ -565,7 +568,8 @@ def("m12.pr.aproximacion", (R, S) => {
   const [n, p, mu, sd] = R.pick(APROX), dcm = x => String(x).replace(".", WA.H.ds).replace("-", "−"), pS = dcm(p), q = rd(1 - p, 1);
   if (R.r() < 0.2) return { q: S.m12.pr_ms_q(n, pS), kind: "fields", fields: [{ label: "μ", kind: "num", ans: mu }, { label: "σ", kind: "num", ans: sd }], sol: S.m12.pr_ms_s(n, pS, mu, sd, dcm(q), rd(n * p * (1 - p), 2)) };
   // z redondeado a centésimas (como se busca en la tabla) y su valor en la tabla
-  const zOf = x => rd((x - mu) / sd, 2), zTxt = x => `(${dcm(x)} − ${mu})/${sd} = ${dcm(rd((x - mu) / sd, 4))}${Math.abs(rd((x - mu) / sd, 4) * 100 - Math.round(rd((x - mu) / sd, 4) * 100)) < 1e-9 ? "" : ` ≈ ${dcm(zOf(x))}`}`;
+  const zx = x => (x - mu) / sd, zOf = x => Math.sign(zx(x)) * Math.round(Math.abs(zx(x)) * 100 + 1e-9) / 100, h2 = z => WA.H.ap(z, 2);   // el 5 se redondea alejándose del 0
+  const zTxt = x => `(${dcm(x)} − ${mu})/${sd} ${WA.H.eq(zx(x), 4)} ${WA.H.ap(zx(x), 4)}${WA.H.eq(zx(x), 2) === "=" ? "" : ` ≈ ${dcm(zOf(x))}`}`;
   // P(Z ≤ z) en diezmilésimas y su explicación a partir del dato P(Z ≤ |z|)
   const leq = z => z >= 0 ? [phi4(z), `P(Z ≤ ${dcm(z)}) = ${dcm(phi4(z) / 10000)}`] : [10000 - phi4(-z), `P(Z ≤ ${dcm(z)}) = 1 − P(Z ≤ ${dcm(-z)}) = 1 − ${dcm(phi4(-z) / 10000)} = ${dcm((10000 - phi4(-z)) / 10000)}`];
   // una sola probabilidad: en el 80 % hace falta el complemento (si no, la respuesta sería el propio dato de la tabla)
@@ -580,7 +584,7 @@ def("m12.pr.aproximacion", (R, S) => {
   let ans4, last;
   if (t <= 1) { const [v, s] = leq(z); ans4 = v; last = s; }
   else if (t <= 3) { const [v, s] = leq(z); ans4 = 10000 - v; last = `P(Z ≥ ${dcm(z)}) = 1 − P(Z ≤ ${dcm(z)}) = 1 − ${dcm(v / 10000)} = ${dcm(ans4 / 10000)}`; if (z < 0) last = `P(Z ≥ ${dcm(z)}) = P(Z ≤ ${dcm(-z)}) = ${dcm(ans4 / 10000)}`; }
-  else { const [v2, s2] = leq(z2), [v1, s1] = leq(z); ans4 = v2 - v1; last = `${s2}; ${s1}. P = ${dcm(v2 / 10000)} − ${dcm(v1 / 10000)} = ${dcm(ans4 / 10000)}`; }
+  else { const [v2, s2] = leq(z2), [v1, s1] = leq(z); ans4 = v2 - v1; last = `${WA.H.end(`${s2}; ${s1}`)} P = ${dcm(v2 / 10000)} − ${dcm(v1 / 10000)} = ${dcm(ans4 / 10000)}`; }
   const ask = t === 4 ? `${k} ≤ X ≤ ${k2}` : `X ${rel} ${k}`, corr = t === 4 ? `${dcm(k - 0.5)} ≤ X′ ≤ ${dcm(k2 + 0.5)}` : `X′ ${relC} ${dcm(xc)}`;
   const tip = t === 4 ? S.m12.pr_ap_tip2(zTxt(k - 0.5), zTxt(k2 + 0.5)) : `z = ${zTxt(xc)}`;
   return { q: S.m12.pr_ap_q(n, pS, ask, datos), kind: "num", ans: ans4 / 10000, tol: 0.0002,
@@ -597,7 +601,7 @@ def("m12.pr.condicionada", (R, S) => {
     let pa, pb, pab, pi, pu; do { pa = R.int(2, 7) / 10; pb = R.int(2, 7) / 10; pab = R.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5]); pi = rd(pb * pab, 4); pu = rd(pa + pb - pi, 4); } while (pi > pa || pu > 1);
     const w = R.int(0, 2), nn = rd(1 - pu, 4), nb = rd(1 - pb, 4), cond = rd(nn / nb, 4);
     const ans = [pu, nn, cond][w], what = [T.dm_u, T.dm_n, T.dm_c][w];
-    return { q: T.dm_q(dc(pa), dc(pb), dc(pab), what), kind: "num", ans: rd(ans, 4), tol: 0.0006, sol: T.dm_s(w, dc(pa), dc(pb), dc(pab), dc(pi), dc(pu), dc(nn), dc(nb), dc(cond)) };
+    return { q: T.dm_q(dc(pa), dc(pb), dc(pab), what), kind: "num", ans: rd(ans, 4), tol: 0.0006, sol: T.dm_s(w, dc(pa), dc(pb), dc(pab), dc(pi), dc(pu), dc(nn), dc(nb), WA.H.ap(nn / nb, 4), WA.H.eq(nn / nb, 4)) };
   }
   if (v === 0) {   // definición y regla del producto
     const pb = R.pick([0.2, 0.25, 0.4, 0.5, 0.6, 0.8]), pab = R.int(1, 9) / 10, pi = rd(pb * pab, 4);
@@ -628,7 +632,7 @@ def("m12.pr.condicionada", (R, S) => {
   if (v === 4) {   // al menos uno funciona
     const n = R.int(2, 3), ps = Array.from({ length: n }, () => R.pick([0.05, 0.1, 0.2, 0.25, 0.3])), all = ps.reduce((x, y) => x * y, 1), r = rd(1 - all, 4);
     const [ap, fem] = R.pick(T.aparatos);
-    return { q: T.alarma_q(ap, fem, ps.map(p => dc(p))), kind: "num", ans: r, tol: 0.0006, sol: T.alarma_s(fem, ps.map(p => dc(p)).join(" · "), dc(all, 6), dc(r)) };
+    return { q: T.alarma_q(ap, fem, ps.map(p => dc(p))), kind: "num", ans: r, tol: 0.0006, sol: T.alarma_s(fem, ps.map(p => dc(p)).join(" · "), dc(all, 6), WA.H.ap(1 - all, 4), WA.H.eq(1 - all, 4)) };
   }
   if (v === 5) {   // extracciones sin reemplazamiento (o con él)
     const [what, good, tot, fem] = R.pick(T.extrac), repl = R.r() < 0.3, f = repl ? sfr(good * good, tot * tot) : sfr(good * (good - 1), tot * (tot - 1));
@@ -661,12 +665,14 @@ def("m12.pr.binomial", (R, S) => {
   const n = R.int(5, 8);
   if (t === 0) {   // exactamente k
     const k = R.int(1, n - 1), v = bin(n, p, k);
-    return { q: S.m12.BI.eq_q(txt, n, k), kind: "num", ans: rd(v, 4), tol: 0.0006, sol: S.m12.BI.eq_s(n, pS, k, comb(n, k), qS, n - k, dd(v)) };
+    if (v < 0.001) return null;   // sin respuestas 0,0000
+    return { q: S.m12.BI.eq_q(txt, n, k), kind: "num", ans: rd(v, 4), tol: 0.0006, sol: S.m12.BI.eq_s(n, pS, k, comb(n, k), qS, n - k, dd(v)).replace("≈ <b>", Math.abs(v - rd(v, 4)) < 1e-10 ? "= <b>" : "≈ <b>") };
   }
   // traducir: al menos, más de, como mucho, menos de
   const w = R.int(0, 3), k = w === 1 ? R.int(n - 3, n - 1) : w === 0 ? R.int(n - 2, n - 1) : R.int(1, 2);
   const ks = [[k, n], [k + 1, n], [0, k], [0, k - 1]][w];   // valores de X que cuentan
-  let v = 0; for (let i = ks[0]; i <= ks[1]; i++) v += bin(n, p, i);
+  let v = 0, cero = false; for (let i = ks[0]; i <= ks[1]; i++) { const b = bin(n, p, i); v += b; if (b < 0.00005) cero = true; }
+  if (v < 0.001 || cero) return null;   // ni sumandos «0» en la solución
   const terms = []; for (let i = ks[0]; i <= ks[1]; i++) terms.push(`P(X = ${i}) = ${dd(bin(n, p, i))}`);
   return { q: S.m12.BI.tr_q(txt, n, S.m12.BI.w[w], k), kind: "num", ans: rd(v, 4), tol: 0.0006,
     sol: S.m12.BI.tr_s(n, pS, S.m12.BI.w[w], k, S.m12.BI.rel[w](k), ks[0] === ks[1] ? `X = ${ks[0]}` : `X = ${ks[0]}, …, ${ks[1]}`, terms.join("; "), dd(v), ks[0] === ks[1]) };   // último: un solo valor («Solo cuenta X = 0»)

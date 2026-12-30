@@ -27,6 +27,8 @@ the author to use, include and distribute WikiClassroom, also for commercial pur
   `_aula/katex/LICENSE.txt`.
 - **Patrick Hand** and **Patrick Hand SC** (figure captions) — © 2012 The Patrick Hand Authors (Patrick Wagesreiter), SIL Open Font License
   1.1. Shipped with its license in `_aula/fonts/OFL.txt`.
+- **Kalam** and **Pangolin** (figure captions in the Hindi edition; Pangolin also in some figure labels) — SIL Open Font
+  License 1.1. Shipped in the Hindi ZIM with their licenses in `_aula/fonts/OFL-Kalam.txt` and `_aula/fonts/OFL-Pangolin.txt`.
 - When a figure is made from a photo of **Wikimedia Commons**, its author, license and source page are
   shown under the figure and on the *About* page of the ZIM.
 

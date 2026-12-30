@@ -33,6 +33,7 @@ Object.assign(S, {
   an_sx_sum_s: (raw, steps, r) => `Sumamos por separado cada unidad: ${raw}.` + (steps.length ? "<br>" + steps.join("<br>") : " Ninguna columna llega a 60.") + `<br>Resultado: <b>${r}</b>.`,
   // Un préstamo: no se pueden restar 40″ de 15″ → pido 1′ = 60″
   an_sx_borrow: (u, b, a, pide, res) => `No se pueden restar ${b} de ${a}: pido ${pide} a la columna de la izquierda → ${res}.`,
+  an_sx_borrow0: (b, a, res) => `No se pueden restar ${b} de ${a}, y no hay minutos (0′) a los que pedir. Pido 1° = 60′ a los grados y, de esos minutos, 1′ = 60″ → ${res}.`,
   an_sx_res_s: (prep, op, r) => (prep.length ? prep.join("<br>") + "<br>" : "Se puede restar cada columna sin pedir prestado.<br>") + `Restamos por separado cada unidad: ${op} = <b>${r}</b>.`,
   // División (Ejemplo 6): grados, lo que sobra pasa a minutos (y a segundos)
   an_sx_div_g: (D, n, d, r) => `Grados: ${D} : ${n} = ${d}°` + (r ? ` y ${r === 1 ? "sobra" : "sobran"} ${r}° = ${60 * r}′.` : " y no sobra nada."),
@@ -100,7 +101,7 @@ Object.assign(S, {
     : `${p1 ? r : t} va en la misma dirección que ${s}, y ${p1 ? t : r} corta a ${s} formando ángulos rectos; por eso corta igual a ${p1 ? r : t}. Son <b>perpendiculares</b>.`,
   an_bis_q: a => `La bisectriz de un ángulo de ${a}° lo divide en dos ángulos iguales. ¿Cuánto mide cada uno, en grados?`,
   an_bis_s: (a, r, sx) => `La bisectriz lo parte por la mitad: ${a}° : 2 = <b>${r}°</b>${sx ? ` (en grados y minutos, ${sx}, porque 0,5° = 30′)` : ""}.`,
-  an_reloj_q: (h, m) => `¿Qué ángulo forman las agujas del reloj a las <b>${h}:${m}</b>? (el menor de los dos, en grados)`,
+  an_reloj_q: (h, m) => `¿Qué ángulo forman las agujas del reloj a ${h === 1 ? "la" : "las"} <b>${h}:${m}</b>? (el menor de los dos, en grados)`,
   // Posición de cada aguja medida desde las 12; si la diferencia pasa de 180°, el ángulo menor es 360° menos ella
   an_reloj_s: (h, m, ah, am, big, small, diff, over, r, sx) => `Aguja grande: ${m} · 6° = ${am}°. `
     + `Aguja pequeña: ${h % 12 ? h + " · 30°" : "0° (el 12)"} + ${m} · 0,5° = ${ah}° (avanza 0,5° cada minuto). `

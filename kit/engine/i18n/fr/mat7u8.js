@@ -38,6 +38,7 @@ const T = {
   an_sx_sum_s: (raw, steps, r) => `J’additionne séparément chaque unité : ${raw}.` + (steps.length ? "<br>" + steps.join("<br>") : " Aucune colonne n’atteint 60.") + `<br>Résultat : <b>${r}</b>.`,
   // Un emprunt : on ne peut pas enlever 40″ à 15″ → je prends 1′ = 60″
   an_sx_borrow: (u, b, a, pide, res) => `On ne peut pas enlever ${b} à ${a} : je prends ${pide} à la colonne de gauche → ${res}.`,
+  an_sx_borrow0: (b, a, res) => `On ne peut pas enlever ${b} à ${a}, et il n’y a pas de minutes (0′) où prendre. Je prends 1° = 60′ aux degrés puis, sur ces minutes, 1′ = 60″ → ${res}.`,
   an_sx_res_s: (prep, op, r) => (prep.length ? prep.join("<br>") + "<br>" : "On peut soustraire chaque colonne sans rien emprunter.<br>") + `Je soustrais séparément chaque unité : ${op} = <b>${r}</b>.`,
   // Division (exemple 6) : les degrés, puis ce qui reste passe en minutes (et en secondes)
   an_sx_div_g: (D, n, d, r) => `Pour les degrés, ${D} : ${n} = ${d}°` + (r ? ` et il reste ${r}° = ${60 * r}′.` : " et il ne reste rien."),

@@ -37,7 +37,7 @@ Object.assign(WA.I18N.es.gen, {
       { q: (a, b, c) => `Una panadería hace ${a} barras de pan al día y las reparte en bolsas de ${b}. ¿Cuántas bolsas llena en ${c} días?`,
         s: (a, b, c, r) => `En un día llena ${a} : ${b} = ${a / b} bolsas. En ${c} días: ${a / b} · ${c} = <b>${r}</b>.`, f: (a, b, c) => a / b * c, div: true },
       { q: (a, b, c) => `Lucía tiene ${a} €. Compra ${b} cuadernos de ${c} € cada uno. ¿Cuánto dinero le queda?`,
-        s: (a, b, c, r) => `Gasta ${b} · ${c} = ${b * c} €. Le quedan ${a} − ${b * c} = <b>${r}</b> €.`, f: (a, b, c) => a - b * c, money: true },
+        s: (a, b, c, r) => `Gasta ${b} · ${c} = ${b * c} €. Le ${r === 1 ? "queda" : "quedan"} ${a} − ${b * c} = <b>${r}</b> €.`, f: (a, b, c) => a - b * c, money: true },
       { q: (a, b, c) => `Un camión transporta ${a} cajas de ${b} botellas. En el camino se rompen ${c} botellas. ¿Cuántas botellas llegan enteras?`,
         s: (a, b, c, r) => `Botellas: ${a} · ${b} = ${a * b}. Enteras: ${a * b} − ${c} = <b>${r}</b>.`, f: (a, b, c) => a * b - c },
     ],
@@ -104,8 +104,8 @@ Object.assign(WA.I18N.es.gen, {
       `antes de multiplicar por ${a} tenía ${x * a} : ${a} = <b>${x}</b>.<br>Compruebo: ${x} · ${a} ${plus ? "+" : "−"} ${b} = ${x * a} ${plus ? "+" : "−"} ${b} = ${c} ✓`,
     heur_apret_q: (n, ctx) => ctx ? `En una liga de ${n} equipos, cada equipo juega una sola vez contra cada uno de los demás. ¿Cuántos partidos se juegan en total?`
       : `En una reunión hay ${n} personas y cada una da la mano una sola vez a cada una de las demás. ¿Cuántos apretones de manos hay?`,
-    heur_apret_s: (n, ctx, terms, r) => ctx ? `Empiezo por casos pequeños y busco una regla. El primer equipo juega contra los otros ${n - 1}; el segundo, contra ${n - 2} nuevos (con el primero ya ha jugado); el tercero, contra ${n - 3} nuevos… y el penúltimo, contra 1.<br>Total: ${terms} = <b>${r}</b> partidos.`
-      : `Empiezo por casos pequeños y busco una regla. La primera persona saluda a las otras ${n - 1}; la segunda, a ${n - 2} nuevas (a la primera ya la ha saludado); la tercera, a ${n - 3} nuevas… y la penúltima, a 1.<br>Total: ${terms} = <b>${r}</b> apretones.`,
+    heur_apret_s: (n, ctx, terms, r) => ctx ? `Empiezo por casos pequeños y busco una regla. El primer equipo juega contra los otros ${n - 1}; el segundo, contra ${n - 2} nuevos (con el primero ya ha jugado); el tercero, ${n === 4 ? "que es el penúltimo, solo contra el último" : `contra ${n - 3} nuevos… y el penúltimo, contra 1`}.<br>Total: ${terms} = <b>${r}</b> partidos.`
+      : `Empiezo por casos pequeños y busco una regla. La primera persona saluda a las otras ${n - 1}; la segunda, a ${n - 2} nuevas (a la primera ya la ha saludado); la tercera, ${n === 4 ? "que es la penúltima, solo a la última" : `a ${n - 3} nuevas… y la penúltima, a 1`}.<br>Total: ${terms} = <b>${r}</b> apretones.`,
     heur_animal: ["Un caracol", "Una rana", "Una lagartija"],
     heur_pozo_q: (who, h, up, down) => `${who} está en el fondo de un pozo de ${h} m. Cada día sube ${up} m y cada noche resbala ${down} m. ¿Qué día sale del pozo?`,
     heur_pozo_s: (h, up, down, g, day, sPrev, s) => `Hago una tabla. Cada día y su noche gana ${up} − ${down} = ${g} m, así que cada mañana empieza ${g} m más arriba: día 1 a 0 m, día 2 a ${g} m, día 3 a ${2 * g} m…<br>` +
@@ -137,7 +137,7 @@ Object.assign(WA.I18N.es.gen, {
     critmulti_s: (n, list) => list ? `${n} es divisible entre <b>${list}</b>.` : `${n} no es divisible entre ninguno de ellos.`,
     critcifra_q: (shown, d) => `¿Qué cifras pueden ir en el hueco de <b>${shown}</b> para que el número sea divisible entre <b>${d}</b>? Escríbelas todas.`,
     critcifra_s: (d, sumTxt, s, sums, ok) => { const y = a => a.length > 1 ? a.slice(0, -1).join(", ") + " o " + a[a.length - 1] : String(a[0]);
-      return `Suma de las cifras conocidas: ${sumTxt} = ${s}. Para que la suma sea múltiplo de ${d} (${y(sums)}) hay que añadir ${y(ok)}. Sirven: <b>${ok.join(", ")}</b>.`; },
+      return `Suma de las cifras conocidas: ${sumTxt} = ${s}. Para que la suma sea múltiplo de ${d} (${y(sums)}) hay que añadir ${y(ok)}. ${ok.length === 1 ? "Sirve" : "Sirven"}: <b>${ok.join(", ")}</b>.`; },
     critcifra_s11: (odd, even, holeOdd, so, se, x, A, B) => `Desde la derecha, cifras de lugar impar: ${odd.concat(holeOdd ? ["□"] : []).join(" + ")}; de lugar par: ${even.concat(holeOdd ? [] : ["□"]).join(" + ")}. ` +
       `Sin el hueco suman ${so} y ${se}. La diferencia tiene que ser 0 o múltiplo de 11: con □ = ${x}, las sumas son ${A} y ${B} y la diferencia es ${Math.abs(A - B)}. Sirve: <b>${x}</b>.`,
     critcifra_none: "ninguna",

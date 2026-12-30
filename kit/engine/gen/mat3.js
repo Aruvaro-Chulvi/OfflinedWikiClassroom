@@ -6,7 +6,7 @@ const WA = window.WA;
 const def = WA.def;
 const SVG = WA.SVG, C = SVG.C;
 const { gcd } = WA.MATH;
-const X = "×";
+// el signo de multiplicar de Primaria es WA.H.times (es/en/fr «×», ru «·»)
 // Nombres de personas: S.m3.nombres (14, en el orden de i18n/es/mat3.js). El género va por posición:
 // son chicas las de las posiciones 0, 2, 4, 6, 8, 10 y 12 (Lucía, Sara, Nora, Alba, Irene, Aisha, Mei)
 const FEM_I = new Set([0, 2, 4, 6, 8, 10, 12]);
@@ -201,8 +201,8 @@ def("m3.problemas", (R, S, H) => {
 def("m3.tablas", (R, S) => {
   const T = S.m3.TB, k = R.r(), t = R.int(3, 9), m = R.int(2, 10);
   if (k < 0.3) {   // el hueco
-    if (R.r() < 0.5) return { q: T.hueco_q(`${t} ${X} ☐ = ${t * m}`), kind: "int", ans: m, sol: T.hueco_s(t, m, t * m) };
-    return { q: T.hueco_q(`☐ ${X} ${t} = ${t * m}`), kind: "int", ans: m, sol: T.hueco2_s(t, m, t * m) };
+    if (R.r() < 0.5) return { q: T.hueco_q(`${t} ${WA.H.times} ☐ = ${t * m}`), kind: "int", ans: m, sol: T.hueco_s(t, m, t * m) };
+    return { q: T.hueco_q(`☐ ${WA.H.times} ${t} = ${t * m}`), kind: "int", ans: m, sol: T.hueco2_s(t, m, t * m) };
   }
   if (k < 0.55) {   // grupos iguales: «cuántos grupos × cuántos hay en cada grupo»
     const [cont, obj, per] = R.pick(T.grupos), g = R.int(3, 9);
@@ -236,21 +236,21 @@ function multSteps(S, a, b) {
 def("m3.mult1", (R, S, H) => {
   // la mitad, de dos cifras; la otra mitad, de tres o cuatro (los dos rangos, sin mezclarse)
   const big = R.r() < 0.5, a = big ? R.int(105, 2999) : R.int(12, 99), b = R.int(2, 9);
-  return { q: S.m3.op_q(`${H.n(a)} ${X} ${b}`), kind: "int", ans: a * b, sol: S.m3.mult1_s(multSteps(S, a, b), H.n(a * b)) };
+  return { q: S.m3.op_q(`${H.n(a)} ${WA.H.times} ${b}`), kind: "int", ans: a * b, sol: S.m3.mult1_s(multSteps(S, a, b), H.n(a * b)) };
 });
 def("m3.mult10", (R, S, H) => {
   if (R.r() < 0.4) {   // decenas y centenas redondas: se multiplica sin los ceros y se añaden al final
     const d = R.int(2, 9), z = R.pick([10, 100]), b = R.int(2, 9), nz = z === 10 ? 1 : 2;
-    return { q: S.m3.op_q(`${H.n(d * z)} ${X} ${b}`), kind: "int", ans: d * z * b, sol: S.m3.m10r_s(d, b, d * b, nz, H.n(d * z), H.n(d * b * z)) };
+    return { q: S.m3.op_q(`${H.n(d * z)} ${WA.H.times} ${b}`), kind: "int", ans: d * z * b, sol: S.m3.m10r_s(d, b, d * b, nz, H.n(d * z), H.n(d * b * z)) };
   }
   // en 3.º los números llegan hasta el 99 999: el producto no pasa de cinco cifras
   const f = R.pick([10, 100, 1000]), a = R.int(2, f === 1000 ? 99 : 999), z = String(f).length - 1;
-  return { q: S.m3.op_q(`${H.n(a)} ${X} ${H.n(f)}`), kind: "int", ans: a * f, sol: S.m3.m10_s(z, H.n(a), H.n(a * f)) };
+  return { q: S.m3.op_q(`${H.n(a)} ${WA.H.times} ${H.n(f)}`), kind: "int", ans: a * f, sol: S.m3.m10_s(z, H.n(a), H.n(a * f)) };
 });
 def("m3.mult2", (R, S, H) => {
   // la lección enseña dos cifras por dos cifras; con tres cifras arriba, solo por 11–19 (el resto queda para 4.º)
   const big = R.r() < 0.3, a = big ? R.int(100, 499) : R.int(12, 99), b = big ? R.int(11, 19) : R.int(11, 49);
-  return { q: S.m3.op_q(`${a} ${X} ${b}`), kind: "int", ans: a * b, sol: S.m3.mult2_s(a, Math.floor(b / 10), b % 10, H.n(a * (b % 10)), H.n(a * Math.floor(b / 10) * 10), H.n(a * b)) };
+  return { q: S.m3.op_q(`${a} ${WA.H.times} ${b}`), kind: "int", ans: a * b, sol: S.m3.mult2_s(a, Math.floor(b / 10), b % 10, H.n(a * (b % 10)), H.n(a * Math.floor(b / 10) * 10), H.n(a * b)) };
 });
 def("m3.propmult", (R, S) => {
   // la mitad de las veces se USA la propiedad para calcular (como en la lección), no solo se rellena el hueco
@@ -258,18 +258,18 @@ def("m3.propmult", (R, S) => {
     if (R.r() < 0.5) {   // buscar la pareja que da 10 (o 100)
       const [p, q] = R.pick([[2, 5], [5, 2], [4, 25], [25, 4], [2, 50], [20, 5]]), m = R.int(3, 9), ord = R.int(0, 2);
       const fs = [[p, m, q], [p, q, m], [m, p, q]][ord];
-      return { q: S.m3.facil_q(fs.join(` ${X} `)), kind: "int", ans: p * q * m, sol: S.m3.facil_s(p, q, p * q, m, p * q * m) };
+      return { q: S.m3.facil_q(fs.join(` ${WA.H.times} `)), kind: "int", ans: p * q * m, sol: S.m3.facil_s(p, q, p * q, m, p * q * m) };
     }
     const m = R.int(3, 9), c = R.int(1, 9);   // distributiva: partir el número en 10 + algo
     return { q: S.m3.partir_q(m, 10 + c), kind: "int", ans: m * (10 + c), sol: S.m3.partir_s(m, c, 10 * m, m * c, m * (10 + c)) };
   }
   const a = R.int(2, 12), b = R.int(2, 12), c = R.int(2, 9), k = R.int(0, 4);
-  if (k === 0) return { q: S.m3.hueco_q(`${a} ${X} ${b} = ${b} ${X} ☐`), kind: "int", ans: a, sol: S.m3.pm_s[0] };
-  if (k === 1) return { q: S.m3.hueco_q(`(${a} ${X} ${b}) ${X} ${c} = ${a} ${X} (☐ ${X} ${c})`), kind: "int", ans: b, sol: S.m3.pm_s[1] };
+  if (k === 0) return { q: S.m3.hueco_q(`${a} ${WA.H.times} ${b} = ${b} ${WA.H.times} ☐`), kind: "int", ans: a, sol: S.m3.pm_s[0] };
+  if (k === 1) return { q: S.m3.hueco_q(`(${a} ${WA.H.times} ${b}) ${WA.H.times} ${c} = ${a} ${WA.H.times} (☐ ${WA.H.times} ${c})`), kind: "int", ans: b, sol: S.m3.pm_s[1] };
   // distributiva con el mismo formato que la lección: 7 × 12 = 7 × 10 + 7 × 2 (sin paréntesis)
-  if (k === 2) { const m = R.int(2, 9); return { q: S.m3.hueco_q(`${m} ${X} ${10 + c} = ${m} ${X} 10 + ${m} ${X} ☐`), kind: "int", ans: c, sol: S.m3.pm_dist_s(m, c) }; }
-  if (k === 3) return { q: S.m3.hueco_q(`${a * 7} ${X} ☐ = ${a * 7}`), kind: "int", ans: 1, sol: S.m3.pm_s[3] };
-  return { q: S.m3.hueco_q(`${a * 13} ${X} 0 = ☐`), kind: "int", ans: 0, sol: S.m3.pm_s[4] };
+  if (k === 2) { const m = R.int(2, 9); return { q: S.m3.hueco_q(`${m} ${WA.H.times} ${10 + c} = ${m} ${WA.H.times} 10 + ${m} ${WA.H.times} ☐`), kind: "int", ans: c, sol: S.m3.pm_dist_s(m, c) }; }
+  if (k === 3) return { q: S.m3.hueco_q(`${a * 7} ${WA.H.times} ☐ = ${a * 7}`), kind: "int", ans: 1, sol: S.m3.pm_s[3] };
+  return { q: S.m3.hueco_q(`${a * 13} ${WA.H.times} 0 = ☐`), kind: "int", ans: 0, sol: S.m3.pm_s[4] };
 });
 def("m3.probmult", (R, S, H) => {
   // cada recipiente trae una cantidad creíble (hueveras de 6 o 12, bandejas de 30…)
@@ -285,7 +285,7 @@ def("m3.reparto", (R, S) => {
   // cocientes dentro de la tabla (la división en columna llega dos lecciones después)
   const [obj, fem] = R.pick(S.m3.objs), k = R.int(2, 9), each = R.int(2, 10), N = R.pick(S.m3.nombres);
   if (R.r() < 0.4) return { q: S.m3.agr_q(N, k * each, obj, k, fem), kind: "int", ans: each, sol: S.m3.agr_s(k * each, k, each) };   // agrupar: ¿cuántas bolsas?
-  return { q: S.m3.rep_q(N, k * each, obj, k, fem), kind: "int", ans: each, sol: S.m3.rep_s(k * each, k, each) };
+  return { q: S.m3.rep_q(N, k * each, obj, k, fem), kind: "int", ans: each, sol: S.m3.rep_s(k * each, k, each, obj) };
 });
 def("m3.exacta", (R, S) => {
   // dividendos que caben en la tabla (cociente de una cifra): la división cifra a cifra llega en la lección siguiente
@@ -355,7 +355,7 @@ def("m3.fraccomp", (R, S) => {
 });
 def("m3.fraccant", (R, S) => {
   const d = R.int(2, 10), n = R.int(1, d - 1), N = d * R.int(2, 12), part = N / d;
-  if (R.r() < 0.5) { const c = R.int(0, S.m3.fq_ctx.length - 1); return { q: S.m3.fq_ctx[c](n, d, N), kind: "int", ans: n * part, sol: S.m3.fq_s(N, d, part, n, n * part) }; }   // con historia
+  if (R.r() < 0.5) { const c = R.int(0, S.m3.fq_ctx.length - 1); return { q: S.m3.fq_ctx[c](n, d, N), kind: "int", ans: n * part, sol: S.m3.fq_s(N, d, part, n, n * part, c) }; }   // con historia (c: cuál, por si la solución nombra la cosa)
   return { q: S.m3.fq_q(n, d, N), kind: "int", ans: n * part, sol: S.m3.fq_s(N, d, part, n, n * part) };
 });
 
@@ -363,7 +363,11 @@ def("m3.fraccant", (R, S) => {
 const UL = [["km", 1000], ["m", 1], ["cm", 0.01], ["mm", 0.001]];
 // Medidas en dos unidades (2 kg y 500 g) y comparar medidas en unidades distintas (3 kg o 2800 g):
 // g = unidad grande, p = pequeña, f = cuántas pequeñas tiene una grande, w = «pesa más», «es más largo»…
+// S.m3.un (opcional): las unidades como las escribe el idioma (ru: «kg» → «кг»); S.m3.usp: espacio entre la cifra y la
+// unidad en las opciones (ru: inseparable). Sin ellos, como antes.
+const un3 = (S, u) => (S.m3.un && S.m3.un[u]) || u;
 function medCompuesta(R, S, H, g, p, f) {
+  g = un3(S, g); p = un3(S, p);
   const a = R.int(1, 5), b = f === 100 ? R.int(1, 9) * 5 + R.pick([0, 10, 20, 40]) : R.int(1, 9) * 50 + R.pick([0, 0, 25]);
   if (b >= f) return null;
   if (R.r() < 0.5) return { q: S.m3.mc_q(a, g, b, p), kind: "int", ans: a * f + b, sol: S.m3.mc_s(a, g, b, p, f, H.n(a * f), H.n(a * f + b)) };   // 2 m y 25 cm = ☐ cm
@@ -371,9 +375,10 @@ function medCompuesta(R, S, H, g, p, f) {
   return { q: S.m3.mc2_q(H.n(v), p, g), kind: "fields", fields: [{ label: g, ans: a }, { label: p, ans: b }], sol: S.m3.mc2_s(H.n(v), p, g, f, a, H.n(a * f), b) };   // 2500 g = ☐ kg y ☐ g
 }
 function medComparar(R, S, H, g, p, f, w) {
-  const a = R.int(1, 5), d = R.pick([-1, 1]) * R.int(1, 4) * (f === 100 ? 10 : 100), v = a * f + d, kk = R.r() < 0.5;
-  const opts = kk ? [`${a} ${g}`, `${H.n(v)} ${p}`, S.m3.mc_igual] : [`${H.n(v)} ${p}`, `${a} ${g}`, S.m3.mc_igual];
-  const goodTxt = d < 0 ? `${a} ${g}` : `${H.n(v)} ${p}`;
+  g = un3(S, g); p = un3(S, p);
+  const sp = S.m3.usp || " ", a = R.int(1, 5), d = R.pick([-1, 1]) * R.int(1, 4) * (f === 100 ? 10 : 100), v = a * f + d, kk = R.r() < 0.5;
+  const opts = kk ? [`${a}${sp}${g}`, `${H.n(v)}${sp}${p}`, S.m3.mc_igual] : [`${H.n(v)}${sp}${p}`, `${a}${sp}${g}`, S.m3.mc_igual];
+  const goodTxt = d < 0 ? `${a}${sp}${g}` : `${H.n(v)}${sp}${p}`;
   return { q: S.m3.mc3_q(w, opts[0], opts[1]), kind: "choice", opts, correct: opts.indexOf(goodTxt), shuffle: false, sol: S.m3.mc3_s(a, g, H.n(a * f), p, H.n(v), goodTxt) };
 }
 def("m3.longitud", (R, S, H) => {
@@ -433,6 +438,15 @@ def("m3.dinero", (R, S, H) => {
   if (k === 0) {
     const [x, y] = R.shuffle(S.m3.papeleria).slice(0, 2), a = price(x), b = price(y), s = a + b;
     return { q: S.m3.din_q(x[0], eu(a), y[0], eu(b)), kind: "fields", fields: campos(s), sol: S.m3.din_s(a, b, s, eu(s)) };
+  }
+  if (H.moneyCfg.code === "INR") {   // hi: las vueltas, en rupias enteras (S.m3.juguetes en rupias) y una casilla: 64 → 65 → 70 → 100
+    const [obj, lo, hi] = R.pick(S.m3.juguetes), p = R.int(lo, hi), pago = [10, 20, 50, 100, 200, 500, 1000, 2000].find(x => x > p), J = [];
+    let x = p;
+    for (const m of [5, 10, 100]) if (x % m && x < pago) { const y = Math.min(Math.ceil(x / m) * m, pago); J.push([x, y]); x = y; }
+    if (x < pago) J.push([x, pago]);
+    const m = v => H.money(v);
+    return { q: S.m3.vuelta_q(obj, m(p), pago), kind: "int", ans: pago - p,
+      sol: S.m3.vuelta_s(J.map(([u, v]) => S.m3.vsalto(m(u), m(v), m(v - u))), J.map(([u, v]) => m(v - u)).join(" + "), pago - p, 0, m(pago - p)) };
   }
   const t = R.pick(S.m3.juguetes), a = price(t), pay = [500, 1000, 2000, 5000].find(x => x > a), c = pay - a;
   // las vueltas, como en la lección: contando hacia delante desde el precio, a saltos (hasta los 10 c, el euro y lo que pagas).
@@ -529,7 +543,7 @@ def("m3.perimetro", (R, S) => {
   if (R.r() < 0.5) {
     // ancho menor que el largo (si fueran iguales sería un cuadrado) y dibujo proporcional
     const l = R.int(3, 20), w = R.int(2, l - 1), sc = Math.min(140 / l, 70 / w), rw = l * sc, rh = w * sc;
-    const pic = SVG.svg(200, 110, `<rect x="30" y="20" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="#eaf3ff" stroke="${C.dark}" stroke-width="2"/>` + SVG.txt(30 + rw / 2, 15, `${l} cm`, 13) + SVG.txt(38 + rw, 20 + rh / 2 + 4, `${w} cm`, 13, C.dark, "start"));
+    const pic = SVG.svg(200, 110, `<rect x="30" y="20" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" fill="#eaf3ff" stroke="${C.dark}" stroke-width="2"/>` + SVG.txt(30 + rw / 2, 15, `${l} ${un3(S, "cm")}`, 13) + SVG.txt(38 + rw, 20 + rh / 2 + 4, `${w} ${un3(S, "cm")}`, 13, C.dark, "start"));
     return { q: S.m3.per_rect_q + "<br>" + pic, kind: "int", ans: 2 * (l + w), sol: S.m3.per_s(`${l} + ${w} + ${l} + ${w}`, 2 * (l + w)) };
   }
   // el polígono tiene que poder cerrarse: el lado mayor, menor que la suma de los demás
@@ -855,7 +869,9 @@ def("m3.movimientos", (R, S) => {
 
 // ── Planos e itinerarios ──
 const COLS6 = ["A", "B", "C", "D", "E", "F"];
-const cell = (c, r) => COLS6[c] + (r + 1);   // r = 0 es la fila 1 (abajo)
+// letras de las columnas: S.m3.PL.cols si el idioma las escribe de otro modo (ru: А Б В Г Д Е); se fija al empezar m3.plano
+let COLS = COLS6;
+const cell = (c, r) => COLS[c] + (r + 1);   // r = 0 es la fila 1 (abajo)
 function placeIcon(k, x, y) {   // 0 casa · 1 parque (árbol) · 2 fuente · 3 cole · 4 tienda
   if (k === 0) return `<rect x="${x - 11}" y="${y - 3}" width="22" height="15" fill="#f3e2c0" stroke="${C.dark}"/><path d="M${x - 14},${y - 2} L${x},${y - 14} L${x + 14},${y - 2} Z" fill="${C.red}" stroke="${C.dark}"/><rect x="${x - 3}" y="${y + 4}" width="6" height="8" fill="#8a5a33"/>`;
   if (k === 1) return `<rect x="${x - 2}" y="${y + 2}" width="4" height="11" fill="#8a5a33"/><circle cx="${x}" cy="${y - 4}" r="10" fill="${C.green}" stroke="${C.dark}"/>`;
@@ -868,7 +884,7 @@ function plano(places, names) {   // cuadrícula A–F × 1–5 (la fila 1, abaj
   let b = "";
   for (let c = 0; c <= 6; c++) b += `<line x1="${x0 + c * z}" y1="${y0}" x2="${x0 + c * z}" y2="${y0 + 5 * z}" stroke="#c9d3c0"/>`;
   for (let r = 0; r <= 5; r++) b += `<line x1="${x0}" y1="${y0 + r * z}" x2="${x0 + 6 * z}" y2="${y0 + r * z}" stroke="#c9d3c0"/>`;
-  COLS6.forEach((l, c) => { b += SVG.txt(x0 + c * z + z / 2, y0 + 5 * z + 18, l, 13, C.dark, "middle", "bold"); });
+  COLS.forEach((l, c) => { b += SVG.txt(x0 + c * z + z / 2, y0 + 5 * z + 18, l, 13, C.dark, "middle", "bold"); });
   for (let r = 0; r < 5; r++) b += SVG.txt(x0 - 12, y0 + (4 - r) * z + z / 2 + 5, r + 1, 13, C.dark, "middle", "bold");
   places.forEach(p => { b += placeIcon(p.k, x0 + p.c * z + z / 2, y0 + (4 - p.r) * z + z / 2); });
   const lx = x0 + 6 * z + 14;
@@ -877,15 +893,16 @@ function plano(places, names) {   // cuadrícula A–F × 1–5 (la fila 1, abaj
 }
 def("m3.plano", (R, S) => {
   const T = S.m3.PL, k = R.int(0, 5);
+  COLS = T.cols || COLS6;
   if (k <= 1) {
     const cells = []; for (let c = 0; c < 6; c++) for (let r = 0; r < 5; r++) cells.push([c, r]);
     const ks = R.shuffle([0, 1, 2, 3, 4]).slice(0, 4), pl = R.shuffle(cells).slice(0, 4).map(([c, r], i) => ({ k: ks[i], c, r })), j = R.int(0, 3), p = pl[j];
     if (k === 0) {   // ¿en qué casilla está?
       const cands = [p.r < 6 && p.c < 5 ? cell(p.r, p.c) : null, cell(p.c, p.r < 4 ? p.r + 1 : p.r - 1), cell(p.c < 5 ? p.c + 1 : p.c - 1, p.r), cell(p.c > 0 ? p.c - 1 : p.c + 1, p.r)].filter(Boolean);
       const { opts, correct } = opt3(R, cell(p.c, p.r), cands);
-      return { q: T.donde_q(T.sitios[p.k]) + "<br>" + plano(pl, T.sitios), kind: "choice", opts, correct, sol: T.donde_s(T.sitios[p.k], COLS6[p.c], p.r + 1) };
+      return { q: T.donde_q(T.sitios[p.k]) + "<br>" + plano(pl, T.sitios), kind: "choice", opts, correct, sol: T.donde_s(T.sitios[p.k], COLS[p.c], p.r + 1) };
     }
-    return { q: T.que_q(cell(p.c, p.r)) + "<br>" + plano(pl, T.sitios), kind: "choice", opts: pl.map(x => cap3(T.sitios[x.k])), correct: j, shuffle: false, sol: T.que_s(cell(p.c, p.r), COLS6[p.c], p.r + 1, T.sitios[p.k]) };
+    return { q: T.que_q(cell(p.c, p.r)) + "<br>" + plano(pl, T.sitios), kind: "choice", opts: pl.map(x => cap3(T.sitios[x.k])), correct: j, shuffle: false, sol: T.que_s(cell(p.c, p.r), COLS[p.c], p.r + 1, T.sitios[p.k]) };
   }
   if (k === 2) {   // el robot avanza por la cuadrícula
     for (let t = 0; t < 50; t++) {
@@ -895,7 +912,7 @@ def("m3.plano", (R, S) => {
       const ok = ([x, y]) => x >= 0 && x <= 5 && y >= 0 && y <= 4;
       const { opts, correct } = opt3(R, cell(c2, r2), [short, back, swap].filter(ok).map(([x, y]) => cell(x, y)).filter(s => s !== cell(c, r)));
       if (opts.length < 3) continue;
-      return { q: T.robot_q(cell(c, r), n, T.mov[d], d < 2 ? T.fila(r + 1) : T.columna(COLS6[c])), kind: "choice", opts, correct, sol: T.robot_s(cell(c, r), n, T.mov[d], cell(c2, r2), d < 2) };
+      return { q: T.robot_q(cell(c, r), n, T.mov[d], d < 2 ? T.fila(r + 1) : T.columna(COLS[c])), kind: "choice", opts, correct, sol: T.robot_s(cell(c, r), n, T.mov[d], cell(c2, r2), d < 2) };
     }
     return null;
   }
@@ -944,7 +961,7 @@ def("m3.encuesta", (R, S) => {
   let ns; do ns = cats.map(() => R.int(2, 14)); while (new Set(ns).size < m);
   const pic = "<br>" + tallyTable(cats, ns), j = R.int(0, m - 1);
   const read = i => T.leer(cats[i], Math.floor(ns[i] / 5), ns[i] % 5, ns[i]);
-  if (k === 0) return { q: T.frec_q(topic, cats[j]) + pic, kind: "int", ans: ns[j], sol: read(j) + "." };
+  if (k === 0) return { q: T.frec_q(topic, cats[j]) + pic, kind: "int", ans: ns[j], sol: WA.H.end(read(j)) };
   if (k === 1) { const tot = ns.reduce((a, b) => a + b, 0); return { q: T.total_q(topic) + pic, kind: "int", ans: tot, sol: T.total_s(ns.join(" + "), tot) }; }
   if (k === 2) {
     const more = R.r() < 0.6, i = ns.indexOf(more ? Math.max(...ns) : Math.min(...ns));

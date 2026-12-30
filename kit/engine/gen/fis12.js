@@ -122,13 +122,14 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
   return it;
 }
-const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
+// S.fis12.post (opcional): retoque final del ejercicio entero en un idioma, como S.fis11.post (hi: miles, espacios y it.unit). Sin él, nada cambia.
+const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); const it = fin(fn(R, S, HS(H), L), H); return it && S.fis12 && S.fis12.post ? S.fis12.post(it) : it; });
 const sig = (x, n = 3) => { const r = x === 0 ? 0 : +tp(x, n); return apunta(x, r, x, n, true); };   // n cifras significativas
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const sci = (m, e) => `${String(m).replace(".", WA.H.ds)}${WA.H.sx()}10<sup>${e < 0 ? "−" + -e : e}</sup>`;
@@ -401,7 +402,8 @@ def("fis12.transformador", (R, S, H) => {
     return num(X.inst_q(N, H.dec(Sm), H.dec(Bb), tm), r, X.inst_s(H.dec(rd(e0, 1)), tm, H.dec(rd(ph, 3)), H.dec(rd(Math.sin(ph), 3)), H.dec(r)), Math.max(0.2, Math.abs(r) * 0.01));
   }
   if (k === 5) { const r = rd(e0 / Math.SQRT2, 1); return num(X.ef_q(N, H.dec(Sm), H.dec(Bb)), r, X.ef_s(N, H.dec(Bb), H.dec(Sm), H.dec(rd(e0, 1)), H.dec(r)), Math.max(0.2, r * 0.01)); }   // valor eficaz
-  const P = R.pick([5, 10, 20, 50]), V = R.pick(X.lin_v), Rl = R.pick([2, 5, 10]), I = P * 1e3 / V, pp = I * I * Rl / 1000, pc = pp / (P * 10);   // pérdidas en la línea
+  const P0 = R.pick([5, 10, 20, 50]), V = R.pick(X.lin_v), Rl = R.pick([2, 5, 10]);
+  const P = Math.min(P0, (X.lin_pmax || {})[V] || P0), I = P * 1e3 / V, pp = I * I * Rl / 1000, pc = pp / (P * 10);   // pérdidas en la línea
   return multi(X.lin_q(P, V, Rl), [fn(X.fi, rd(I, 1), 0.01, 0.1), fn(X.fp, rd(pp, 2), 0.02, 0.01)], X.lin_s(P, V, H.dec(rd(I, 1)), Rl, H.dec(rd(pp, 2)), H.dec(rd(pc, 3))));
 });
 
@@ -481,23 +483,26 @@ def("fis12.snell", (R, S, H) => {
   const e = R.pick([1, 2, 3, 5]), i = R.pick([30, 45, 60]), nl = R.pick([1.5, 1.6]), rr = Math.asin(Math.sin(rad(i)) / nl), d = rd(e * Math.sin(rad(i) - rr) / Math.cos(rr), 2);   // lámina
   return num(X.lam2_q(e, i, H.dec(nl)), d, X.lam2_s(i, H.dec(nl), H.dec(rd(deg(rr), 1)), e, H.dec(rd(i - deg(rr), 1)), H.dec(d)), Math.max(0.01, d * 0.02));
 });
+// Convenio de signos: DIN (s, s', f', A con signo) o, si el idioma lleva S.fis12.real_positivo (ru), «lo real es positivo»:
+// 1/F = 1/d + 1/f con d = −s; f = s' en las lentes y f = −s', F = −f en los espejos; aumento sin signo.
+// Con S.fis12.aumento_con_signo además (it: 1/p + 1/q = 1/f, G = −q/p), el aumento conserva el signo: G < 0, imagen invertida.
 def("fis12.espejo", (R, S, H) => {
-  const T = S.fis12, conc = R.r() < 0.6, f = conc ? -R.pick([10, 15, 20]) : R.pick([10, 20, 50]);
+  const T = S.fis12, RP = !!T.real_positivo, SA = RP && !T.aumento_con_signo, m = RP ? -1 : 1, conc = R.r() < 0.6, f = conc ? -R.pick([10, 15, 20]) : R.pick([10, 20, 50]);
   const s = -R.pick(conc ? [5, 30, 40, 45, 60] : [10, 20, 30, 50]);
-  if (s === f) return num(T.es_q[0](T.es_t[0], "−10", "−30", 30), -15, T.es_s[0]("−10", "−30", "−15", true));
-  const spx = 1 / (1 / f - 1 / s), sp = rd(spx, 2), A = rd(-spx / s, 3), tipo = T.es_t[conc ? 0 : 1];   // A con s' sin redondear
-  if (R.r() < 0.6) return num(T.es_q[0](tipo, dc(f), dc(s), -s), sp, T.es_s[0](dc(f), dc(s), H.dec(sp), sp < 0), Math.max(0.1, Math.abs(sp) * 0.01));
-  return num(T.es_q[1](tipo, dc(f), dc(s), -s), A, T.es_s[1](dc(f), dc(s), H.dec(sp), H.dec(A), sp < 0, A < 0, Math.sign(Math.abs(A) - 1)), 0.02);
+  if (s === f) return num(T.es_q[0](T.es_t[0], RP ? "10" : "−10", RP ? "30" : "−30", 30), -15 * m, T.es_s[0](RP ? "10" : "−10", RP ? "30" : "−30", RP ? "15" : "−15", true));
+  const spx = 1 / (1 / f - 1 / s), sp = rd(m * spx, 2), Ax = -spx / s, A = rd(SA ? Math.abs(Ax) : Ax, 3), tipo = T.es_t[conc ? 0 : 1];   // A con s' sin redondear
+  if (R.r() < 0.6) return num(T.es_q[0](tipo, dc(m * f), dc(m * s), -s), sp, T.es_s[0](dc(m * f), dc(m * s), H.dec(sp), spx < 0), Math.max(0.1, Math.abs(sp) * 0.01));
+  return num(T.es_q[1](tipo, dc(m * f), dc(m * s), -s), A, T.es_s[1](dc(m * f), dc(m * s), H.dec(sp), H.dec(A), spx < 0, Ax < 0, Math.sign(Math.abs(A) - 1)), 0.02);
 });
 def("fis12.lente", (R, S, H) => {
-  const T = S.fis12, k = R.int(0, 2);
+  const T = S.fis12, RP = !!T.real_positivo, SA = RP && !T.aumento_con_signo, k = R.int(0, 2);
   if (k === 2) { const f = R.pick([-50, -25, 10, 20, 25, 50, 100]), r = rd(100 / f, 2); return num(T.le_q[2](dc(f)), r, T.le_s[2](dc(f), dc(f / 100), H.dec(r)), 0.02); }
-  const f = R.pick([10, 20, -10, -20]), s = -R.pick([4, 5, 15, 30, 40, 60].filter(x => x !== f)), spx = 1 / (1 / f + 1 / s), sp = rd(spx, 2), A = rd(spx / s, 3);   // A con s' sin redondear
-  if (k === 0) return num(T.le_q[0](dc(f), dc(s), -s), sp, T.le_s[0](dc(f), dc(s), H.dec(sp), sp > 0), Math.max(0.1, Math.abs(sp) * 0.01));
-  return num(T.le_q[1](dc(f), dc(s), -s), A, T.le_s[1](dc(f), dc(s), H.dec(sp), H.dec(A), sp > 0, A < 0, Math.sign(Math.abs(A) - 1)), 0.02);
+  const f = R.pick([10, 20, -10, -20]), s = -R.pick([4, 5, 15, 30, 40, 60].filter(x => x !== f)), spx = 1 / (1 / f + 1 / s), sp = rd(spx, 2), Ax = spx / s, A = rd(SA ? Math.abs(Ax) : Ax, 3), so = dc(RP ? -s : s);   // A con s' sin redondear
+  if (k === 0) return num(T.le_q[0](dc(f), so, -s), sp, T.le_s[0](dc(f), so, H.dec(sp), sp > 0), Math.max(0.1, Math.abs(sp) * 0.01));
+  return num(T.le_q[1](dc(f), so, -s), A, T.le_s[1](dc(f), so, H.dec(sp), H.dec(A), sp > 0, Ax < 0, Math.sign(Math.abs(A) - 1)), 0.02);
 });
 def("fis12.doslentes", (R, S, H) => {   // dos lentes separadas: la imagen de la primera hace de objeto para la segunda
-  const T = S.fis12.DL;
+  const T = S.fis12.DL, RP = !!S.fis12.real_positivo, SA = RP && !S.fis12.aumento_con_signo;
   let f1, f2, s1, D, sp1, s2, sp2;
   for (let n = 0; n < 50; n++) {
     f1 = R.pick([10, 15, 20]); f2 = R.pick([10, 15, 20, -10, -20]); s1 = -R.pick([30, 40, 60]);
@@ -505,10 +510,10 @@ def("fis12.doslentes", (R, S, H) => {   // dos lentes separadas: la imagen de la
     if (Math.abs(1 / f2 + 1 / s2) > 0.004) break;
   }
   sp2 = 1 / (1 / f2 + 1 / s2);
-  const A1 = sp1 / s1, A2 = sp2 / s2, A = rd(A1 * A2, 3), a1 = rd(sp1, 1), a2 = rd(sp2, 1);
+  const A1 = SA ? Math.abs(sp1 / s1) : sp1 / s1, A2 = SA ? Math.abs(sp2 / s2) : sp2 / s2, A = rd(A1 * A2, 3), a1 = rd(sp1, 1), a2 = rd(sp2, 1);
   return multi(T.q(-s1, f1, D, dc(f2)), [fn(T.f1, a1, 0.01, 0.15), fn(T.f2, a2, 0.02, 0.2), fn(T.fa, A, 0.03, 0.02)],
-    T.s(dc(f1), dc(s1), dc(a1), dc(rd(A1, 3)), D, dc(rd(s2, 1)), dc(f2), dc(a2), dc(rd(A2, 3)), dc(A),
-      [eq(sp1, a1), eq(A1, rd(A1, 3)), eq(s2, rd(s2, 1)), eq(sp2, a2), eq(A2, rd(A2, 3)), eq(A1 * A2, A)]));
+    T.s(dc(f1), dc(RP ? -s1 : s1), dc(a1), dc(rd(A1, 3)), D, dc(rd(RP ? -s2 : s2, 1)), dc(f2), dc(a2), dc(rd(A2, 3)), dc(A),
+      [eq(sp1, a1), eq(A1, rd(A1, 3)), eq(s2, rd(s2, 1)), eq(sp2, a2), eq(A2, rd(A2, 3)), eq(A1 * A2, A)], sp1 * sp2 / (s1 * s2) < 0, sp2 > 0));
 });
 
 /* ── U7 · Moderna ── */

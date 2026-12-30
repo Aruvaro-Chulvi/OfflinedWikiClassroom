@@ -44,9 +44,9 @@ def("m11.tr.signo", (R, S, H) => {
 def("m11.tr.radianes", (R, S, H) => {
   if (R.r() < 0.3) {   // ángulos no notables: 1 rad ≈ 57,3°
     if (R.r() < 0.5) { const r = R.pick([0.5, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5]), d2 = Math.round(r * 18000 / Math.PI) / 100;
-      return { q: S.m11.tr_deg_q(H.dec(r)) + S.m11.tr_round, kind: "num", ans: d2, tol: 0.011, sol: S.m11.tr_deg_s2(H.dec(r), H.dec(d2, 2)) }; }
+      return { q: S.m11.tr_deg_q(H.dec(r)) + S.m11.tr_round, kind: "num", ans: d2, tol: 0.011, sol: S.m11.tr_deg_s2(H.dec(r), H.ap(r * 180 / Math.PI, 2)) }; }
     const g = R.pick([10, 20, 40, 50, 70, 80, 100, 110, 130, 140, 160, 200, 250]), r2 = Math.round(g * Math.PI / 180 * 100) / 100;
-    return { q: S.m11.tr_rad_q2(g), kind: "num", ans: r2, tol: 0.011, sol: S.m11.tr_rad_s2(g, H.dec(r2, 2)) };
+    return { q: S.m11.tr_rad_q2(g), kind: "num", ans: r2, tol: 0.011, sol: S.m11.tr_rad_s2(g, H.ap(g * Math.PI / 180, 2)) };
   }
   const d = R.pick([30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360, 720]);
   const [n, den] = F.make(d, 180), txt = `${n === 1 ? "" : n}π${den === 1 ? "" : "/" + den}`;
@@ -215,55 +215,58 @@ def("m11.tr.seno", (R, S, H) => {
     else if (t === "two") { const lo = Math.floor(hgt) + 1; if (lo >= b) return null; a = R.int(lo, b - 1); if (Math.abs(a - hgt) < 0.3) return null; }
     else { if (hgt < 3) return null; a = R.int(2, Math.ceil(hgt) - 1); if (hgt - a < 0.3) return null; }
     const sB = b * Math.sin(A * RAD) / a, data = S.m11.tr_d3(`a = ${a}`, `b = ${b}`, `A = ${A}°`);
-    const eq = `sen B = b · sen A / a = ${b} · sen ${A}° / ${a} ≈ ${H.dec(sB, 4)}`;
+    const eq = `sen B = b · sen A / a = ${b} · sen ${A}° / ${a} ${H.eq(sB, 4)} ${H.ap(sB, 4)}`;
     if (sB > 1) return { q: T.q(data), kind: "choice", opts: T.opts, correct: 0, shuffle: false, sol: T.none(eq) };
-    const B1 = rd(Math.asin(sB) / RAD, 2), B2 = rd(180 - Math.asin(sB) / RAD, 2), two = A + B2 < 180;
+    const b0 = Math.asin(sB) / RAD, B1 = rd(b0, 2), B2 = rd(180 - b0, 2), two = A + B2 < 180;
     if (t === "angle") return { q: S.m11.tr_tri_q(data, S.m11.tr_ask.B), kind: "num", ans: B1, tol: 0.02,
-      sol: T.ang(eq, H.dec(B1), H.dec(B2), A, H.dec(rd(A + B2, 2))) };
+      sol: T.ang(eq, H.ap(b0, 2), H.ap(180 - b0, 2), A, H.ap(A + 180 - b0, 2)) };
     return { q: T.q(data), kind: "choice", opts: T.opts, correct: two ? 2 : 1, shuffle: false,
-      sol: T.sol(eq, H.dec(B1), H.dec(B2), A, H.dec(rd(A + B1, 2)), H.dec(rd(A + B2, 2)), two) };
+      sol: T.sol(eq, H.ap(b0, 2), H.ap(180 - b0, 2), A, H.ap(A + b0, 2), H.ap(A + 180 - b0, 2), two) };
   }
   const A = R.int(25, 80), B = R.int(25, 100), C = 180 - A - B;
   if (C < 15) return null;
-  const a = R.int(4, 20), b = rd(a * Math.sin(B * RAD) / Math.sin(A * RAD), 2);
+  const a = R.int(4, 20), b0 = a * Math.sin(B * RAD) / Math.sin(A * RAD), b = rd(b0, 2);
   return { q: S.m11.tr_tri_q(S.m11.tr_d3(`a = ${a}`, `A = ${A}°`, `B = ${B}°`), S.m11.tr_ask.b), kind: "num", ans: b, tol: 0.02,
-    sol: S.m11.tr_seno_s(`b = a · sen B / sen A = ${a} · sen ${B}° / sen ${A}°`, H.dec(b)) };
+    sol: S.m11.tr_seno_s(`b = a · sen B / sen A = ${a} · sen ${B}° / sen ${A}°`, H.ap(b0, 2), H.eq(b0, 2)) };
 });
 def("m11.tr.coseno", (R, S, H) => {
   const a = R.int(4, 20), b = R.int(4, 20), C = R.int(20, 140);
   if (R.r() < 0.6) {
-    const c2 = a * a + b * b - 2 * a * b * Math.cos(C * RAD), c = rd(Math.sqrt(c2), 2), pr = rd(2 * a * b * Math.cos(C * RAD), 2);
+    const c2 = a * a + b * b - 2 * a * b * Math.cos(C * RAD), c = rd(Math.sqrt(c2), 2), p0 = 2 * a * b * Math.cos(C * RAD), e2 = H.eq(p0, 2);
     return { q: S.m11.tr_tri_q(S.m11.tr_d3(`a = ${a}`, `b = ${b}`, `C = ${C}°`), S.m11.tr_ask.c), kind: "num", ans: c, tol: 0.02,
-      sol: S.m11.tr_cos_s(`c² = a² + b² − 2ab · cos C = ${a}² + ${b}² − 2 · ${a} · ${b} · cos ${C}° = ${a * a + b * b} − ${2 * a * b} · cos ${C}° ≈ ${a * a + b * b} ${pr < 0 ? "+" : "−"} ${H.dec(Math.abs(pr))} = ${H.dec(rd(a * a + b * b - pr, 2))}${S.m11.tr_cos_c(H.dec(rd(a * a + b * b - pr, 2)))}`, H.dec(c)) };
+      sol: S.m11.tr_cos_s(`c² = a² + b² − 2ab · cos C = ${a}² + ${b}² − 2 · ${a} · ${b} · cos ${C}° = ${a * a + b * b} − ${2 * a * b} · cos ${C}° ${e2} ${a * a + b * b} ${rd(p0, 2) < 0 ? "+" : "−"} ${H.ap(Math.abs(p0), 2)} = ${H.ap(c2, 2)}${S.m11.tr_cos_c(H.ap(c2, 2), e2)}`, H.ap(Math.sqrt(c2), 2), e2 === "=" ? H.eq(Math.sqrt(c2), 2) : "≈") };
   }
-  const c = R.int(Math.abs(a - b) + 1, a + b - 1), ang = rd(Math.acos((a * a + b * b - c * c) / (2 * a * b)) / RAD, 2);
+  const c = R.int(Math.abs(a - b) + 1, a + b - 1), cC = (a * a + b * b - c * c) / (2 * a * b), a0 = Math.acos(cC) / RAD, ang = rd(a0, 2);
   return { q: S.m11.tr_tri_q(S.m11.tr_d3(`a = ${a}`, `b = ${b}`, `c = ${c}`), S.m11.tr_ask.C), kind: "num", ans: ang, tol: 0.02,
-    sol: S.m11.tr_cos_s(`cos C = (a² + b² − c²)/(2ab) = (${a * a} + ${b * b} − ${c * c})/${2 * a * b} ≈ ${H.dec((a * a + b * b - c * c) / (2 * a * b), 4)} → C = arccos(${H.dec((a * a + b * b - c * c) / (2 * a * b), 4)})`, H.dec(ang) + "°") };
+    sol: S.m11.tr_cos_s(`cos C = (a² + b² − c²)/(2ab) = (${a * a} + ${b * b} − ${c * c})/${2 * a * b} ${H.eq(cC, 4)} ${H.ap(cC, 4)} → C ${H.eq(cC, 4)} arccos(${H.ap(cC, 4)})`, H.ap(a0, 2) + "°", H.eq(a0, 2)) };
 });
 def("m11.tr.area", (R, S, H) => {
   const a = R.int(3, 20), b = R.int(3, 20), C = R.int(15, 165), A = rd(0.5 * a * b * Math.sin(C * RAD), 2);
   return { q: S.m11.tr_tri_q(S.m11.tr_area_d(a, b, C), S.m11.tr_area_w), kind: "num", ans: A, tol: 0.02,
     // Con C obtuso, el paso de la lección de 4.º: el seno del exterior, sen C = sen(180° − C)
-    sol: (C > 90 ? S.m11.tr_area_obt(C, 180 - C) : "") + S.m11.tr_area_s(`½ · ${a} · ${b} · sen ${C > 90 ? 180 - C : C}°`, H.dec(A)) };
+    sol: (C > 90 ? S.m11.tr_area_obt(C, 180 - C) : "") + S.m11.tr_area_s(`½ · ${a} · ${b} · sen ${C > 90 ? 180 - C : C}°`, H.ap(0.5 * a * b * Math.sin(C * RAD), 2), H.eq(0.5 * a * b * Math.sin(C * RAD), 2)) };
 });
 def("m11.tr.problema", (R, S, H) => {
   const k = R.pick([0, 1, 2, 3, 3, 4, 4]), P = S.m11.tr_prob[k];
   if (k <= 2) {   // torre (10–60 m, 25°–70°), escalera (3–12 m, 50°–80°), cometa (20–100 m, 25°–70°)
     const d = [R.int(10, 60), R.int(3, 12), R.int(20, 100)][k], a = k === 1 ? R.int(50, 80) : R.int(25, 70);
-    const r = rd(k === 0 ? d * Math.tan(a * RAD) : d * Math.sin(a * RAD), 2);
-    return { q: P.q(d, a), kind: "num", ans: r, tol: 0.02, sol: P.s(d, a, H.dec(r)) };
+    const r0 = k === 0 ? d * Math.tan(a * RAD) : d * Math.sin(a * RAD), r = rd(r0, 2);
+    return { q: P.q(d, a), kind: "num", ans: r, tol: 0.02, sol: P.s(d, a, H.ap(r0, 2), H.eq(r0, 2)) };
   }
   if (k === 3) {   // doble observación: desde lejos α, nos acercamos d y vemos β
     const al = R.int(20, 45), be = al + R.int(10, 30), d = R.pick([10, 15, 20, 25, 30, 40, 50]);
-    const ta = Math.tan(al * RAD), tb = Math.tan(be * RAD), x = d * ta / (tb - ta), h = rd(x * tb, 2);
+    const ta = Math.tan(al * RAD), tb = Math.tan(be * RAD), h0 = d * ta / (tb - ta) * tb, h = rd(h0, 2);
+    let n = 4, x, a4, b4; const r = (v, k) => Math.round(v * 10 ** k) / 10 ** k;   // con los valores escritos (4 decimales o más, los que pida el resultado)
+    do { a4 = r(ta, n); b4 = r(tb, n); x = d * a4 / (b4 - a4); n++; } while (n < 9 && Math.abs(rd(r(x, n - 3) * b4, 2) - h) > 1e-9);
+    n--;
     return { q: P.q(d, al, be), kind: "num", ans: h, tol: 0.05,
-      sol: P.s(d, al, be, H.dec(ta, 4), H.dec(tb, 4), H.dec(rd(x, 2)), H.dec(h)) };
+      sol: P.s(d, al, be, H.ap(ta, n), H.ap(tb, n), H.ap(x, n - 2), H.ap(h0, 2)) };
   }
   // dos observadores A y B separados d ven un barco C con ángulos α y β: distancia AC (teorema del seno)
   const al = R.int(40, 80), be = R.int(40, 80), d = R.pick([100, 120, 150, 200, 250, 300]), C = 180 - al - be;
   if (C < 20) return null;
-  const AC = rd(d * Math.sin(be * RAD) / Math.sin(C * RAD), 2);
-  return { q: P.q(d, al, be), kind: "num", ans: AC, tol: 0.05, sol: P.s(d, al, be, C, H.dec(AC)) };
+  const AC0 = d * Math.sin(be * RAD) / Math.sin(C * RAD), AC = rd(AC0, 2);
+  return { q: P.q(d, al, be), kind: "num", ans: AC, tol: 0.05, sol: P.s(d, al, be, C, H.ap(AC0, 2), H.eq(AC0, 2)) };
 });
 // Funciones trigonométricas: periodo de sen(kx), cos(kx) y tg(kx), y recorrido de a · sen x + b
 def("m11.tr.funcion", (R, S, H) => {

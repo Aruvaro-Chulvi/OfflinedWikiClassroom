@@ -72,7 +72,7 @@ function fin(it, H) {
   if (!it || typeof it !== "object") return it;
   const subs = [];
   const ajusta = (o, todo) => {   // la respuesta: cifras significativas y, si hace falta, más cifras para la tolerancia
-    if (o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
+    if (it._ph || o.kind !== "num" || typeof o.ans !== "number" || !isFinite(o.ans)) return;
     const a = AP.get(o.ans);
     const tol = (o.tol || 0) + 1e-12, val = (b, n, e) => +tp(b, e ? n : cifP(b, n));   // el valor que escribe conCifras
     if (a && !a.n && !grande(a)) return;
@@ -122,13 +122,14 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
+  delete it._ph;
   return it;
 }
-const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
+const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); const it = fin(fn(R, S, HS(H), L), H); return it && S.quim12 && S.quim12.post ? S.quim12.post(it) : it; });
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const sci = (m, e) => `${String(m).replace(".", WA.H.ds)}${WA.H.sx()}10<sup>${e < 0 ? "−" + -e : e}</sup>`;
 const log10 = Math.log10;
@@ -142,6 +143,11 @@ const ms = s => String(s).replace(/-/g, "−");
 // números «normales» en decimal y los muy grandes o pequeños en notación científica
 const nx = (H, x, k = 3) => (Math.abs(x) >= 0.01 && Math.abs(x) < 1e4) ? H.dec(cs(x, k)) : sx(x, k);
 const f2 = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(2).replace(".", WA.H.ds);
+const fL = (p, x) => Math.abs(10 ** -p / x - 1) < 1e-9 ? f2(p) : marca(f2(p));   // p = −log x: «=» solo si es exacto (0,01 → 2,00)
+// un pH de respuesta: se enseña siempre con dos decimales, como en las lecciones (10,98, no 11,0)
+const conPH = it => { it._ph = true; it.ansHtml = f2(it.ans); it.sol = it.sol.split("14 − " + MK).join("14 − "); return it; };   // pH = 14 − 2,72: el «≈» ya está en el pOH
+// un valor redondeado conserva sus k cifras: 3,030·10⁻⁴ entre valores de cuatro cifras
+const ceros = (s, k) => String(s).includes(MK) ? String(s).replace(/(\d+)(?:([.,])(\d+))?/, (t, a, c, b = "") => { const f = k - (a + b).replace(/^0+/, "").length; return f > 0 ? a + (c || WA.H.ds) + b + "0".repeat(f) : t; }) : s;
 
 def("quim12.bandas", (R, S) => B.mixed(S.quim12.bandas, R));
 // 60 % qué fuerza tiene; 40 % cuál hierve antes (la pregunta de examen), con el paso que decide
@@ -280,7 +286,7 @@ def("quim12.hess", (R, S, H) => {
 def("quim12.gibbs", (R, S, H) => {
   const T = S.quim12, k = R.int(0, 2);
   if (k === 0) { const dh = R.pick([-92, -200, 178, 50]), ds = R.pick([-199, -100, 161, 120]), Tk = R.pick([298, 500, 1000]), tds = rd(Tk * ds / 1000, 2), r = rd(dh - tds, 1);
-    return num(T.gi_q[0](H.dec(dh), H.dec(ds), Tk), r, T.gi_s[0](H.dec(ds), H.dec(ds / 1000), H.dec(dh), Tk, H.dec(tds), r, H.dec(r)), 0.1); }
+    return num(T.gi_q[0](H.dec(dh), H.dec(ds), Tk), r, T.gi_s[0](H.dec(ds), H.dec(ds / 1000), H.dec(dh), Tk, H.dec(tds), r, H.dec(tds).includes(MK) ? marca(H.dec(r)) : H.dec(r)), 0.1); }
   if (k === 1) { const [dh, ds] = R.pick([[178, 161], [-92, -199], [44, 118], [131, 134], [-176, -284]]), r = rd(dh * 1000 / ds, 0); return num(T.gi_q[1](H.dec(dh), H.dec(ds)), r, T.gi_s[1](H.n(dh * 1000), H.dec(ds), H.n(r), dh < 0), Math.max(2, r * 0.01)); }
   const c = R.int(0, 3), [hs, ss] = [["<", ">"], [">", "<"], ["<", "<"], [">", ">"]][c]; return { q: T.gi_q[2](hs, ss), kind: "choice", opts: T.gi_o, correct: c, shuffle: false, sol: T.gi_s[2](c, T.gi_o) };
 });
@@ -299,7 +305,7 @@ def("quim12.orden", (R, S, H) => {
     // 25 %: el problema completo de examen, con órdenes, k y sus unidades (k con el experimento 1)
     if (u < 0.25) { const g = m + n, un = T.or_u[g];
       return { q: T.or_q3(tab), kind: "fields", fields: [{ label: T.or_f[0], ans: m }, { label: T.or_f[1], ans: n }, { label: T.or_f[2], kind: "num", ans: k, tol: k * 0.02 }],
-        sol: T.or_s(T.or_x[fa], "A", 2, v1, v2, fa ** m, m, "m") + ". " + T.or_s(T.or_x[fa], "B", 3, v1, v3, fa ** n, n, "n") + ". " + T.or_s3(m, n, g, v1, H.dec(k), un) }; }
+        sol: H.join([T.or_s(T.or_x[fa], "A", 2, v1, v2, fa ** m, m, "m"), T.or_s(T.or_x[fa], "B", 3, v1, v3, fa ** n, n, "n"), T.or_s3(m, n, g, v1, H.dec(k), un)]) }; }
     const which = R.r() < 0.5 ? "A" : "B", r = which === "A" ? m : n, e2 = which === "A" ? 2 : 3, f = fa ** r;
     return { q: T.or_q(tab, which), kind: "int", ans: r, sol: T.or_s(T.or_x[fa], which, e2, v1, which === "A" ? v2 : v3, f, r, which === "A" ? "m" : "n", fa) }; }
   const k = R.pick([0.5, 2, 5]), m = R.int(1, 2), n = R.int(0, 1), A = R.pick([0.1, 0.2, 0.3]), Bc = R.pick([0.1, 0.5]), r = rd(k * A ** m * Bc ** n, 5);
@@ -307,7 +313,7 @@ def("quim12.orden", (R, S, H) => {
 });
 def("quim12.arrhenius", (R, S, H) => {
   const T = S.quim12, ea = R.pick([30, 50, 75, 100]), t1 = R.pick([298, 300, 310]), t2 = t1 + R.pick([10, 20, 30]), dT = 1 / t1 - 1 / t2, l = ea * 1000 / 8.314 * dT, r = cs(Math.exp(l), 3);
-  return num(T.ar_q(ea, t1, t2), r, T.ar_s(t1, t2, sx(dT, 4), H.n(ea * 1000), H.dec(rd(l, 3)), H.dec(r)), Math.max(0.03, r * 0.02));
+  return num(T.ar_q(ea, t1, t2), r, T.ar_s(t1, t2, ceros(sx(dT, 4), 4), H.n(ea * 1000), H.dec(rd(l, 3)), H.dec(r)), Math.max(0.03, r * 0.02));
 });
 
 /* ── U5 · Equilibrio ── */
@@ -358,13 +364,13 @@ def("quim12.ph", (R, S, H) => {
     // el Ca(OH)₂ es poco soluble (saturado ≈ 0,02 M): nunca 0,1 M
     const c = f.startsWith("Ca") ? R.pick([0.01, 0.005, 0.002, 0.001]) : R.pick([0.1, 0.01, 0.005, 0.002, 0.001]), x = c * z, p = rd(-log10(x), 2);
     const r = kind === "a" ? p : rd(14 - p, 2);
-    return num(T.ph_q[0](f, H.dec(c)), r, T.ph_s[0](kind, f, z, H.dec(c), H.dec(x), f2(p), f2(r)), 0.02); }
+    return conPH(num(T.ph_q[0](f, H.dec(c)), r, T.ph_s[0](kind, f, z, H.dec(c), H.dec(x), fL(p, x), kind === "a" ? fL(r, x) : f2(r)), 0.02)); }
   // en milimoles, como la lección: mL · mol/L = mmol
   const va = R.pick([50, 100]), ca = R.pick([0.1, 0.2]), vb = R.pick([50, 100]), cb = R.pick([0.05, 0.1, 0.3]), na = rd(va * ca, 2), nb = rd(vb * cb, 2), V = va + vb;
   const q = T.ph_q[1](va, H.dec(ca), vb, H.dec(cb)), base = [va, H.dec(ca), H.dec(na), vb, H.dec(cb), H.dec(nb)];
-  if (Math.abs(na - nb) < 1e-9) return num(q, 7, T.ph_s[1](...base, 0, "", V, "", "", f2(7)), 0.02);
+  if (Math.abs(na - nb) < 1e-9) return conPH(num(q, 7, T.ph_s[1](...base, 0, "", V, "", "", f2(7)), 0.02));
   const d = rd(Math.abs(na - nb), 2), conc = d / V, p = rd(-log10(conc), 2), r = na > nb ? p : rd(14 - p, 2);
-  return num(q, r, T.ph_s[1](...base, H.dec(d), na > nb ? "H₃O⁺" : "OH⁻", V, conc >= 0.01 ? H.dec(cs(conc, 3)) : sx(conc, 3), f2(p), f2(r)), 0.02);
+  return conPH(num(q, r, T.ph_s[1](...base, H.dec(d), na > nb ? "H₃O⁺" : "OH⁻", V, conc >= 0.01 ? H.dec(cs(conc, 3)) : sx(conc, 3), fL(p, conc), na > nb ? fL(r, conc) : f2(r)), 0.02));
 });
 def("quim12.debil", (R, S, H) => {
   const T = S.quim12, k = R.int(0, 3);
@@ -372,14 +378,14 @@ def("quim12.debil", (R, S, H) => {
   if (k === 3) { let c, ph, x, ka;
     do { c = R.pick([0.01, 0.05, 0.1, 0.2]); ph = R.pick([2.5, 2.8, 3, 3.2, 3.5, 4]); x = 10 ** -ph; ka = x * x / (c - x); } while (x / c > 0.2 || ka < 1e-8 || (c === 0.05 && ph === 3));
     const t = -Math.floor(log10(ka)), r = rd(ka * 10 ** t, 2);
-    return Object.assign(num(T.db_q[3](H.raw.dec(c), f2(ph), t), r, T.db_s[3](f2(ph), sx(x, 3), H.raw.dec(c), H.dec(cs(c - x, 3)), sx(ka, 3), H.dec(r), t, H.dec(cs(x / c * 100, 2))), Math.max(0.02, r * 0.02)), { hint: T.kc_h(t) }); }
+    return Object.assign(num(T.db_q[3](H.raw.dec(c), f2(ph), t), r, T.db_s[3](f2(ph), ceros(sx(x, 3), 3), H.raw.dec(c), ceros(H.dec(cs(c - x, 3)), 3), ceros(sx(ka, 3), 3), H.dec(r), t, ceros(H.dec(cs(x / c * 100, 2)), 2)), Math.max(0.02, r * 0.02)), { hint: T.kc_h(t) }); }
   // Ka de la tabla de la lección; la solución sigue el método de la lección: aproximación y comprobación del 5 %
   if (k === 0) { const [f, m, e] = R.pick([[T.db_f[0], 1.8, -5], [T.db_f[1], 6.8, -4], [T.db_f[2], 3, -8], [T.db_f[3], 6.3, -5]]), ka = m * 10 ** e, c = R.pick([0.1, 0.05, 0.2]);
     const xa = Math.sqrt(ka * c), pc = xa / c * 100, ok = pc < 5, x = ok ? xa : (-ka + Math.sqrt(ka * ka + 4 * ka * c)) / 2, r = rd(-log10(x), 2);
-    return num(T.db_q[0](f, sci(m, e), H.raw.dec(c)), r, T.db_s[0](sci(m, e), H.raw.dec(c), sx(xa, 2), H.dec(cs(pc, 2)), ok, sx(x, 2), f2(r)), 0.03); }
+    return conPH(num(T.db_q[0](f, sci(m, e), H.raw.dec(c)), r, T.db_s[0](sci(m, e), H.raw.dec(c), ceros(sx(xa, 2), 2), ceros(H.dec(cs(pc, 2)), 2), ok, ceros(sx(x, 2), 2), fL(r, x)), 0.03)); }
   if (k === 1) { const c = R.pick([0.1, 0.2, 0.05]), ph = R.pick([2.5, 3, 3.5, 4]), x = 10 ** -ph, r = cs(x / c * 100, 3); return num(T.db_q[1](H.raw.dec(c), H.dec(ph)), r, T.db_s[1](H.dec(ph), sx(x, 3), H.raw.dec(c), H.dec(r)), Math.max(0.005, r * 0.02)); }
   const c = R.pick([0.1, 0.05, 0.2]), kb = 1.8e-5, x = Math.sqrt(kb * c), p = rd(-log10(x), 2), r = rd(14 - p, 2);
-  return num(T.db_q[2](H.raw.dec(c), sci(1.8, -5)), r, T.db_s[2](H.raw.dec(c), sx(x, 3), f2(p), f2(r)), 0.03);
+  return conPH(num(T.db_q[2](H.raw.dec(c), sci(1.8, -5)), r, T.db_s[2](H.raw.dec(c), ceros(sx(x, 3), 3), fL(p, x), f2(r)), 0.03 + 1e-9));   // 1e-9: 11,13 redondeado a 11,1 también vale
 });
 // Hidrólisis y tampones (lección hidrolisis-reguladoras): carácter de la sal, pH de la sal y pH del tampón
 def("quim12.hidrolisis", (R, S, H) => {
@@ -390,9 +396,9 @@ def("quim12.hidrolisis", (R, S, H) => {
   if (k === 1) { const [s, ion, esp, bas, m, e, par_] = R.pick([["CH₃COONa", "CH₃COO⁻", "Na⁺", 1, 1.8, -5, "CH₃COOH"], ["NaClO", "ClO⁻", "Na⁺", 1, 3.0, -8, "HClO"], ["NaF", "F⁻", "Na⁺", 1, 6.8, -4, "HF"],
       ["NaCN", "CN⁻", "Na⁺", 1, 6.2, -10, "HCN"], ["HCOONa", "HCOO⁻", "Na⁺", 1, 1.8, -4, "HCOOH"], ["NH₄Cl", "NH₄⁺", "Cl⁻", 0, 1.8, -5, "NH₃"], ["NH₄NO₃", "NH₄⁺", "NO₃⁻", 0, 1.8, -5, "NH₃"]]);
     const c = R.pick([0.01, 0.05, 0.1, 0.2]), K = 1e-14 / (m * 10 ** e), x = Math.sqrt(K * c), p = rd(-log10(x), 2), r = bas ? rd(14 - p, 2) : p;
-    return num(T.hl_q(s, H.dec(c), par_, sci(m, e), bas), r, T.hl_s(ion, esp, bas, par_, sci(m, e), sx(K, 2), H.dec(c), sx(x, 2), f2(p), f2(r)), 0.03); }
+    return conPH(num(T.hl_q(s, H.dec(c), par_, sci(m, e), bas), r, T.hl_s(ion, esp, bas, par_, sci(m, e), ceros(sx(K, 2), 2), H.dec(c), ceros(sx(x, 2), 2), fL(p, x), bas ? f2(r) : fL(r, x)), 0.03)); }
   const pka = R.pick([4.74, 3.17, 9.25, 7.2]), b = R.pick([0.1, 0.2, 0.05]), a = R.pick([0.1, 0.2, 0.05]), lg = rd(log10(b / a), 2), r = rd(pka + lg, 2);
-  return num(T.va_q[2](H.dec(pka), H.dec(b), H.dec(a)), r, T.va_s[2](H.dec(pka), H.dec(b), H.dec(a), f2(lg), f2(r)), 0.02);
+  return conPH(num(T.va_q[2](H.dec(pka), H.dec(b), H.dec(a)), r, T.va_s[2](H.dec(pka), H.dec(b), H.dec(a), f2(lg), f2(r)), 0.02));
 });
 // Valoraciones (lección hidrolisis-valoraciones): concentración del ácido, pH en un punto de la curva y riqueza
 def("quim12.valoracion", (R, S, H) => {
@@ -402,9 +408,9 @@ def("quim12.valoracion", (R, S, H) => {
   // pH en un punto de la curva de HCl con NaOH (en mmol, como el Ejemplo 3)
   if (u < 0.8) { const va = R.pick([20, 25]), ca = R.pick([0.1, 0.2]), cb = R.pick([0.1, 0.2]), ve = va * ca / cb, vb = rd(ve * (1 + R.pick([-0.4, -0.2, -0.08, -0.04, 0, 0.04, 0.08, 0.2, 0.4])), 1);
     const na = rd(va * ca, 2), nb = rd(vb * cb, 3), V = rd(va + vb, 1), d = rd(Math.abs(na - nb), 3);
-    if (d < 1e-9) return num(T.va_q[3](va, H.dec(ca), H.dec(cb), H.dec(vb)), 7, T.va_s[3](va, H.dec(ca), H.dec(na), H.dec(vb), H.dec(cb), H.dec(nb), 0, "", H.dec(V), "", "", f2(7)), 0.02);
+    if (d < 1e-9) return conPH(num(T.va_q[3](va, H.dec(ca), H.dec(cb), H.dec(vb)), 7, T.va_s[3](va, H.dec(ca), H.dec(na), H.dec(vb), H.dec(cb), H.dec(nb), 0, "", H.dec(V), "", "", f2(7)), 0.02));
     const conc = d / V, p = rd(-log10(conc), 2), r = na > nb ? p : rd(14 - p, 2);
-    return num(T.va_q[3](va, H.dec(ca), H.dec(cb), H.dec(vb)), r, T.va_s[3](va, H.dec(ca), H.dec(na), H.dec(vb), H.dec(cb), H.dec(nb), H.dec(d), na > nb ? "H₃O⁺" : "OH⁻", H.dec(V), sx(conc, 3), f2(p), f2(r)), 0.02); }
+    return conPH(num(T.va_q[3](va, H.dec(ca), H.dec(cb), H.dec(vb)), r, T.va_s[3](va, H.dec(ca), H.dec(na), H.dec(vb), H.dec(cb), H.dec(nb), H.dec(d), na > nb ? "H₃O⁺" : "OH⁻", H.dec(V), sx(conc, 3), fL(p, conc), na > nb ? fL(r, conc) : f2(r)), 0.02)); }
   // riqueza de una sosa comercial; la bureta, entre 20 y 50 mL
   const c = R.pick([0.1, 0.2, 0.5]), m = R.pick({ 0.1: [0.1, 0.15], 0.2: [0.2, 0.25, 0.3], 0.5: [0.5, 0.6, 0.8, 1] }[c]), w = R.pick([85, 88, 90, 92, 95, 97]);
   const v = rd(m * w / 100 / 40 / c * 1000, 1), n = c * v / 1000, mm = n * 40, r = cs(mm / m * 100, 3);
@@ -471,9 +477,9 @@ def("quim12.faraday", (R, S, H) => {
     const g = R.pick([0.5, 1, 1.5, 2, 3, 5]), n1 = g / a1[1], ne = n1 * a1[2], n2 = ne / a2[2], r = cs(n2 * a2[1], 3);
     return num(T.fa_q[4](a1[3], a2[3], H.dec(g), a1[0], a2[0], H.dec(a1[1]), H.dec(a2[1])), r, T.fa_s[4](H.dec(g), H.dec(a1[1]), nx(H, n1), a1[2], nx(H, ne), a2[2], nx(H, n2), H.dec(a2[1]), H.dec(r)), Math.max(0.002, r * 0.01)); }
   if (k === 0) { const I = R.pick([0.5, 1, 2, 5]), t = R.pick([10, 30, 60, 120]), ts = t * 60, Q = I * ts, ne = Q / 96485, r = cs(ne / z * M, 3);
-    return num(T.fa_q[0](m, z, H.dec(I), t, fund), r, T.fa_s[0](t, H.n(ts), H.dec(I), H.n(Q), nx(H, ne), z, nx(H, ne / z), H.dec(M), H.dec(r)), Math.max(0.002, r * 0.01)); }
+    return num(T.fa_q[0](m, z, H.dec(I), t, fund, H.raw.dec(M)), r, T.fa_s[0](t, H.n(ts), H.dec(I), H.n(Q), nx(H, ne), z, nx(H, ne / z), H.dec(M), H.dec(r)), Math.max(0.002, r * 0.01)); }
   if (k === 1) { const g = R.pick([0.5, 1, 2, 5]), I = R.pick([0.5, 1, 2]), nm = g / M, ne = nm * z, Q = ne * 96485, ts = Q / I, r = rd(ts / 60, 1);
-    return num(T.fa_q[1](m, z, H.dec(g), H.dec(I), fund), r, T.fa_s[1](H.dec(g), H.dec(M), nx(H, nm), z, nx(H, ne), H.n(rd(Q, 0)), H.dec(I), H.n(rd(ts, 0)), H.dec(r)), Math.max(0.2, r * 0.01)); }
+    return num(T.fa_q[1](m, z, H.dec(g), H.dec(I), fund, H.raw.dec(M)), r, T.fa_s[1](H.dec(g), H.dec(M), nx(H, nm), z, nx(H, ne), H.n(rd(Q, 0)), H.dec(I), H.n(rd(ts, 0)), H.dec(r)), Math.max(0.2, r * 0.01)); }
   const n = R.pick([0.05, 0.1, 0.5, 1]), r = rd(2 * n * 96485, 0); return num(T.fa_q[2](H.dec(n)), r, T.fa_s[2](H.dec(n), H.dec(2 * n), H.n(r)), Math.max(10, r * 0.01));
 });
 })();

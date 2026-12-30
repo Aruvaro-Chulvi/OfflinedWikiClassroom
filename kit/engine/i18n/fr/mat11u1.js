@@ -70,7 +70,7 @@ const T = {
   },
   ix_t: {
     q0: e => `Écrire sous la forme d’un seul radical: <b>${e}</b>`,
-    s0: (n1, n2, L, r1, r2, res) => `Les radicandes sont différents: il faut d’abord réduire au même indice, le PPCM de ${n1} et ${n2}, qui est ${L}. On multiplie l’indice et l’exposant par le même nombre: ${r1} et ${r2}. Avec le même indice, on multiplie les radicandes: ${res}.`,
+    s0: (n1, n2, L, r1, r2, res) => `Les radicandes sont différents: il faut d’abord réduire au même indice, le PPCM de ${n1} et ${n2}, qui est ${L}. On multiplie l’indice et l’exposant par le même nombre: ${[r1, r2].filter(r => { const [u, v] = r.split(" = "); return u !== v; }).join(" et ")}. Avec le même indice, on multiplie les radicandes: ${res}.`,
     q1: e => `Simplifier l’indice du radical <b>${e}</b>.`,
     s1: (rad, x, pw, e, e2, r) => `On écrit sous forme de puissance: ${x} = ${pw}, donc ${rad} = ${pw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/, "")}<sup>${e}</sup>. On simplifie la fraction de l’exposant: ${e} = ${e2}. On revient à un radical: <b>${r}</b>.`,
     q2: (p, e) => `Écrire comme une puissance de ${p} et donner l’exposant: <b>${e}</b>`,

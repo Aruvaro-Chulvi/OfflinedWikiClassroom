@@ -36,7 +36,7 @@ const T = {
   ve_hint: "Exemple: si k = −3/2, écrire −3/2",
   ve_pf: ["Abscisse (x)", "Ordonnée (y)"],
   ve_un_q: v => `Calculer les coordonnées du vecteur unitaire de même direction et de même sens que <b>${V("v")}${v}</b> (arrondir au centième).`,
-  ve_un_s: (a, b, h, fr, r) => `On divise le vecteur par sa norme: ${N("v")} = √(${a}² + ${b}²) = ${h}, donc le vecteur cherché a pour coordonnées ${fr} = <b>${r}</b> (sa norme vaut 1).`,
+  ve_un_s: (a, b, h, fr, r, e) => `On divise le vecteur par sa norme: ${N("v")} = √(${a}² + ${b}²) = ${h}, donc le vecteur cherché a pour coordonnées ${fr} ${e} <b>${r}</b> (sa norme vaut 1).`,
   ve_tri_q: (A, B, two) => `Partager le segment [AB], avec A${A} et B${B}, en trois parties égales. Donner les coordonnées du point de partage le plus proche de <b>${two ? "B" : "A"}</b>.`,
   ve_tri_s: (v, fr, part, sum) => `${AB("A", "B")}${v}. Les points de partage s’obtiennent en ajoutant à A un tiers et deux tiers de ${AB("A", "B")} ; celui que l’on cherche est A + ${fr} ${AB("A", "B")}, avec ${fr} ${AB("A", "B")}${part}: ${sum}.`,
   ve_angt_q: (A, B, C) => `Calculer l’angle au sommet A du triangle ABC, avec A${A}, B${B} et C${C}, en degrés (arrondir au centième).`,
@@ -45,7 +45,7 @@ const T = {
   ve_al_opts: ["Oui", "Non"],
   ve_al_s: (u, w, det, ok) => `Ils sont alignés si ${AB("A", "B")}${u} et ${AB("A", "C")}${w} sont colinéaires, c’est-à-dire si u₁v₂ − u₂v₁ = 0: ${det}. ${ok ? "Les points <b>sont</b> alignés." : "Ce n’est pas 0: les points <b>ne sont pas</b> alignés."}`,
   ve_pv_q: (u, v) => `Calculer les coordonnées du vecteur projeté de <b>${V("u")}${u}</b> sur <b>${V("v")}${v}</b> (projeté orthogonal; arrondir au centième).`,
-  ve_pv_s: (dot, m2, v, r) => `Le vecteur projeté de $\\vec{u}$ sur $\\vec{v}$ est $\\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{v}\\|^2}\\,\\vec{v}$. Ici ${UV} = ${dot} et $\\|\\vec{v}\\|^2$ = ${m2}: (${dot}/${m2}) × ${v} = <b>${r}</b>.`,
+  ve_pv_s: (dot, m2, v, r, e) => `Le vecteur projeté de $\\vec{u}$ sur $\\vec{v}$ est $\\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{v}\\|^2}\\,\\vec{v}$. Ici ${UV} = ${dot} et $\\|\\vec{v}\\|^2$ = ${m2}: (${dot}/${m2}) × ${v} ${e} <b>${r}</b>.`,
   vb_t: {
     ctx: ["Un ballon est lancé à {r} m/s", "Une force de {r} N tire un objet", "Un bateau navigue à {r} km/h"],
     q0: (ctx, r, th) => `${ctx.replace("{r}", r)} dans une direction qui forme un angle de ${th}° avec le demi-axe des abscisses positives. Calculer les coordonnées du vecteur (arrondir au centième).`,

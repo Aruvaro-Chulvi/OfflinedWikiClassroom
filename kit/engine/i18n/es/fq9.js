@@ -36,7 +36,7 @@ Object.assign(S, {
   },
   er_q: (xs) => `Cinco medidas de un tiempo: ${xs.join(" s; ")} s. Calcula el valor medio (s), redondeado a centésimas como los datos, y el error relativo (%) de la primera medida, con un decimal.`,
   er_f: ["Media (s)", "Error relativo (%)"],
-  er_s: (xs, sum, m, m2, rounded, ea, er, erExacto) => `Media: (${xs.join(" + ")}) / 5 = ${sum} / 5 = ${rounded ? `${m} ≈ <b>${m2} s</b> (redondeada a centésimas, como los datos)` : `<b>${m2} s</b>`}. E<sub>a</sub> = |${xs[0]} − ${m2}| = ${ea} s. E<sub>r</sub> = ${ea} / ${m2} · 100 ${erExacto ? "=" : "≈"} <b>${er} %</b>`,
+  er_s: (xs, sum, m, m2, rounded, ea, er, erExacto) => `Media: (${xs.join(" + ")}) / 5 = ${sum} / 5 = ${rounded ? `${m} ≈ <b>${m2} s</b> (redondeada a centésimas, como los datos)` : `<b>${m2} s</b>`}. E<sub>a</sub> = |${xs[0]} − ${m2}| = ${ea} s. E<sub>r</sub> = ${ea} / ${m2} · 100 % ${erExacto ? "=" : "≈"} <b>${er} %</b>`,
   ci_q: x => `¿Cuántas cifras significativas tiene ${x}?`,
   ci_s: (marked, sig, n, lead, mid, trail) => {
     const notes = [];
@@ -75,15 +75,15 @@ Object.assign(S, {
     (ms, md, so) => `Se disuelven ${ms} g de ${so} en ${md} g de agua. ¿Cuál es el porcentaje en masa de ${so}?`],
   di_s: [(c, V, L, r) => `Pasamos el volumen a litros: ${V} mL = ${L} L. m = c · V = ${c} · ${L} = <b>${r} g</b>`, (c1, V1, V2, r) => `c₂ = c₁V₁ / V₂ = ${c1} · ${V1} / ${V2} = <b>${r} g/L</b> (los dos volúmenes en mL: se tachan)`, (c2, V2, c1, r) => `V₁ = c₂V₂ / c₁ = ${c2} · ${V2} / ${c1} = <b>${r} mL</b>`,
     (g, mg, L, r) => `Pasamos a miligramos: ${g} g = ${mg} mg. ${mg} mg / ${L} L = <b>${r} ppm</b>`,
-    (ms, md, tot, r) => `Masa de la disolución = soluto + disolvente = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100 = <b>${r} %</b>`],
-  solutos: ["sal", "azúcar", "bicarbonato"],
+    (ms, md, tot, r) => `Masa de la disolución = soluto + disolvente = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100 % = <b>${r} %</b>`],
+  solutos: ["glucosa", "azúcar", "ácido cítrico"],
 
   // ── Unidad 3 ──
   za_q: (iso) => `Indica cuántos protones, neutrones y electrones tiene ${iso}.`,
   za_f: ["Protones", "Neutrones", "Electrones"],
   za_s: (Z, A, N, e, ch) => `Protones = Z = <b>${Z}</b>; neutrones = A − Z = ${A} − ${Z} = <b>${N}</b>; electrones: ${ch === 0 ? `átomo neutro, tantos como protones, <b>${e}</b>` : ch > 0 ? `ha perdido ${ch}, ${Z} − ${ch} = <b>${e}</b>` : `ha ganado ${-ch}, ${Z} + ${-ch} = <b>${e}</b>`}.`,
   sv_q: [(m0, T, t) => `Un isótopo tiene una semivida de ${T} días. De ${m0} mg, ¿cuántos mg quedan al cabo de ${t} días?`, (T, k) => `Un isótopo tiene una semivida de ${T} años. ¿Cuántos años tienen que pasar para que quede 1/${2 ** k} de la muestra?`],
-  sv_s: [(t, T, n, chain, m0, r) => `${t} : ${T} = ${n} ${n === 1 ? "semivida" : "semividas"}. Cada semivida queda la mitad: ${chain.join(" → ")} mg. Quedan <b>${r} mg</b>${n > 1 ? ` (o, en una cuenta, ${m0} / 2<sup>${n}</sup> = ${r})` : ""}.`,
+  sv_s: [(t, T, n, chain, m0, r) => `${t} : ${T} = ${n} ${n === 1 ? "semivida" : "semividas"}. Cada semivida queda la mitad: ${chain.join(" → ")} mg. ${String(r) === "1" ? "Queda" : "Quedan"} <b>${r} mg</b>${n > 1 ? ` (o, en una cuenta, ${m0} / 2<sup>${n}</sup> = ${r})` : ""}.`,
     (k, T, r) => `Cada semivida queda la mitad: ${["1", "1/2", "1/4", "1/8", "1/16"].slice(0, k + 1).join(" → ")}. Para que quede 1/${2 ** k} hacen falta ${k} ${k === 1 ? "semivida" : "semividas"}: ${k} · ${T} = <b>${r} años</b>`],
 
   // ── Unidad 4 ──
@@ -101,7 +101,7 @@ Object.assign(S, {
   mm_s: (sum, r) => `${sum} = <b>${r} u</b>`,
   ce_q: (f, el) => `¿Qué porcentaje en masa de ${el} tiene ${f}? (H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32, Cl = 35,5, Ca = 40, Fe = 56)`,
   ce_names: { H: "hidrógeno", C: "carbono", N: "nitrógeno", O: "oxígeno", Na: "sodio", S: "azufre", Cl: "cloro", Ca: "calcio", Fe: "hierro" },
-  ce_s: (msum, M, el, pe, part, r, multi) => `Masa molecular: M = ${msum} = ${M} u. El ${el} aporta ${multi ? `${pe} = ` : ""}${part} u: % = ${part} / ${M} · 100 = <b>${r} %</b>`,
+  ce_s: (msum, M, el, pe, part, r, multi) => `Masa molecular: M = ${msum} = ${M} u. El ${el} aporta ${multi ? `${pe} = ` : ""}${part} u: % = ${part} / ${M} · 100 % = <b>${r} %</b>`,
   fo_q: [n => `¿Cuál es la fórmula de: ${n}?`, f => `¿Cómo se llama ${f}?`],
   fo_s: (f, n, how) => `${f} = <b>${n}</b>. ${how}`,
   // [fórmula, nombre, cómo se razona, fórmulas mal escritas, nombres equivocados] (distractores con los mismos elementos)
@@ -167,8 +167,8 @@ Object.assign(S, {
   pr_s: [(m, a, b, r, A, B) => `Regla de tres: ${a} g de ${A} → ${b} g de ${B}; ${m} g de ${A} → x. x = ${m} · ${b} / ${a} = <b>${r} g</b> de ${B}.`,
     (m, a, b, x, r, A, B) => `Regla de tres: ${a} g de ${A} → ${b} g de ${B}; ${m} g de ${A} → x. x = ${m} · ${b} / ${a} = ${x} g de ${B}. Compuesto (conservación de la masa): ${m} + ${x} = <b>${r} g</b>`,
     (a, b, A, B, mA, mB, need, useA, sA, sB, Asobra) => `Regla de tres: ${a} g de ${A} → ${b} g de ${B}; ${mA} g de ${A} → x. x = ${mA} · ${b} / ${a} = ${need} g de ${B}. ` + (Asobra
-      ? `Solo hay ${mB} g: se gasta todo el ${B}, que reacciona con ${mB} · ${a} / ${b} = ${useA} g de ${A}. Sobran ${mA} − ${useA} = <b>${sA} g de ${A}</b>.`
-      : `Hay ${mB} g: sobran ${mB} − ${need} = <b>${sB} g de ${B}</b>, y el ${A} se gasta del todo.`)],
+      ? `Solo hay ${mB} g: se gasta todo el ${B}, que reacciona con ${mB} · ${a} / ${b} = ${useA} g de ${A}. ${String(sA) === "1" ? "Sobra" : "Sobran"} ${mA} − ${useA} = <b>${sA} g de ${A}</b>.`
+      : `Hay ${mB} g: ${String(sB) === "1" ? "sobra" : "sobran"} ${mB} − ${need} = <b>${sB} g de ${B}</b>, y el ${A} se gasta del todo.`)],
   pr_sobra: (x, el) => `${x === "1" ? "Sobra" : "Sobran"} ${x} g de ${el}`,
   pr_nada: "No sobra nada",
   ph_q: (acid, pa, pb) => `¿Cuántas veces más ${acid ? "ácida" : "básica"} es una disolución de pH ${pa} que una de pH ${pb}?`,
@@ -188,7 +188,7 @@ Object.assign(S, {
     q2: (gas, kg, a, b) => `Según su ecuación ajustada, ${a} g de ${gas} producen ${b} g de CO₂ al arder. ¿Cuántos kg de CO₂ se forman al quemar ${kg} kg de ${gas}?`,
     s2: (a, b, kg, r) => `Misma proporción en kilos. Regla de tres: ${a} kg → ${b} kg; ${kg} kg → x. x = ${kg} · ${b} / ${a} = <b>${r} kg</b> de CO₂.`,
     q3: (y1, p1, y2, p2) => `Según la curva de Keeling, en ${y1} había ${p1} ppm de CO₂ en el aire y en ${y2}, ${p2} ppm. ¿En qué porcentaje ha aumentado?`,
-    s3: (p2, p1, d, r) => `Aumento: ${p2} − ${p1} = ${d} ppm. Porcentaje: ${d} / ${p1} · 100 = <b>${r} %</b>`,
+    s3: (p2, p1, d, r) => `Aumento: ${p2} − ${p1} = ${d} ppm. Porcentaje: ${d} / ${p1} · 100 % = <b>${r} %</b>`,
   },
 
   // ── Unidad 6 ──
@@ -279,10 +279,10 @@ Object.assign(S, {
     (h1, h2, dh, half, v2, r, exact) => `Se conserva la energía mecánica: m · g · ${h1} = ½ · m · v² + m · g · ${h2}. La masa está en todos los términos y se tacha: ½ · v² = 9,8 · ${h1} − 9,8 · ${h2} = 9,8 · ${dh} = ${half}. Así, v² = 2 · ${half} = ${v2}. Para quitar el cuadrado hacemos la raíz: v = √${v2} ${exact ? "=" : "≈"} <b>${r} m/s</b>`,
     (v, hv, r, exact) => `Abajo toda la energía es cinética y arriba, potencial: ½ · m · ${v}² = m · 9,8 · h. La masa se tacha: ${hv} = 9,8 · h, y h = ${hv} / 9,8 ${exact ? "=" : "≈"} <b>${r} m</b>`],
   cl_sus: ["agua", "aceite", "aluminio", "hierro", "cobre"],   // calores específicos 4180, 2000, 900, 450, 385 (en el código; el primero, el agua)
-  cl_q: [(m, sus, c, t1, t2) => `¿Qué energía (J) hace falta para calentar ${m} kg de ${sus} (c = ${c} J/(kg·°C)) de ${t1} °C a ${t2} °C?`, (m1, t1, m2, t2) => `Se mezclan ${m1} kg de agua a ${t1} °C con ${m2} kg de agua a ${t2} °C. ¿Cuál es la temperatura final (°C)?`],
+  cl_q: [(m, sus, c, t1, t2) => `¿Qué energía (J) hace falta para calentar ${m} kg de ${sus} (c = ${c} J/(kg·°C)) de ${t1} °C a ${t2} °C?`, (m1, t1, m2, t2) => `Se ${String(m1) === "1" ? "mezcla" : "mezclan"} ${m1} kg de agua a ${t1} °C con ${m2} kg de agua a ${t2} °C. ¿Cuál es la temperatura final (°C)?`],
   cl_s: [(m, c, d, r) => `Q = m · c · ΔT = ${m} · ${c} · ${d} = <b>${r} J</b>`, (m1, t1, m2, t2, r, exact) => `Llamamos t<sub>f</sub> a la temperatura final. Calor cedido = calor absorbido: ${m2} · 4180 · (${t2} − t<sub>f</sub>) = ${m1} · 4180 · (t<sub>f</sub> − ${t1}). Tachamos 4180 y quitamos los paréntesis: ${m2 * t2} − ${m2 === 1 ? "" : m2 + " "}t<sub>f</sub> = ${m1 === 1 ? "" : m1 + " "}t<sub>f</sub> − ${m1 * t1}. Pasamos las t<sub>f</sub> a un lado y los números al otro: ${m2 * t2} + ${m1 * t1} = ${m1 + m2} t<sub>f</sub>, es decir, ${m1 * t1 + m2 * t2} = ${m1 + m2} t<sub>f</sub>. Así, t<sub>f</sub> = ${m1 * t1 + m2 * t2} / ${m1 + m2} ${exact ? "=" : "≈"} <b>${r} °C</b>`],
   re_q: (u, c) => `Una máquina consume ${c} J y produce ${u} J de energía útil. ¿Cuál es su rendimiento (%)?`,
-  re_s: (u, c, r) => `η = ${u} / ${c} · 100 = <b>${r} %</b>`,
+  re_s: (u, c, r) => `η = ${u} / ${c} · 100 % = <b>${r} %</b>`,
   re_q1: (u, p) => `Una central produce ${u} MJ de electricidad con un rendimiento del ${p} %. ¿Cuánta energía (MJ) ha consumido?`,
   re_s1: (u, pd, c) => `η = E<sub>útil</sub> / E<sub>consumida</sub>, así que E<sub>consumida</sub> = E<sub>útil</sub> / η = ${u} / ${pd} = <b>${c} MJ</b>`,
   re_q2: (p1, p2) => `Una central tiene un rendimiento del ${p1} % y en el transporte se pierde el ${p2} % de la electricidad producida. ¿Qué porcentaje de la energía del combustible llega a los enchufes?`,
@@ -327,14 +327,14 @@ Object.assign(S, {
   },
   elemento: {
     q: x => `${cap(x)}: ¿qué tipo de elemento es?`,
-    cats: ["Metal", "No metal", "Gas noble"],
+    cats: ["Metal", "No metal (que no sea gas noble)", "Gas noble"],
     why: ["Brillante, conductor, tiende a perder electrones.", "Mal conductor, tiende a ganar electrones.", "Grupo 18: última capa completa, casi no reacciona."],
     items: [["el sodio", 0], ["el hierro", 0], ["el calcio", 0], ["el aluminio", 0], ["el cobre", 0], ["el potasio", 0], ["el magnesio", 0], ["la plata", 0], ["el oro", 0], ["el plomo", 0], ["el cinc", 0], ["el litio", 0],
       ["el mercurio", 0, "Es un metal, el único líquido a temperatura ambiente."],
       ["el oxígeno", 1], ["el cloro", 1], ["el azufre", 1], ["el carbono", 1], ["el nitrógeno", 1], ["el fósforo", 1], ["el flúor", 1], ["el yodo", 1], ["el bromo", 1],
       ["el hidrógeno", 1, "Está en el grupo 1, pero es un no metal: un gas que forma moléculas H₂."],
       ["el helio", 2], ["el neón", 2], ["el argón", 2], ["el kriptón", 2], ["el xenón", 2]],
-    find: ["¿Cuál de estos elementos es un metal?", "¿Cuál de estos elementos es un no metal?", "¿Cuál de estos elementos es un gas noble?"],
+    find: ["¿Cuál de estos elementos es un metal?", "¿Cuál de estos elementos es un no metal, pero no un gas noble?", "¿Cuál de estos elementos es un gas noble?"],
   },
   enlace: {
     q: x => `${cap(x)}: ¿qué tipo de enlace tiene?`,
@@ -400,14 +400,14 @@ Object.assign(S, {
   },
   central: {
     q: x => `${cap(x)}: ¿qué central eléctrica es?`,
-    cats: ["Térmica", "Nuclear", "Hidráulica", "Eólica", "Solar fotovoltaica"],
+    cats: ["Térmica de carbón o gas", "Nuclear", "Hidráulica", "Eólica", "Solar fotovoltaica"],
     why: ["Quema combustible para hacer vapor.", "Usa la fisión del uranio para hacer vapor.", "Usa el agua de un embalse.", "Usa el viento.", "Convierte la luz directamente en electricidad."],
     items: [["Quema gas natural", 0], ["Tiene una gran chimenea y quema carbón", 0], ["Calienta agua quemando un combustible fósil", 0],
       ["Usa uranio", 1], ["Tiene torres de refrigeración y un reactor", 1], ["Rompe núcleos de átomos para calentar agua", 1], ["Genera residuos radiactivos", 1],
       ["Tiene una presa", 2], ["Aprovecha un salto de agua", 2], ["Puede subir agua a su embalse por bombeo para guardar energía", 2],
       ["Sus palas giran con el viento", 3], ["Se instala en sierras y en el mar, donde sopla mucho", 3],
       ["No tiene turbina: placas al sol", 4], ["Convierte la luz en electricidad sin piezas que giren", 4], ["Deja de producir por la noche", 4]],
-    find: ["¿Qué rasgo es de una central térmica?", "¿Qué rasgo es de una central nuclear?", "¿Qué rasgo es de una central hidráulica?", "¿Qué rasgo es de un parque eólico?", "¿Qué rasgo es de una central solar fotovoltaica?"],
+    find: ["¿Qué rasgo es de una central térmica de carbón o gas?", "¿Qué rasgo es de una central nuclear?", "¿Qué rasgo es de una central hidráulica?", "¿Qué rasgo es de un parque eólico?", "¿Qué rasgo es de una central solar fotovoltaica?"],
   },
   renovable: {
     q: x => `${cap(x)}: ¿es una fuente de energía renovable o no renovable?`,

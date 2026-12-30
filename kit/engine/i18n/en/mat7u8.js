@@ -38,6 +38,7 @@ Object.assign(S, {
   an_sx_sum_s: (raw, steps, r) => `Add each unit separately: ${raw}.` + (steps.length ? "<br>" + steps.join("<br>") : " No column reaches 60.") + `<br>Result: <b>${r}</b>.`,
   // Regrouping: you can't take 40″ from 15″ → take 1′ = 60″
   an_sx_borrow: (u, b, a, pide, res) => `You can't take ${b} from ${a}, so regroup: take ${pide} from the column on the left → ${res}.`,
+  an_sx_borrow0: (b, a, res) => `You can't take ${b} from ${a}, and there are no minutes (0′) to regroup. Take 1° = 60′ from the degrees and then 1′ = 60″ from those minutes → ${res}.`,
   an_sx_res_s: (prep, op, r) => (prep.length ? prep.join("<br>") + "<br>" : "You can subtract each column without regrouping.<br>") + `Subtract each unit separately: ${op} = <b>${r}</b>.`,
   // Division (Example 6): degrees, and what is left over becomes minutes (and seconds)
   an_sx_div_g: (D, n, d, r) => `Degrees: ${D} ÷ ${n} = ${d}°` + (r ? `, remainder ${r}° = ${60 * r}′.` : ", with no remainder."),

@@ -121,13 +121,14 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
   return it;
 }
-const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
+// S.fq9.post (opcional): retoque final del ejercicio entero en un idioma, como S.fq8.post (hi: miles y espacios). Sin él, nada cambia.
+const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); const it = fin(fn(R, S, HS(H), L), H); return it && S.fq9 && S.fq9.post ? S.fq9.post(it) : it; });
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const sub = f => f.replace(/(\d+)/g, "<sub>$1</sub>");
 // superíndices con signo (10⁻⁶, S²⁻) y potencias de diez
@@ -162,8 +163,8 @@ def("fq9.unidades", (R, S, H) => {
   const T = S.fq9.un, k = R.int(0, 3);
   if (k === 0) {   // escribir en notación científica
     const m = R.pick([1.2, 1.5, 2, 2.5, 3, 3.6, 4.5, 5, 6.4, 7, 8.1, 9.3]), e = R.pick([-9, -8, -7, -6, -5, -4, -3, 3, 4, 5, 6, 7, 8, 9]);
-    const [what, u] = R.pick(T.cosas);
-    return { q: T.q0(what, H.dec(m * 10 ** e, 12), u), kind: "fields", fields: sciFields(S, H, m, e), sol: T.s0(H.dec(m * 10 ** e, 12), H.dec(m), e, sup(e), u) };
+    const [what, u] = R.pick(T.cosas), v = Number((m * 10 ** e).toPrecision(12));   // sin arrastrar errores de coma flotante
+    return { q: T.q0(what, H.dec(v, 12), u), kind: "fields", fields: sciFields(S, H, m, e), sol: T.s0(H.dec(v, 12), H.dec(m), e, sup(e), u) };
   }
   if (k === 1) {   // operar en notación científica
     const a = R.int(2, 9), b = R.int(2, 9), p = R.int(-8, 9), q0 = R.int(-9, 8), mul = R.r() < 0.6, q = !mul && q0 === p ? q0 - 1 : q0;   // que no salga 10⁰ al dividir
@@ -471,7 +472,8 @@ def("fq9.potencia", (R, S, H) => {
     const [ap, W] = R.pick(S.fq9.aparatos), big = W >= 1000, mins = R.r() < (big ? 0.7 : 0.3), t = mins ? R.pick([15, 30, 45, 90]) : R.int(1, big ? 2 : 8), h = mins ? t / 60 : t, d = R.pick([7, 30, 31]), r = rd(W / 1000 * h * d, 3);
     return num(S.fq9.po_q[1](ap, W, t, mins, d), r, S.fq9.po_s[1](W, H.dec(W / 1000), t, H.dec(h), mins, d, H.dec(r)), Math.max(0.001, r * 0.01));
   }
-  if (k === 2) { const kw = R.int(10, 400), p = R.pick([0.12, 0.15, 0.18, 0.2]), r = rd(kw * p), eu = x => WA.MATH.eur(x, H, true); return exacto(Object.assign(num(S.fq9.po_q[2](kw, eu(p)), r, S.fq9.po_s[2](kw, eu(p), WA.MATH.eur(r, H))), { ansHtml: H.money(r) })); }
+  // precio del kWh: S.fq9.po_pr (opcional, i18n; ru: 6–9 ₽), si no, los de siempre
+  if (k === 2) { const kw = R.int(10, 400), p = R.pick(S.fq9.po_pr || [0.12, 0.15, 0.18, 0.2]), r = rd(kw * p), eu = x => WA.MATH.eur(x, H, true); return exacto(Object.assign(num(S.fq9.po_q[2](kw, eu(p)), r, S.fq9.po_s[2](kw, eu(p), WA.MATH.eur(r, H))), { ansHtml: H.money(r) })); }
   if (k === 3) {   // efecto Joule, como el Ejemplo 2 de la lección
     // tensión de la red de casa y calefactores con los que I sale exacta (i18n)
     const V0 = S.fq9.po_red, R0 = R.pick(S.fq9.po_R0), I = V0 / R0, r = V0 * I; return num(S.fq9.po_q[3](R0), r, S.fq9.po_s[3](R0, H.dec(I), H.dec(r)));

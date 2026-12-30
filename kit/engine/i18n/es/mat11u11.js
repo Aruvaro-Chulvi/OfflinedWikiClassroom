@@ -7,7 +7,7 @@ Object.assign(S, {
   ap_ex_q: f => `Halla los extremos relativos de <b>f(x) = ${f}</b>: escribe la abscisa del máximo y la del mínimo.`,
   ap_ex_f: ["Máximo en x =", "Mínimo en x ="],
   ap_ex_s: (d, fac, p, q, tv, mx, fmx, mn, fmn) => `f′(x) = ${d} = ${fac}, que se anula en x = ${p} y x = ${q}. Probamos un valor en cada tramo: ${tv}. En x = ${mx}, f′ pasa de + a −: <b>máximo en x = ${mx}</b>, de valor f(${mx}) = ${fmx}; en x = ${mn} pasa de − a +: <b>mínimo en x = ${mn}</b>, de valor f(${mn}) = ${fmn}.`,
-  ap_pa_q: (f, P) => `Halla a y b para que <b>f(x) = ${f}</b> tenga un extremo relativo en el punto ${P}.`,
+  ap_pa_q: (f, P, p, y) => `Halla a y b para que <b>f(x) = ${f}</b> tenga un extremo relativo en x = ${p} y su gráfica pase por el punto ${P}.`,
   ap_pa_w: [", es decir, ", "; sustituyendo b: ", ", y "],   // trozos de la resolución de m11.ap.param (tipo ax³ + bx)
   ap_pa_s: (p, y, d, e1, P, e2, d2, v2, max) => `Extremo en x = ${p}: f′(${p}) = 0. Como f′(x) = ${d}, queda ${e1}. Pasa por ${P}: f(${p}) = ${y}, es decir, ${e2}. Comprobación con la segunda derivada: f″(x) = ${d2}, así que f″(${p}) = ${v2} ${max ? "&lt;" : "&gt;"} 0: es un <b>${max ? "máximo" : "mínimo"}</b>.`,
   ap_cr_q: f => `¿Cuáles son los intervalos de crecimiento y decrecimiento de <b>f(x) = ${f}</b>?`,
@@ -55,7 +55,7 @@ Object.assign(S, {
     (l, x, y, a) => `Lados perpendiculares x, lado paralelo ${l} − 2x: A(x) = x(${l} − 2x) = ${l}x − 2x². A′(x) = ${l} − 4x = 0 → x = <b>${x} m</b> (el otro lado mide ${y} m y el área es ${a} m²).`,
     (a, x, v) => `Si se cortan cuadrados de lado x, la caja mide (${a} − 2x) × (${a} − 2x) × x: V(x) = x(${a} − 2x)². V′(x) = (${a} − 2x)(${a} − 6x) = 0 → x = ${x} (la otra solución da volumen 0). Lado de los cuadrados: <b>${x} cm</b> (volumen ${v} cm³).`,
     (p, r, s) => `Si los números son x y ${p}/x, la suma es S(x) = x + ${p}/x. S′(x) = 1 − ${p}/x² = 0 → x = ${r}. Los dos números valen ${r} y la suma mínima es <b>${s}</b>.`,
-    (d, x, b) => `B′(x) = ${d} = 0 → x = ${x}. Como B″ &lt; 0, es un máximo: <b>${x} unidades</b> (beneficio de ${b} euros).`,
+    (d, x, b) => `B′(x) = ${d} = 0 → x = ${x}. Como B″ &lt; 0, es un máximo: <b>${x} ${x === 1 ? "unidad" : "unidades"}</b> (beneficio de ${b} ${String(b) === "1" ? "euro" : "euros"}).`,
   ],
 });
 })();

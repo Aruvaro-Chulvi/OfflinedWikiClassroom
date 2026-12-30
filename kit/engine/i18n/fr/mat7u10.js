@@ -33,7 +33,7 @@ const T = {
   ar_alt_s: (A, b, r) => `Aire = b × h : 2 → h = 2 × aire : base = 2 × ${A} : ${b} = <b>${r}</b> cm.`,
   ci_hint: "Utilise π ≈ 3,14 ou la touche π. Avec la touche π, arrondis au centième.",
   ci_long_q: (v, isD) => `Calcule le périmètre d’un cercle de ${v} cm de ${isD ? "diamètre" : "rayon"} (en cm).`,
-  ci_ans: (a314, api) => `${a314} (avec π ≈ 3,14) ou ${api} (avec la touche π)`,
+  ci_ans: (a314, api) => a314 === api ? a314 : `${a314} (avec π ≈ 3,14) ou ${api} (avec la touche π)`,
   ci_long_s: (v, isD, res, r314) => (isD ? `Avec le diamètre : L = π × d. Avec π ≈ 3,14 : L = 3,14 × ${v} = <b>${r314}</b> cm.` : `Avec le rayon : L = 2 × π × r. Avec π ≈ 3,14 : L = 2 × 3,14 × ${v} = <b>${r314}</b> cm.`)
     + ` (Avec la touche π de la calculatrice, on obtient ${res} cm ; les deux réponses sont acceptées.)`,
   ci_area_q: (v, isD) => `Calcule l’aire d’un disque de ${v} cm de ${isD ? "diamètre" : "rayon"} (en cm²).`,

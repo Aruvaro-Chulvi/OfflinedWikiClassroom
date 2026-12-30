@@ -9,7 +9,7 @@ Object.assign(S, {
   ap_ex_q: f => `Find the relative extrema of <b>f(x) = ${f}</b>: enter the x-coordinate of the relative maximum and of the relative minimum.`,
   ap_ex_f: ["Maximum at x =", "Minimum at x ="],
   ap_ex_s: (d, fac, p, q, tv, mx, fmx, mn, fmn) => `f′(x) = ${d} = ${fac}, which is 0 at x = ${p} and x = ${q}. Test a value in each interval: ${tv}. At x = ${mx}, f′ changes from + to −: <b>relative maximum at x = ${mx}</b>, with value f(${mx}) = ${fmx}; at x = ${mn}, it changes from − to +: <b>relative minimum at x = ${mn}</b>, with value f(${mn}) = ${fmn}.`,
-  ap_pa_q: (f, P) => `Find a and b so that <b>f(x) = ${f}</b> has a relative extremum at the point ${P}.`,
+  ap_pa_q: (f, P, p, y) => `Find a and b so that <b>f(x) = ${f}</b> has a relative extremum at x = ${p} and its graph passes through the point ${P}.`,
   ap_pa_w: [", that is, ", "; substituting for b: ", ", and "],
   ap_pa_s: (p, y, d, e1, P, e2, d2, v2, max) => `Extremum at x = ${p}: f′(${p}) = 0. Since f′(x) = ${d}, you get ${e1}. The graph passes through ${P}: f(${p}) = ${y}, that is, ${e2}. Check with the second derivative: f″(x) = ${d2}, so f″(${p}) = ${v2} ${max ? "&lt;" : "&gt;"} 0: it is a <b>${max ? "maximum" : "minimum"}</b>.`,
   ap_cr_q: f => `On which intervals is <b>f(x) = ${f}</b> increasing and decreasing?`,

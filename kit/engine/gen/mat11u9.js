@@ -45,13 +45,14 @@ def("m11.li.directo", (R, S, H) => {
   do { p = rnz(R, -4, 4); q = R.int(-6, 6); r = rnz(R, -3, 3); s = R.int(-6, 6); } while (r * a + s === 0 || p * s === q * r);
   const v = F.make(p * a + q, r * a + s), pa = a < 0 ? `(${neg(a)})` : String(a);
   const ex = (m, n) => `${a === 0 ? "0" : (m === 1 ? "" : m === -1 ? "−" : neg(m) + " · ") + pa}${n ? ` ${n < 0 ? "−" : "+"} ${Math.abs(n)}` : ""}`;
-  return { q: S.m11.li_dir_q(lim(neg(a), fr(lin(p, q), lin(r, s)))), kind: "frac", ans: v, sol: S.m11.li_dir_f(neg(a), neg(r * a + s), `(${ex(p, q)}) / (${ex(r, s)}) = ${neg(p * a + q)}/${r * a + s < 0 ? `(${neg(r * a + s)})` : r * a + s}`, F.html(v, H)) };
+  return { q: S.m11.li_dir_q(lim(neg(a), fr(lin(p, q), lin(r, s)))), kind: "frac", ans: v, sol: S.m11.li_dir_f(neg(a), neg(r * a + s), `(${ex(p, q)}) / (${ex(r, s)})` + (r * a + s === 1 || (v[1] > 1 && v[1] === r * a + s) ? "" : ` = ${neg(p * a + q)}/${r * a + s < 0 ? `(${neg(r * a + s)})` : r * a + s}`), F.html(v, H)) };
 });
 
 def("m11.li.infinito", (R, S, H) => {
   const dp = R.int(1, 3), dq = R.int(1, 3);
   const P = [rnz(R, -6, 6), ...Array.from({ length: dp }, () => R.int(-7, 7))];
   const Q = [rnz(R, -6, 6), ...Array.from({ length: dq }, () => R.int(-7, 7))];
+  if (dp === dq && P.every((c, i) => c * Q[0] === Q[i] * P[0])) return null;   // (6x − 3)/(6x − 3): no hay nada que comparar
   const ratio = F.make(P[0], Q[0]), rh = F.html(ratio, H), minus = R.r() < 0.3;   // 30 %: x → −∞
   const sgn = P[0] / Q[0] * (minus && (dp - dq) % 2 ? -1 : 1);
   const k = dp < dq ? 1 : dp === dq ? 0 : sgn > 0 ? 2 : 3;
@@ -204,7 +205,7 @@ def("m11.li.mas", (R, S, H) => {
     const num = polyHtml([1, -(a + b), a * b]), den = polyHtml([1, -2 * a, a * a]), kk = a - b;
     const ok = T.opts[kk > 0 ? 0 : 1], opts = R.shuffle(T.opts.slice());
     return { q: S.m11.li_cero_q(lim(neg(a), fr(num, den))), kind: "choice", opts, correct: opts.indexOf(ok),
-      sol: T.s1(`(${xm(a)})(${xm(b)})`, `(${xm(a)})²`, `(${xm(b)})/(${xm(a)})`, neg(a), neg(kk), kk > 0) };
+      sol: T.s1(b ? `(${xm(a)})(${xm(b)})` : `x(${xm(a)})`, `(${xm(a)})²`, b ? `(${xm(b)})/(${xm(a)})` : `x/(${xm(a)})`, neg(a), neg(kk), kk > 0) };
   }
   // √(x² + q)/(px + r) cuando x → −∞: √(x²) = |x| = −x
   const p = rnz(R, -4, 4), q = R.int(1, 9), r = R.int(-6, 6), v = F.make(-1, p);

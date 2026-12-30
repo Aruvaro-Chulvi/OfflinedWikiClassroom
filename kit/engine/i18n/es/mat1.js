@@ -93,13 +93,13 @@ Object.assign(S, {
   par_q: n => `¿El número <b>${n}</b> es par o impar?`,
   par_o: ["Par", "Impar"],
   // con dibujo (hasta 12), el método primero de la lección: hacer parejas; con números grandes, la última cifra
-  par_s: (n, u, k) => n <= 12 ? `Hacemos parejas: ${n < 2 ? "no sale ninguna" : `salen ${Math.floor(n / 2)} ${n < 4 ? "pareja" : "parejas"}`} y ${k ? "sobra 1" : "no sobra ninguno"}. ${n} es <b>${k ? "impar" : "par"}</b>.`
+  par_s: (n, u, k) => n <= 12 ? `Hacemos parejas: ${n < 2 ? "no sale ninguna" : `${n < 4 ? "sale 1 pareja" : `salen ${Math.floor(n / 2)} parejas`}`} y ${k ? "sobra 1" : "no sobra ninguno"}. ${n} es <b>${k ? "impar" : "par"}</b>.`
     : k ? `${n} termina en ${u}: es <b>impar</b> (si hacemos parejas, sobra uno).` : `${n} termina en ${u}: es <b>par</b> (se pueden hacer parejas sin que sobre ninguno).`,
   col_s: (a, b, d, u, r, plus) => `Primero las unidades y después las decenas. ${S.cols_s(a, b, plus)} ${a} ${plus ? "+" : "−"} ${b} = <b>${r}</b>.`,
   colq_q: (a, b, plus) => `Calcula <b>${a} ${plus ? "+" : "−"} ${b}</b> en columnas. Empieza por las unidades.`,
   // rótulos de las columnas en el dibujo de la cuenta: decenas y unidades
   col_h: ["D", "U"],
-  figura_q: "¿Qué figura es?",
+  figura_q: "¿Qué nombre le va <b>mejor</b>?",
   girada_s: "Aunque esté girada, sigue siendo la misma figura.",
   figuras: ["Círculo", "Cuadrado", "Triángulo", "Rectángulo"],
   figura_s: ["Es redonda, no tiene lados ni esquinas: es un <b>círculo</b>.", "Tiene 4 lados iguales: es un <b>cuadrado</b>.", "Tiene 3 lados: es un <b>triángulo</b>.", "Tiene 4 lados, dos largos y dos cortos: es un <b>rectángulo</b>."],
@@ -127,10 +127,10 @@ Object.assign(S, {
   cintas3: ["La azul", "La roja", "La verde"],
   largo3_s: (c, l) => `Empiezan en el mismo sitio: miramos dónde acaba cada una. <b>${c}</b> es la más ${l ? "larga" : "corta"}.`,
   reloj_q: "¿Qué hora es? (Escribe solo el número.)",
-  reloj_s: h => `La aguja corta señala el ${h} y la larga el 12: son <b>las ${h} en punto</b>.`,
+  reloj_s: h => `La aguja corta señala el ${h} y la larga el 12: ${h === 1 ? "es <b>la" : "son <b>las"} ${h} en punto</b>.`,
   reloj2_q: "¿Qué hora es?",
   ymedia: h => `Las ${h} y media`,
-  enpunto: h => `Las ${h} en punto`,
+  enpunto: h => `${h === 1 ? "La" : "Las"} ${h} en punto`,
   reloj2_s: (h, n) => `La aguja larga está abajo, en el 6: es «y media». La corta ya ha pasado el ${h}, pero no ha llegado al ${n}: son <b>las ${h} y media</b>.`,
   dias: ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
   meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],

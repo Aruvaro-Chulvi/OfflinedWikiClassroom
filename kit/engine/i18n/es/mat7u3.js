@@ -2,6 +2,7 @@
 "use strict";
 (function () {
 const G = window.WA.I18N.es.gen;
+const pl = (...a) => window.WA.MATH.pl(...a);   // 1 grado, 3 grados
 const S = G.m7 = G.m7 || {};
 Object.assign(S, {
   sigPos: "Positivo", sigNeg: "Negativo",
@@ -19,7 +20,7 @@ Object.assign(S, {
     { q: (a, b) => `A las 6 de la mañana el termómetro marcaba ${a} °C. A mediodía la temperatura había subido ${b} °C. ¿Qué temperatura hacía a mediodía (en °C)?`,
       f: (a, b) => a + b, s: (a, b, r) => `Subir es sumar: ${a} + ${b} = <b>${r}</b> °C.`, a: [-12, -1], b: [3, 18] },
     { q: (a, b) => `Un ascensor está en la planta ${a} y baja ${b} plantas. ¿En qué planta se para? (Las plantas bajo tierra son negativas.)`,
-      f: (a, b) => a - b, s: (a, b, r) => `Bajar es restar: ${a} − ${b} = <b>${r}</b>.`, a: [1, 6], b: [3, 10] },
+      f: (a, b) => a - b, s: (a, b, r) => `Bajar es restar: ${a} − ${b} = <b>${r}</b>.`, a: [2, 6], b: [3, 7] },
     { q: (a, b) => `Un submarino está a ${a} m (bajo el nivel del mar) y sube ${b} m. ¿A qué altura queda, en metros?`,
       f: (a, b) => a + b, s: (a, b, r) => `Subir es sumar: ${a} + ${b} = <b>${r}</b> m.`, a: [-300, -80], b: [20, 70], step: 10 },
     { q: (a, b) => `En una ciudad la temperatura máxima fue ${b} °C y la mínima ${a} °C. ¿Cuántos grados de diferencia hubo?`,
@@ -29,7 +30,7 @@ Object.assign(S, {
   ],
   trad_q: f => `Escribe con un número entero: <i>${f}</i>.`,
   trad: [
-    { q: n => `${n} grados bajo cero`, clave: "«bajo cero»", neg: true, n: [1, 20] },
+    { q: n => `${pl(n, "grado", "grados")} bajo cero`, clave: "«bajo cero»", neg: true, n: [1, 20] },
     { q: n => `${n} grados sobre cero`, clave: "«sobre cero»", neg: false, n: [1, 35] },
     { q: n => `una deuda de ${n} €`, clave: "una deuda", neg: true, n: [5, 90] },
     { q: n => `un ingreso de ${n} € en la cuenta`, clave: "un ingreso", neg: false, n: [5, 90] },
@@ -43,11 +44,11 @@ Object.assign(S, {
   ],
   trad_s: (clave, neg, v) => `${clave[0].toUpperCase() + clave.slice(1)} → ${neg ? "por debajo del 0: número negativo" : "por encima del 0: número positivo"}: <b>${v}</b>.`,
   trad_dif_q: (a, b) => `Por la mañana el termómetro marcaba ${a} °C y por la tarde, ${b} °C. ¿Cuántos grados subió la temperatura?`,
-  trad_dif_s: (a, na, b, r) => `Lo contamos en la recta: de ${a} al 0 hay ${na} grados, y del 0 al ${b}, otros ${b}. En total, ${na} + ${b} = <b>${r}</b> grados.`,
+  trad_dif_s: (a, na, b, r) => `Lo contamos en la recta: de ${a} al 0 hay ${pl(na, "grado", "grados")}, y del 0 al ${b}, ${b === 1 ? "otro" : `otros ${b}`}. En total, ${na} + ${b} = <b>${r}</b> grados.`,
   suma_q: e => `Calcula: <b>${e}</b>`,
   suma_s_igual: (A, B, r, pos) => `Mismo signo (${pos ? "positivos" : "negativos"}): sumo los valores absolutos, ${A} + ${B} = ${A + B}, y dejo el signo: <b>${r}</b>.`,
   suma_s_op: (a, b) => `${a} y ${b} son opuestos (mismo valor absoluto y distinto signo): un número más su opuesto da <b>0</b>.`,
-  suma_s_dist: (M, m, r, big, pos) => `Distinto signo: resto los valores absolutos, el mayor menos el menor: ${M} − ${m} = ${M - m}. Gana el ${big}, que es ${pos ? "positivo" : "negativo"}: <b>${r}</b>. (Con fichas: se anulan ${m} parejas y sobran ${M - m} ${pos ? "azules" : "rojas"}.)`,
+  suma_s_dist: (M, m, r, big, pos) => `Distinto signo: resto los valores absolutos, el mayor menos el menor: ${M} − ${m} = ${M - m}. Gana el ${big}, que es ${pos ? "positivo" : "negativo"}: <b>${r}</b>. (Con fichas: ${m === 1 ? "se anula 1 pareja" : `se anulan ${m} parejas`} y ${M - m === 1 ? `sobra 1 ${pos ? "azul" : "roja"}` : `sobran ${M - m} ${pos ? "azules" : "rojas"}`}.)`,
   resta_s: (e1, e2, r) => `Restar es sumar el opuesto: ${e1} = ${e2} = <b>${r}</b>.`,
   cadena_s: (pos, negs, sp, sn, r, snAbs) => `Sumamos por un lado los positivos (${pos === sp ? sp : pos + " = " + sp}) y por otro los negativos (${negs === sn ? sn : negs + " = " + sn}): ${sp} − ${snAbs} = <b>${r}</b>.`,
   par_s: (steps, flatTxt, r) => `Camino 1 (primero el interior de cada paréntesis):<br>${steps}<br>Camino 2 (quito los paréntesis; un − delante cambia el signo de <b>todos</b> los números de dentro, no solo del primero): ${flatTxt} = <b>${r}</b>.`,

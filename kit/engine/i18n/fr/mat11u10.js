@@ -12,7 +12,7 @@ const T = {
   de_hint: "Écrire la dérivée en x: 6x^2 − 4, 3/(2*sqrt(x)), e^(2x), 5cos(5x), ln(x)…",
   de_def_q: (f, a) => `En utilisant la définition, calculer le nombre dérivé de f(x) = ${f} en x = ${a}.`,
   de_def_s: (a, e, v) => `f′(${a}) = lim<sub>h→0</sub> [f(${a} + h) − f(${a})]/h. En développant et en simplifiant, le quotient devient ${e}, qui tend vers <b>${v}</b> quand h → 0.`,
-  de_def_s2: (a, sub, exp, fa, dif, quo, v) => `f′(${a}) = lim<sub>h→0</sub> [f(${a} + h) − f(${a})]/h. On développe: f(${a} + h) = ${sub} = ${exp}; et f(${a}) = ${fa}. On soustrait et on divise par h: (${dif})/h = ${quo}, qui tend vers <b>${v}</b> quand h → 0.`,
+  de_def_s2: (a, sub, exp, fa, dif, quo, v) => `f′(${a}) = lim<sub>h→0</sub> [f(${a} + h) − f(${a})]/h. On développe: f(${a} + h) = ${sub}${exp === sub ? "" : ` = ${exp}`}; et f(${a}) = ${fa}. On soustrait et on divise par h: (${dif})/h = ${quo}, qui tend vers <b>${v}</b> quand h → 0.`,
   de_set_hint: "Écrire les abscisses séparées par des points-virgules. Exemple: −2; 2",
   de_ch_s2: (o, od, u, du, d) => `Dérivée d’une fonction composée. À l’extérieur: ${o}, de dérivée ${od}; à l’intérieur: u = ${u}, avec u′ = ${du}. On dérive la fonction extérieure en gardant u, puis on multiplie par u′: f′(x) = <b>${d}</b>.`,
   dl_t: {

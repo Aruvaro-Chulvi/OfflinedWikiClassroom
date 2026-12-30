@@ -86,7 +86,7 @@ Object.assign(S, {
   pb_colores: [["red", "red"], ["blue", "blue"], ["green", "green"], ["yellow", "yellow"]],
   // m7.pb.frecrel (lesson "Chance and Frequency")
   pb_fr: {
-    exps: [["a thumbtack", "point up"], ["a plastic cup", "upright"], ["a bottle cap", "open side up"], ["a bent coin", "heads up"], ["a four-sided die", "showing a 1"], ["a clothespin", "on its side"]],
+    exps: [["a thumbtack", "point up"], ["a plastic cup", "upright"], ["a bottle cap", "open side up"], ["a bent coin", "heads up"], ["a loaded four-sided die", "showing a 1"], ["a clothespin", "on its side"]],
     est_q: (obj, n, suc, k) => `You toss ${obj} ${N(n)} times, and it lands ${suc} in ${N(k)} of them. Estimate the probability that it lands ${suc} (as a decimal).`,
     est_s: (k, n, f) => `Estimate the probability with the relative frequency, which gets closer to the probability when there are many trials: ${N(k)} ÷ ${N(n)} = <b>${f}</b>.`,
     probs: [[[1, 6], "rolling a 5 on a number cube"], [[1, 2], "getting heads when you toss a coin"], [[1, 4], "drawing a heart from a standard deck of cards (52 cards)"], [[1, 3], "a spinner with 3 equal sections landing on red"], [[2, 5], "drawing a blue ball from a bag with 2 blue balls and 3 red balls"], [[3, 10], "winning a prize in a raffle with 3 prizes for every 10 tickets"]],

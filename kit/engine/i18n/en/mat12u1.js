@@ -46,7 +46,7 @@ Object.assign(S, {
   ma_pot_lin: (k, An) => `With each power, the ${k} is added one more time (A² has 2·${k[0] === "−" ? `(${k})` : k}, A³ has 3·${k[0] === "−" ? `(${k})` : k}): the pattern is $A^{n} = ${An}$ (and multiplying by A takes you from n to n + 1).`,
   ma_pot_dos: n => `A² = 2A, so A³ = 2A·A = 2A² = 4A, and each power doubles the previous one: Aⁿ = 2ⁿ⁻¹·A. With n = ${n}, every entry equals 2<sup>${n - 1}</sup> = ${window.WA.H.n(2 ** (n - 1))}.`,
   ma_pot_inv: (n, odd) => `Since A² = I, the powers repeat in a cycle of 2: the even powers equal I, and the odd ones equal A. ${n} is ${odd ? `odd: A<sup>${n}</sup> = (A²)<sup>${(n - 1) / 2}</sup>·A = I·A = A` : `even: A<sup>${n}</sup> = (A²)<sup>${n / 2}</sup> = I`}.`,
-  ma_pot_giro: (n, q, r) => `Since A⁴ = I, the powers repeat in a cycle of 4. ${window.WA.H.n(n)} = 4·${q}${r ? ` + ${r}` : ""}, so A<sup>${n}</sup> = (A⁴)<sup>${q}</sup>${r ? `·A<sup>${r}</sup> = I·A<sup>${r}</sup> = A<sup>${r}</sup>` : " = I"}.`,
+  ma_pot_giro: (n, q, r) => `Since A⁴ = I, the powers repeat in a cycle of 4. ${window.WA.H.n(n)} = 4·${q}${r ? ` + ${r}` : ""}, so A<sup>${n}</sup> = (A⁴)<sup>${q}</sup>${r ? `·A${r > 1 ? `<sup>${r}</sup>` : ""} = I·A${r > 1 ? `<sup>${r}</sup>` : ""} = A${r > 1 ? `<sup>${r}</sup>` : ""}` : " = I"}.`,
   ma_pot_diag: (a, b, n) => `In a diagonal matrix, each power just raises the diagonal entries to that power: Aⁿ = (${a}ⁿ 0; 0 ${b}ⁿ), so raise each number to the power ${n}.`,
   ma_rp_q: A => `For what value of a does the matrix ${A} have rank 2? (For all other values, it has rank 3.)`,
   ma_rp2_q: (A, v) => `What is the rank of the matrix ${A} when a = ${v}?`,

@@ -57,7 +57,12 @@ WA.I18N.es = {
   sym: { mul: "·", times: "×", div: ":", sci: "·" },
   // Dinero (H.money, H.cents, SVG.money; ver MOTOR.md): euros con el símbolo detrás (2,50 €, 46 c);
   // monedas y billetes que existen, en céntimos
-  money: { code: "EUR", sym: "€", before: false, cent: " c", coins: [1, 2, 5, 10, 20, 50, 100, 200], bills: [500, 1000, 2000, 5000, 10000, 20000, 50000] },
+  // Unidades escritas con su nombre en las respuestas (wikiaula.js, unitKey): raíces de palabra, sin depender del plural
+  units: {
+    re: [[/\bpor ciento\b/gi, "%"], [/\bgrados? (?:celsius|cent[ií]grados?)\b/gi, "°C"], [/ por /gi, "/"], [/ (?:al cuadrado|cuadrad[oa]s?)(?![\p{L}])/giu, "^2"], [/ (?:al cubo|c[úu]bic[oa]s?)(?![\p{L}])/giu, "^3"]],
+    words: { m: "metro", cm: "centímetro", mm: "milímetro", km: "kilómetro", dm: "decímetro", dam: "decámetro", hm: "hectómetro", nm: "nanómetro", g: "gramo", kg: "kilogramo kilo", mg: "miligramo", t: "tonelada", L: "litro l", mL: "mililitro ml", cL: "centilitro cl", dL: "decilitro dl", s: "segundo seg", min: "minuto", h: "hora", N: "newton", J: "julio joule", kJ: "kilojulio", W: "vatio watt", V: "voltio", A: "amperio", Pa: "pascal", Hz: "hercio hertz", K: "kelvin", M: "molar", atm: "atmósfera", rad: "radián radian", "Ω": "ohmio", "°": "grado", "€": "euro" }
+  },
+  money: { code: "EUR", sym: "€", before: false, cent: " c", coins: [1, 2, 5, 10, 20, 50, 100, 200], bills: [500, 1000, 2000, 5000, 10000, 20000, 50000], typed: /€|euros?|EUR/gi },
   // Horas (H.time): reloj de 24 horas (19:05)
   time: (h, m) => `${h}:${String(m).padStart(2, "0")}`,
   stage: g => g <= 6 ? `${g}.º de Primaria` : g <= 10 ? `${g - 6}.º de ESO` : `${g - 10}.º de Bachillerato`,
@@ -75,6 +80,8 @@ WA.I18N.es = {
     goalDone: "¡Meta de hoy cumplida!",
     practice: "Práctica",
     practiceStart: "Empezar a practicar",
+    practiceNoLoad: "No se han podido cargar los ejercicios. Recarga la página; si sigue igual, puede que el archivo del curso esté incompleto y haya que volver a descargarlo.",
+    reload: "Recargar la página",
     practiceAgain: "Practicar otra vez",
     practiceIntro: "{n} ejercicios distintos cada vez. Los fallos vuelven más tarde en el repaso.",
     check: "Comprobar",

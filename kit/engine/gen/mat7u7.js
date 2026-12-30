@@ -61,7 +61,7 @@ def("m7.al.valor", (R, S, H) => {
     e = `${a === -1 ? "−" : neg(a)}(x${b < 0 ? " − " : " + "}${Math.abs(b)})`; r = a * s;
     lines.push(L.sust(`${coefDot(a)}(${neg(v)}${b < 0 ? " − " : " + "}${Math.abs(b)})`, false));
     lines.push(L.par(`${neg(v)}${b < 0 ? " − " : " + "}${Math.abs(b)} = ${neg(s)}`));
-    lines.push(L.prod(`${coefDot(a)}${pp(s)} = <b>${neg(r)}</b>`));
+    lines.push(L.prod(`${a === -1 && s >= 0 ? "−1 · " : coefDot(a)}${pp(s)} = <b>${neg(r)}</b>`));   // «−1 · 3 = −3», no «−3 = −3»
   }
   return { q: S.m7.al_val_q(e, `x = ${neg(v)}`), kind: "int", ans: r, sol: lines.join("<br>") };
 });

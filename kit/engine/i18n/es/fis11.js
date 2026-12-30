@@ -4,7 +4,7 @@
 const G = window.WA.I18N.es.gen;
 const S = G.fis11 = G.fis11 || {};
 // r(t) = a·t i + (b·t² + d) j sin coeficientes 1 ni término «+ 0»
-const k1 = n => (n === 1 ? "" : n);
+const k1 = n => (n === 1 ? "" : n), alos = t => String(t) === "1" ? "al cabo de 1 s" : `a los ${t} s`;
 const rt = (a, b, d) => `${k1(a)}t i + ${d === "+ 0" ? `${k1(b)}t² j` : `(${k1(b)}t² ${d}) j`}`;
 // Números con signo menos tipográfico; entre paréntesis si son negativos (para sustituir en una cuenta)
 const nf = n => String(Math.abs(n)).replace(".", ",");
@@ -72,7 +72,7 @@ Object.assign(S, {
     (z1, z2, r) => `El radio es proporcional al número de dientes: el piñón, y con él la rueda, da ${z1} / ${z2} = <b>${r}</b> vueltas por pedalada`],
   ma_q: [(w0, w, t) => `Una rueda pasa de ${w0} rad/s a ${w} rad/s en ${t} s. ¿Cuál es su aceleración angular (rad/s²)?`,
     (w0, t) => `Un ventilador a ${w0} rad/s se para uniformemente en ${t} s. ¿Cuántas vueltas da hasta pararse?`,
-    (a, t, R) => `Una rueda de ${R} m de radio arranca con α = ${a} rad/s². ¿Qué velocidad lineal (m/s) tiene el borde a los ${t} s?`,
+    (a, t, R) => `Una rueda de ${R} m de radio arranca con α = ${a} rad/s². ¿Qué velocidad lineal (m/s) tiene el borde ${alos(t)}?`,
     (rpm, t) => `Una centrifugadora pasa del reposo a ${rpm} rpm en ${t} s. ¿Cuál es su aceleración angular (rad/s²)?`],
   ma_s: [(w0, w, t, r) => `α = Δω/Δt = (${w} − ${w0}) / ${t} = <b>${r} rad/s²</b>`,
     (w0, t, al, phi, r) => `α = (0 − ${w0}) / ${t} = −${al} rad/s². Sin el tiempo: ω² − ω₀² = 2αΔφ ⇒ Δφ = (0 − ${w0}²) / (2 · (−${al})) = ${phi} rad (es el área del triángulo de la gráfica ω–t, ½ · ${w0} · ${t}). Vueltas = Δφ/2π = ${phi} / 2π = <b>${r}</b>`,
@@ -94,11 +94,11 @@ Object.assign(S, {
     (s, mu, c, r) => `Positivo plano abajo: mg·sen α − μmg·cos α = ma ⇒ a = g(sen α − μ·cos α) = 9,8 · (${s} − ${mu} · ${c}) = <b>${r} m/s²</b>`,
     (a, r) => `A punto de deslizar: mg·sen α = μₑmg·cos α ⇒ μₑ = tg α = tg ${a}° = <b>${r}</b>`,
     (m1, m2, mu, P2, fr, M, r) => `Positivo en el sentido del movimiento. Bloque que cuelga: ${m2} · 9,8 − T = ${m2}a. Bloque de la mesa: T − ${mu} · ${m1} · 9,8 = ${m1}a. Sumando: ${P2} − ${fr} = ${M}a ⇒ a = <b>${r} m/s²</b>`],
-  ci_q: [(mu, R) => `¿A qué velocidad máxima (m/s) puede tomarse una curva plana de ${R} m de radio si μ = ${mu}? (g = 9,8)`,
+  ci_q: [(mu, R) => `¿A qué velocidad máxima (m/s) puede tomarse una curva plana de ${R} m de radio si μₑ = ${mu}? (g = 9,8)`,
     (R, a) => `¿A qué velocidad (m/s) hay que tomar una curva de ${R} m con un peralte de ${a}° para no depender del rozamiento? (g = 9,8)`,
     (R) => `¿Qué velocidad mínima (m/s) necesita un vagón en lo alto de un bucle de ${R} m de radio? (g = 9,8)`,
     (m, L, f) => `Una piedra de ${m} kg gira atada a una cuerda de ${L} m dando ${f} ${f === 1 ? "vuelta" : "vueltas"} por segundo (plano horizontal, sin contar el peso). ¿Qué tensión (N) soporta la cuerda?`],
-  ci_s: [(mu, R, r) => `El rozamiento lateral es la fuerza hacia el centro: μmg = mv²/R ⇒ v = √(μgR) = √(${mu} · 9,8 · ${R}) = <b>${r} m/s</b>`,
+  ci_s: [(mu, R, r) => `El rozamiento lateral es la fuerza hacia el centro: μₑmg = mv²/R ⇒ v = √(μₑgR) = √(${mu} · 9,8 · ${R}) = <b>${r} m/s</b>`,
     (R, a, t, r) => `N·cos θ = mg y N·sen θ = mv²/R; dividiendo, tg θ = v²/(gR) ⇒ v = √(gR·tg θ) = √(9,8 · ${R} · tg ${a}°) = √(9,8 · ${R} · ${t}) = <b>${r} m/s</b>`,
     (R, r) => `En lo alto, con la velocidad mínima la normal se anula: mg = mv²/R ⇒ v = √(gR) = √(9,8 · ${R}) = <b>${r} m/s</b>`,
     (f, w, m, L, r) => `ω = 2πf = 2π · ${f} = ${w} rad/s. La tensión es la fuerza hacia el centro: T = mω²L = ${m} · ${w}² · ${L} = <b>${r} N</b>`],
@@ -169,7 +169,7 @@ Object.assign(S, {
   ba_s: [(m, h, v, ep, ec, r) => `Arriba: E<sub>p</sub> = mgh = ${m} · 9,8 · ${h} = ${ep} J. Abajo: E<sub>c</sub> = ½mv² = ½ · ${m} · ${v}² = ${ec} J. Perdidos: ${ep} − ${ec} = <b>${r} J</b>`,
     (m, v, F, ec, r) => `Teorema de la energía cinética: −F·d = 0 − ½mv² ⇒ d = ½ · ${m} · ${v}² / ${F} = ${ec} / ${F} = <b>${r} m</b>`,
     (L, s, h, m, ep, mu, c, wr, ec, r) => `h = L·sen α = ${L} · ${s} = ${h} m; E<sub>p</sub> = ${m} · 9,8 · ${h} = ${ep} J. W<sub>r</sub> = −μ·mg·cos α·L = −${mu} · ${m} · 9,8 · ${c} · ${L} = −${wr} J. E<sub>c</sub> = ${ep} − ${wr} = ${ec} J ⇒ v = √(2 · ${ec} / ${m}) = <b>${r} m/s</b>`,
-    (m, h, u, P, t, c, r) => `Útil: mgh = ${m} · 9,8 · ${h} = ${u} J. Consumida: P·t = ${P} · ${t} = ${c} J. η = ${u} / ${c} · 100 = <b>${r} %</b>`],
+    (m, h, u, P, t, c, r) => `Útil: mgh = ${m} · 9,8 · ${h} = ${u} J. Consumida: P·t = ${P} · ${t} = ${c} J. η = ${u} / ${c} · 100 % = <b>${r} %</b>`],
   ca_q: [(m1, t1, m2, t2) => `Mezclamos ${m1} g de agua a ${t1} °C con ${m2} g de agua a ${t2} °C. ¿Cuál es la temperatura de equilibrio (°C)?`,
     (m, t1, mw, t2, te) => `Un metal de ${m} g a ${t1} °C se echa en ${mw} g de agua a ${t2} °C y el equilibrio es ${te} °C. ¿Cuál es el calor específico del metal (J/(kg·K))? (c<sub>agua</sub> = 4180)`,
     (L0, dT) => `Un raíl de acero de ${L0} m se calienta ${dT} °C. ¿Cuánto se alarga (mm)? (α = 1,2·10⁻⁵ K⁻¹)`,
@@ -191,7 +191,7 @@ Object.assign(S, {
     (qf, w) => `Un frigorífico extrae ${qf} J del interior por cada ${w} J eléctricos. ¿Cuál es su COP?`,
     (cop, w) => `Una bomba de calor con COP = ${cop} consume ${w} J. ¿Cuánto calor (J) da a la casa?`],
   mq_s: [(tc, tf, Tc, Tf, r) => `En kelvin: T<sub>c</sub> = ${tc} + 273 = ${Tc} K; T<sub>f</sub> = ${tf} + 273 = ${Tf} K. η = 1 − T<sub>f</sub>/T<sub>c</sub> = 1 − ${Tf}/${Tc} = <b>${r} %</b>`,
-    (qc, qf, w, r) => `W = Q<sub>c</sub> − Q<sub>f</sub> = ${qc} − ${qf} = ${w} J; η = W/Q<sub>c</sub> = ${w} / ${qc} · 100 = <b>${r} %</b>`,
+    (qc, qf, w, r) => `W = Q<sub>c</sub> − Q<sub>f</sub> = ${qc} − ${qf} = ${w} J; η = W/Q<sub>c</sub> = ${w} / ${qc} · 100 % = <b>${r} %</b>`,
     (qf, w, r) => `COP = Q<sub>f</sub>/W = ${qf} / ${w} = <b>${r}</b>`,
     (cop, w, r) => `Q<sub>c</sub> = COP · W = ${cop} · ${w} = <b>${r} J</b>`],
 });
@@ -223,8 +223,8 @@ S.ve_s.push(
   (a, c, b, d0, ax, ay, va, r) => `${c ? `x = ${k1(a)}t + ½·${ax}·t² es un MRUA: a<sub>x</sub> = ${ax} m/s²` : `x = ${k1(a)}t es un MRU: a<sub>x</sub> = 0`}. y = ${mrua(d0, ay)} es un MRUA: a<sub>y</sub> = ${ay} m/s². a = ${va} m/s² (constante); |a| = √(${ax}² + ${ay}²) = <b>${r} m/s²</b>`,
   (a, a2, d0, t, vy, tg, r) => `x = ${k1(a)}t es un MRU: v<sub>x</sub> = ${a} m/s. y = ${mrua(d0, a2)} es un MRUA: v<sub>y</sub> = ${a2}t = ${a2} · ${t} = ${vy} m/s. tg α = v<sub>y</sub>/v<sub>x</sub> = ${vy} / ${a} = ${tg} ⇒ α = arctan ${tg} = <b>${r}°</b>`,
   (kind, a, b, ds, R) => kind === 2 ? `x² + y² = ${R}²·cos² t + ${R}²·sen² t = ${R}²·(cos² t + sen² t) = ${R * R}: es una <b>circunferencia</b> de radio ${R} m centrada en el origen`
-    : kind === 0 ? `De x = ${k1(a)}t sale t = ${tx(a)}; sustituyendo, y = ${b}·${tx(a)}${dsx(ds)}: y depende de x en primer grado, es una <b>recta</b>`
-    : `De x = ${k1(a)}t sale t = ${tx(a)}; sustituyendo, y = ${a === 1 ? `${k1(b)}x²${dsx(ds)}` : `${b}·(x/${a})²${dsx(ds)} = ${fr2(b, a * a)}x²${dsx(ds)}`}: x aparece al cuadrado, es una <b>parábola</b>`);
+    : kind === 0 ? `De x = ${k1(a)}t sale t = ${tx(a)}; sustituyendo, y = ${b === 1 ? "" : `${b}·`}${tx(a)}${dsx(ds)}: y depende de x en primer grado, es una <b>recta</b>`
+    : `De x = ${k1(a)}t sale t = ${tx(a)}; sustituyendo, y = ${a === 1 ? `${k1(b)}x²${dsx(ds)}` : `${b === 1 ? "" : `${b}·`}(x/${a})²${dsx(ds)} = ${fr2(b, a * a)}x²${dsx(ds)}`}: x aparece al cuadrado, es una <b>parábola</b>`);
 S.it_q.push(
   (v, R, at) => `Un coche toma una curva de ${R} m de radio a ${v} m/s mientras frena a razón de ${at} m/s². ¿Cuánto vale su aceleración total (m/s²)?`,
   (v, R, at, frena) => `Un coche toma una curva de ${R} m de radio a ${v} m/s mientras ${frena ? "frena" : "acelera"} a razón de ${at} m/s². ¿Qué ángulo (°) forma su aceleración con la tangente a la curva?`);
@@ -240,7 +240,7 @@ S.re_s.push(
   (d, vb, vr, s, th, vu, r) => `Para no derivar: sen θ = v<sub>r</sub>/v<sub>b</sub> = ${vr} / ${vb} = ${s} ⇒ θ = ${th}°. Solo cruza la parte v<sub>b</sub>·cos θ = ${vb} · cos ${th}° = ${vu} m/s. t = ${d} / ${vu} = <b>${r} s</b>`,
   (vl, vc, tg, r) => `Respecto al coche, la lluvia baja a ${vl} m/s y además va hacia atrás a ${vc} m/s: tg α = ${vc} / ${vl} = ${tg} ⇒ α = <b>${r}°</b> con la vertical`);
 S.pa_q.push(
-  (v, a, t) => `Un proyectil sale a ${v} m/s formando ${a}° con el suelo. ¿A qué altura (m) está a los ${t} s? (g = 9,8)`,
+  (v, a, t) => `Un proyectil sale a ${v} m/s formando ${a}° con el suelo. ¿A qué altura (m) está ${alos(t)}? (g = 9,8)`,
   (v, a, d) => `Un balón sale a ${v} m/s formando ${a}° con el suelo. ¿A qué altura (m) pasa cuando ha avanzado ${d} m en horizontal? (g = 9,8)`,
   (v, a, h0) => `Desde ${h0} m de altura se lanza una piedra a ${v} m/s formando ${a}° con la horizontal. ¿A qué distancia horizontal (m) cae? (g = 9,8)`);
 S.pa_s.push(
@@ -248,13 +248,13 @@ S.pa_s.push(
   (v, a, c, s, vx, vy, d, t, p1, p2, r) => `v<sub>0x</sub> = ${v} · cos ${a}° = ${v} · ${c} = ${vx} m/s; v<sub>0y</sub> = ${v} · sen ${a}° = ${v} · ${s} = ${vy} m/s. Condición x = ${d}: t = ${d} / ${vx} = ${t} s. En ese instante y = ${vy} · ${t} − 4,9 · ${t}² = ${p1} − ${p2} = <b>${r} m</b>`,
   (v, a, h0, vx, vy, disc, t, tn, r) => `v<sub>0x</sub> = ${v} · cos ${a}° = ${vx} m/s; v<sub>0y</sub> = ${v} · sen ${a}° = ${vy} m/s. Llega al suelo cuando y = 0: 0 = ${h0} + ${vy}t − 4,9t², es decir, 4,9t² − ${vy}t − ${h0} = 0. t = (${vy} ± √(${vy}² + 4 · 4,9 · ${h0})) / 9,8 = (${vy} ± ${disc}) / 9,8; la raíz negativa (${tn} s) no vale: t = ${t} s. x = ${vx} · ${t} = <b>${r} m</b>`);
 S.mc_q.push(
-  (p0, w, t) => `Un punto parte de φ₀ = ${p0} rad y gira a ω = ${w} rad/s. ¿Cuántas vueltas ha dado a los ${t} s?`,
-  (p0, w, t) => `Un punto parte de φ₀ = ${p0} rad y gira a ω = ${w} rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición a los ${t} s?`);
+  (p0, w, t) => `Un punto parte de φ₀ = ${p0} rad y gira a ω = ${w} rad/s. ¿Cuántas vueltas ha dado ${alos(t)}?`,
+  (p0, w, t) => `Un punto parte de φ₀ = ${p0} rad y gira a ω = ${w} rad/s (ángulos desde el eje x positivo, en sentido antihorario). ¿Qué ángulo (rad, entre 0 y 2π) indica su posición ${alos(t)}?`);
 S.mc_s.push(
   (w, t, dphi, turns) => `Ángulo girado: Δφ = ω·t = ${w} · ${t} = ${dphi} rad. Vueltas = Δφ/2π = <b>${turns}</b> (φ₀ no cuenta: solo dice dónde empieza)`,
   (p0, w, t, phi, n, red, r, donde) => `φ = φ₀ + ω·t = ${p0} + ${w} · ${t} = ${phi} rad. ${n ? `Quitamos ${n} vuelta${n > 1 ? "s" : ""} completa${n > 1 ? "s" : ""} (2π cada una): ` : "Ya está entre 0 y 2π: "}${red === "0" ? "φ = <b>0 rad</b>" : `φ = ${red} rad ≈ <b>${r} rad</b>`}${donde}`);
 S.ma_q.push(
-  (al, R, t) => `Una centrifugadora arranca desde el reposo con α = ${al} rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a ${R} m del eje a los ${t} s?`,
+  (al, R, t) => `Una centrifugadora arranca desde el reposo con α = ${al} rad/s². ¿Cuál es la aceleración total (m/s²) de un punto a ${R} m del eje ${alos(t)}?`,
   (v, t, R) => `Un coche pasa de 0 a ${v} m/s en ${t} s con ruedas de ${R} m de radio que ruedan sin deslizar. ¿Cuál es la aceleración angular (rad/s²) de las ruedas?`);
 S.ma_s.push(
   (al, t, w, R, at, an, r) => `ω = α·t = ${al} · ${t} = ${w} rad/s. a<sub>t</sub> = α·R = ${al} · ${R} = ${at} m/s²; a<sub>n</sub> = ω²·R = ${w}² · ${R} = ${an} m/s². |a| = √(${at}² + ${an}²) = <b>${r} m/s²</b>`,

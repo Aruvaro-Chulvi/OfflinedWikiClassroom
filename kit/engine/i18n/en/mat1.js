@@ -117,7 +117,7 @@ Object.assign(S, {
   colq_q: (a, b, plus) => `Find <b>${a} ${plus ? "+" : "−"} ${b}</b> in columns. Start with the ones.`,
   // labels of the columns in the picture: tens and ones
   col_h: ["T", "O"],
-  figura_q: "What shape is this?",
+  figura_q: "Which name fits <b>best</b>?",
   girada_s: "Even when it is turned, it is still the same shape.",
   figuras: ["Circle", "Square", "Triangle", "Rectangle"],
   figura_s: ["It is round, with no sides and no corners: it is a <b>circle</b>.", "It has 4 sides that are all the same length: it is a <b>square</b>.", "It has 3 sides: it is a <b>triangle</b>.", "It has 4 sides, two long ones and two short ones: it is a <b>rectangle</b>."],

@@ -99,7 +99,7 @@ def("m11.cx.argumento", (R, S, H) => {
     let a, b; do { a = rnz(R, -6, 6); b = rnz(R, -6, 6); } while (Math.abs(a) === Math.abs(b));
     const calc = Math.atan(b / a) * 180 / Math.PI, add = a < 0 ? 180 : b < 0 ? 360 : 0, ang = calc + add, qd = a > 0 ? (b > 0 ? 0 : 3) : (b > 0 ? 1 : 2);
     return { q: S.m11.cx_arg_q(cx(a, b)) + S.m11.cx_arg_dec, kind: "num", ans: Math.round(ang * 10) / 10, tol: 0.15,
-      sol: S.m11.cx_arg_calc(neg(b), a < 0 ? `(${neg(a)})` : a, H.dec(calc, 1), S.m11.cx_quad[qd], add, H.dec(Math.round(ang * 10) / 10, 1)) };
+      sol: S.m11.cx_arg_calc(neg(b), a < 0 ? `(${neg(a)})` : a, H.ap(calc, 1), S.m11.cx_quad[qd], add, H.ap(ang, 1)) };
   }
   if (t < 0.6) {   // 30°, 60° y sus simétricos: k√3 ± ki o k ± k√3 i
     const k = R.int(1, 3), big = R.r() < 0.5, sa = R.r() < 0.5 ? 1 : -1, sb = R.r() < 0.5 ? 1 : -1;
@@ -118,10 +118,10 @@ def("m11.cx.polarbin", (R, S, H) => {
   const r = R.int(1, 8), t = R.pick([0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 240, 270, 300, 315, 330]);
   const xa = r * Math.cos(t * Math.PI / 180), xb = r * Math.sin(t * Math.PI / 180);
   const a = rd(xa, 2) + 0, b = rd(xb, 2) + 0, ea = Math.abs(xa - a) < 1e-9, eb = Math.abs(xb - b) < 1e-9;
-  const bi = Math.abs(b) === 1 ? "i" : H.dec(Math.abs(b)) + "i";
-  const z = !b ? H.dec(a) : !a ? (b < 0 ? "−" : "") + bi : `${H.dec(a)} ${b < 0 ? "−" : "+"} ${bi}`;
+  const bi = Math.abs(b) === 1 ? "i" : H.ap(Math.abs(xb), 2) + "i";
+  const z = !b ? H.ap(xa, 2) : !a ? (b < 0 ? "−" : "") + bi : `${H.ap(xa, 2)} ${b < 0 ? "−" : "+"} ${bi}`;
   return { q: S.m11.cx_pb_q(`${r}<sub>${t}°</sub>`), kind: "fields", fields: [{ label: S.m11.cx_f[0], kind: "num", ans: a, tol: 0.011 }, { label: S.m11.cx_f[1], kind: "num", ans: b, tol: 0.011 }],
-    sol: S.m11.cx_pb_s(r, t, H.dec(a), H.dec(b), ea, eb) + ` z ${ea && eb ? "=" : "≈"} <b>${z}</b>.` };
+    sol: S.m11.cx_pb_s(r, t, H.ap(xa, 2), H.ap(xb, 2), ea, eb) + WA.H.end(` z ${ea && eb ? "=" : "≈"} <b>${z}</b>`) };
 });
 def("m11.cx.polarop", (R, S, H) => {
   const k = R.int(0, 2), A = [30, 45, 60, 90, 120, 135, 150, 180, 210, 240, 270, 300];

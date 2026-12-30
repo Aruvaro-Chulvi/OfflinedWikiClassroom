@@ -51,7 +51,12 @@ WA.I18N.en = {
   sym: { mul: "·", times: "×", div: "÷", sci: "×", sciSpace: true },
   // Money (H.money, H.cents, SVG.money; see MOTOR.md): US dollars, sign in front ($2.50, 46¢).
   // Coins and bills in circulation, in cents: 1¢, 5¢, 10¢, 25¢; $1, $5, $10, $20, $50, $100
-  money: { code: "USD", sym: "$", before: true, cent: "¢", coins: [1, 5, 10, 25], bills: [100, 500, 1000, 2000, 5000, 10000] },
+  // Unidades escritas con su nombre en las respuestas (wikiaula.js, unitKey): raíces de palabra, sin depender del plural
+  units: {
+    re: [[/\bper ?cent\b/gi, "%"], [/\bdegrees? (?:celsius|centigrade)\b/gi, "°C"], [/\bsquare (\p{L}+)/giu, "$1^2"], [/\bcubic (\p{L}+)/giu, "$1^3"], [/ squared\b/gi, "^2"], [/ cubed\b/gi, "^3"], [/ per /gi, "/"]],
+    words: { m: "meter metre", cm: "centimeter centimetre", mm: "millimeter millimetre", km: "kilometer kilometre", dm: "decimeter decimetre", nm: "nanometer nanometre", g: "gram", kg: "kilogram kilo", mg: "milligram", t: "ton tonne", L: "liter litre l", mL: "milliliter millilitre ml", cL: "centiliter cl", dL: "deciliter dl", s: "second sec", min: "minute", h: "hour hr", N: "newton", J: "joule", kJ: "kilojoule", W: "watt", V: "volt", A: "ampere amp", Pa: "pascal", Hz: "hertz", K: "kelvin", M: "molar", atm: "atmosphere", rad: "radian", in: "inch", ft: "foot feet", yd: "yard", mi: "mile", lb: "pound lbs", oz: "ounce", "Ω": "ohm", "°": "degree", "$": "dollar" }
+  },
+  money: { code: "USD", sym: "$", before: true, cent: "¢", coins: [1, 5, 10, 25], bills: [100, 500, 1000, 2000, 5000, 10000], typed: /\$|\bdollars?\b|\bUSD\b/gi },
   // Clock times (H.time): 12-hour clock with a.m./p.m. (7:05 p.m.; 12:00 p.m. = noon)
   time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h % 24 < 12 ? "a.m." : "p.m."}`,
   // The generators write Spanish function names (sen, tg…): US notation
@@ -73,6 +78,8 @@ WA.I18N.en = {
     goalDone: "Today's goal reached!",
     practice: "Practice",
     practiceStart: "Start practicing",
+    practiceNoLoad: "The exercises could not be loaded. Reload the page; if that does not help, the course file may be incomplete and need downloading again.",
+    reload: "Reload the page",
     practiceAgain: "Practice again",
     practiceIntro: "{n} different exercises every time. The ones you miss come back later in review.",
     check: "Check",

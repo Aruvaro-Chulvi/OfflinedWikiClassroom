@@ -20,9 +20,9 @@ Object.assign(S, {
     liqs: [["agua", 1], ["aceite de oliva", 0.92]],
     q0: (m, V) => `Una sustancia tiene una masa de ${m} g y ocupa ${V} cm³. ¿Cuál es su densidad, en g/cm³?`,
     s0: (m, V, d, n) => `ρ = m / V = ${m} / ${V} = <b>${d} g/cm³</b>. Según la tabla de la lección, es ${art(n)}.`,
-    q1: (n, d, V) => `${cap(art(n))} tiene una densidad de ${d} g/cm³. ¿Qué masa, en gramos, tienen ${V} cm³?`,
+    q1: (n, d, V) => `${cap(art(n))} tiene una densidad de ${d} g/cm³. ¿Qué masa, en gramos, ${String(V) === "1" ? "tiene" : "tienen"} ${V} cm³?`,
     s1: (d, V, m) => `Despejamos la masa: m = ρ · V = ${d} · ${V} = <b>${m} g</b>`,
-    q1L: (n, d, L) => `${cap(art(n))} tiene una densidad de ${d} g/cm³. ¿Qué masa, en gramos, tienen ${L} L?`,
+    q1L: (n, d, L) => `${cap(art(n))} tiene una densidad de ${d} g/cm³. ¿Qué masa, en gramos, ${String(L) === "1" ? "tiene" : "tienen"} ${L} L?`,
     s1L: (L, V, d, m) => `Pasamos el volumen a cm³: ${L} L = ${V} cm³. Despejamos la masa: m = ρ · V = ${d} · ${V} = <b>${m} g</b>`,
     q2: (m, n, d) => `¿Qué volumen, en cm³, ocupan ${m} g de ${n}? (Densidad: ${d} g/cm³.)`,
     s2: (m, d, V) => `Despejamos el volumen: V = m / ρ = ${m} / ${d} = <b>${V} cm³</b>`,
@@ -45,7 +45,7 @@ Object.assign(S, {
     (what, V, p, sol) => `${cap(what)} de ${V} mL lleva un ${p} % vol de ${sol}. ¿Cuántos mililitros de ${sol} contiene?`,
     (s, w) => `A 20 °C, en 100 g de agua se disuelven como máximo 36 g de sal. Echas ${s} g de sal en ${w} g de agua a 20 °C y remueves. ¿Cuántos gramos de sal quedan sin disolver?`],
   co_s: [(m, V, L, r) => `Pasamos el volumen a litros: ${V} mL = ${L} L. c = m / V = ${m} / ${L} = <b>${r} g/L</b>`,
-    (ms, md, tot, r) => `Masa de la disolución = soluto + disolvente = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100 = <b>${r} %</b>`,
+    (ms, md, tot, r) => `Masa de la disolución = soluto + disolvente = ${ms} + ${md} = ${tot} g. % = ${ms} / ${tot} · 100 % = <b>${r} %</b>`,
     (c, V, L, r) => `Pasamos el volumen a litros: ${V} mL = ${L} L. Despejamos la masa: m = c · V = ${c} · ${L} = <b>${r} g</b>`,
     (p, sol, V, r) => `${p} % vol significa ${p} mL de ${sol} en cada 100 mL. V = ${V} · ${p} / 100 = <b>${r} mL</b>`,
     (w, mx, s, r) => w == 100 ? `En 100 g de agua caben como máximo 36 g de sal. Quedan sin disolver ${s} − 36 = <b>${r} g</b>: la disolución está saturada.`
@@ -74,7 +74,7 @@ Object.assign(S, {
   ],
   // [pregunta, opciones (la buena primero), explicación]
   LA_ABIERTO: [
-    ["Quemas 10 g de papel en un plato y quedan 1 g de cenizas. ¿Dónde están los otros 9 g?", ["En los gases que se han ido al aire (dióxido de carbono y vapor de agua)", "Han desaparecido: al quemar, la masa se pierde", "Se han convertido en luz y calor"], "La masa se conserva: los gases de la combustión escapan al aire. En un recipiente cerrado, la balanza marcaría lo mismo."],
+    ["Quemas 10 g de papel en un plato y queda 1 g de cenizas. ¿Dónde están los otros 9 g?", ["En los gases que se han ido al aire (dióxido de carbono y vapor de agua)", "Han desaparecido: al quemar, la masa se pierde", "Se han convertido en luz y calor"], "La masa se conserva: los gases de la combustión escapan al aire. En un recipiente cerrado, la balanza marcaría lo mismo."],
     ["Un clavo de hierro se oxida al aire y, al pesarlo, tiene más masa que antes. ¿Por qué?", ["Se ha unido al oxígeno del aire", "El óxido se crea de la nada", "La humedad lo ha hecho más denso"], "El óxido es hierro unido a oxígeno del aire: la masa que gana es la del oxígeno que ha reaccionado."],
     ["Mezclas vinagre y bicarbonato en un vaso abierto sobre una balanza. ¿Qué marca al terminar?", ["Menos que al principio, porque el dióxido de carbono escapa", "Lo mismo, porque la masa se conserva", "Más, porque se forma una sustancia nueva"], "La masa total se conserva, pero el gas se va al aire y la balanza ya no lo pesa. En un recipiente cerrado marcaría lo mismo."],
     ["Repites la reacción de vinagre y bicarbonato en una botella bien cerrada sobre la balanza. ¿Qué marca al terminar?", ["Lo mismo que al principio", "Menos, porque se forma un gas", "Más, porque se forma un gas"], "El gas no puede salir: la masa de los productos es igual a la de los reactivos."],
@@ -148,7 +148,7 @@ Object.assign(S, {
     (k, cal, r) => `${k} kcal = ${k} · 1000 = ${cal} cal. ${cal} · 4,18 = <b>${r} J</b>`,
     (W, kW, h, E) => `Pasamos la potencia a kilovatios: ${W} W = ${kW} kW. E = P · t = ${kW} · ${h} = <b>${E} kWh</b>`,
     (W, kW, h, hh, E, c4, c, ex, cm) => `${W} W = ${kW} kW. Tiempo: ${h} · 30 = ${hh} h. E = P · t = ${kW} · ${hh} = ${E} kWh. Coste: ${E} · 0,15 = ${ex ? "" : c4 + " ≈ "}<b>${cm}</b>`,
-    (Eu, Ein, r, rest) => `Rendimiento = E útil / E consumida · 100 = ${Eu} / ${Ein} · 100 = <b>${r} %</b>. El resto, ${rest} J, se convierte sobre todo en calor.`],
+    (Eu, Ein, r, rest) => `Rendimiento = E útil / E consumida · 100 % = ${Eu} / ${Ein} · 100 % = <b>${r} %</b>. El resto, ${rest} J, se convierte sobre todo en calor.`],
   ju_kwh: 0.15,   // precio del kWh en ju_q[3]/ju_s[3] (el texto lo escribe a mano: «0,15 €»)
   ju_comida: [["un yogur", [80, 100, 120]], ["una manzana", [50, 60, 70, 80]], ["un plátano", [90, 100, 110]], ["un vaso de leche", [120, 130, 150]], ["una barrita de cereales", [90, 120, 150]], ["un bocadillo", [250, 300, 350, 400]]],
   // [aparato, potencias en W, horas de uso razonables]
@@ -313,7 +313,7 @@ Object.assign(S, {
   elemento: {
     q: x => `${cap(x)}: ¿qué tipo de elemento es?`,
     cats: ["Metal", "No metal", "Gas noble"],
-    why: ["Está a la izquierda o en el centro de la tabla periódica: brilla y conduce bien el calor y la electricidad.", "Está arriba a la derecha de la tabla periódica: no brilla y conduce mal el calor y la electricidad.", "Está en la última columna de la tabla periódica: casi nunca se combina con otros elementos."],
+    why: ["Está a la izquierda o en el centro de la tabla periódica: brilla y conduce bien el calor y la electricidad.", "Está arriba a la derecha de la tabla periódica: casi nunca brilla y casi siempre conduce mal el calor y la electricidad.", "Está en la última columna de la tabla periódica: casi nunca se combina con otros elementos."],
     items: [["el sodio (Na)", 0], ["el hierro (Fe)", 0], ["el calcio (Ca)", 0], ["el aluminio (Al)", 0], ["el cobre (Cu)", 0], ["el oxígeno (O)", 1], ["el cloro (Cl)", 1], ["el azufre (S)", 1], ["el carbono (C)", 1], ["el nitrógeno (N)", 1],
       ["el helio (He)", 2], ["el neón (Ne)", 2], ["el argón (Ar)", 2]],
     find: null,
@@ -443,17 +443,17 @@ S.MQ = {
   barra_q: (L, Rr, d) => `Con una barra de ${L} m usada como palanca de primer género quieres levantar una piedra de ${Rr} N. Si el apoyo está a ${d} m de la piedra, ¿qué fuerza, en newtons, debes hacer en el otro extremo?`,
   barra_s: (L, d, bP, Rr, r, m, ex) => `Los brazos se miden desde el apoyo: b<sub>R</sub> = ${d} m y b<sub>P</sub> = ${L} − ${d} = ${bP} m. Ley de la palanca: P · ${bP} = ${Rr} · ${d} = ${m}. Dividimos los dos lados entre ${bP}: P = ${m} / ${bP} ${ex ? "=" : "≈"} <b>${r} N</b>.`,
   polea_q: (Rr, movil) => `¿Qué fuerza, en newtons, hay que hacer para subir un cubo de ${Rr} N con una polea ${movil ? "móvil" : "fija"}? (Desprecia el peso de la polea.)`,
-  polea_s: (Rr, movil) => movil ? `La polea móvil sube con la carga, que cuelga de dos tramos de cuerda; cada uno sostiene la mitad: P = ${Rr} / 2 = <b>${Rr / 2} N</b>.` : `La polea fija no ahorra fuerza: P = R = <b>${Rr} N</b>. Solo cambia la dirección (es más cómodo tirar hacia abajo).`,
+  polea_s: (Rr, movil) => movil ? `La polea móvil sube con la carga, que cuelga de dos tramos de cuerda; cada uno sostiene la mitad: P = ${Rr} / 2 = <b>${Rr / 2} N</b>.` : `La polea fija no ahorra fuerza: P = R = <b>${Rr} N</b>. Solo cambia el sentido (es más cómodo tirar hacia abajo).`,
   cuerda_q: (Rr, movil, h) => `Subes un cubo de ${Rr} N a ${h} m de altura con una polea ${movil ? "móvil" : "fija"}. ¿Cuántos metros de cuerda tienes que recoger?`,
   cuerda_s: (movil, h) => movil ? `Con la polea móvil se hace la mitad de fuerza, pero hay que recoger el doble de cuerda: 2 · ${h} = <b>${2 * h} m</b>. Lo que se gana en fuerza se pierde en recorrido.` : `Con la polea fija, la cuerda que recoges es lo que sube el cubo: <b>${h} m</b>.`,
-  cargas: ["un barril", "una caja de herramientas", "una lavadora", "un saco de cemento"],
+  cargas: ["un barril", "una caja de herramientas", "un armario", "un saco de cemento"],
   plano_q: (w, Rr, h, L) => `Hay que subir ${w} que pesa ${Rr} N hasta una altura de ${h} m por una rampa de ${L} m. Sin rozamiento, ¿qué fuerza, en newtons, hace falta?`,
   plano_s: (Rr, h, L, r, ex) => `F = R · h / L = ${Rr} · ${h} / ${L} ${ex ? "=" : "≈"} <b>${r} N</b>. Se empuja con menos fuerza, pero a lo largo de más camino.`,
   rampa_q: (Rr, h, F) => `Para subir una carga de ${Rr} N a ${h} m de altura solo puedes empujar con ${F} N. Sin rozamiento, ¿qué longitud, en metros, debe tener la rampa?`,
   rampa_s: (Rr, h, F, L, m) => `Ponemos los datos en F = R · h / L: ${F} = ${Rr} · ${h} / L, es decir, ${F} = ${m} / L. ¿Entre qué número hay que dividir ${m} para que dé ${F}? L = ${m} / ${F} = <b>${L} m</b>. Cuanto más larga es la rampa, menos fuerza hace falta.`,
   // [pregunta, opciones (la buena primero), explicación]
   conceptos: [
-    ["¿Para qué sirve una polea fija?", ["Para cambiar la dirección de la fuerza", "Para hacer la mitad de fuerza", "Para crear energía"], "Con una polea fija se hace la <b>misma fuerza</b>, pero en una dirección más cómoda, por ejemplo, tirando hacia abajo."],
+    ["¿Para qué sirve una polea fija?", ["Para cambiar el sentido de la fuerza", "Para hacer la mitad de fuerza", "Para crear energía"], "Con una polea fija se hace la <b>misma fuerza</b>, pero en un sentido más cómodo, por ejemplo, tirando hacia abajo."],
     ["Si una palanca te permite levantar una carga haciendo menos fuerza…", ["Tienes que mover la mano un recorrido mayor", "Ahorras trabajo y energía", "La carga pesa menos"], "Lo que se gana en fuerza se pierde en <b>recorrido</b>: las máquinas no crean energía."],
     ["¿Por qué las carreteras de montaña suben en zigzag?", ["Porque una rampa más larga y menos empinada necesita menos fuerza", "Porque así el camino es más corto", "Porque así no hay rozamiento"], "Es un plano inclinado: con más longitud, <b>menos fuerza</b> (F = R · h / L), aunque el camino sea más largo."],
     ["En una palanca, ¿desde dónde se miden los brazos?", ["Desde el punto de apoyo", "Desde el extremo de la barra", "Desde el centro de la barra"], "Cada brazo es la distancia de su fuerza al <b>punto de apoyo</b>."],

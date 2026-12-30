@@ -6,7 +6,7 @@ const WA = window.WA;
 const def = WA.def;
 const SVG = WA.SVG, C = SVG.C;
 const COLS = [C.blue, C.green, C.amber, C.red, C.purple];
-const X = "×";
+const X = "×";   // (sin uso desde 2026-12-12: m2.tablas escribe WA.H.times, es/en/fr «×», ru «·»)
 const digits = n => [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
 
 // ═════ Unidad 1 · Números hasta el 999 ═════
@@ -255,11 +255,12 @@ function tabla(ts) {
     const t = R.pick(ts), m = R.int(0, 10), k = R.r();
     if (k < 0.65) {   // la solución lee la multiplicación tal como se pregunta: «a × b» es «a veces b»
       const [a, b] = R.r() < 0.5 ? [t, m] : [m, t];
-      return { q: S.m2.mult_q(`${a} ${X} ${b}`), kind: "int", ans: t * m, sol: S.m2.mult_s(a, b, t * m, t) };
+      return { q: S.m2.mult_q(`${a} ${WA.H.times} ${b}`), kind: "int", ans: t * m, sol: S.m2.mult_s(a, b, t * m, t) };
     }
-    if (k < 0.85) return { q: S.m2.hueco_q(`${t} ${X} ☐ = ${t * m}`), kind: "int", ans: m, sol: S.m2.multh_s(t, m, t * m) };
+    if (k < 0.85) return { q: S.m2.hueco_q(`${t} ${WA.H.times} ☐ = ${t * m}`), kind: "int", ans: m, sol: S.m2.multh_s(t, m, t * m) };
     const p = R.pick(S.m2.paquetes), mm = m || 3;
-    return { q: S.m2.pm_q(mm, p, t), kind: "int", ans: t * mm, sol: S.m2.mult_s(mm, t, t * mm, t) };
+    // S.m2.pm_s (ru): el orden ruso «por t, mm veces» (t · mm); sin pm_s, igual que antes
+    return { q: S.m2.pm_q(mm, p, t), kind: "int", ans: t * mm, sol: S.m2.pm_s ? S.m2.pm_s(mm, t, t * mm, p) : S.m2.mult_s(mm, t, t * mm, t) };
   };
 }
 def("m2.tabla2510", tabla([2, 5, 10]));
@@ -269,14 +270,15 @@ def("m2.tabla89", tabla([8, 9]));   // «Las tablas del 8 y 9»
 def("m2.tablas", tabla([2, 3, 4, 5, 6, 7, 8, 9, 10]));
 
 // ═════ Unidad 5 · Repartir ═════
+// obj (último argumento de rep2_s y rep3_s): para los idiomas que repiten la cosa en la solución (de: «4 Kekse»)
 def("m2.reparto", (R, S) => {
   const k = R.int(2, 5), each = R.int(2, 6), n = k * each, [obj, fem] = R.pick(S.m2.objs), v = R.r();
   if (v < 0.25) {   // a veces sobra: la tabla «sin pasarse»
     const r = R.int(1, k - 1), N = n + r;
-    return { q: S.m2.rep3_q(N, obj, k, fem), kind: "fields", fields: S.m2.rep3_f.map((label, i) => ({ label, ans: [each, r][i] })), sol: S.m2.rep3_s(N, k, each, r) };
+    return { q: S.m2.rep3_q(N, obj, k, fem), kind: "fields", fields: S.m2.rep3_f.map((label, i) => ({ label, ans: [each, r][i] })), sol: S.m2.rep3_s(N, k, each, r, obj) };
   }
   if (v < 0.5) return { q: S.m2.grp_q(n, obj, each, fem), kind: "int", ans: k, sol: S.m2.grp_s(n, each, k) };   // hacer grupos: ¿cuántas bolsas?
-  return { q: S.m2.rep2_q(n, obj, k, fem), kind: "int", ans: each, sol: S.m2.rep2_s(n, k, each) };
+  return { q: S.m2.rep2_q(n, obj, k, fem), kind: "int", ans: each, sol: S.m2.rep2_s(n, k, each, obj) };
 });
 // barra partida en d trozos, iguales o no (para «¿de verdad son iguales?»)
 function fracParts(ws) {
@@ -312,7 +314,9 @@ def("m2.metro", (R, S) => {
   if (k === 2) { const m = R.int(1, 5), cm = R.int(5, 95); return { q: S.m2.mcm2_q(m, cm), kind: "int", ans: m * 100 + cm, sol: S.m2.mcm2_s(m, cm, m * 100 + cm) }; }
   // al revés, como Lola: 125 cm son 1 m y 25 cm
   const m = R.int(1, 3), cm = R.int(5, 95), n = m * 100 + cm;
-  return { q: S.m2.cmm_q(n), kind: "fields", fields: [{ label: "m", ans: m }, { label: "cm", ans: cm }], sol: S.m2.cmm_s(n, m, cm) };
+  // S.m2.cmm_f (ru): rótulos de las casillas en el idioma («м», «см»); sin él, «m» y «cm»
+  const UF = S.m2.cmm_f || ["m", "cm"];
+  return { q: S.m2.cmm_q(n), kind: "fields", fields: [{ label: UF[0], ans: m }, { label: UF[1], ans: cm }], sol: S.m2.cmm_s(n, m, cm) };
 });
 def("m2.unidad", (R, S) => {
   const [what, k] = R.pick(S.m2.medir_cosas);
@@ -332,7 +336,10 @@ const clk = (S, H, h, m) => S.m2.ampm === false ? `${h}:${String(m).padStart(2, 
 function horaOpts(R, S, H) {
   const h = R.int(1, 12), k = R.int(0, 3), m = [0, 30, 15, 45][k];
   const nh = h % 12 + 1, phrase = [S.m2.hr_punto(h), S.m2.hr_media(h), S.m2.hr_cuarto(h), S.m2.hr_menos(nh)];
-  const ok = phrase[k], alts = [S.m2.hr_media(nh), S.m2.hr_cuarto(nh), S.m2.hr_menos(h), S.m2.hr_punto(nh), ...phrase];
+  // S.m2.hora_alts (ru): otros distractores (el error típico ruso, nombrar la hora en curso: «половина четвёртого» por 4:30);
+  // sin él, los de siempre
+  const ph = h === 1 ? 12 : h - 1;
+  const ok = phrase[k], alts = S.m2.hora_alts ? S.m2.hora_alts(h, nh, ph, phrase) : [S.m2.hr_media(nh), S.m2.hr_cuarto(nh), S.m2.hr_menos(h), S.m2.hr_punto(nh), ...phrase];
   const set = new Set([ok]); for (const a of alts) if (set.size < 4) set.add(a);
   return { h, k, m, nh, ok, opts: R.shuffle([...set]), dig: clk(S, H, h, m) };
 }
@@ -413,22 +420,37 @@ function money2(cents) {
       if (k >= 100) {   // 1 €: corona dorada y centro plateado; 2 €: al revés
         const gold = "#e9c44c", silver = "#d5d9df", out = k === 200 ? silver : gold, inn = k === 200 ? gold : silver;
         b += `<circle cx="${x + r}" cy="30" r="${r}" fill="${out}" stroke="${C.dark}"/><circle cx="${x + r}" cy="30" r="${r * 0.66}" fill="${inn}" stroke="#8a8f96" stroke-width=".8"/>` + SVG.txt(x + r, 34, `${k / 100}€`, 11, C.dark, "middle", "bold");
-      } else b += `<circle cx="${x + r}" cy="30" r="${r}" fill="${k >= 10 ? "#f0c75e" : "#d39a63"}" stroke="${C.dark}"/>` + SVG.txt(x + r, 34, `${k}c`, 10, C.dark, "middle", "bold");
+      } else b += `<circle cx="${x + r}" cy="30" r="${r}" fill="${k >= 10 ? "#f0c75e" : "#d39a63"}" stroke="${C.dark}"/>` + SVG.txt(x + r, 34, `${k}${SVG.coinCt()}`, 10, C.dark, "middle", "bold");
       x += 2 * r + 6;
     }
   }
   return SVG.svg(x + 4, 60, b);
 }
 // En otra moneda (H.moneyCfg.code; en: dólares), las mismas cantidades con sus billetes y monedas (SVG.money)
+// Rupias (hi): los precios van en rupias enteras y los paise no circulan, así que hay una sola casilla. Textos:
+// din_q, din_s(total, [piezas en rupias]), tienda [cosa, precio mínimo, máximo] en rupias, cambio_q(cosa, precio, pago),
+// cambio_s(pago, precio, vuelta, cosa); eur_f, cent y cambio2_q no se usan
+function rupias2(R, S) {
+  if (R.r() < 0.55) {
+    const n = R.r() < 0.5 ? R.int(6, 50) : R.int(51, 299), parts = [];
+    let rest = n; for (const k of [200, 100, 50, 20, 10, 5, 2, 1]) while (rest >= k) { parts.push(k); rest -= k; }
+    return { q: S.m2.din_q + "<br>" + SVG.money(n * 100), kind: "int", ans: n, sol: S.m2.din_s(n, parts) };
+  }
+  const [thing, lo, hi] = R.pick(S.m2.tienda), p = R.int(lo, hi);
+  const pay = R.pick([10, 20, 50, 100, 200, 500].filter(x => x > p).slice(0, 2)), c = pay - p;   // uno de los dos billetes que llegan
+  return { q: S.m2.cambio_q(thing, p, pay), kind: "int", ans: c, sol: S.m2.cambio_s(pay, p, c, thing) };
+}
 def("m2.euros", (R, S, H) => {
+  if (H.moneyCfg.code === "INR") return rupias2(R, S);
   if (R.r() < 0.55) {
     const c = R.int(1, 15) * 100 + R.pick([5, 10, 20, 50, 70, 25, 60, 85, 35]), pic = H.moneyCfg.code === "EUR" ? money2(c) : SVG.money(c);
     return { q: S.m2.din_q + "<br>" + pic, kind: "fields", fields: [{ label: S.m2.eur_f, ans: Math.floor(c / 100) }, { label: S.m2.cent, ans: c % 100 }], sol: S.m2.din_s(Math.floor(c / 100), c % 100) };
   }
   // precios creíbles para cada cosa (en céntimos); las vueltas de 1 € o más se dan en euros y céntimos
   const [thing, lo, hi] = R.pick(S.m2.tienda), p = R.int(lo / 5, hi / 5) * 5, pay = p < 100 && R.r() < 0.6 ? 100 : 200, c = pay - p;
-  if (c < 100) return { q: S.m2.cambio_q(thing, p, pay / 100), kind: "int", ans: c, sol: S.m2.cambio_s(pay, p, c) };
-  return { q: S.m2.cambio2_q(thing, p, pay / 100), kind: "fields", fields: [{ label: S.m2.eur_f, ans: Math.floor(c / 100) }, { label: S.m2.cent, ans: c % 100 }], sol: S.m2.cambio_s(pay, p, c) };
+  // cambio_s recibe también la cosa (ru: precio justo por debajo de la moneda o el billete con que se paga)
+  if (c < 100) return { q: S.m2.cambio_q(thing, p, pay / 100), kind: "int", ans: c, sol: S.m2.cambio_s(pay, p, c, thing) };
+  return { q: S.m2.cambio2_q(thing, p, pay / 100), kind: "fields", fields: [{ label: S.m2.eur_f, ans: Math.floor(c / 100) }, { label: S.m2.cent, ans: c % 100 }], sol: S.m2.cambio_s(pay, p, c, thing) };
 });
 
 // ═════ Unidad 7 · Geometría ═════
@@ -522,10 +544,11 @@ def("m2.camino", (R, S) => {
   let b = "";
   for (let y = 0; y < Hc; y++) for (let x = 0; x < Wc; x++) b += `<rect x="${6 + x * u}" y="${6 + y * u}" width="${u}" height="${u}" fill="#fff" stroke="${C.grey}"/>`;
   const [rx, ry] = cell(sx, sy);
-  b += `<circle cx="${rx}" cy="${ry}" r="11" fill="${C.green}" stroke="${C.dark}"/>` + SVG.txt(rx, ry + 5, "R", 13, "#fff", "middle", "bold");
+  // S.m2.robot y S.m2.cam_let (ru): letra del robot y de las casillas en el idioma; sin ellos, «R» y A, B, C
+  b += `<circle cx="${rx}" cy="${ry}" r="11" fill="${C.green}" stroke="${C.dark}"/>` + SVG.txt(rx, ry + 5, T.robot || "R", 13, "#fff", "middle", "bold");
   const k = R.r();
   if (k < 0.3) {   // ¿a qué letra llega?
-    const letters = ["A", "B", "C"], spots = [[tx, ty]];
+    const letters = T.cam_let || ["A", "B", "C"], spots = [[tx, ty]];
     for (const [x, y] of R.shuffle([[sx + dy * 0 + (tx - sx), sy + (sy - ty)], [sx - (tx - sx), ty], [tx, sy], [sx, ty], [tx + (dx > 0 ? -1 : 1), ty]])) if (x >= 0 && x < Wc && y >= 0 && y < Hc && !(x === sx && y === sy) && !spots.some(s => s[0] === x && s[1] === y) && spots.length < 3) spots.push([x, y]);
     const order = R.shuffle(spots.map((s, i) => i)), lab = spots.map((_, i) => letters[order.indexOf(i)]);
     spots.forEach(([x, y], i) => { const [cx, cy] = cell(x, y); b += SVG.txt(cx, cy + 6, lab[i], 17, C.red, "middle", "bold"); });
@@ -616,7 +639,8 @@ def("m2.ordinal", (R, S, H, L) => {
   const T = S.m2.OD, k = R.int(0, 5);
   const word = (n, f) => (f ? T.ordF : T.ordM)[n - 1];
   const ab = (n, f) => WA.H.ord(n, f);
-  const fmt = (n, f) => `${ab(n, f)} (${word(n, f)})`;
+  // S.m2.OD.fmt (hi): cómo se escribe el puesto en las opciones (allí «पहला» ya es la forma corta: sin él saldría «पहला (पहला)»)
+  const fmt = T.fmt || ((n, f) => `${ab(n, f)} (${word(n, f)})`);
   if (k === 0) {   // la cola del tobogán
     const n = R.int(6, 10), all = [];
     for (let s = 0; s < QSH.length; s++) for (let c = 0; c < QCO.length; c++) all.push({ s, c });
@@ -625,14 +649,15 @@ def("m2.ordinal", (R, S, H, L) => {
     const { opts, correct } = pick4(R, fmt(pos, f), [other !== pos ? fmt(other, f) : fmt(pos + 2 <= 10 ? pos + 2 : pos - 2, f), fmt(pos > 1 ? pos - 1 : pos + 1, f), fmt(pos < 10 ? pos + 1 : pos - 2, f)]);
     return { q: T.cola_q(name, back) + "<br>" + queue(items, T.delante), kind: "choice", opts, correct, sol: T.cola_s(name, back ? n - p - 1 : p, pos, fmt(pos, f), back, f) };
   }
+  // S.m2.OD.otra_lee y otra_esc (de): otro distractor si la forma masculina y la femenina son iguales
   if (k === 1) {   // leer 6.ª
     const n = R.int(1, 10), f = R.r() < 0.5;
-    const { opts, correct } = pick4(R, capF(word(n, f)), [capF(word(n, !f)), capF(L.words(n)), capF(word(n < 10 ? n + 1 : n - 1, f))]);
+    const { opts, correct } = pick4(R, capF(word(n, f)), [capF(T.otra_lee ? T.otra_lee(n) : word(n, !f)), capF(L.words(n)), capF(word(n < 10 ? n + 1 : n - 1, f))]);
     return { q: T.lee_q(ab(n, f)), kind: "choice", opts, correct, sol: T.lee_s(ab(n, f), n, f, word(n, f)) };
   }
   if (k === 2) {   // escribir «octava»
     const n = R.int(1, 10), f = R.r() < 0.5;
-    const { opts, correct } = pick4(R, ab(n, f), [ab(n, !f), ab(n < 10 ? n + 1 : n - 1, f), n < 10 ? ab(10 + n, f) : ab(100, f)]);
+    const { opts, correct } = pick4(R, ab(n, f), [T.otra_esc ? T.otra_esc(n) : ab(n, !f), ab(n < 10 ? n + 1 : n - 1, f), n < 10 ? ab(10 + n, f) : ab(100, f)]);
     return { q: T.esc_q(word(n, f)), kind: "choice", opts, correct, sol: T.esc_s(word(n, f), n, f, ab(n, f)) };
   }
   if (k === 3) {   // la cola del comedor (sin dibujo)

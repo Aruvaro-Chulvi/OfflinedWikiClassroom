@@ -282,7 +282,7 @@ def("m11.re.ecexplog", (R, S, H) => {
     let b; do b = R.int(3, 200); while (Math.abs(Math.log(b) / Math.log(a) - Math.round(Math.log(b) / Math.log(a))) < 1e-9);
     const v = Math.log10(b) / Math.log10(a), x = v - m, xe = m ? `x ${m < 0 ? "−" : "+"} ${Math.abs(m)}` : "x";
     return { q: T.q0(`${a}<sup>${xe}</sup> = ${b}`), kind: "num", ans: Math.round(x * 100) / 100, tol: 0.011,
-      sol: T.s0(a, b, m ? `(${xe})` : "x", xe, l4(b), l4(a), H.dec(v, 2), m ? `x ≈ ${H.dec(v, 2)} ${m < 0 ? "+" : "−"} ${Math.abs(m)} = ${H.dec(Math.round(v * 100) / 100 - m, 2)}` : "") };
+      sol: T.s0(a, b, m ? `(${xe})` : "x", xe, l4(b), l4(a), H.ap(v, 2), m ? `x ≈ ${H.ap(v, 2)} ${m < 0 ? "+" : "−"} ${Math.abs(m)} = ${H.ap(v - m, 2)}` : "") };
   }
   if (k === 1) {   // número suelto: log x + log(x ± k) = n, con N = Bⁿ
     const B = R.pick([10, 10, 2]), n = B === 10 ? R.pick([1, 2]) : R.pick([3, 4, 5]), N = B ** n;
@@ -334,15 +334,15 @@ def("m11.re.indice", (R, S, H) => {
   // misma base: ⁿ√(pᵃ) · ᵐ√(pᵇ) / ʳ√(pᶜ) → exponente
   const p = R.pick([2, 3, 5]);
   const term = () => { const n = R.pick([2, 3, 4, 6]); let e; do e = R.int(1, 3); while (e >= n); return [n, e]; };
-  const t = [term(), term(), term()];
-  if (t[0][0] === t[1][0] && t[1][0] === t[2][0]) return null;
+  let t;   // ni los tres índices iguales ni el mismo radical multiplicando y dividiendo (se va solo)
+  do t = [term(), term(), term()]; while ((t[0][0] === t[1][0] && t[1][0] === t[2][0]) || [t[0], t[1]].some(x => x[0] === t[2][0] && x[1] === t[2][1]));
   const qs = t.map(([n, e]) => F.make(e, n));
   const sum = F.sub(F.add(qs[0], qs[1]), qs[2]);
   const L = t.reduce((l, [n]) => lcm(l, n), 1);
   const show = ([n, e]) => rt(n, e === 1 ? p : `(${p}${sup(e)})`).replace(`√(${p}${sup(1)})`, `√${p}`);
   const asPow = ([n, e]) => `${p}<sup>${e}/${n}</sup>`;
-  const common = qs.map(q => `${q[0] * L / q[1]}/${L}`);
+  const common = qs.map(q => `${q[0] * L / q[1]}/${L}`), nr = sum[0] * L / sum[1];
   return { q: T.q2(p, `${show(t[0])} · ${show(t[1])} / ${show(t[2])}`), kind: "frac", ans: sum,
-    sol: T.s2(t.map((x, i) => `${show(x)} = ${asPow(x)}`).join("; "), `${t[0][1]}/${t[0][0]} + ${t[1][1]}/${t[1][0]} − ${t[2][1]}/${t[2][0]}`, `${common[0]} + ${common[1]} − ${common[2]}`, sum[1] === L ? null : `${sum[0] * L / sum[1]}/${L}`, fr(sum), p) };
+    sol: T.s2([...new Set(t.map(x => `${show(x)} = ${asPow(x)}`))].join("; "), `${t[0][1]}/${t[0][0]} + ${t[1][1]}/${t[1][0]} − ${t[2][1]}/${t[2][0]}`, `${common[0]} + ${common[1]} − ${common[2]}`, sum[1] === L ? null : `${nr < 0 ? "−" + -nr : nr}/${L}`, fr(sum), p) };
 });
 })();

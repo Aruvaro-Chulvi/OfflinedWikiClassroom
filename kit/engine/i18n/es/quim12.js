@@ -82,7 +82,7 @@ Object.assign(S, {
       ["H₂ + I₂ ⇌ 2 HI: se aumenta la presión", 2, "Hay 2 moles de gas a cada lado (Δn = 0): la presión no desplaza el equilibrio."],
       ["CaCO₃(s) ⇌ CaO(s) + CO₂(g): se retira CO₂", 0, "K<sub>c</sub> = [CO₂]: al retirarlo, Q &lt; K y se descompone más CaCO₃."],
       ["CaCO₃(s) ⇌ CaO(s) + CO₂(g): se añade CaCO₃ sólido", 2, "El CaCO₃ es sólido: no aparece en K<sub>c</sub> = [CO₂], así que Q no cambia."],
-      ["N₂O₄ ⇌ 2 NO₂ (ΔH > 0): se calienta", 0, "Es endotérmica: al calentar se favorece el sentido directo (y K aumenta)."],
+      ["N₂O₄ ⇌ 2 NO₂ (ΔH &gt; 0): se calienta", 0, "Es endotérmica: al calentar se favorece el sentido directo (y K aumenta)."],
       ["N₂O₄ ⇌ 2 NO₂: se reduce el volumen", 1, "Al comprimir, el sistema va hacia menos moles de gas: de 2 NO₂ a 1 N₂O₄."],
       ["PCl₅ ⇌ PCl₃ + Cl₂: se añade Cl₂", 1, "Al añadir un producto, Q se hace mayor que K: se consume Cl₂ y se forma PCl₅."],
       ["2 SO₂ + O₂ ⇌ 2 SO₃ (ΔH &lt; 0): se enfría", 0, "Es exotérmica: al enfriar se favorece el sentido que desprende calor, el directo (y K aumenta)."],
@@ -199,7 +199,7 @@ Object.assign(S, {
     ["Li", "Be", 1, "mismo periodo: el Be tiene más Z<sub>ef</sub> y su electrón 2s está más atraído."],
     ["Ne", "Na", 0, "el Ne tiene la capa 2 completa; el electrón del Na está solo en un nivel nuevo (3s) y sale con facilidad."]],
   pe_q3: (list) => `Estas son las energías de ionización sucesivas (kJ/mol) de un elemento: ${list}. ¿Cuántos electrones de valencia tiene?`,
-  pe_s3: (v, a, b, f, g, el) => `Busca el salto enorme: de la ${v}.ª (${a}) a la ${v + 1}.ª (${b}) la energía se multiplica por ${String(f).replace(".", ",")}. A partir de ahí se arrancan electrones de una capa interna completa. Tiene <b>${v}</b> electrones de valencia (grupo ${g}: es el ${el})`,
+  pe_s3: (v, a, b, f, g, el) => `Busca el salto enorme: de la ${v}.ª (${a}) a la ${v + 1}.ª (${b}) la energía se multiplica por ${String(f).replace(".", ",")}. A partir de ahí se arrancan electrones de una capa interna completa. Tiene <b>${v}</b> ${v === 1 ? "electrón" : "electrones"} de valencia (grupo ${g}: es el ${el})`,
   pe_q4: (c) => `¿En qué grupo de la tabla está el elemento de configuración ${c}?`,
   pe_s4: (p, bl, val, g) => `Periodo ${p} (el n más alto); bloque ${bl} (el último subnivel que se llena). Electrones de valencia: ${val}, así que ` +
     (bl === "s" ? `grupo <b>${g}</b>` : bl === "p" ? `grupo 12 + ${g - 12} = <b>${g}</b>` : `grupo 2 + ${g - 2} = <b>${g}</b>`),
@@ -252,15 +252,15 @@ Object.assign(S, {
     (k, n0) => `Para H₂ + I₂ ⇌ 2 HI, K<sub>c</sub> = ${k}. Se introducen ${n0} mol de H₂ y ${n0} mol de I₂ en 1 L. ¿Qué concentración (M) de HI hay en el equilibrio?`,
     (n0, V, K) => `Se ${n0 === "1" ? "pone" : "ponen"} ${n0} mol de PCl₅ en un recipiente de ${V} L y se calienta: PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), con K<sub>c</sub> = ${K} a esa temperatura. ¿Cuál es el grado de disociación del PCl₅, en %?`,
     (two, P, a) => `A cierta temperatura y ${P} atm de presión total, el ${two ? "N₂O₄ está disociado un " + a + " % (N₂O₄ ⇌ 2 NO₂)" : "PCl₅ está disociado un " + a + " % (PCl₅ ⇌ PCl₃ + Cl₂)"}. ¿Cuánto vale K<sub>p</sub>?`],
-  kc_u: (t) => ` Sale del orden de 10<sup>−${t}</sup>: escribe solo el número que va delante de ·10<sup>−${t}</sup> (si te sale 4,65·10<sup>−${t}</sup>, escribe 4,65).`,
-  kc_h: (t) => `Solo el número que va delante de ·10⁻${String(t).split("").map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")}, con coma decimal. Ejemplo: 4,65`,
+  kc_u: (t) => ` Sale del orden de 10<sup>−${t}</sup>: escribe solo el número que va delante de ·10<sup>−${t}</sup> (si te sale 7,25·10<sup>−${t}</sup>, escribe 7,25).`,
+  kc_h: (t) => `Solo el número que va delante de ·10⁻${String(t).split("").map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")}, con coma decimal. Ejemplo: 7,25`,
   kc_s: [(sub, r) => `K<sub>c</sub> = ${sub} = <b>${r}</b>`,
     (kc, T, rt, dn, v, r) => `K<sub>p</sub> = K<sub>c</sub>·(RT)<sup>Δn</sup> = ${kc}·(0,082·${T})${dn === "1" ? "" : `<sup>${dn}</sup>`} = ${kc}·${rt}${dn === "1" ? "" : `<sup>${dn}</sup>`} = ${r ? `${v}: escribe <b>${r}</b>` : `<b>${v}</b>`}`,
     (n0, sq, x, r) => `Tabla (mol/L): inicial ${n0}, ${n0}, 0; cambio −x, −x, +2x; equilibrio ${n0} − x, ${n0} − x, 2x. K<sub>c</sub> = (2x)²/(${n0} − x)²: los dos lados son cuadrados, así que 2x/(${n0} − x) = √K<sub>c</sub> = ${sq}. Multiplicando en cruz, 2x = ${sq}·${n0} − ${sq}x, así que x = ${sq}·${n0}/(2 + ${sq}) = ${x}; [HI] = 2x = <b>${r} M</b>`,
     (n0, V, c0, K, disc, sq, d2, al, r) => { const k = c0 === "1" ? "" : c0; return `Concentración inicial: c₀ = n₀/V = ${n0}/${V} = ${c0} mol/L. Tabla (mol/L), con x = c₀α: inicial ${c0}, 0, 0; cambio −${k}α, +${k}α, +${k}α; equilibrio ${k ? `${k}(1 − α)` : "1 − α"}, ${k}α, ${k}α. K<sub>c</sub> = ${k ? `(${k}α)²/[${k}(1 − α)] = ` : ""}${k}α²/(1 − α) = ${K}. Multiplicando en cruz y pasando todo a un lado: ${k}α² + ${K}α − ${K} = 0. α = [−${K} + √(${K}² + 4·${c0}·${K})]/(2·${c0}) = (−${K} + √${disc})/${d2} = (−${K} + ${sq})/${d2} = ${al} (la raíz negativa no vale): <b>${r} %</b>`; },
     (two, a, ra, pa, tot, xr, xp, P, pr, pp, r) => `Partimos de n₀ mol, con α = ${a}. En el equilibrio: ${two ? "N₂O₄" : "PCl₅"}, n₀(1 − α) = ${ra}n₀; ${two ? `NO₂, 2n₀α = ${pa}n₀` : `PCl₃ y Cl₂, n₀α = ${pa}n₀ cada uno`}; total n₀(1 + α) = ${tot}n₀. Fracciones molares: ${ra}/${tot} = ${xr} y ${pa}/${tot} = ${xp}. Presiones parciales (p = x·P, con P = ${P} atm): ${pr} atm y ${pp} atm. ` +
       (two ? `K<sub>p</sub> = p(NO₂)²/p(N₂O₄) = ${pp}²/${pr} = <b>${r}</b>` : `K<sub>p</sub> = p(PCl₃)·p(Cl₂)/p(PCl₅) = ${pp}·${pp}/${pr} = <b>${r}</b>`)],
-  ks_q: [(f, ks, t) => `El ${f} tiene K<sub>s</sub> = ${ks}. ¿Cuál es su solubilidad molar? Sale del orden de 10<sup>−${t}</sup> M: escribe solo el número que va delante de ·10<sup>−${t}</sup> (si te sale s = 1,34·10<sup>−${t}</sup> M, escribe 1,34).`,
+  ks_q: [(f, ks, t) => `El ${f} tiene K<sub>s</sub> = ${ks}. ¿Cuál es su solubilidad molar? Sale del orden de 10<sup>−${t}</sup> M: escribe solo el número que va delante de ·10<sup>−${t}</sup> (si te sale s = 7,25·10<sup>−${t}</sup> M, escribe 7,25).`,
     (f, ks, V1, r1, c1, V2, r2, c2) => `Se mezclan ${V1} mL de ${r1} ${c1} M con ${V2} mL de ${r2} ${c2} M. ¿Precipita ${f} (K<sub>s</sub> = ${ks})?`],
   ks_o: ["Sí, precipita", "No precipita"],
   ks_s: [(kind, ks, k4, r, t) => (kind === 2 ? `Sal tipo AB: K<sub>s</sub> = s·s = s², así que s = √(${ks})` : `Sal tipo AB₂: K<sub>s</sub> = s·(2s)² = 4s³, así que s = ∛(K<sub>s</sub>/4) = ∛(${k4})`) + ` = ${r}·10<sup>−${t}</sup> M: escribe <b>${r}</b>`,
@@ -269,7 +269,7 @@ Object.assign(S, {
   ph_s: [(kind, f, z, c, x, p, r) => kind === "a" ? `Ácido fuerte: [H₃O⁺] = ${c} M; pH = −log ${x} = <b>${r}</b>`
       : `Base fuerte${z === 2 ? `: cada ${f} da 2 OH⁻, así que [OH⁻] = 2·${c} = ${x} M` : `: [OH⁻] = ${x} M`}; pOH = −log ${x} = ${p}; pH = 14 − ${p} = <b>${r}</b>`,
     (va, ca, na, vb, cb, nb, d, ion, V, conc, p, r) => `n(H₃O⁺) = ${va}·${ca} = ${na} mmol; n(OH⁻) = ${vb}·${cb} = ${nb} mmol. ` +
-      (d ? `Reaccionan 1 a 1 y sobran ${d} mmol de ${ion} en ${va} + ${vb} = ${V} mL: [${ion}] = ${d}/${V} = ${conc} M; ` +
+      (d ? `Reaccionan 1 a 1 y ${String(d) === "1" ? "sobra" : "sobran"} ${d} mmol de ${ion} en ${va} + ${vb} = ${V} mL: [${ion}] = ${d}/${V} = ${conc} M; ` +
         (ion === "OH⁻" ? `pOH = ${p}; pH = 14 − ${p} = <b>${r}</b>` : `pH = −log[H₃O⁺] = <b>${r}</b>`)
         : `Neutralización exacta: solo queda NaCl, que no se hidroliza: pH = <b>${r}</b>`)],
   db_q: [(f, ka, c) => `¿Qué pH tiene una disolución ${c} M de ${f} (K<sub>a</sub> = ${ka})?`, (c, ph) => `Un ácido débil HA ${c} M tiene pH = ${ph}. ¿Cuál es su grado de ionización (o de disociación), en %?`,
@@ -287,17 +287,17 @@ Object.assign(S, {
   va_o: ["Ácida", "Neutra", "Básica"],
   va_s: [(f, p, cb, vb, nb, na, va, r) => `n(OH⁻) = c·V = ${cb}·${vb} = ${nb} mol. ${p === 2 ? `Cada ${f} cede 2 H⁺: n(${f}) = n(OH⁻)/2 = ${na} mol` : `Cada ${f} cede 1 H⁺: n(${f}) = ${na} mol`}; c = n/V = ${na}/${va} = <b>${r} M</b>`,
     (k, why) => `<b>${["Ácida", "Neutra", "Básica"][k]}</b>: ${why}`,
-    (pka, b, a, lg, r) => `pH = pK<sub>a</sub> + log([base]/[ácido]) = ${pka} + log(${b}/${a}) = ${pka} + ${par(lg)} = <b>${r}</b>`,
+    (pka, b, a, lg, r) => `pH = pK<sub>a</sub> + log([base]/[ácido]) = ${pka} + log(${b}/${a}) ${b === a ? "=" : "≈"} ${pka} + ${par(lg)} = <b>${r}</b>`,
     (va, ca, na, vb, cb, nb, d, ion, V, conc, p, r) => `n(H₃O⁺) = ${va}·${ca} = ${na} mmol; n(OH⁻) = ${vb}·${cb} = ${nb} mmol. ` +
-      (d ? `Reaccionan 1 a 1 y sobran ${d} mmol de ${ion} en ${va} + ${vb} = ${V} mL: [${ion}] = ${d}/${V} = ${conc} M; ` + (ion === "OH⁻" ? `pOH = ${p}; pH = 14 − ${p} = <b>${r}</b>` : `pH = −log[H₃O⁺] = <b>${r}</b>`)
+      (d ? `Reaccionan 1 a 1 y ${String(d) === "1" ? "sobra" : "sobran"} ${d} mmol de ${ion} en ${va} + ${vb} = ${V} mL: [${ion}] = ${d}/${V} = ${conc} M; ` + (ion === "OH⁻" ? `pOH = ${p}; pH = 14 − ${p} = <b>${r}</b>` : `pH = −log[H₃O⁺] = <b>${r}</b>`)
         : `Es el punto de equivalencia: solo queda NaCl, que no se hidroliza: pH = <b>${r}</b>`),
-    (c, v, n, mm, m, r) => `n(HCl) = c·V = ${c}·${v} = ${n} mol = n(NaOH) (reaccionan 1 a 1). m(NaOH) = n·M = ${n}·40,0 = ${mm} g. Riqueza = ${mm}/${m}·100 = <b>${r} %</b>`],
+    (c, v, n, mm, m, r) => `n(HCl) = c·V = ${c}·${v} = ${n} mol = n(NaOH) (reaccionan 1 a 1). m(NaOH) = n·M = ${n}·40,0 = ${mm} g. Riqueza = ${mm}/${m}·100 % = <b>${r} %</b>`],
   hi_sal: [["NaCl", 1, "sal de ácido fuerte y base fuerte: no hay hidrólisis."], ["CH₃COONa (acetato de sodio)", 2, "el acetato se hidroliza y da OH⁻."], ["NH₄Cl", 0, "el NH₄⁺ se hidroliza y da H₃O⁺."],
     ["KNO₃", 1, "sal de ácido fuerte y base fuerte."], ["Na₂CO₃", 2, "el carbonato se hidroliza y da OH⁻."], ["NaClO (lejía)", 2, "el hipoclorito se hidroliza y da OH⁻."],
     ["NH₄NO₃", 0, "el NH₄⁺ se hidroliza y da H₃O⁺; el NO₃⁻ viene de un ácido fuerte."], ["KCN", 2, "el CN⁻, base conjugada del débil HCN, se hidroliza y da OH⁻."], ["NaF", 2, "el F⁻, base conjugada del HF, se hidroliza y da OH⁻."],
     ["K₂SO₄", 1, "sal de ácido fuerte y base fuerte: ni el K⁺ ni el SO₄²⁻ se hidrolizan."], ["CaCl₂", 1, "sal de ácido fuerte y base fuerte."], ["NaHCO₃ (bicarbonato)", 2, "el HCO₃⁻ se comporta como base y da OH⁻ (pH ≈ 8,3)."]],
   hl_q: (s, c, par_, k, bas) => `¿Qué pH tiene una disolución ${c} M de ${s}? (${bas ? "K<sub>a</sub>" : "K<sub>b</sub>"} del ${par_} = ${k}; K<sub>w</sub> = 10<sup>−14</sup>)`,
-  hl_s: (ion, esp, bas, par_, k, K, c, x, p, r) => `El ${esp} no se hidroliza; el ${ion} sí: es ${bas ? "una base" : "un ácido"} débil. ${bas ? `K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>` : `K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub>`} = 10<sup>−14</sup>/${k} = ${K}. ` +
+  hl_s: (ion, esp, bas, par_, k, K, c, x, p, r) => `El ${esp} no se hidroliza; el ${ion} sí: es ${bas ? "una base" : "un ácido"} débil. ${bas ? `K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>` : `K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub>`} = 10<sup>−14</sup>/(${k}) = ${K}. ` +
     `Se resuelve como ${bas ? "una base" : "un ácido"} débil: ${bas ? "[OH⁻]" : "[H₃O⁺]"} = √(${K}·${c}) = ${x} M; ` + (bas ? `pOH = ${p}; pH = 14 − ${p} = <b>${r}</b> (básica)` : `pH = <b>${r}</b> (ácida)`),
   rx_q: [(el, sp) => `¿Qué número de oxidación tiene el ${el} en ${sp}? (si es negativo, escribe el signo menos; si es positivo, basta el número)`, (a, b) => `En la semirreacción ${a} → ${b}, ¿cuántos electrones intercambia cada átomo del elemento que cambia?`,
     (sk, med, sp) => `Ajusta por el método del ion-electrón, en medio ${med}: ${sk}. En la ecuación iónica ajustada, con los coeficientes enteros más pequeños, ¿qué coeficiente lleva ${sp}?`,
@@ -326,10 +326,10 @@ Object.assign(S, {
     (pc, ec, pa, ea, e, ok) => `En esa reacción se reduciría ${pc} (cátodo, ${ec} V) y se oxidaría ${pa} (ánodo, ${ea} V): E° = ${ec} − (${ea}) = ${e} V, ${ok ? "positiva" : "negativa"}: <b>${ok ? "sí" : "no"}</b> es espontánea`,
     (n, e, j, r) => `ΔG° = −n·F·E° = −${n}·96 485·${e} = ${j} J = <b>${r} kJ</b> (dividiendo entre 1000)`,
     (a, ea, c, ec, ox, red, n) => `El de menor E°, ${a} (${ea} V), se oxida: es el ánodo (${ox}), y va a la izquierda. El de mayor E°, ${c} (${ec} V), se reduce: es el cátodo (${red}), a la derecha. Una barra separa cada metal de su ion y la doble barra (‖) es el puente salino: <b>${n}</b>`],
-  fa_q: [(m, z, I, t, fund) => `¿Qué masa (g) de ${m} se ${fund ? "obtiene por electrólisis de su sal fundida" : "deposita"} con ${I} A durante ${t} min a partir de iones con carga +${z}?`,
-    (m, z, g, I, fund) => `¿Cuántos minutos hacen falta para ${fund ? "obtener, por electrólisis de su sal fundida," : "depositar"} ${g} g de ${m} (carga +${z}) con ${I} A?`, (n) => `¿Qué carga (C) hace falta para obtener ${n} mol de H₂ por electrólisis del agua?`,
+  fa_q: [(m, z, I, t, fund, M) => `¿Qué masa (g) de ${m} se ${fund ? "obtiene por electrólisis de su sal fundida" : "deposita"} con ${I} A durante ${t} min a partir de iones con carga +${z}? (M = ${M} g/mol; F = 96 485 C/mol)`,
+    (m, z, g, I, fund, M) => `¿Cuántos minutos hacen falta para ${fund ? "obtener, por electrólisis de su sal fundida," : "depositar"} ${g} g de ${m} (carga +${z}) con ${I} A? (M = ${M} g/mol; F = 96 485 C/mol)`, (n) => `¿Qué carga (C) hace falta para obtener ${n} mol de H₂ por electrólisis del agua? (F = 96 485 C/mol)`,
     (h2, I, t) => `En la electrólisis del agua pasa una corriente de ${I} A durante ${t} min. ¿Qué volumen (L) de ${h2 ? "H₂ se recoge en el cátodo" : "O₂ se recoge en el ánodo"}, medido a 25 °C y 1 atm? (F = 96 485 C/mol; R = 0,082 atm·L/(mol·K))`,
-    (i1, i2, g, m1, m2, M1, M2) => `Dos cubas electrolíticas en serie contienen, una, iones ${i1} y, la otra, iones ${i2}. Si en la primera se depositan ${g} g de ${m1}, ¿cuántos gramos de ${m2} se depositan en la segunda? (M: ${m1} ${M1}; ${m2} ${M2} g/mol)`],
+    (i1, i2, g, m1, m2, M1, M2) => `Dos cubas electrolíticas en serie contienen, una, iones ${i1} y, la otra, iones ${i2}. Si en la primera se ${String(g) === "1" ? "deposita" : "depositan"} ${g} g de ${m1}, ¿cuántos gramos de ${m2} se depositan en la segunda? (M: ${m1} ${M1}; ${m2} ${M2} g/mol)`],
   fa_s: [(t, ts, I, Q, ne, z, nm, M, r) => `t = ${t} min = ${ts} s. Q = I·t = ${I}·${ts} = ${Q} C; n(e⁻) = Q/F = ${Q}/96 485 = ${ne} mol; cada ion gana ${z} e⁻: n(metal) = ${ne}/${z} = ${nm} mol; m = n·M = ${nm}·${M} = <b>${r} g</b>`,
     (g, M, nm, z, ne, Q, I, ts, r) => `n(metal) = m/M = ${g}/${M} = ${nm} mol; n(e⁻) = ${z}·${nm} = ${ne} mol; Q = n(e⁻)·F = ${Q} C; t = Q/I = ${Q}/${I} = ${ts} s = <b>${r} min</b>`,
     (n, ne, r) => `Cátodo: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻, así que hacen falta 2 mol de e⁻ por mol de H₂: n(e⁻) = 2·${n} = ${ne} mol; Q = n(e⁻)·F = ${ne}·96 485 = <b>${r} C</b>`,

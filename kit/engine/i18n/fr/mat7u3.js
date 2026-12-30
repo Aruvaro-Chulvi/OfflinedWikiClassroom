@@ -24,7 +24,7 @@ const T = {
     { q: (a, b) => `À 6 h du matin, le thermomètre indiquait ${a} °C. À midi, la température avait augmenté de ${b} °C. Quelle température faisait-il à midi (en °C) ?`,
       f: (a, b) => a + b, s: (a, b, r) => `Monter, c’est ajouter : ${a} + ${b} = <b>${r}</b> °C.`, a: [-12, -1], b: [3, 18] },
     { q: (a, b) => `Un ascenseur est au niveau ${a} et descend de ${b} niveaux. À quel niveau s’arrête-t-il ? (Le rez-de-chaussée est le niveau 0 et les sous-sols sont des niveaux négatifs.)`,
-      f: (a, b) => a - b, s: (a, b, r) => `Descendre, c’est soustraire : ${a} − ${b} = <b>${r}</b>.`, a: [1, 6], b: [3, 10] },
+      f: (a, b) => a - b, s: (a, b, r) => `Descendre, c’est soustraire : ${a} − ${b} = <b>${r}</b>.`, a: [2, 6], b: [3, 7] },
     { q: (a, b) => `Un sous-marin est à ${a} m (au-dessous du niveau de la mer) et remonte de ${b} m. À quelle altitude se trouve-t-il, en mètres ?`,
       f: (a, b) => a + b, s: (a, b, r) => `Monter, c’est ajouter : ${a} + ${b} = <b>${r}</b> m.`, a: [-300, -80], b: [20, 70], step: 10 },
     { q: (a, b) => `Dans une ville, la température maximale a été de ${b} °C et la minimale de ${a} °C. Quel a été l’écart de température, en degrés ?`,

@@ -122,13 +122,14 @@ function fin(it, H) {
     return s.replace(AP_EQ, "≈").split(MK).join("");
   };
   for (const k of Object.keys(it)) {
-    if (typeof it[k] === "string") it[k] = fix(it[k]);
+    if (typeof it[k] === "string") it[k] = k === "sol" ? WA.H.aprox(fix(it[k])) : fix(it[k]);
     else if (Array.isArray(it[k]) && it[k].every(x => typeof x === "string")) it[k] = it[k].map(fix);
   }
   (it.fields || []).forEach(f => { for (const k of Object.keys(f)) if (typeof f[k] === "string") f[k] = fix(f[k]); });
   return it;
 }
-const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); return fin(fn(R, S, HS(H), L), H); });
+// S.quim11.post (opcional): retoque final del ejercicio entero en un idioma, como S.fq8.post (hi: miles y espacios). Sin él, nada cambia.
+const def = (id, fn) => WA.def(id, (R, S, H, L) => { AP.clear(); const it = fin(fn(R, S, HS(H), L), H); return it && S.quim11 && S.quim11.post ? S.quim11.post(it) : it; });
 const num = (q, ans, sol, tol) => ({ q, kind: "num", ans, tol: tol != null ? tol : Math.max(0.011, Math.abs(ans) * 0.01), sol });
 const sub = f => f.replace(/(\d+)/g, "<sub>$1</sub>");
 const uni = f => f.replace(/\d/g, c => "₀₁₂₃₄₅₆₇₈₉"[c]);
@@ -186,7 +187,8 @@ def("quim11.periodica", (R, S) => {
   const T = S.quim11;
   if (R.r() < 0.75) { const names = Object.keys(POS); let a, b;
     do { [a, b] = R.shuffle(names.slice()).slice(0, 2); } while (!(POS[a][0] === POS[b][0] || POS[a][1] === POS[b][1]));
-    const prop = R.pick([0, 1, 2]);   // radio atómico, energía de ionización, electronegatividad (S.quim11.pe_prop)
+    let prop = R.pick([0, 1, 2]); if (prop === 2 && [a, b].sort().join() === "K,Rb") prop = 0;   // K y Rb tienen la misma electronegatividad (0,82)
+      // radio atómico, energía de ionización, electronegatividad (S.quim11.pe_prop)
     const downLeft = (x, y) => POS[x][0] > POS[y][0] || (POS[x][0] === POS[y][0] && POS[x][1] < POS[y][1]);
     let w = (prop === 0) === downLeft(a, b) ? a : b, why = T.pe_why[prop];
     // Excepciones reales de la energía de ionización que enseña la lección (Mg > Al, N > O, P > S)
@@ -207,15 +209,18 @@ const NITR = ["Li", "Mg", "Ca", "Al"];   // nitruros iónicos que existen (Na₃
 const GRP = { c: { 1: 1, 2: 2, 3: 13 }, a: { 1: 17, 2: 16, 3: 15 } };
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const ionSup = (s, q, sign) => s + (q > 1 ? SUPN(q) : "") + sign;
+// fórmulas que existen (superóxidos, peróxidos, ozónidos, polisulfuros, azidas…): no valen como opción falsa
+const REAL = new Set(["LiO2", "NaO2", "KO2", "MgO2", "CaO2", "BaO2", "NaO3", "KO3", "K2O3", "Na2S3", "K2S3", "BaS2", "BaS3", "KBr3", "LiN3", "Ca2N"].map(sub));
 def("quim11.ionico", (R, S) => {
   const T = S.quim11;
-  if (R.r() < 0.6) { const a = R.pick(AN), c = R.pick(a[0] === "N" ? CAT.filter(x => NITR.includes(x[0])) : CAT);
+  if (R.r() < 0.6) { const a = R.pick(AN); let c = R.pick(a[0] === "N" ? CAT.filter(x => NITR.includes(x[0])) : CAT);
+    if (c[0] === "Al" && a[0] === "Br") c = CAT[3];   // el AlBr₃ es molecular
     const [cs, qc] = c, [as, qa] = a, cn = T.el[cs], an = T.el[as], g = gcd(qc, qa), nc = qa / g, na = qc / g;
     const plain = cs + (nc > 1 ? nc : "") + as + (na > 1 ? na : ""), ok = sub(plain);
     const sol = T.io_s(cn, GRP.c[qc], ionSup(cs, qc, "⁺"), an, GRP.a[qa], ionSup(as, qa, "⁻"), nc, na, nc * qc, ok, g > 1 ? sub(cs + qa + as + qc) : null);
     if (R.r() < 0.35) return { q: T.io_w(cn, an), kind: "text", ans: [plain, uni(plain)], sol };
     const alts = new Set(); if (g > 1) alts.add(sub(cs + qa + as + qc));   // cruzar sin simplificar
-    for (const [x, y] of R.shuffle([[1, 1], [1, 2], [2, 1], [2, 3], [3, 2], [1, 3], [3, 1]])) { const f = sub(cs + (x > 1 ? x : "") + as + (y > 1 ? y : "")); if (f !== ok) alts.add(f); }
+    for (const [x, y] of R.shuffle([[1, 1], [1, 2], [2, 1], [2, 3], [3, 2], [1, 3], [3, 1]])) { const f = sub(cs + (x > 1 ? x : "") + as + (y > 1 ? y : "")); if (f !== ok && !REAL.has(f)) alts.add(f); }
     return choice(R, T.io_q(cn, an), ok, [...alts].slice(0, 3), sol); }
   // [compuesto, compuesto, el de mayor energía reticular, explicación en S.quim11.io_why]
   const [a, b, w, why] = R.pick([["NaF", "NaI", "NaF", 0], ["MgO", "NaCl", "MgO", 1], ["CaO", "KCl", "CaO", 2], ["LiF", "CsF", "LiF", 3], ["Al₂O₃", "Na₂O", "Al₂O₃", 4]]);
@@ -225,11 +230,12 @@ def("quim11.ionico", (R, S) => {
 /* ── U3 · Formulación ── */
 // Cada compuesto trae su razonamiento y sus distractores «casi buenos» (el mismo compuesto mal
 // formulado o mal nombrado). Tres formas: nombre → fórmula, fórmula → nombre y escribir la fórmula.
+const OXH = { Cl2O: "OCl2", Cl2O7: "O7Cl2", HClO: "HOCl", NaClO: "NaOCl" };   // otra escritura usual (en los óxidos, la IUPAC de 2005, con el halógeno a la derecha): misma sustancia, también vale
 const formulate = (R, S, list) => {
   const T = S.quim11, [f, n, why, wf, wn] = R.pick(list), F = sub(f), sol = T.fo_s(F, n, why), r = R.r();
   if (r < 0.35) return choice(R, T.fo_q(n), F, wf.map(sub), sol);
   if (r < 0.7) return choice(R, T.fo_q2(F), n, wn, sol);
-  return { q: T.fo_w(n), kind: "text", ans: [f, uni(f)], sol };
+  return { q: T.fo_w(n), kind: "text", ans: [f, uni(f), ...(OXH[f] ? [OXH[f], uni(OXH[f])] : [])], sol };
 };
 def("quim11.binario", (R, S) => formulate(R, S, S.quim11.bin));
 def("quim11.ternario", (R, S) => formulate(R, S, S.quim11.ter));
@@ -297,7 +303,7 @@ def("quim11.concentracion", (R, S, H) => {
 def("quim11.coligativa", (R, S, H) => {
   const T = S.quim11, k = R.int(0, 2), [f0, i] = R.pick([["glc", 1], ["urea", 1], ["NaCl", 2], ["CaCl₂", 3], ["eg", 1]]), f = nm(T, f0), m = R.pick([0.5, 1, 2, 3]);
   if (k === 0) { const dt = rd(1.86 * m * i, 3), r = rd(-dt, 2); return num(T.cl_q[0](H.dec(m), f, i), r, T.cl_s[0](H.dec(m), i, H.dec(dt), H.dec(r)), 0.02); }
-  if (k === 1) { const dt = rd(0.52 * m * i, 3), r = rd(100 + dt, 2); return num(T.cl_q[1](H.dec(m), f, i), r, T.cl_s[1](H.dec(m), i, H.dec(dt), H.dec(r)), 0.02); }
+  if (k === 1) { const dt = rd(0.52 * m * i, 3), r = rd(100 + dt, 2); return num(T.cl_q[1](H.dec(m), f, i), r, T.cl_s[1](H.dec(m), i, H.dec(dt), H.dec(r)), 0.02 + 1e-9); }   // 1e-9: 103,12 se enseña como 103,1 y han de valer los dos (la resta da 0,02000000000001)
   const c = R.pick([0.1, 0.2, 0.3, 0.5]), t = R.pick([25, 37]), r = rd(c * 0.082 * (t + 273), 2); return num(T.cl_q[2](H.dec(c), t), r, T.cl_s[2](H.dec(c), t + 273, H.dec(r)));
 });
 

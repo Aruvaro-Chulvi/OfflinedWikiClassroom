@@ -55,7 +55,7 @@ def("m7.fr.grafica", (R, S, H) => {
 def("m7.fr.cantidad", (R, S, H) => {
   const [n, d] = randFrac(R, { proper: true });
   const c = d * R.int(2, 25), u = R.pick(S.m7.fr_cant_u);   // unidades del idioma (la primera, la moneda)
-  return { q: S.m7.fr_cant_q(H.frac(n, d), H.n(c), u), kind: "int", ans: c / d * n, sol: S.m7.fr_cant_s(c, d, n, H.n(c / d * n)) };
+  return { q: S.m7.fr_cant_q(H.frac(n, d), H.n(c), u), kind: "int", ans: c / d * n, sol: S.m7.fr_cant_s(c, d, n, H.n(c / d * n), u) };
 });
 
 // ── Comparar ──────────────────────────────────────────────────────────

@@ -33,7 +33,7 @@ def("m11.de.def", (R, S, H) => {
   const sub = `${pa}${ah}²${q ? ` ${q < 0 ? "−" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}${ah}` : ""}${r ? ` ${r < 0 ? "−" : "+"} ${Math.abs(r)}` : ""}`;
   const hv = (c, t) => c ? `${c < 0 ? " − " : " + "}${Math.abs(c) === 1 && t ? "" : Math.abs(c)}${t}` : "";
   const exp = `${neg(fa)}${hv(v, "h")}${hv(p, "h²")}`.replace(/^0 \+ /, "").replace(/^0 − /, "−");
-  const dif = `${v ? `${neg(v)}h` : ""}${v ? hv(p, "h²") : `${p === 1 ? "" : p === -1 ? "−" : neg(p)}h²`}`;
+  const dif = `${v ? `${v === 1 ? "" : v === -1 ? "−" : neg(v)}h` : ""}${v ? hv(p, "h²") : `${p === 1 ? "" : p === -1 ? "−" : neg(p)}h²`}`;
   return { q: S.m11.de_def_q(polyHtml(cs), neg(a)), kind: "int", ans: v,
     sol: S.m11.de_def_s2(neg(a), sub, exp, neg(fa), dif, `${neg(v)}${sg(p, "h")}`.replace(/^0 \+ /, "").replace(/^0 − /, "−"), neg(v)) };
 });
@@ -139,9 +139,11 @@ def("m11.de.tgcond", (R, S, H) => {
   if (k === 3) {   // tangentes a y = x² desde un punto exterior P(p, q): t² − 2pt + q = 0
     let t1, t2; do { t1 = R.int(-4, 4); t2 = R.int(-4, 4); } while (t1 === t2 || (t1 + t2) % 2);
     const p = (t1 + t2) / 2, q = t1 * t2, tg = t => `y = ${lin(2 * t, -t * t)}`;
+    const od = (NT && NT.ord) || !p || !q;   // p = 0 (parejas opuestas) o q = 0 (una es y = 0): ordenadas, para que no salga dos veces la misma pareja
     const sc = NT && NT.sep || " ; ";   // entre las dos rectas (fr: espacio fino antes de «;»)
     const ok = `${tg(Math.min(t1, t2))}${sc}${tg(Math.max(t1, t2))}`;
-    const opts = R.shuffle([...new Set([ok, `${tg(-t1)}${sc}${tg(-t2)}`, `${tg(Math.min(t1, t2))}${sc}y = ${lin(2 * Math.max(t1, t2), t2 * t2)}`, `y = ${lin(2 * t1, 0)}${sc}y = ${lin(2 * t2, 0)}`])]);
+    const m1 = od ? -Math.max(t1, t2) : -t1, m2 = od ? -Math.min(t1, t2) : -t2, u1 = od ? Math.min(t1, t2) : t1, u2 = od ? Math.max(t1, t2) : t2;   // de: ordenadas, para que no salga dos veces la misma pareja de rectas (con p = 0, la correcta)
+    const opts = R.shuffle([...new Set([ok, `${tg(m1)}${sc}${tg(m2)}`, `${tg(Math.min(t1, t2))}${sc}y = ${lin(2 * Math.max(t1, t2), t2 * t2)}`, `y = ${lin(2 * u1, 0)}${sc}y = ${lin(2 * u2, 0)}`])]);
     if (opts.length < 3) return null;
     return { q: T.q3(P2(neg(p), neg(q))), kind: "choice", opts, correct: opts.indexOf(ok), sol: T.s3(neg(p), neg(q), `t²${sg(-2 * p, "t")}${sg(q, "")} = 0`, neg(Math.min(t1, t2)), neg(Math.max(t1, t2)), ok) };
   }

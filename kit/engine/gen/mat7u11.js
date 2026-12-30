@@ -23,9 +23,9 @@ function axes(xmin, xmax, ymin, ymax, opts = {}) {
   const lx = opts.labelX || sx1, ly = opts.labelY || sy1;
   for (let v = xmin; v <= xmax; v += lx) if (v !== x0 || (x0 === xmin && !opts.fmtX)) g += SV.txt(X(v), Y(y0) + 15, opts.fmtX ? opts.fmtX(v) : neg(v), 10, "#54595d");
   for (let v = ymin; v <= ymax; v += ly) if (v !== y0) g += SV.txt(X(x0) - 5, Y(v) + 4, neg(v), 10, "#54595d", "end");
-  if (opts.nameX) g += SV.txt(X(xmax), Y(y0) - 6, opts.nameX, 11, C.dark, "end");
+  if (opts.nameX) g += SV.txt(X(xmax), Y(y0) + (opts.nameLow ? 29 : -6), opts.nameX, 11, C.dark, "end");   // nameLow: debajo de los números, para que no lo pise la gráfica
   if (opts.nameY) g += SV.txt(X(x0) + 6, Y(ymax) - 2, opts.nameY, 11, C.dark, "start");
-  return { X, Y, svg: body => SV.svg(w, h, g + body) };
+  return { X, Y, svg: body => SV.svg(w, h + (opts.nameLow ? 10 : 0), g + body) };
 }
 SV.axes = axes;
 const dot = (x, y, col = C.red, lab) => `<circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="${C.dark}" stroke-width="1"/>` + (lab ? SV.txt(x + 8, y - 8, lab, 13, col, "start", "bold") : "");
@@ -89,7 +89,7 @@ def("m7.fn.interpretar", (R, S, H) => {
   for (let i = 1; i < pts.length; i++) if (pts[i][1] === pts[i - 1][1]) stop += pts[i][0] - pts[i - 1][0];
   const tMax = pts[pts.length - 1][0], dMax = Math.max(...pts.map(p => p[1]));
   if (!dMax) return null;
-  const A = axes(0, tMax, 0, 800, { w: 320, h: 240, stepX: 5, stepY: 100, labelY: 200, nameX: S.m7.fn_ejes[0], nameY: S.m7.fn_ejes[1] });
+  const A = axes(0, tMax, 0, 800, { w: 320, h: 240, stepX: 5, stepY: 100, labelY: 200, nameLow: true, nameX: S.m7.fn_ejes[0], nameY: S.m7.fn_ejes[1] });
   const body = `<polyline points="${pts.map(p => `${A.X(p[0])},${A.Y(p[1])}`).join(" ")}" fill="none" stroke="${C.blue}" stroke-width="2.5"/>` + pts.map(p => `<circle cx="${A.X(p[0])}" cy="${A.Y(p[1])}" r="3" fill="${C.blue}"/>`).join("");
   const k = R.int(0, 2), pic = A.svg(body);
   // Tramos horizontales (paradas), para decir en la solución cuáles son

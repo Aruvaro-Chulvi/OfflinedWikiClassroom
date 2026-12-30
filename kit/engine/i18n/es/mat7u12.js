@@ -46,7 +46,7 @@ Object.assign(S, {
     encuestas: [["prefiere ir a la playa en vacaciones", "personas"], ["tiene mascota", "personas"], ["lee al menos un libro al mes", "personas"], ["va al instituto andando", "alumnos"]],
     inv_q: (N, p, que, cosa) => cosa === "alumnos" ? `En una encuesta a ${N} alumnos, el ${p} % ${que}. ¿Cuántos alumnos son?` : `En una encuesta a ${N} personas, el ${p} % ${que}. ¿Cuántas personas son?`,
     inv_s: (N, p, r, cosa) => `Como en la unidad de porcentajes: el ${p} % de ${N} es ${N} · ${p} : 100 = ${N * p} : 100 = <b>${r}</b> ${cosa}.`
-      + (p % 10 === 0 ? ` (De cabeza: el 10 % de ${N} es ${N / 10}, y el ${p} % es ${p / 10} veces más.)` : ""),
+      + (p % 10 === 0 && p !== 10 ? ` (De cabeza: el 10 % de ${N} es ${N / 10}, y el ${p} %, ${p / 10} veces eso.)` : ""),
   },
   es_mediana_s2: (sorted, n, pos, cen, r) => `Ordenamos los datos: ${sorted}. Hay ${n} datos. `
     + (pos.length === 1 ? `El del centro es el ${pos[0]}.º: la mediana es <b>${r}</b>.`
@@ -81,8 +81,8 @@ Object.assign(S, {
   pb_colores: [["roja", "rojas"], ["azul", "azules"], ["verde", "verdes"], ["amarilla", "amarillas"]],
   // m7.pb.frecrel (lección «Azar y frecuencia»)
   pb_fr: {
-    exps: [["una chincheta", "de punta hacia arriba"], ["un vaso de plástico", "de pie"], ["un tapón de botella", "boca arriba"], ["una moneda doblada", "cara"], ["un dado de 4 caras", "un 1"], ["una pinza de la ropa", "de lado"]],
-    est_q: (obj, n, suc, k) => `Se lanza ${obj} ${n} veces y cae ${suc} ${k} veces. Estima la probabilidad de que caiga ${suc} (en forma decimal).`,
+    exps: [["una chincheta", "de punta hacia arriba"], ["un vaso de plástico", "de pie"], ["un tapón de botella", "boca arriba"], ["una moneda doblada", "cara"], ["un dado trucado de 4 caras", "un 1"], ["una pinza de la ropa", "de lado"]],
+    est_q: (obj, n, suc, k) => `Se lanza ${obj} ${n} veces y, en ${k} de ellas, cae ${suc}. Estima la probabilidad de que caiga ${suc} (en forma decimal).`,
     est_s: (k, n, f) => `La probabilidad se estima con la frecuencia relativa, que se acerca a ella cuando hay muchas repeticiones: ${k} : ${n} = <b>${f}</b>.`,
     probs: [[[1, 6], "sacar un 5 con un dado"], [[1, 2], "sacar cara con una moneda"], [[1, 4], "sacar una carta de corazones de una baraja francesa (52 cartas)"], [[1, 3], "que la ruleta (con 3 sectores iguales) caiga en rojo"], [[2, 5], "sacar una bola azul de una bolsa con 2 azules y 3 rojas"], [[3, 10], "que salga premio en una tómbola con 3 premios cada 10 papeletas"]],
     esp_q: (txt, p, n) => `La probabilidad de ${txt} es ${p}. Si se repite ${n} veces, ¿cuántas veces se espera, aproximadamente, que ocurra?`,
