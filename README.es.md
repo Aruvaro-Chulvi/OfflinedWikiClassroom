@@ -11,7 +11,7 @@ WikiClassroom es la biblioteca de cursos de **Wikis → WikiAula** en [Offlined]
 app que lleva Wikipedia, mapas e IA a tu ordenador sin internet. Cada idioma es **un solo archivo
 [ZIM](https://wiki.openzim.org/wiki/ZIM_file_format)** con todos los cursos:
 
-- **Lecciones escritas como un artículo de enciclopedia**, con dibujos a la acuarela hechos a mano, fórmulas,
+- **Lecciones escritas como un artículo de enciclopedia**, con dibujos con estilo de acuarela, fórmulas,
   ejemplos resueltos, errores frecuentes y enlaces a los artículos de Wikipedia que les corresponden.
 - **Ejercicios que cambian cada vez** (generados, nunca con los mismos números), nivel de dominio por
   lección, prueba con medallas en cada unidad, repaso espaciado, puntos de experiencia, rachas y logros.

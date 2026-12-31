@@ -11,7 +11,7 @@ WikiClassroom is the course library behind **Wikis → WikiAula** in [Offlined](
 the app that brings Wikipedia, maps and AI to your computer without internet. Each language is **one
 [ZIM](https://wiki.openzim.org/wiki/ZIM_file_format) file** with every course in it:
 
-- **Lessons written like an encyclopedia article**, with hand-drawn watercolour figures, formulas,
+- **Lessons written like an encyclopedia article**, with watercolour-style figures, formulas,
   worked examples, common mistakes and links to the matching Wikipedia articles.
 - **Exercises that change every time** (generated, never the same numbers twice), a mastery level per
   lesson, a test per unit with medals, spaced review, experience points, streaks and achievements.
